@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHONIEX Intelligence · Your AI Teammate for Bookings</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0806;--bg2:#141010;--card:#1A1411;--card2:#221A15;--line:#2E241E;--ink:#FFFFFF;--mut:#BCA99B;--dim:#8C7A6E;--or:#F26B1D;--or2:#FF9F43;--or3:#D9480F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+h1,h2,h3{font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(34px,5.4vw,56px);line-height:1.1}
+h3{font-size:22px}
+.wrap{max-width:1100px;margin:auto;padding:0 24px}
+section{padding:96px 0}
+.lead{color:var(--mut);font-size:clamp(18px,2.2vw,22px);max-width:640px;margin:18px 0 0}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:520px;margin-top:32px;font:500 20px 'DM Sans',sans-serif;color:#fff;background:linear-gradient(100deg,var(--or3),var(--or) 50%,var(--or2));border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:18px 24px;box-shadow:0 10px 30px rgba(242,107,29,.3)}
+.cta:hover{filter:brightness(1.08)}
+.center .cta{margin-inline:auto}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;font:600 16px Inter,sans-serif;color:#fff;background:var(--or);border:0;border-radius:10px;padding:12px 20px;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+
+/* bar + nav */
+.bar b{flex:none}.bar{background:var(--or);color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 48px 12px 16px;position:relative;font-size:16px}
+.bar b{background:#fff;color:var(--or3);font-weight:600;font-size:13px;padding:3px 10px;border-radius:6px}
+.bar a{text-decoration:underline}
+.bar button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:24px;cursor:pointer;width:44px;height:44px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,8,6,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 24px;max-width:1240px;margin:auto}
+.logo{display:flex;align-items:center;gap:10px;font:700 28px 'DM Sans',sans-serif;white-space:nowrap}
+.logo svg{width:30px;height:38px;flex:none}
+.links{display:flex;gap:22px;white-space:nowrap;font-weight:500;color:var(--mut)}.links a:hover{color:#fff}
+.right{display:flex;gap:10px;align-items:center}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;font-size:26px;cursor:pointer}
+.menu{display:none;padding:8px 24px 24px;max-width:1100px;margin:auto}
+.menu.open{display:block}
+.menu details,.menu>a{display:block;border-bottom:1px solid var(--line);padding:18px 0;font-size:22px}
+.menu summary{list-style:none;display:flex;justify-content:space-between;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:'⌄';color:var(--dim)}
+.menu details[open] summary::after{content:'⌃'}
+.menu details a{display:block;font-size:17px;color:var(--mut);padding:8px 0 0 4px}
+
+/* hero */
+.hero{position:relative;padding:72px 0 0;background:radial-gradient(120% 70% at 50% 0%,#3A1B0C 0%,#1A0E08 45%,var(--bg) 75%);overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5}
+.hero h1{font-size:clamp(44px,8vw,86px);line-height:1.05;text-align:center}
+.meet{color:#E8D6C8;display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px}
+.meet span{display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3A2418,#120B07);border:2px solid #4A3326}
+.meet svg{width:.8em;height:1em}
+.rot{color:var(--or2);display:inline-block;min-width:4ch;transition:opacity .35s,transform .35s}
+.rot.out{opacity:0;transform:translateY(12px)}
+.stage{position:relative;margin:64px auto 0;max-width:960px;height:min(70vw,520px);border-radius:40px 40px 0 0;background:linear-gradient(180deg,#5A2A10,#2A140A 45%,#120A06);border:1px solid #4A2E1E;border-bottom:0;overflow:hidden}
+.stage .bigbot{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:min(30vw,200px);animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-12px)}}
+.tile{position:absolute;width:clamp(50px,8vw,72px);aspect-ratio:1;border-radius:18px;background:#2A1C14;border:1px solid #4A3326;display:grid;place-items:center;font-size:clamp(22px,3.4vw,30px);box-shadow:0 10px 24px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* feature card w/ carousel */
+.frame{margin-top:48px;border:1px solid var(--line);border-radius:36px;padding:22px;background:var(--bg2)}
+.mock{border-radius:26px;padding:clamp(24px,5vw,56px);background:linear-gradient(180deg,#7A3410,#3A180A 55%,#140A06);display:grid;place-items:center;min-height:320px}
+.panel{width:100%;max-width:560px;background:rgba(20,12,8,.82);border:1px solid #4A3326;border-radius:20px;padding:22px;font-size:15px}
+.panel .t{font-weight:600}.panel .s{color:var(--dim);font-size:14px}
+.panel ul{margin:14px 0 0;padding-left:18px;color:var(--mut)}.panel li{margin:6px 0}.panel li b{color:#fff;font-weight:500}
+.panel .row{display:flex;align-items:center;gap:12px;background:#24180F;border:1px solid #3A281C;border-radius:12px;padding:12px 14px;margin-top:10px}
+.panel .row .k{margin-left:auto;color:var(--or2);font-weight:600;font-size:14px}
+.search{display:flex;gap:10px;align-items:center;border:1px solid #3A281C;border-radius:10px;padding:10px 14px;color:#fff}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:8px}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:28px 26px 0}
+@media(min-width:800px){.slide{flex-basis:50%}}
+.slide h3{font-size:22px}.slide p{color:var(--mut);margin:12px 0 0}
+.soon{font:600 12px Inter;color:var(--or2);border:1px solid var(--or2);border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.dots{display:flex;justify-content:center;gap:10px;padding:26px 0 8px}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;background:#4A3A30;cursor:pointer;padding:0}
+.dots button.on{background:#E8D6C8;transform:scale(1.25)}
+
+/* handles: tabs with progress */
+.feat{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;margin-top:56px;align-items:start}
+.acc{border-top:1px solid var(--line)}
+.item{border-bottom:1px solid var(--line);padding:26px 0;cursor:pointer;position:relative}
+.item .ic{font-size:30px}
+.item h3{margin-top:12px;display:flex;justify-content:space-between}
+.item h3::after{content:'⌄';color:var(--dim);font-size:18px}
+.item.on h3::after{content:'⌃'}
+.item p{color:var(--mut);margin:10px 0 0;display:none}
+.item.on p{display:block}
+.prog{position:absolute;left:0;top:-1px;height:3px;background:var(--or);width:0}
+.item.on .prog{animation:prog 7s linear forwards}
+@keyframes prog{to{width:100%}}
+.show{position:sticky;top:110px}
+.show .mock{min-height:380px}
+.vis{display:none;width:100%}.vis.on{display:grid;place-items:center}
+.chip{display:inline-flex;gap:8px;align-items:center;background:#24180F;border:1px solid #3A281C;border-radius:10px;padding:10px 12px;font-size:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bub{background:#5A2A10;border-radius:14px;padding:12px 14px;margin:14px 0;color:#FFE8D6}
+
+/* talk */
+.talk{background:linear-gradient(180deg,#5A250C,#2A1208 60%,var(--bg))}
+.chatmock{margin:56px auto 0;max-width:760px;background:#0E0A08;border:1px solid var(--line);border-radius:24px;padding:36px 28px;text-align:center}
+.inp{margin:18px auto 0;max-width:520px;border:1px solid var(--line);background:#16100C;border-radius:14px;padding:14px;text-align:left;color:var(--dim);font-size:14px}
+.inp div{display:flex;justify-content:space-between;margin-top:20px}
+.acts{max-width:520px;margin:16px auto 0;text-align:left;font-size:14px;color:var(--mut)}
+.acts div{display:flex;justify-content:space-between;padding:8px 2px}.acts b{color:var(--or2);font-weight:500}
+
+/* roles */
+.roles{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:48px;padding-bottom:12px;scrollbar-width:thin}
+.role{flex:0 0 min(84%,420px);scroll-snap-align:start;background:var(--card);border-radius:32px;overflow:hidden;border:1px solid var(--line)}
+.role .pic{height:280px;position:relative;display:grid;place-items:center;font-size:110px}
+.role .pic svg{position:absolute;width:90px;height:112px;right:14%;bottom:10%}
+.role div.tx{padding:26px}.role p{color:var(--mut);margin:10px 0 0}
+
+/* integrations */
+.ints{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:44px 40px;margin-top:56px}
+.logos{display:flex;gap:12px;margin-bottom:18px}
+.logos span{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--card2);border:1px solid var(--line)}
+.ints p{color:var(--mut);margin:10px 0 0}
+
+/* privacy */
+.priv{background:radial-gradient(90% 80% at 30% 20%,#3A1A0A,#160C07 60%,var(--bg))}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;margin-top:56px}
+.pgrid .ic{width:64px;height:54px;border-radius:14px;background:#0E0907;border:1px solid #3A281C;display:grid;place-items:center;font-size:24px;margin-bottom:20px}
+.pgrid p{color:var(--mut);margin:10px 0 0}
+
+/* early + faq */
+.early{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:40px;display:flex;gap:28px;align-items:center;margin-top:48px;flex-wrap:wrap}
+.early svg{width:90px;height:112px;flex:none}
+.early p{color:var(--mut);margin:8px 0 0}
+.faq{margin-top:48px;max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:26px 0}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:21px;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--dim);font-size:28px;line-height:1}
+.faq details[open] summary::after{content:'−'}
+.faq p{color:var(--mut);margin:14px 0 0}
+
+/* final + footer */
+.final{background:radial-gradient(80% 90% at 50% 100%,#5A250C,var(--bg) 70%)}
+.final .row2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.final .cta{margin:0;width:auto;padding:16px 30px}
+.final .ghostcta{display:inline-flex;align-items:center;font:500 20px 'DM Sans';border:1px solid #5A3A28;border-radius:18px;padding:16px 30px}
+footer{border-top:1px solid var(--line);padding:64px 0 40px;color:var(--mut);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px}
+.cols h4{color:#fff;margin:0 0 12px;font:600 15px Inter}
+.cols a{display:block;padding:5px 0}.cols a:hover{color:#fff}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.fb select{background:var(--card);color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font:15px Inter}
+.soc{display:flex;gap:10px}.soc a{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+
+/* floating chat */
+.fab{background:#1A1209!important;border:1px solid #C98A1A!important;box-shadow:0 10px 30px rgba(245,166,35,.35)!important}
+.fab{position:fixed;right:20px;bottom:20px;z-index:30;width:64px;height:64px;border-radius:50%;border:0;background:var(--or);color:#fff;font-size:28px;cursor:pointer;box-shadow:0 10px 30px rgba(242,107,29,.45)}
+.chatbox{position:fixed;right:20px;bottom:96px;z-index:30;width:min(360px,calc(100vw - 40px));background:#140E0B;border:1px solid var(--line);border-radius:20px;padding:18px;display:none;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.chatbox.open{display:block}
+.chatbox .hd{display:flex;gap:10px;align-items:center;font-weight:600}.chatbox .hd svg{width:30px;height:38px}
+.chatbox .msg{background:#24180F;border-radius:14px;padding:12px;margin:12px 0;font-size:15px;color:#F2E4D8}
+.chatbox .qs{display:flex;flex-direction:column;gap:8px}
+.chatbox .qs button{text-align:left;font:15px Inter;color:#fff;background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.chatbox .btn{width:100%;justify-content:center;margin-top:10px}
+
+@media(max-width:1280px){.links,.right .btn.ghost{display:none}.burger{display:block}}
+@media(max-width:480px){.nav{padding:10px 12px;gap:6px}.logo{font-size:15px!important;gap:5px;flex:none}.logo svg{width:20px;height:26px}.right{gap:4px}.right .btn:not(.ghost){padding:6px 10px;font-size:13px;min-height:34px;border-radius:10px}.burger{width:36px;height:36px}}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.show{position:static}section{padding:72px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* rebirth: canvas fire phoenix */
+.stage{background:radial-gradient(80% 70% at 50% 100%,#2A1206,#0E0805 60%,#070403)!important}
+#fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage{height:clamp(380px,100vw,560px)!important}
+.stage .tile{opacity:0;transition:opacity 1s;z-index:2}
+.stage.done .tile{opacity:.95}
+.phase{position:absolute;top:18px;left:0;right:0;text-align:center;margin:0;font:500 clamp(14px,2.2vw,18px) 'DM Sans';color:#E9C9AE;letter-spacing:.08em;text-transform:uppercase;z-index:3;transition:opacity .5s}
+.word{position:absolute;left:0;right:0;bottom:5%;text-align:center;font:700 clamp(26px,5.5vw,48px) 'DM Sans';letter-spacing:.14em;background:linear-gradient(180deg,#FFF3C4,#FFB347 45%,#E8590C);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,120,20,.55));opacity:0;transform:translateY(10px);transition:opacity 1.2s,transform 1.2s;z-index:3}
+.stage.done .word{opacity:1;transform:none}
+.i{display:inline-block;vertical-align:-4px;flex:none}
+.fab,.burger{display:grid;place-items:center}
+.role .pic{color:#7A3A14}.role .pic .ff{filter:drop-shadow(0 6px 14px rgba(184,58,10,.35))}
+.role .pic .i{stroke-width:1.3}
+.logos span{color:var(--or2)}
+.pgrid .ic{color:var(--or2)}.pgrid .ic .ff,.logos .ff{width:28px;height:28px}.item .ic .ff{width:32px;height:32px}
+.item .ic{color:var(--or2)}
+.panel .row .i{color:var(--or2)}
+.dform{max-width:760px;margin:40px auto 0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px)}
+.g2f{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.dform label{display:block;font:500 14px Inter;color:var(--mut);margin-bottom:14px}
+.dform input,.dform select,.dform textarea{display:block;width:100%;margin-top:6px;font:16px Inter;color:#fff;background:#0E0A08;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dform input:focus,.dform select:focus,.dform textarea:focus{outline:2px solid var(--or);border-color:var(--or)}
+.fnote{color:var(--dim);font-size:13px;margin:0 0 16px}
+.frow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.fmsg{font-size:15px;color:var(--or2)}.fmsg.ok{color:#4CC38A}
+@media(max-width:640px){.g2f{grid-template-columns:1fr}}
+.soonl{display:block;padding:5px 0;color:var(--dim)}.soonl i{font-style:normal;font-size:11px;font-weight:600;color:var(--or2);border:1px solid var(--or2);border-radius:99px;padding:1px 7px;margin-left:4px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ff" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".5" stop-color="#F5A623"/><stop offset="1" stop-color="#FFE9A0"/></linearGradient><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M118 262 L96 270 M134 230 L110 236 M150 200 L128 202 M168 170 L148 170 M186 140 L168 138 M150 236 L170 244 M168 206 L190 212 M186 176 L206 180 M202 146 L220 148" stroke="#8A4E00" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
+
+<div class="bar" id="bar"><b>NEW</b><span>Meet PHONIEX Intelligence, your new AI teammate for bookings. <a href="index.html">Try it →</a></span><button id="barX" aria-label="Close">×</button></div>
+
+<header>
+<div class="nav">
+<a class="logo" href="/" style="font-size:clamp(18px,2.2vw,24px)"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a>
+<nav class="links"><a href="#remember">Product</a><a href="#roles">Solutions</a><a href="#tools">Integrations</a><a href="home.html">Resources</a><a href="#privacy">Enterprise</a><a href="#faq">Pricing</a></nav>
+<div class="right"><a class="btn ghost" href="index.html">Log in</a><a class="btn" href="index.html">Get Started</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div>
+<div class="menu" id="menu">
+<details><summary>Product</summary><a href="#remember">Booking page</a><a href="#answers">Customer search</a><a href="#next">Ask PHONIEX Intelligence &amp; PHONIEX Intelligence Bots</a><a href="index.html">Dashboard</a></details>
+<details><summary>Solutions</summary><a href="#roles">Businesses</a><a href="#roles">Consulting</a><a href="#roles">Services</a><a href="#roles">Education</a><a href="#roles">Hospitals</a></details>
+<details><summary>Integration</summary><a href="#tools">Calendars</a><a href="#tools">WhatsApp</a></details>
+<details><summary>Resources</summary><a href="home.html">Quick links</a><a href="#faq">FAQ</a><a href="home.html">Help center</a></details>
+<a href="#privacy">Enterprise</a><a href="#faq">Pricing</a>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding-bottom:0">
+<div class="stars" id="stars"></div>
+<div class="wrap" style="position:relative">
+<h1><span class="meet">Meet PHONIEX Intelligence <span><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg></span></span><br>Your AI Teammate<br>For <span class="rot" id="rot">Bookings</span></h1>
+<a class="cta" href="index.html" style="margin:40px auto 0">Get Started For Free <span aria-hidden="true">→</span></a>
+<div class="stage" id="stage">
+<canvas id="fx" aria-hidden="true"></canvas>
+<p class="phase" id="phase" aria-live="polite">From the ashes…</p>
+
+<div class="word" id="word">PHONIEX Intelligence</div>
+</div>
+</div>
+</section>
+
+<!-- REMEMBERS -->
+<section id="remember" style="background:var(--bg2)">
+<div class="wrap">
+<h2>PHONIEX Intelligence Remembers.<br>Never Re-Explain.</h2>
+<p class="lead">PHONIEX Intelligence keeps every customer's details and past visits, so you never have to ask twice.</p>
+<div class="frame">
+<div class="mock"><div class="panel">
+<div class="t">Ahmed K. · Strategy consultation</div><div class="s">Next meeting: Mon, 10:00 am</div>
+<p class="t" style="margin:18px 0 0">Notes</p>
+<ul><li><b>Prefers:</b> morning meetings, WhatsApp reminders.</li><li><b>Usually books:</b> a monthly business review.</li><li><b>Last meeting:</b> asked for the same consultant and a project update.</li></ul>
+</div></div>
+<div class="slides" data-dots="d1">
+<div class="slide"><h3>Smart booking page</h3><p>Customers pick a service, a day and a free time. Taken slots can't be double-booked.</p></div>
+<div class="slide"><h3>Reminders</h3><p>Every booking can go straight into the customer's calendar with a reminder the day before.</p></div>
+<div class="slide"><h3>WhatsApp follow-up</h3><p>Message or call any customer in one tap from your dashboard.</p></div>
+<div class="slide"><h3>PHONIEX Intelligence Talk <span class="soon">Coming soon</span></h3><p>Say "book Ahmed Monday at 5" and PHONIEX Intelligence fills it in.</p></div>
+</div>
+<div class="dots" id="d1"></div>
+</div>
+</div>
+</section>
+
+<!-- FINDS ANSWERS -->
+<section id="answers">
+<div class="wrap">
+<h2>PHONIEX Intelligence Finds Answers</h2>
+<p class="lead">All your bookings and customers in one searchable place.</p>
+<a class="cta" href="index.html">Get Started For Free <span aria-hidden="true">→</span></a>
+<div class="frame">
+<div class="mock"><div class="panel">
+<div class="search"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg> Ahmed</div>
+<p class="s" style="margin:16px 0 0">3 matches</p>
+<div class="row"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> <span><b>Ahmed</b> · Strategy consultation · Mon 10:00 am</span></div>
+<div class="row"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> <span><b>Ahmed</b> · "Same consultant please"</span></div>
+<div class="row" style="opacity:.6"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> <span><b>Ahmed</b> · Past meeting · 3 Nov</span></div>
+</div></div>
+<div class="slides" data-dots="d2">
+<div class="slide"><h3>Customer list</h3><p>Every booking keeps the name, phone, service and notes, ready when you need them.</p></div>
+<div class="slide"><h3>Today at a glance</h3><p>See today, the next 7 days and everything upcoming in one dashboard.</p></div>
+<div class="slide"><h3>Follow-ups</h3><p>Cancelled or missed? Reach the customer on WhatsApp in one tap.</p></div>
+<div class="slide"><h3>Daily brief <span class="soon">Coming soon</span></h3><p>A morning summary of who's coming and what they booked.</p></div>
+<div class="slide"><h3>Analytics</h3><p>Count bookings by day and week, and export everything as a spreadsheet.</p></div>
+</div>
+<div class="dots" id="d2"></div>
+</div>
+</div>
+</section>
+
+<!-- HANDLES NEXT -->
+<section id="next" style="background:var(--bg2)">
+<div class="wrap">
+<div class="center"><h2>PHONIEX Intelligence Handles What's Next</h2>
+<p class="lead">Turn bookings into action. PHONIEX Intelligence handles the repetitive work so you can focus on customers.</p>
+<a class="cta" href="index.html">Get Started For Free <span aria-hidden="true">→</span></a></div>
+<div class="feat">
+<div class="acc" id="acc">
+<div class="item on" data-v="0"><span class="prog"></span><div class="ic"><svg class="i ff" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><h3>Ask PHONIEX Intelligence</h3><p>Ask PHONIEX Intelligence anything about your bookings. It finds free times and answers customers' questions.</p></div>
+<div class="item" data-v="1"><span class="prog"></span><div class="ic"><svg class="i ff" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><h3>PHONIEX Intelligence Bots</h3><p>Put PHONIEX Intelligence in charge of routine work: reminders, exports and updates to your other tools.</p></div>
+<div class="item" data-v="2"><span class="prog"></span><div class="ic"><svg class="i ff" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><h3>Live Assist</h3><p>While you talk to a customer, PHONIEX Intelligence suggests free times and fills in the booking.</p></div>
+<div class="item" data-v="3"><span class="prog"></span><div class="ic"><svg class="i ff" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><h3>Voice Agents <span class="soon">Coming soon</span></h3><p>Set it up once, and PHONIEX Intelligence answers booking calls for you.</p></div>
+</div>
+<div class="show"><div class="mock">
+<div class="vis on"><div class="panel"><div class="t"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> Ask PHONIEX Intelligence</div><div class="bub">Do you have anything free on Thursday afternoon?</div><p style="margin:0">Yes, here are Thursday's free times:</p><ul><li><b>2:00 pm</b> · Consultation</li><li><b>3:30 pm</b> · Consultation</li><li><b>5:00 pm</b> · Follow-up</li></ul></div></div>
+<div class="vis"><div class="panel"><div class="row"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> Reminder added to calendar <span class="k"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></span></div><div class="row"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> Meeting booked · Mon 10 am <span class="k"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></span></div></div></div>
+<div class="vis"><div class="panel"><div class="t">Live Assist</div><div class="g2"><span class="chip"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> Suggest free times</span><span class="chip"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> Reschedule</span><span class="chip"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> Confirm booking</span><span class="chip"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> Add reminder</span></div><p class="s" style="margin:14px 0 0">••• PHONIEX Intelligence is ready…</p></div></div>
+<div class="vis"><div class="panel" style="text-align:center"><div style="font-size:48px"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><div class="t">Voice Agents</div><p class="s">Coming soon</p></div></div>
+</div></div>
+</div>
+</div>
+</section>
+
+<!-- TALK -->
+<section class="talk">
+<div class="wrap center">
+<h2>Talk To PHONIEX Intelligence Wherever You Work</h2>
+<p class="lead">Ask questions, give instructions and get bookings done without repeating yourself.</p>
+<a class="cta" href="index.html">Get Started For Free <span aria-hidden="true">→</span></a>
+<div class="chatmock">
+<p style="margin:0">Hi, how can I help today?</p>
+<svg viewBox="0 0 300 380" width="44" height="56" aria-hidden="true" style="margin-top:10px"><use href="#bot"/></svg>
+<div class="inp">Show me today's bookings that need a reminder…<div><span><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></div></div>
+<div class="acts"><div><span><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> Remind Ahmed about Monday 10 am</span><b>Remind</b></div><div><span><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> Move 3 pm booking to 4 pm</span><b>Update</b></div><div><span><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> Export this week's bookings</span><b>Export</b></div></div>
+</div>
+</div>
+</section>
+
+<!-- ROLES -->
+<section id="roles" style="background:var(--bg2)">
+<div class="wrap">
+<h2>One PHONIEX Intelligence. Many Roles.</h2>
+<p class="lead">Use PHONIEX Intelligence in businesses, consulting, services, education and hospitals.</p>
+<a class="cta" href="index.html">Get Started For Free <span aria-hidden="true">→</span></a>
+<div class="roles">
+<div class="role"><div class="pic" style="background:linear-gradient(160deg,#FFE8D6,#F6C9A6)"><svg class="i ff" width="96" height="96" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><div class="tx"><h3>Businesses</h3><p>Meetings, client calls and site visits booked in one place, with reminders that cut no-shows.</p></div></div>
+<div class="role"><div class="pic" style="background:linear-gradient(160deg,#FFF1C9,#F6D98A)"><svg class="i ff" width="96" height="96" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><div class="tx"><h3>Consulting</h3><p>Share one link and let clients book strategy sessions that fit your hours, in Arabic or English.</p></div></div>
+<div class="role"><div class="pic" style="background:linear-gradient(160deg,#FFE1D2,#F6B39A)"><svg class="i ff" width="96" height="96" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><div class="tx"><h3>Services</h3><p>Repairs, installations and home services: customers pick a time, you see every job for the day.</p></div></div>
+<div class="role"><div class="pic" style="background:linear-gradient(160deg,#FFF4DC,#F2D2A0)"><svg class="i ff" width="96" height="96" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><div class="tx"><h3>Education</h3><p>Tutoring, admissions interviews and parent meetings, booked by students and families any time.</p></div></div>
+<div class="role"><div class="pic" style="background:linear-gradient(160deg,#FFEBDD,#F4C7AE)"><svg class="i ff" width="96" height="96" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><div class="tx"><h3>Hospitals</h3><p>Outpatient appointments and follow-ups across departments, with reminders the day before.</p></div></div>
+</div>
+</div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+<div class="wrap">
+<div class="center"><h2>Works With The Tools You Already Use</h2>
+<p class="lead">PHONIEX Intelligence fits into the calendars and chats you already use.</p></div>
+<div class="ints">
+<div><div class="logos"><span><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></span></div><h3>Calendars</h3><p>Every booking can be added to Google, Apple or Outlook calendars with a reminder.</p></div>
+<div><div class="logos"><span><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></span></div><h3>WhatsApp &amp; phone</h3><p>Message or call any customer in one tap from the dashboard.</p></div>
+
+
+
+<div><div class="logos"><span><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></span></div><h3>Arabic &amp; English</h3><p>Customers can write their names and notes in Arabic or English.</p></div>
+</div>
+</div>
+</section>
+
+<!-- PRIVACY -->
+<section id="privacy" class="priv">
+<div class="wrap">
+<h2>Privacy Built In</h2>
+<p class="lead">Your customers trust you with their details. PHONIEX Intelligence keeps them where they belong.</p>
+<div class="pgrid">
+<div><div class="ic"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><h3>Only you see details</h3><p>Customer names, phones and notes are visible only to you as the owner.</p></div>
+<div><div class="ic"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><h3>Customers stay in control</h3><p>Each customer sees and cancels only their own bookings.</p></div>
+<div><div class="ic"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><h3>Your data, your export</h3><p>Download all your bookings any time as a spreadsheet.</p></div>
+<div><div class="ic"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></div><h3>No double booking</h3><p>A taken time is locked, so two customers can't book the same slot.</p></div>
+</div>
+</div>
+</section>
+
+<!-- EARLY ACCESS (instead of testimonials) -->
+<section>
+<div class="wrap">
+<div class="center"><h2>Trusted By Teams Everywhere</h2><p class="lead">PHONIEX Intelligence is new. Your business could be one of the first stories here.</p></div>
+<div class="early"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg><div style="flex:1"><h3>Be one of PHONIEX Intelligence's first businesses</h3><p>Set up your booking page today and tell us how it goes.</p></div><a class="btn" href="index.html">Get started</a></div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--bg2)">
+<div class="wrap">
+<h2>Frequently Asked Questions</h2>
+<div class="faq">
+<details><summary>What is PHONIEX Intelligence?</summary><p>PHONIEX Intelligence is an AI booking assistant. Customers book on your page, and you manage everything from one dashboard.</p></details>
+<details><summary>What is an AI teammate for bookings?</summary><p>An assistant that handles the routine parts of bookings for you: free times, reminders, exports and customer questions.</p></details>
+<details><summary>What does PHONIEX Intelligence offer?</summary><p>A booking page, a dashboard with your bookings, settings for services and hours, calendar reminders and simple exports.</p></details>
+<details><summary>How is PHONIEX Intelligence different from other booking tools?</summary><p>PHONIEX Intelligence is built for small businesses in the region and works in Arabic and English.</p></details>
+<details><summary>What are PHONIEX Intelligence Bots?</summary><p>PHONIEX Intelligence Bots handle routine work like reminders and exports, so you don't have to do it by hand.</p></details>
+<details><summary>What are Voice Agents?</summary><p>Voice Agents will answer booking calls for you. They are coming soon.</p></details>
+<details><summary>What tools does PHONIEX Intelligence work with?</summary><p>Google, Apple and Outlook calendars, WhatsApp and phone.</p></details>
+<details><summary>Is my data safe with PHONIEX Intelligence?</summary><p>Customer details are visible only to you as the owner. Each customer sees only their own bookings.</p></details>
+<details><summary>Who can see customer details?</summary><p>Only you. Customers can see and cancel their own bookings, and nothing else.</p></details>
+<details><summary>What languages does PHONIEX Intelligence support?</summary><p>Arabic and English.</p></details>
+<details><summary>Can I use PHONIEX Intelligence for free?</summary><p>Yes. PHONIEX Intelligence is free to try while it's new.</p></details>
+<details><summary>Do customers need an account?</summary><p>No. Anyone can book a meeting on the PHONIEX Intelligence website without an account.</p></details>
+</div>
+</div>
+</section>
+
+<!-- DEMO FORM -->
+<section id="demo" style="background:var(--bg2)">
+<div class="wrap">
+<div class="center"><h2>Request a Demo</h2><p class="lead">Tell us about your business. We'll set up PHONIEX Intelligence with your services and hours.</p></div>
+<form class="dform" id="dform" novalidate>
+<div class="g2f">
+<label>Your name<input id="lName" maxlength="60" autocomplete="name" required></label>
+<label>Business name<input id="lBiz" maxlength="80" autocomplete="organization" required></label>
+<label>Business type<select id="lType"><option>Business</option><option>Consulting</option><option>Services</option><option>Education</option><option>Hospital</option><option>Other</option></select></label>
+<label>I want to<select id="lWant"><option>Book a demo</option><option>Start free</option><option>Ask a question</option></select></label>
+<label>Phone / WhatsApp<input id="lPhone" type="tel" maxlength="20" autocomplete="tel" placeholder="+971 5x xxx xxxx" required></label>
+<label>Email<input id="lEmail" type="email" maxlength="80" autocomplete="email" required></label>
+</div>
+<label>Message (optional)<textarea id="lMsg" rows="3" maxlength="500" dir="auto"></textarea></label>
+<p class="fnote">Your details are saved privately for the PHONIEX Intelligence team only.</p>
+<div class="frow"><button class="cta" id="lGo" type="submit" style="margin:0;max-width:320px">Send request <span aria-hidden="true">→</span></button><span class="fmsg" id="lMsgOut" aria-live="polite"></span></div>
+</form>
+</div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+<div class="wrap center">
+<h2>Bookings, Handled.</h2>
+<p class="lead">Let PHONIEX Intelligence fill your calendar while you look after your customers.</p>
+<div class="row2"><a class="cta" href="index.html">Get Started →</a><a class="ghostcta" href="#demo">Request Demo</a></div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="cols"><div><h4>Product</h4><a href="index.html">PHONIEX Book</a><a href="inbox.html">PHONIEX Desk</a><a href="inbox.html">PHONIEX Leads</a><a href="index.html">PHONIEX Remind</a><a href="home.html#tools">PHONIEX Sync</a><a href="home.html#tools">PHONIEX Bilingual</a><span class="soonl">PHONIEX Brief <i>Soon</i></span><span class="soonl">PHONIEX Ask <i>Soon</i></span><span class="soonl">PHONIEX Live <i>Soon</i></span><span class="soonl">PHONIEX Voice <i>Soon</i></span><span class="soonl">PHONIEX Chat for WhatsApp <i>Soon</i></span><span class="soonl">PHONIEX Pay <i>Soon</i></span><a href="home.html#faq">Pricing</a><a href="home.html#privacy">Privacy</a><a href="home.html#privacy">Security</a></div><div><h4>Use cases</h4><a href="home.html#roles">Businesses</a><a href="home.html#roles">Consulting</a><a href="home.html#roles">Professional services</a><a href="home.html#roles">Legal services</a><a href="home.html#roles">Financial advisory</a><a href="home.html#roles">Accounting &amp; tax</a><a href="home.html#roles">Real estate viewings</a><a href="home.html#roles">Property management</a><a href="home.html#roles">Recruitment interviews</a><a href="home.html#roles">Education</a><a href="home.html#roles">Universities</a><a href="home.html#roles">Schools &amp; tutoring</a><a href="home.html#roles">Training centres</a><a href="home.html#roles">Hospitals</a><a href="home.html#roles">Medical centres</a><a href="home.html#roles">Government services</a><a href="home.html#roles">Car service centres</a></div><div><h4>Integrations</h4><a href="home.html#tools">All integrations</a><a href="home.html#tools">Google Calendar</a><a href="home.html#tools">Apple Calendar</a><a href="home.html#tools">Outlook</a><a href="home.html#tools">WhatsApp</a><a href="home.html#tools">Phone</a></div><div><h4>Company</h4><a href="/">About</a><span class="soonl">Careers <i>Soon</i></span><a href="home.html#demo">Partnership</a><span class="soonl">Terms of Service <i>Soon</i></span><a href="home.html#privacy">Privacy Policy</a></div><div><h4>Learn</h4><a href="home.html#faq">Help center</a><a href="home.html#demo">Live demo sessions</a><span class="soonl">Community <i>Soon</i></span><span class="soonl">Blog <i>Soon</i></span><span class="soonl">Product announcements <i>Soon</i></span><span class="soonl">Customers <i>Soon</i></span><a href="home.html#demo">PHONIEX Intelligence for Startups</a><span class="soonl">Media kit <i>Soon</i></span></div><div><h4>Download</h4><span class="soonl">Desktop app <i>Soon</i></span><span class="soonl">iOS app <i>Soon</i></span><span class="soonl">Android app <i>Soon</i></span><span class="soonl">Chrome extension <i>Soon</i></span></div><div><h4>Contact &amp; help</h4><a href="home.html#demo">Report a bug</a><a href="home.html#faq">Help center</a><a href="home.html#demo">Contact us</a></div></div>
+<div class="fb">
+<a class="logo" href="/" style="color:#fff"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a>
+<select aria-label="Language"><option>English</option><option>العربية</option></select>
+<div class="soc"><a href="home.html" aria-label="LinkedIn">in</a><a href="home.html" aria-label="X">X</a><a href="home.html" aria-label="YouTube">▶</a><a href="home.html" aria-label="Instagram">◎</a></div>
+</div>
+<p style="margin:28px 0 0">© 2026 PHONIEX Intelligence. All rights reserved.<a href="inbox.html" id="ownerLink" hidden style="color:var(--dim);margin-left:8px">· Owner page</a></p>
+</div>
+</footer>
+
+<button class="fab" id="fab" aria-label="Chat with PHONIEX Intelligence" aria-expanded="false"><svg class="i ff" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></button>
+<div class="chatbox" id="chatbox" role="dialog" aria-label="PHONIEX Intelligence chat">
+<div class="hd"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</div>
+<div class="msg" id="cmsg">Hi! I'm PHONIEX Intelligence What would you like to know?</div>
+<div class="qs" id="qs"><button>How do I book?</button><button>Is PHONIEX Intelligence free?</button><button>Which tools does PHONIEX Intelligence work with?</button></div>
+<a class="btn" href="index.html"><svg class="i ff" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg> Book now</a>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);const FC=`<svg class="i ff" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg>`,FC0=`<svg class="i ff" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg>`,FX=`<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`,FM=`<svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`;
+$('barX').onclick=()=>$('bar').remove();
+$('burger').onclick=()=>{const o=$('menu').classList.toggle('open');$('burger').setAttribute('aria-expanded',o);$('burger').innerHTML=o?FX:FM};
+$('menu').addEventListener('click',e=>{if(e.target.closest('a')){$('menu').classList.remove('open');$('burger').innerHTML=FM}});
+/* stars */
+let st='';for(let i=0;i<60;i++)st+=`<i style="left:${Math.random()*100}%;top:${Math.random()*60}%;opacity:${(.2+Math.random()*.6).toFixed(2)}"></i>`;$('stars').innerHTML=st;
+/* rotating word */
+const words=['Bookings','Businesses','Consulting','Services','Education','Hospitals'];let wi=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce)setInterval(()=>{const r=$('rot');r.classList.add('out');setTimeout(()=>{wi=(wi+1)%words.length;r.textContent=words[wi];r.classList.remove('out')},350)},2600);
+/* carousels with dots */
+document.querySelectorAll('.slides').forEach(s=>{const d=$(s.dataset.dots);const n=s.children.length;
+ d.innerHTML=[...Array(n)].map((_,k)=>`<button aria-label="Slide ${k+1}"${k?'':' class="on"'}></button>`).join('');
+ d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=[...d.children].indexOf(b);s.scrollTo({left:s.children[k].offsetLeft-s.offsetLeft,behavior:'smooth'})};
+ s.addEventListener('scroll',()=>{const k=Math.round(s.scrollLeft/s.children[0].offsetWidth);[...d.children].forEach((b,i)=>b.classList.toggle('on',i===k))},{passive:true});
+});
+
+/* rebirth: particle fire phoenix, loops by itself */
+const stage=$('stage'),phase=$('phase'),cv=$('fx'),g=cv.getContext('2d');
+let W=0,H=0,S=1,OX=0,OY=0,BX=0,BY=0;
+function fit(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+ S=Math.min(W/400,H*.78/330);OX=W/2-210*S;OY=H*.83-322*S;BX=W/2;BY=H*.86}
+const sprite=(r,gg,b,core)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const q=x.createRadialGradient(32,32,0,32,32,32);
+ q.addColorStop(0,core||`rgba(255,250,225,1)`);q.addColorStop(.3,`rgba(${r},${gg},${b},.85)`);q.addColorStop(1,`rgba(${r},${gg},${b},0)`);x.fillStyle=q;x.fillRect(0,0,64,64);return c};
+const SP={white:sprite(255,245,210),hot:sprite(255,200,90),orange:sprite(255,120,25,'rgba(255,210,140,1)'),red:sprite(215,45,8,'rgba(255,140,60,1)'),deep:sprite(120,18,4,'rgba(200,60,20,1)')};
+/* phoenix silhouette, head facing right with a hooked beak */
+const WING='M188 150 C160 122 122 98 74 60 C62 50 42 36 18 32 C38 50 50 60 58 70 C38 62 20 62 4 68 C26 78 44 84 56 92 C40 96 24 104 14 118 C42 112 70 112 92 118 C112 126 142 144 172 176 Z';
+const BODY=['M200 114 C216 122 222 152 216 182 C212 200 206 212 200 216 C194 212 188 200 184 182 C178 152 186 122 200 114 Z',
+ 'M196 120 C194 108 198 96 210 88 C222 84 232 90 232 100 C232 110 222 118 210 118 Z',
+ 'M200 92 C190 74 192 58 202 46 C202 62 206 72 210 88 Z','M208 88 C212 70 222 60 236 56 C226 70 220 80 214 92 Z','M194 96 C180 84 176 70 180 58 C186 72 192 80 202 92 Z',
+ 'M196 208 C178 248 156 280 124 312 C158 298 182 270 198 236 Z','M200 212 C198 250 198 286 200 322 C206 286 206 250 204 212 Z','M204 208 C222 248 244 280 276 312 C242 298 218 270 202 236 Z',
+ 'M194 210 C170 236 150 254 118 266 C150 268 176 250 198 226 Z','M206 210 C230 236 250 254 282 266 C250 268 224 250 202 226 Z'];
+const BEAK='M228 92 C242 92 254 98 258 110 C252 107 244 106 236 109 C240 112 242 116 240 120 C234 114 230 110 226 106 Z';
+function sample(paths,mirror,step){const c=document.createElement('canvas');c.width=420;c.height=330;const x=c.getContext('2d');x.fillStyle='#fff';
+ paths.forEach(p=>x.fill(new Path2D(p)));if(mirror){x.save();x.translate(400,0);x.scale(-1,1);x.fill(new Path2D(WING));x.restore()}
+ const d=x.getImageData(0,0,420,330).data,o=[];for(let y=0;y<330;y+=step)for(let i=0;i<420;i+=step)if(d[(y*420+i)*4+3]>120)o.push([i,y]);return o}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const N=Math.round(Math.min(2200,Math.max(1300,innerWidth*2.2)));
+const bodyPts=shuffle(sample([WING,...BODY],true,2)).slice(0,N);
+const beakPts=sample([BEAK],false,1);
+const P=[...bodyPts.map(p=>({x:p[0],y:p[1],k:'b'})),...beakPts.map(p=>({x:p[0],y:p[1],k:'k'}))].map(p=>{const dx=Math.abs(p.x-200);
+ p.kind=p.k==='k'?'beak':p.y<88&&dx<40?'crest':p.y>205?'tail':dx>24&&p.y<180?'wing':'body';p.d=Math.random()*1.3;p.ph=Math.random()*6.28;p.sx=0;p.sy=0;p.sz=(p.kind==='beak'?1.5:2.2+Math.random()*2.6);return p});
+let fire=[],smoke=[],sparks=[];
+const ashE=Array.from({length:46},()=>({x:(Math.random()-.5)*1.7,y:Math.random(),ph:Math.random()*6.28,sp:1+Math.random()*2}));
+const LOOP=13.5,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function spr(n,x,y,s,a){if(a<=0.01)return;g.globalAlpha=a;g.drawImage(SP[n],x-s,y-s,s*2,s*2)}
+function frame(t){
+ g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);
+ const fireAmt=cl((t-1.8)/2.6,0,1)*(1-.7*cl((t-5)/1.5,0,1))*(1-cl((t-7.6)/1.4,0,1));
+ const form=t>4.3&&t<12.4, dissolve=cl((t-10.6)/1.6,0,1);
+ /* ash pile */
+ const aw=Math.min(W*.34,260*S*1.5),ah=aw*.16;
+ g.globalAlpha=1;let gr=g.createRadialGradient(BX,BY,0,BX,BY,aw);gr.addColorStop(0,'#3a302b');gr.addColorStop(.6,'#1f1815');gr.addColorStop(1,'rgba(10,6,4,0)');
+ g.fillStyle=gr;g.beginPath();g.ellipse(BX,BY+ah*.3,aw,ah,0,Math.PI,0);g.fill();
+ /* smoke */
+ if(false)smoke.push({x:BX+(Math.random()-.5)*aw*.6,y:BY-ah,r:10*S+Math.random()*12*S,l:0,L:120+Math.random()*60,vx:(Math.random()-.5)*.3});
+ smoke=smoke.filter(p=>(p.l++)<p.L);smoke.forEach(p=>{p.y-=.55;p.x+=p.vx+Math.sin(p.l*.02)*.2;p.r+=.12;const a=.035*Math.sin(Math.PI*p.l/p.L);g.globalAlpha=a;g.fillStyle='#6b5d55';g.beginPath();g.arc(p.x,p.y,p.r,0,6.283);g.fill()});
+ g.globalCompositeOperation='lighter';
+ /* embers in the ash */
+ const glow=.35+.65*(1-cl((t-9)/2,0,1)*.0);
+ ashE.forEach(e=>{const f=.5+.5*Math.sin(t*e.sp*2+e.ph);spr(f>.7?'hot':'orange',BX+e.x*aw*.62,BY-ah*.25-e.y*ah*.7,(3+f*4)*S*1.4,(.25+f*.6)*glow)});
+ /* flames */
+ const rate=Math.round((1+fireAmt*14)*Math.max(.7,W/700));
+ for(let i=0;i<rate;i++){const u=(Math.random()+Math.random()+Math.random()-1.5)/1.5;fire.push({x:BX+u*aw*.55*(.6+fireAmt*.6),y:BY-ah*.3,vx:(Math.random()-.5)*.6-u*.4,vy:-(1.4+Math.random()*2.6)*(.5+fireAmt)*Math.max(.8,S*1.4),l:0,L:34+Math.random()*44*(.4+fireAmt),s:(6+Math.random()*10)*Math.max(.7,S*1.3)})}
+ fire=fire.filter(p=>(p.l++)<p.L);
+ fire.forEach(p=>{const a=p.l/p.L;p.x+=p.vx+Math.sin(p.y*.035+t*3)*.45;p.vx*=.98;p.y+=p.vy;p.vx+=(BX-p.x)*.0009;
+  const s=p.s*(1-a*.65);spr(a<.07?'white':a<.3?'hot':a<.62?'orange':'red',p.x,p.y,s,(1-a)*.38)});
+ /* phoenix */
+ if(form){const flap=Math.sin(t*2.6),fl2=Math.sin(t*2.6-.6);
+  P.forEach(p=>{let q=ease(cl((t-4.5-p.d)/1.7,0,1));
+   const dx=p.x-200,adx=Math.abs(dx);let ty=p.y,tx=p.x;
+   if(p.kind==='wing'){ty+=flap*(adx/180)*(adx/180)*42-(adx/180)*6;tx-=Math.sign(dx)*Math.abs(flap)*adx*.05}
+   if(p.kind==='tail')tx+=Math.sin(t*1.8+p.y*.03)*(p.y-205)*.05;
+   ty+=Math.sin(t*1.3)*4;
+   let X=OX+tx*S,Y=OY+ty*S;
+   const sx=BX+(Math.sin(p.ph)*.5)*aw*.5,sy=BY-ah;
+   const swirl=(1-q)*Math.sin(p.ph+q*5)*60*S;
+   X=sx+(X-sx)*q+swirl;Y=sy+(Y-sy)*q;
+   if(dissolve>0){X+=Math.cos(p.ph)*dissolve*dissolve*140*S;Y+=(Math.sin(p.ph)*80-120*dissolve)*dissolve*S}
+   X+=Math.sin(t*9+p.ph)*1.2;Y+=Math.cos(t*7+p.ph)*1.2;
+   const fl=.65+.35*Math.sin(t*11+p.ph*3);
+   const n=p.kind==='beak'?'hot':p.kind==='crest'?(fl>.8?'hot':'orange'):p.kind==='body'?(fl>.75?'hot':'orange'):p.kind==='wing'?(adx>150?(fl>.7?'orange':'red'):adx>90?'orange':(fl>.7?'hot':'orange')):(p.y>280?'red':'orange');
+   const a=(p.kind==='beak'?.95:.34)*fl*Math.min(1,q*1.4)*(1-dissolve);
+   spr(n,X,Y,p.sz*Math.max(S,.62)*1.7*(1+(1-q)*1.6),a);
+   if(q>.95&&dissolve<.2&&Math.random()<.0016)sparks.push({x:X,y:Y,vx:(Math.random()-.5)*.8,vy:-.6-Math.random()*1.4,l:0,L:50+Math.random()*60});
+   if(dissolve>.1&&Math.random()<.004)sparks.push({x:X,y:Y,vx:(Math.random()-.5)*2,vy:-Math.random()*2,l:0,L:60+Math.random()*50});
+  });
+  /* eye */
+  const eyeQ=ease(cl((t-5.6)/1,0,1))*(1-dissolve);let ex=OX+214*S,ey=OY+(98+Math.sin(t*1.3)*4)*S;
+  spr('white',ex,ey,3.2*Math.max(S,.62)*1.6,eyeQ);
+ }
+ sparks=sparks.filter(p=>(p.l++)<p.L);sparks.forEach(p=>{p.x+=p.vx+Math.sin(p.l*.1)*.3;p.y+=p.vy;spr(p.l/p.L<.5?'hot':'orange',p.x,p.y,3.2*Math.max(.8,S*1.4),(1-p.l/p.L)*.9)});
+ g.globalAlpha=1;g.globalCompositeOperation='source-over';
+}
+const PH=[[0,'From the ashes'],[2,'The fire returns'],[4.6,'Rising'],[7.4,'Reborn'],[11,'Back to the fire']];
+let t0=performance.now(),run=true,lastP='';
+function loop(now){if(!run)return;const t=((now-t0)/1000)%LOOP;frame(t);
+ let pz='';PH.forEach(([a,w])=>{if(t>=a)pz=w});if(pz!==lastP){lastP=pz;phase.textContent=pz+(pz==='Reborn'?'':'…')}
+ stage.classList.toggle('done',t>7.4&&t<11.2);requestAnimationFrame(loop)}
+fit();addEventListener('resize',fit);
+if(reduce){run=false;frame(8.5);stage.classList.add('done');phase.textContent='Reborn'}
+else{new IntersectionObserver(es=>{es.forEach(e=>{const was=run;run=e.isIntersecting;if(run&&!was)requestAnimationFrame(loop)})}).observe(stage);requestAnimationFrame(loop)}
+
+/* demo form -> continue on the PHONIEX Intelligence booking page */
+$('dform').addEventListener('submit',e=>{e.preventDefault();location.href='index.html'});
+
+/* owner link: shown only to the owner, never to visitors */
+(async()=>{try{if(typeof claude==='undefined')return;const u=await claude.use('user');if(u&&(await u.isOwner()))$('ownerLink').hidden=false}catch(_){}})();
+/* feature accordion */
+const items=[...$('acc').children],vis=[...document.querySelectorAll('.show .vis')];let cur=0,timer;
+function pick(k){cur=k;items.forEach((x,i)=>{x.classList.toggle('on',i===k);const p=x.querySelector('.prog');p.style.animation='none';p.offsetWidth;p.style.animation=''});vis.forEach((v,i)=>v.classList.toggle('on',i===k));clearTimeout(timer);if(!reduce)timer=setTimeout(()=>pick((cur+1)%items.length),7000)}
+items.forEach((x,i)=>x.onclick=()=>pick(i));pick(0);
+/* chat */
+const A={'How do I book?':'Tap "Book now", pick a service, a day and a free time, then add your name and phone. That’s it!','Is PHONIEX Intelligence free?':'Yes, PHONIEX Intelligence is free to try while it’s new.','Which tools does PHONIEX Intelligence work with?':'Calendars (Google, Apple, Outlook), WhatsApp, HubSpot, Dify, Flowise and Ollama.'};
+$('fab').onclick=()=>{const o=$('chatbox').classList.toggle('open');$('fab').setAttribute('aria-expanded',o);$('fab').innerHTML=o?FX:FC};
+$('qs').onclick=e=>{const b=e.target.closest('button');if(b)$('cmsg').textContent=A[b.textContent]};
+}
+</script>
+</body>
+</html>

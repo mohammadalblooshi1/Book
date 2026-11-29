@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Inbox</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0806;--card:#1A1411;--card2:#221A15;--line:#2E241E;--mut:#BCA99B;--dim:#8C7A6E;--or:#F26B1D;--or2:#FF9F43;--gold:#FFD45E;--ok:#4CC38A;--bad:#FF8A73}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.55 Inter,'Noto Kufi Arabic',system-ui,sans-serif}
+a{color:var(--gold)}
+button,input,select,textarea{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:#100B08;position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:8px;font:700 18px 'DM Sans',sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.logo svg{width:24px;height:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;color:#fff;background:linear-gradient(100deg,#D9480F,var(--or) 50%,var(--or2));border:0;border-radius:12px;padding:10px 16px;cursor:pointer;min-height:42px;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid #5A3A28}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{width:100%;color:#fff;background:#0E0A08;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);border-color:var(--or)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.note{color:var(--dim);font-size:13px}
+.err{color:var(--bad);font-size:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 12px;background:#100B08}
+.tabs button{flex:none;background:none;border:0;color:var(--mut);padding:12px 12px;font-weight:600;border-bottom:2px solid transparent;cursor:pointer;min-height:44px}
+.tabs button.on{color:#fff;border-color:var(--or)}
+.log{display:flex;flex-direction:column;gap:10px;padding:16px;overflow-y:auto}
+.msg{max-width:82%;align-self:flex-start}
+.msg.me{align-self:flex-end}
+.msg .who{font-size:12px;color:var(--dim);margin:0 6px 2px}
+.msg.me .who{text-align:right}
+.bub{background:var(--card2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me .bub{background:#3A1B0C;border-color:#5A3A28;border-radius:16px 16px 4px 16px}
+.msg.owner .bub{border-color:#7A5A1A}
+.bub a{display:block;margin-top:4px;font-weight:600}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#100B08;align-items:flex-end}
+.compose textarea{resize:none;min-height:44px;max-height:140px}
+.icon{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;cursor:pointer;font-size:20px}
+.list{display:grid;gap:8px;padding:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.item b{display:block}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid #5A3A28;color:var(--or2);margin-left:6px}
+.empty{color:var(--dim);text-align:center;padding:30px 16px}
+[hidden]{display:none!important}
+</style>
+<style>
+.app{display:grid;grid-template-columns:320px 1fr;height:calc(100vh - 57px);height:calc(100dvh - 57px)}
+.side{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.side .tools{display:flex;gap:8px;padding:12px}
+.convos{overflow-y:auto;flex:1}
+.cv{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:#fff;padding:12px 14px;cursor:pointer}
+.cv:hover,.cv.on{background:#1E150F}
+.cv b{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.cv b small{color:var(--dim);font-weight:400;font-size:12px;white-space:nowrap}
+.cv span{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.main{display:flex;flex-direction:column;min-height:0}
+.head{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.head h1{font:600 18px 'DM Sans',sans-serif;margin:0;flex:1}
+.head p{margin:0;width:100%;color:var(--mut);font-size:13px}
+.pane{flex:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+.log{flex:1}
+.formbox{padding:16px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.task{display:flex;gap:10px;align-items:flex-start}
+.task input{width:20px;height:20px;margin-top:3px;accent-color:var(--or);flex:none}
+.task.done b{text-decoration:line-through;color:var(--dim)}
+.over{color:var(--bad)!important}
+.copy{font-size:13px}
+dialog{background:var(--card);color:#fff;border:1px solid var(--line);border-radius:18px;max-width:520px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.login{max-width:420px;margin:60px auto;padding:0 20px}
+.back{display:none}
+@media(max-width:760px){.app{grid-template-columns:1fr}.app.open .side{display:none}.app:not(.open) .main{display:none}.back{display:inline-flex}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M118 262 L96 270 M134 230 L110 236 M150 200 L128 202 M168 170 L148 170 M186 140 L168 138 M150 236 L170 244 M168 206 L190 212 M186 176 L206 180 M202 146 L220 148" stroke="#8A4E00" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
+<div class="top"><a class="logo" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a><span class="note" style="flex:1">Inbox</span><a class="btn sm ghost" href="forms.html">Forms</a><button class="btn sm ghost" id="out" hidden>Sign out</button></div>
+<p class="err" id="setup" hidden style="padding:12px 16px;margin:0">This page isn't connected yet. Paste your Apps Script link into SCRIPT_URL.</p>
+
+<form class="login" id="login" hidden>
+<h1 style="font:600 26px 'DM Sans',sans-serif">Owner sign-in</h1>
+<p class="note">Paste the owner key that was emailed to you when you ran setup. It stays on this device only.</p>
+<label for="key">Owner key</label><input id="key" type="password" autocomplete="current-password">
+<p class="err" id="lm"></p><button class="btn">Sign in</button>
+</form>
+
+<div class="app" id="app" hidden>
+<aside class="side">
+<div class="tools"><input id="q" placeholder="Search" aria-label="Search conversations"><button class="btn sm" id="newg">New group</button></div>
+<div class="convos" id="convos"><p class="empty">Loading…</p></div>
+</aside>
+<section class="main" id="main">
+<div class="empty" id="pick">Choose a conversation.</div>
+<div id="thread" class="pane" hidden style="overflow:hidden">
+<div class="head"><button class="btn sm ghost back" id="back">←</button><h1 id="tname"></h1><a class="btn sm" id="video" target="_blank" rel="noopener" hidden>Start video</a><p id="twhen"></p></div>
+<div class="tabs" id="tabs"><button class="on" data-p="chat">Chat</button><button data-p="notes">Notes &amp; records</button><button data-p="tasks">Follow-ups</button><button data-p="files">Files</button><button data-p="members">Members</button></div>
+
+<div class="pane" id="p-chat"><div class="log" id="log"></div>
+<form class="compose" id="cform"><input type="file" id="cfile" hidden><button type="button" class="icon" id="cattach" aria-label="Attach a file">+</button><textarea id="ctext" rows="1" maxlength="4000" placeholder="Write your reply" dir="auto" aria-label="Message"></textarea><button class="btn">Send</button></form></div>
+
+<div class="pane" id="p-notes" hidden>
+<form class="formbox" id="nform"><div class="g2"><select id="nkind" aria-label="Type"><option value="note">Note</option><option value="minutes">Meeting minutes</option></select><span></span></div>
+<textarea id="ntext" rows="5" maxlength="20000" placeholder="Write a note or the meeting minutes: summary, decisions, action items" dir="auto" aria-label="Note"></textarea><div><button class="btn sm">Save</button></div></form>
+<div class="list" id="notes"></div></div>
+
+<div class="pane" id="p-tasks" hidden>
+<form class="formbox" id="tform"><input id="ttitle" maxlength="200" placeholder="e.g. Send the proposal to Ahmed" aria-label="Follow-up"><div class="g2"><select id="tkind" aria-label="Type"><option value="follow-up">Follow-up</option><option value="reminder">Reminder</option></select><input id="tdue" type="datetime-local" aria-label="Due"></div>
+<p class="note" style="margin:0">You'll get an email when it's due (UAE time).</p><div><button class="btn sm">Add</button></div></form>
+<div class="list" id="tasks"></div></div>
+
+<div class="pane" id="p-files" hidden>
+<div class="formbox"><div class="g2"><select id="fkind" aria-label="Type"><option value="file">File</option><option value="recording">Meeting recording</option></select><button class="btn sm" id="fup" type="button">Upload</button></div><input type="file" id="ffile" hidden><p class="note" style="margin:0">Up to 10 MB. Saved in your Google Drive and shared with this conversation.</p></div>
+<div class="list" id="files"></div></div>
+
+<div class="pane" id="p-members" hidden>
+<form class="formbox" id="mform"><div class="g2"><input id="mname" maxlength="60" placeholder="Name" aria-label="Name"><input id="memail" type="email" maxlength="80" placeholder="Email (optional)" aria-label="Email"></div><div><button class="btn sm">Add member</button></div></form>
+<div class="list" id="members"></div></div>
+<p class="err" id="m" style="margin:4px 12px" aria-live="polite"></p>
+</div>
+</section>
+</div>
+
+<dialog id="gdlg"><form method="dialog" id="gform" style="display:grid;gap:8px">
+<h2 style="font:600 20px 'DM Sans',sans-serif;margin:0">New group</h2>
+<label for="gname">Group name</label><input id="gname" maxlength="80" placeholder="e.g. Khalid Consulting project team">
+<label for="gmem">Members, one per line: Name, email</label><textarea id="gmem" rows="5" placeholder="Ahmed Khalid, ahmed@example.com&#10;Mariam Saeed, mariam@example.com"></textarea>
+<p class="note" style="margin:0">Each member gets a personal link by email (if your SITE_URL is set) to chat, share files and join the group's video room.</p>
+<p class="err" id="gm"></p>
+<div style="display:flex;gap:8px"><button class="btn" id="gcreate" value="create">Create group</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+
+<script>
+/* ==== Paste the same Apps Script web app link as on the booking page ==== */
+const SCRIPT_URL = '';
+/* ======================================================================= */
+{
+const $=i=>document.getElementById(i);
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}};
+let KEY=ls.get('px-key')||'',convos=[],cur=null,last=0,site='';
+const api=async b=>{if(!SCRIPT_URL)throw new Error('setup');const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...b,key:KEY})});return r.json()};
+const time=ms=>new Date(ms).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const link=(u,txt)=>{const a=el('a',null,txt);if(/^https:\/\//.test(u||'')){a.href=u;a.target='_blank';a.rel='noopener'}return a};
+function msg(e){$('m').textContent=e;if(e)setTimeout(()=>{if($('m').textContent===e)$('m').textContent=''},4000)}
+
+/* sign in */
+async function start(){if(!SCRIPT_URL){$('setup').hidden=false}
+ if(!KEY){$('login').hidden=false;$('app').hidden=true;$('out').hidden=true;return}
+ try{const r=await api({type:'inbox'});if(!r.ok){KEY='';ls.set('px-key',null);$('login').hidden=false;$('lm').textContent='That key is not right.';return}
+  $('login').hidden=true;$('app').hidden=false;$('out').hidden=false;site=r.siteUrl||'';convos=r.convos;renderList()}catch(_){$('login').hidden=false;$('lm').textContent='Could not connect.'}}
+$('login').addEventListener('submit',e=>{e.preventDefault();KEY=$('key').value.trim();ls.set('px-key',KEY);$('lm').textContent='';start()});
+$('out').onclick=()=>{KEY='';ls.set('px-key',null);location.reload()};
+
+/* list */
+function renderList(){const q=$('q').value.trim().toLowerCase(),box=$('convos');box.innerHTML='';
+ const list=convos.filter(c=>!q||(c.name+' '+c.members.join(' ')).toLowerCase().includes(q));
+ if(!list.length){box.innerHTML='<p class="empty">No conversations yet. Bookings and groups appear here.</p>';return}
+ list.forEach(c=>{const b=el('button','cv'+(cur&&cur.id===c.id?' on':''));b.dataset.id=c.id;const t=el('b',null,c.name);
+  t.appendChild(el('small',null,c.last?new Date(c.last.time).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''));
+  b.append(t,el('span',null,(c.type==='group'?'Group · ':'')+(c.last?c.last.name+': '+c.last.text:(c.when||'No messages yet'))+(c.open?' · '+c.open+' open follow-up'+(c.open>1?'s':''):'')));box.appendChild(b)})}
+$('q').oninput=renderList;
+$('convos').addEventListener('click',e=>{const b=e.target.closest('.cv');if(b)open(b.dataset.id)});
+setInterval(async()=>{if(document.hidden||!KEY)return;try{const r=await api({type:'inbox'});if(r.ok){convos=r.convos;renderList()}}catch(_){}},20000);
+
+/* thread */
+async function open(id){last=0;$('app').classList.add('open');$('pick').hidden=true;$('thread').hidden=false;$('log').innerHTML='<p class="empty">Loading…</p>';
+ try{const r=await api({type:'thread',c:id});if(!r.ok){msg('Could not open.');return}cur=r.convo;renderList();
+  $('tname').textContent=cur.name;$('twhen').textContent=cur.when||(cur.type==='group'?'Group':'');
+  if(/^PHONIEX-ERA-[A-Za-z0-9]{6,40}$/.test(cur.room||'')){$('video').href='https://meet.jit.si/'+cur.room;$('video').hidden=false}else $('video').hidden=true;
+  $('log').innerHTML='';addMsgs(r.messages);renderNotes(r.notes);renderTasks(r.tasks);renderFiles(r.files);renderMembers(r.members)}catch(_){msg('Could not connect.')}}
+$('back').onclick=()=>{$('app').classList.remove('open');cur=null;renderList()};
+async function refresh(){if(!cur)return;const r=await api({type:'thread',c:cur.id});if(r.ok){renderNotes(r.notes);renderTasks(r.tasks);renderFiles(r.files);renderMembers(r.members);addMsgs(r.messages.filter(x=>x.time>last))}}
+setInterval(async()=>{if(document.hidden||!cur)return;try{const r=await api({type:'thread',c:cur.id,after:last});if(r.ok&&r.messages.length)addMsgs(r.messages)}catch(_){}},5000);
+function addMsgs(list){const log=$('log');if(!list.length&&!log.children.length){log.innerHTML='<p class="empty">No messages yet.</p>';return}
+ if(list.length&&log.querySelector('.empty'))log.innerHTML='';
+ list.forEach(x=>{last=Math.max(last,x.time);const d=el('div','msg'+(x.me==='owner'?' me':''));d.append(el('div','who',(x.me==='owner'?'You':x.name)+' · '+time(x.time)));
+  const b=el('div','bub',x.text);b.dir='auto';if(x.fileUrl)b.appendChild(link(x.fileUrl,'Open '+(x.fileName||'file')));d.appendChild(b);log.appendChild(d)});log.scrollTop=log.scrollHeight}
+$('cform').addEventListener('submit',async e=>{e.preventDefault();const v=$('ctext').value.trim();if(!v||!cur)return;try{const r=await api({type:'osend',c:cur.id,text:v});if(r.ok){$('ctext').value='';const x=await api({type:'thread',c:cur.id,after:last});if(x.ok)addMsgs(x.messages)}else msg('Could not send.')}catch(_){msg('Could not send.')}});
+$('ctext').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('cform').requestSubmit()}});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));['chat','notes','tasks','files','members'].forEach(p=>$('p-'+p).hidden=p!==b.dataset.p)});
+
+/* notes & minutes */
+function renderNotes(list){const box=$('notes');box.innerHTML='';if(!list.length){box.innerHTML='<p class="empty">No notes or meeting minutes yet.</p>';return}
+ list.slice().reverse().forEach(n=>{const d=el('div','item');const t=el('b',null,n.kind==='minutes'?'Meeting minutes':'Note');t.appendChild(el('span','pill',time(n.time)));const p=el('p',null,n.text);p.style.whiteSpace='pre-wrap';p.style.margin='6px 0 0';p.dir='auto';d.append(t,p);box.appendChild(d)})}
+$('nform').addEventListener('submit',async e=>{e.preventDefault();const v=$('ntext').value.trim();if(!v)return;const r=await api({type:'note',c:cur.id,kind:$('nkind').value,text:v});if(r.ok){$('ntext').value='';refresh()}else msg('Could not save.')});
+
+/* follow-ups & reminders */
+function renderTasks(list){const box=$('tasks');box.innerHTML='';if(!list.length){box.innerHTML='<p class="empty">No follow-ups yet.</p>';return}
+ list.sort((a,b)=>(a.done-b.done)||(a.due-b.due)).forEach(k=>{const d=el('label','item task'+(k.done?' done':''));const c=el('input');c.type='checkbox';c.checked=k.done;c.dataset.id=k.id;
+  const w=el('div');const t=el('b',null,k.title);t.appendChild(el('span','pill',k.kind==='follow-up'?'Follow-up':'Reminder'));const s=el('span','note'+(!k.done&&k.due<Date.now()?' over':''),'Due '+time(k.due)+(!k.done&&k.due<Date.now()?' · overdue':''));
+  w.append(t,s);d.append(c,w);box.appendChild(d)})}
+$('tasks').addEventListener('change',async e=>{const c=e.target.closest('input[data-id]');if(!c)return;await api({type:'taskdone',c:cur.id,id:c.dataset.id,done:c.checked});refresh()});
+$('tform').addEventListener('submit',async e=>{e.preventDefault();const t=$('ttitle').value.trim(),due=$('tdue').value;if(!t||!due){msg('Add what to do and when.');return}
+ const r=await api({type:'task',c:cur.id,title:t,kind:$('tkind').value,due:due.slice(0,16)});if(r.ok){$('ttitle').value='';$('tdue').value='';refresh()}else msg('Could not save.')});
+
+/* files & meeting records */
+function renderFiles(list){const box=$('files');box.innerHTML='';if(!list.length){box.innerHTML='<p class="empty">No files or meeting recordings yet.</p>';return}
+ list.slice().reverse().forEach(f=>{const d=el('div','item');const t=el('b',null,f.name);if(f.kind==='recording')t.appendChild(el('span','pill','Meeting recording'));
+  d.append(t,el('span','note',f.by+' · '+time(f.time)));const a=link(f.url,'Open');a.style.display='block';d.appendChild(a);box.appendChild(d)})}
+async function upload(file,kind,type){if(!file||!cur)return;if(file.size>10*1048576){msg('Files up to 10 MB.');return}msg('Uploading '+file.name+'…');
+ const data=await new Promise(ok=>{const rd=new FileReader();rd.onload=()=>ok(String(rd.result).split(',')[1]);rd.readAsDataURL(file)});
+ try{const r=await api({type:'oupload',c:cur.id,kind,name:file.name,mime:file.type,data});msg(r.ok?'Uploaded.':'Upload failed.');if(r.ok)refresh()}catch(_){msg('Upload failed.')}}
+$('fup').onclick=()=>$('ffile').click();$('ffile').onchange=e=>{const f=e.target.files[0];e.target.value='';upload(f,$('fkind').value)};
+$('cattach').onclick=()=>$('cfile').click();$('cfile').onchange=e=>{const f=e.target.files[0];e.target.value='';upload(f,'file')};
+
+/* members */
+function renderMembers(list){const box=$('members');box.innerHTML='';const me=el('div','item');me.append(el('b',null,'You'),el('span','note','Owner'));box.appendChild(me);
+ list.forEach(m=>{const d=el('div','item');d.append(el('b',null,m.name),el('span','note',(m.role==='client'?'Client':'Member')+(m.email?' · '+m.email:'')));
+  if(m.link){const c=el('button','btn sm ghost copy','Copy personal link');c.type='button';c.dataset.link=m.link;c.style.marginTop='8px';d.appendChild(c)}else d.appendChild(el('p','note','Set SITE_URL in Code.gs to get personal links.'));box.appendChild(d)})}
+$('members').addEventListener('click',async e=>{const b=e.target.closest('[data-link]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.link);b.textContent='Copied'}catch(_){prompt('Copy this link',b.dataset.link)}});
+$('mform').addEventListener('submit',async e=>{e.preventDefault();const n=$('mname').value.trim();if(!n)return;const r=await api({type:'addm',c:cur.id,name:n,email:$('memail').value.trim()});if(r.ok){$('mname').value='';$('memail').value='';refresh()}else msg('Could not add.')});
+
+/* new group */
+$('newg').onclick=()=>{$('gm').textContent='';$('gdlg').showModal()};
+$('gform').addEventListener('submit',async e=>{if(e.submitter&&e.submitter.value!=='create')return;e.preventDefault();const name=$('gname').value.trim();if(!name){$('gm').textContent='Give the group a name.';return}
+ const members=$('gmem').value.split('\n').map(l=>l.split(',')).filter(p=>p[0]&&p[0].trim()).map(p=>({name:p[0].trim(),email:(p[1]||'').trim()}));
+ $('gcreate').disabled=true;try{const r=await api({type:'group',name,members});if(r.ok){$('gdlg').close();$('gname').value='';$('gmem').value='';const x=await api({type:'inbox'});if(x.ok){convos=x.convos;renderList()}open(r.id)}else $('gm').textContent='Could not create the group.'}catch(_){$('gm').textContent='Could not connect.'}$('gcreate').disabled=false});
+start();
+}
+</script>
+</body>
+</html>

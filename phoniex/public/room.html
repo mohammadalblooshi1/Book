@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversation</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0806;--card:#1A1411;--card2:#221A15;--line:#2E241E;--mut:#BCA99B;--dim:#8C7A6E;--or:#F26B1D;--or2:#FF9F43;--gold:#FFD45E;--ok:#4CC38A;--bad:#FF8A73}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.55 Inter,'Noto Kufi Arabic',system-ui,sans-serif}
+a{color:var(--gold)}
+button,input,select,textarea{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:#100B08;position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:8px;font:700 18px 'DM Sans',sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.logo svg{width:24px;height:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;color:#fff;background:linear-gradient(100deg,#D9480F,var(--or) 50%,var(--or2));border:0;border-radius:12px;padding:10px 16px;cursor:pointer;min-height:42px;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid #5A3A28}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{width:100%;color:#fff;background:#0E0A08;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);border-color:var(--or)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.note{color:var(--dim);font-size:13px}
+.err{color:var(--bad);font-size:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 12px;background:#100B08}
+.tabs button{flex:none;background:none;border:0;color:var(--mut);padding:12px 12px;font-weight:600;border-bottom:2px solid transparent;cursor:pointer;min-height:44px}
+.tabs button.on{color:#fff;border-color:var(--or)}
+.log{display:flex;flex-direction:column;gap:10px;padding:16px;overflow-y:auto}
+.msg{max-width:82%;align-self:flex-start}
+.msg.me{align-self:flex-end}
+.msg .who{font-size:12px;color:var(--dim);margin:0 6px 2px}
+.msg.me .who{text-align:right}
+.bub{background:var(--card2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me .bub{background:#3A1B0C;border-color:#5A3A28;border-radius:16px 16px 4px 16px}
+.msg.owner .bub{border-color:#7A5A1A}
+.bub a{display:block;margin-top:4px;font-weight:600}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#100B08;align-items:flex-end}
+.compose textarea{resize:none;min-height:44px;max-height:140px}
+.icon{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;cursor:pointer;font-size:20px}
+.list{display:grid;gap:8px;padding:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.item b{display:block}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid #5A3A28;color:var(--or2);margin-left:6px}
+.empty{color:var(--dim);text-align:center;padding:30px 16px}
+[hidden]{display:none!important}
+</style>
+<style>
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.head{padding:12px 16px;border-bottom:1px solid var(--line)}
+.head h1{font:600 19px 'DM Sans',sans-serif;margin:0}
+.head p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.head .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pane{flex:1;display:flex;flex-direction:column;min-height:0}
+.log{flex:1}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M118 262 L96 270 M134 230 L110 236 M150 200 L128 202 M168 170 L148 170 M186 140 L168 138 M150 236 L170 244 M168 206 L190 212 M186 176 L206 180 M202 146 L220 148" stroke="#8A4E00" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
+<div class="app">
+<div class="top"><a class="logo" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a></div>
+<p class="err" id="setup" hidden style="padding:12px 16px;margin:0">This page isn't connected yet. Paste your Apps Script link into SCRIPT_URL.</p>
+<div id="bad" class="empty" hidden><b>Link not found.</b><br>Please use the personal link from your email.</div>
+<div id="ok" class="pane" hidden>
+<div class="head"><h1 id="cname"></h1><p id="cwhen"></p><p id="cmembers"></p>
+<div class="row"><a class="btn sm" id="join" href="#" target="_blank" rel="noopener" hidden>Join video meeting</a><a class="btn sm ghost" id="app" href="#" hidden>Jitsi Meet app</a></div></div>
+<div class="tabs" role="tablist"><button class="on" data-p="chat">Chat</button><button data-p="files">Files</button></div>
+<div class="pane" id="p-chat">
+<div class="log" id="log" aria-live="polite"><p class="empty">No messages yet. Say hello!</p></div>
+<form class="compose" id="form"><input type="file" id="file" hidden><button type="button" class="icon" id="attach" aria-label="Attach a file">+</button><textarea id="text" rows="1" maxlength="4000" placeholder="Write a message" dir="auto" aria-label="Message"></textarea><button class="btn" id="send">Send</button></form>
+<p class="err" id="m" style="margin:0 12px 8px" aria-live="polite"></p>
+</div>
+<div class="pane" id="p-files" hidden><div class="list" id="files"></div></div>
+</div>
+</div>
+<script>
+/* ==== Paste the same Apps Script web app link as on the booking page ==== */
+const SCRIPT_URL = '';
+/* ======================================================================= */
+{
+const $=i=>document.getElementById(i);
+const p=new URLSearchParams(location.search),T=p.get('t')||'',R=p.get('r')||'';
+let me='',last=0,MAX=10;
+const api=async b=>{if(!SCRIPT_URL)throw new Error('setup');const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)});return r.json()};
+const time=ms=>new Date(ms).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function joinLinks(room){if(!/^PHONIEX-ERA-[A-Za-z0-9]{6,40}$/.test(room||''))return;$('join').href='https://meet.jit.si/'+room;$('join').hidden=false;
+ const ua=navigator.userAgent;$('app').href=/Android/i.test(ua)?'intent://meet.jit.si/'+room+'#Intent;scheme=org.jitsi.meet;package=org.jitsi.meet;end':'org.jitsi.meet://meet.jit.si/'+room;$('app').hidden=false}
+function add(list,reset){const log=$('log');if(reset)log.innerHTML='';if(!list.length&&reset){log.innerHTML='<p class="empty">No messages yet. Say hello!</p>';return}
+ if(list.length&&log.querySelector('.empty'))log.innerHTML='';
+ list.forEach(x=>{last=Math.max(last,x.time);const d=document.createElement('div');d.className='msg'+(x.me===me?' me':'')+(x.me==='owner'?' owner':'');
+  const w=document.createElement('div');w.className='who';w.textContent=(x.me===me?'You':x.name)+' · '+time(x.time);const b=document.createElement('div');b.className='bub';b.dir='auto';b.textContent=x.text;
+  if(x.fileUrl&&/^https:\/\//.test(x.fileUrl)){const a=document.createElement('a');a.href=x.fileUrl;a.target='_blank';a.rel='noopener';a.textContent='Open '+(x.fileName||'file');b.appendChild(a)}
+  d.append(w,b);log.appendChild(d)});log.scrollTop=log.scrollHeight}
+function files(list){$('files').innerHTML='';if(!list.length){$('files').innerHTML='<p class="empty">No files yet.</p>';return}
+ list.slice().reverse().forEach(f=>{const d=document.createElement('div');d.className='item';const b=document.createElement('b');b.textContent=f.name;if(f.kind==='recording'){const s=document.createElement('span');s.className='pill';s.textContent='Meeting record';b.appendChild(s)}
+  const n=document.createElement('span');n.className='note';n.textContent=f.by+' · '+time(f.time);d.append(b,n);if(/^https:\/\//.test(f.url)){const a=document.createElement('a');a.href=f.url;a.target='_blank';a.rel='noopener';a.textContent='Open';a.style.display='block';d.appendChild(a)}$('files').appendChild(d)})}
+async function load(){
+ if(!SCRIPT_URL){$('setup').hidden=false;if(R){$('ok').hidden=false;$('cname').textContent='Your meeting room';joinLinks(R)}return}
+ if(!/^[a-f0-9]{32}$/.test(T)){if(R){$('ok').hidden=false;$('cname').textContent='Your meeting room';$('p-chat').hidden=true;document.querySelector('.tabs').hidden=true;joinLinks(R);return}$('bad').hidden=false;return}
+ try{const r=await api({type:'room',t:T});if(!r.ok){$('bad').hidden=false;return}
+  me=r.me.id;$('ok').hidden=false;$('cname').textContent=r.convo.name;$('cwhen').textContent=r.convo.when||'';
+  $('cmembers').textContent='With: '+['Our team',...r.members.map(m=>m.name)].join(', ');document.title=r.convo.name+'';
+  joinLinks(r.convo.room);add(r.messages,true);files(r.files);setInterval(poll,5000)}catch(_){$('bad').hidden=false}}
+async function poll(){if(document.hidden)return;try{const r=await api({type:'msgs',t:T,after:last});if(r.ok&&r.messages.length){add(r.messages);const f=await api({type:'room',t:T});if(f.ok)files(f.files)}}catch(_){}}
+$('form').addEventListener('submit',async e=>{e.preventDefault();const v=$('text').value.trim();if(!v)return;$('send').disabled=true;$('m').textContent='';
+ try{const r=await api({type:'send',t:T,text:v});if(r.ok){$('text').value='';await poll()}else $('m').textContent=r.error==='slow_down'?'Please wait a second.':'Could not send.'}catch(_){$('m').textContent='Could not send. Check your connection.'}$('send').disabled=false});
+$('text').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('form').requestSubmit()}});
+$('attach').onclick=()=>$('file').click();
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>MAX*1048576){$('m').textContent='Files up to '+MAX+' MB.';return}
+ $('m').textContent='Uploading '+f.name+'…';const data=await new Promise(ok=>{const rd=new FileReader();rd.onload=()=>ok(String(rd.result).split(',')[1]);rd.readAsDataURL(f)});
+ try{const r=await api({type:'upload',t:T,name:f.name,mime:f.type,data});$('m').textContent=r.ok?'':'Upload failed.';if(r.ok){await poll();const x=await api({type:'room',t:T});if(x.ok)files(x.files)}}catch(_){$('m').textContent='Upload failed.'}});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));$('p-chat').hidden=b.dataset.p!=='chat';$('p-files').hidden=b.dataset.p!=='files'});
+load();
+}
+</script>
+</body>
+</html>

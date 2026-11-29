@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Forms</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0806;--card:#1A1411;--card2:#221A15;--line:#2E241E;--mut:#BCA99B;--dim:#8C7A6E;--or:#F26B1D;--or2:#FF9F43;--gold:#FFD45E;--ok:#4CC38A;--bad:#FF8A73}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.55 Inter,'Noto Kufi Arabic',system-ui,sans-serif}
+a{color:var(--gold)}
+button,input,select,textarea{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:#100B08;position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:8px;font:700 18px 'DM Sans',sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.logo svg{width:24px;height:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;color:#fff;background:linear-gradient(100deg,#D9480F,var(--or) 50%,var(--or2));border:0;border-radius:12px;padding:10px 16px;cursor:pointer;min-height:42px;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid #5A3A28}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{width:100%;color:#fff;background:#0E0A08;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);border-color:var(--or)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.note{color:var(--dim);font-size:13px}
+.err{color:var(--bad);font-size:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 12px;background:#100B08}
+.tabs button{flex:none;background:none;border:0;color:var(--mut);padding:12px 12px;font-weight:600;border-bottom:2px solid transparent;cursor:pointer;min-height:44px}
+.tabs button.on{color:#fff;border-color:var(--or)}
+.log{display:flex;flex-direction:column;gap:10px;padding:16px;overflow-y:auto}
+.msg{max-width:82%;align-self:flex-start}
+.msg.me{align-self:flex-end}
+.msg .who{font-size:12px;color:var(--dim);margin:0 6px 2px}
+.msg.me .who{text-align:right}
+.bub{background:var(--card2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me .bub{background:#3A1B0C;border-color:#5A3A28;border-radius:16px 16px 4px 16px}
+.msg.owner .bub{border-color:#7A5A1A}
+.bub a{display:block;margin-top:4px;font-weight:600}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#100B08;align-items:flex-end}
+.compose textarea{resize:none;min-height:44px;max-height:140px}
+.icon{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;cursor:pointer;font-size:20px}
+.list{display:grid;gap:8px;padding:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.item b{display:block}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid #5A3A28;color:var(--or2);margin-left:6px}
+.empty{color:var(--dim);text-align:center;padding:30px 16px}
+[hidden]{display:none!important}
+</style>
+<style>
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 16px}
+.bar h1{font:600 24px 'DM Sans',sans-serif;margin:0;flex:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.fc h3{margin:0;font:600 17px 'DM Sans',sans-serif;overflow-wrap:anywhere}
+.fc .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.st{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+.st.open{color:var(--ok);border-color:#24573f}.st.closed{color:var(--bad);border-color:#6a3328}.st.archived{color:var(--dim)}
+.sec{background:var(--card);border:1px solid #3A2A20;border-radius:18px;padding:16px;margin:14px 0;position:relative}
+.sec:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:3px;background:linear-gradient(var(--gold),var(--or))}
+.sechead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sechead .pill{margin:0}
+.fq{background:#120D0A;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.fq .g{display:grid;grid-template-columns:1fr 190px;gap:8px}
+.fq .tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.fq .tools label{margin:0 auto 0 0;display:flex;gap:6px;align-items:center;color:#fff}
+.fq .tools input[type=checkbox]{width:18px;height:18px;accent-color:var(--or)}
+.mini{background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-width:36px;min-height:36px;cursor:pointer}
+.mini:hover{color:#fff;border-color:#5A3A28}
+.addq{display:flex;gap:8px;margin-top:10px}
+.addq select{max-width:240px}
+.stepper{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 10px}
+.stepper b{min-width:24px;text-align:center;font-size:18px}
+.stick{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 0 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tbl{overflow:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;max-width:280px;overflow-wrap:anywhere}
+th{background:#140F0C;color:var(--mut);font-weight:600;position:sticky;top:0}
+tr.r{cursor:pointer}tr.r:hover td{background:#1A120D}
+.keybox{background:#120D0A;border:1px dashed var(--gold);border-radius:12px;padding:12px;font-family:monospace;overflow-wrap:anywhere;margin:8px 0}
+dialog{background:var(--card);color:#fff;border:1px solid var(--line);border-radius:18px;max-width:560px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.login{max-width:420px;margin:60px auto;padding:0 20px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tpl button{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;color:#fff;padding:14px;cursor:pointer}
+.tpl button:hover{border-color:var(--or)}
+.tpl b{display:block}.tpl span{color:var(--mut);font-size:13px}
+@media(max-width:640px){.fq .g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M118 262 L96 270 M134 230 L110 236 M150 200 L128 202 M168 170 L148 170 M186 140 L168 138 M150 236 L170 244 M168 206 L190 212 M186 176 L206 180 M202 146 L220 148" stroke="#8A4E00" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
+<div class="top"><a class="logo" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a><span class="note" style="flex:1">Forms</span>
+<a class="btn sm ghost" id="toInbox" href="inbox.html" hidden>Inbox</a><span class="note" id="who"></span><button class="btn sm ghost" id="out" hidden>Sign out</button></div>
+<p class="err" id="setup" hidden style="padding:12px 16px;margin:0">This page isn't connected yet. Paste your Apps Script link into SCRIPT_URL.</p>
+
+<form class="login" id="login" hidden>
+<h1 style="font:600 26px 'DM Sans',sans-serif">Sign in to Forms</h1>
+<p class="note">Paste the account key from your email. It stays on this device only.</p>
+<label for="key">Account key</label><input id="key" type="password" autocomplete="current-password">
+<p class="err" id="lm"></p><button class="btn">Sign in</button>
+</form>
+
+<main class="wrap" id="app" hidden>
+<div class="tabs" id="tabs" style="background:none;padding:0;margin-bottom:12px"><button class="on" data-v="list">My forms</button><button data-v="team" id="teamTab" hidden>Team accounts</button></div>
+
+<section id="v-list">
+<div class="bar"><h1>Forms</h1><select id="show" aria-label="Show" style="width:auto"><option value="active">Open and closed</option><option value="archived">Archived</option></select><button class="btn" id="newf">New form</button></div>
+<div class="cards" id="cards"><p class="empty">Loading…</p></div>
+</section>
+
+<section id="v-new" hidden>
+<div class="bar"><h1>New form</h1><button class="btn ghost sm" data-go="list">Back</button></div>
+<p class="note">Start from a template or a blank form. You can change everything after.</p>
+<div class="tpl" id="tpl"></div>
+</section>
+
+<section id="v-edit" hidden>
+<div class="bar"><button class="btn ghost sm" data-go="list">←</button><h1 id="etitle">Edit form</h1>
+<span class="stepper" aria-label="Number of sections"><span class="note">Sections</span><button type="button" class="mini" id="sminus" aria-label="Fewer sections">−</button><b id="scount">1</b><button type="button" class="mini" id="splus" aria-label="More sections">+</button></span></div>
+<div class="item"><label for="ft">Form title</label><input id="ft" maxlength="120" placeholder="e.g. Client intake form" dir="auto">
+<label for="fd">Description (optional)</label><textarea id="fd" rows="2" maxlength="1000" placeholder="What this form is for" dir="auto"></textarea></div>
+<div id="builder"></div>
+<div class="item"><label for="fth">Thank-you message</label><input id="fth" maxlength="300" placeholder="Thank you. We'll be in touch soon." dir="auto"></div>
+<div class="stick"><button class="btn" id="save">Save form</button><button class="btn ghost" id="eshare" hidden>Share</button><a class="btn ghost" id="eopen" target="_blank" rel="noopener" hidden>Open form</a><span class="note" id="em" aria-live="polite"></span></div>
+</section>
+
+<section id="v-resp" hidden>
+<div class="bar"><button class="btn ghost sm" data-go="list">←</button><h1 id="rtitle">Responses</h1><button class="btn ghost sm" id="csv">Download CSV</button></div>
+<div class="tbl" id="rtable"></div>
+</section>
+
+<section id="v-team" hidden>
+<div class="bar"><h1>Team accounts</h1></div>
+<p class="note">People you add can sign in here, create their own forms and see only their own responses. You see everything.</p>
+<form class="item" id="aform"><div class="row"><input id="aname" maxlength="60" placeholder="Name" aria-label="Name" style="flex:1 1 180px"><input id="aemail" type="email" maxlength="80" placeholder="Email" aria-label="Email" style="flex:1 1 220px"><button class="btn">Give account</button></div>
+<div id="akey" hidden><p class="note" style="margin:10px 0 0">Account created and the key was emailed. You can also copy it now; it won't be shown again:</p><div class="keybox" id="akeyv"></div></div>
+<p class="err" id="am"></p></form>
+<div class="list" id="accts" style="padding:12px 0"></div>
+</section>
+</main>
+
+<dialog id="sdlg"><div style="display:grid;gap:10px">
+<h2 style="font:600 20px 'DM Sans',sans-serif;margin:0">Share “<span id="sname"></span>”</h2>
+<p class="err" id="sclosed" hidden style="margin:0">This form is closed. Open it again so clients can fill it in.</p>
+<label for="slink" style="margin:0">Form link</label><input id="slink" readonly>
+<div class="row"><button class="btn sm" id="scopy" type="button">Copy link</button><a class="btn sm ghost" id="swa" target="_blank" rel="noopener">WhatsApp</a><a class="btn sm ghost" id="smail">Email app</a></div>
+<label for="semails">Or send it by email: client emails, one per line</label><textarea id="semails" rows="3" placeholder="client@example.com"></textarea>
+<input id="snote" maxlength="1000" placeholder="Short message (optional)">
+<div class="row"><button class="btn sm" id="ssend" type="button">Send</button><button class="btn sm ghost" id="sclose" type="button">Close</button><span class="note" id="sm" aria-live="polite"></span></div>
+</div></dialog>
+
+<dialog id="rdlg"><div id="rbody" style="display:grid;gap:8px"></div><div class="row" style="margin-top:12px"><button class="btn sm ghost" onclick="this.closest('dialog').close()">Close</button></div></dialog>
+
+<script>
+/* ==== Paste the same Apps Script web app link as on the booking page ==== */
+const SCRIPT_URL = '';
+/* ======================================================================= */
+{
+const $=i=>document.getElementById(i);
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}};
+let KEY=ls.get('px-key')||'',ME=null,SITE='',FORMS=[],S=null,RESP=null;
+const api=async b=>{if(!SCRIPT_URL)throw new Error('setup');const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...b,key:KEY})});return r.json()};
+const h=(t,a,...kids)=>{const e=document.createElement(t);for(const k in a||{}){const v=a[k];if(v==null)continue;if(k==='dataset')Object.assign(e.dataset,v);else if(k==='class')e.className=v;else if(k in e)e[k]=v;else e.setAttribute(k,v)}kids.flat().forEach(c=>c!=null&&e.append(c));return e};
+const day=ms=>new Date(ms).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const time=ms=>new Date(ms).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const uid=()=>Math.random().toString(36).slice(2,10).padEnd(8,'0');
+const TYPES={short:'Short answer',long:'Paragraph',email:'Email',phone:'Phone',number:'Number',date:'Date',time:'Time',select:'Dropdown',radio:'Multiple choice',checkbox:'Checkboxes',rating:'Rating (1 to 5)',yesno:'Yes / No',file:'File upload'};
+const CHOICE=['select','radio','checkbox'];
+const link=id=>SITE?SITE.replace(/\/$/,'')+'/form.html?f='+id:new URL('form.html?f='+id,location.href).href;
+const q=(type,label,req,opts)=>({id:uid(),type,label,help:'',required:!!req,...(opts?{options:opts}:{})});
+const TPL=[
+ {name:'Blank form',info:'Start with one empty section',make:()=>({title:'',desc:'',thanks:'',sections:[{title:'',desc:'',fields:[q('short','Full name',true)]}]})},
+ {name:'Client intake',info:'3 sections: contact, needs, documents',make:()=>({title:'Client intake form',desc:'Tell us about you and what you need. It takes about 3 minutes.',thanks:'Thank you. Our team will contact you within one working day.',sections:[
+  {title:'About you',desc:'',fields:[q('short','Full name',true),q('email','Email',true),q('phone','Phone',true),q('short','Company or organisation')]},
+  {title:'What you need',desc:'',fields:[q('radio','Area',true,['Business','Consulting','Services','Education','Hospitals']),q('long','Describe what you need',true),q('select','Budget',false,['Under AED 5,000','AED 5,000 to 20,000','AED 20,000 to 50,000','Above AED 50,000']),q('date','Preferred start date')]},
+  {title:'Documents',desc:'Optional. Share anything that helps us understand your request.',fields:[q('file','Upload a document')]}]})},
+ {name:'Service feedback',info:'1 section: rating and comments',make:()=>({title:'Service feedback',desc:'Help us improve. Thank you for your time.',thanks:'Thank you for your feedback.',sections:[
+  {title:'Your experience',desc:'',fields:[q('rating','How would you rate our service?',true),q('long','What went well?'),q('long','What can we improve?'),q('yesno','Would you recommend us?',true)]}]})},
+ {name:'Event registration',info:'2 sections: attendee and session',make:()=>({title:'Event registration',desc:'',thanks:'You are registered. See you there.',sections:[
+  {title:'Attendee',desc:'',fields:[q('short','Full name',true),q('email','Email',true),q('phone','Phone'),q('short','Job title')]},
+  {title:'Session',desc:'',fields:[q('radio','Which session will you attend?',true,['Morning','Afternoon','Evening']),q('checkbox','Topics you are interested in',false,['AI and automation','Booking and scheduling','Client follow-ups']),q('long','Questions for the speakers')]}]})}
+];
+
+/* ---------- sign in ---------- */
+async function start(){if(!SCRIPT_URL)$('setup').hidden=false;
+ if(!KEY){$('login').hidden=false;$('app').hidden=true;$('out').hidden=true;return}
+ try{const r=await api({type:'me'});if(!r.ok){KEY='';ls.set('px-key',null);$('login').hidden=false;$('app').hidden=true;$('lm').textContent='That key is not right, or the account is turned off.';return}
+  ME=r.me;SITE=r.siteUrl||'';$('login').hidden=true;$('app').hidden=false;$('out').hidden=false;$('who').textContent=ME.owner?'':ME.name;$('teamTab').hidden=!ME.owner;$('toInbox').hidden=!ME.owner;loadForms()}
+ catch(_){$('login').hidden=false;$('lm').textContent='Could not connect.'}}
+$('login').addEventListener('submit',e=>{e.preventDefault();KEY=$('key').value.trim();ls.set('px-key',KEY);$('lm').textContent='';start()});
+$('out').onclick=()=>{KEY='';ls.set('px-key',null);location.reload()};
+
+/* ---------- views ---------- */
+function go(v){['list','new','edit','resp','team'].forEach(x=>$('v-'+x).hidden=x!==v);[...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='team'?'team':'list')));window.scrollTo(0,0);if(v==='team')loadTeam();if(v==='list')loadForms()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='list'&&dirty&&!confirm('Leave without saving your changes?'))return;dirty=false;go(b.dataset.go)});
+
+/* ---------- list ---------- */
+async function loadForms(){try{const r=await api({type:'forms'});if(r.ok){FORMS=r.forms;SITE=r.siteUrl||SITE;renderCards()}}catch(_){$('cards').innerHTML='<p class="empty">Could not connect.</p>'}}
+$('show').onchange=renderCards;
+function renderCards(){const box=$('cards');box.innerHTML='';const arch=$('show').value==='archived';
+ const list=FORMS.filter(f=>arch?f.status==='archived':f.status!=='archived');
+ if(!list.length){box.append(h('p',{class:'empty'},arch?'No archived forms.':'No forms yet. Tap New form to create your first one.'));return}
+ list.forEach(f=>{const secs=(f.schema.sections||[]).length,qs=(f.schema.sections||[]).reduce((n,s)=>n+s.fields.length,0);
+  box.append(h('div',{class:'fc'},h('div',{class:'row',style:'align-items:center'},h('span',{class:'st '+f.status},f.status==='open'?'Open':f.status==='closed'?'Closed':'Archived'),h('span',{class:'note'},f.count+' response'+(f.count===1?'':'s'))),
+   h('h3',{dir:'auto'},f.title),h('span',{class:'note'},secs+' section'+(secs===1?'':'s')+' · '+qs+' question'+(qs===1?'':'s')+' · updated '+day(f.updated)+(ME.owner&&f.maker!=='PHONIEX ERA'?' · by '+f.maker:'')),
+   h('div',{class:'acts'},h('button',{class:'btn sm',dataset:{a:'share',id:f.id}},'Share'),h('button',{class:'btn sm ghost',dataset:{a:'resp',id:f.id}},'Responses'),h('button',{class:'btn sm ghost',dataset:{a:'edit',id:f.id}},'Edit'),
+    f.status==='archived'?h('button',{class:'btn sm ghost',dataset:{a:'st',st:'closed',id:f.id}},'Restore'):h('button',{class:'btn sm ghost',dataset:{a:'st',st:f.status==='open'?'closed':'open',id:f.id}},f.status==='open'?'Close':'Reopen'),
+    f.status!=='archived'?h('button',{class:'btn sm ghost',dataset:{a:'st',st:'archived',id:f.id}},'Archive'):null)))})}
+$('cards').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=FORMS.find(x=>x.id===b.dataset.id);if(!f)return;
+ if(b.dataset.a==='share')share(f);if(b.dataset.a==='edit')edit(f);if(b.dataset.a==='resp')responses(f);
+ if(b.dataset.a==='st'){b.disabled=true;await api({type:'formstatus',id:f.id,status:b.dataset.st});loadForms()}});
+
+/* ---------- new / templates ---------- */
+$('newf').onclick=()=>{const box=$('tpl');box.innerHTML='';TPL.forEach((t,i)=>box.append(h('button',{type:'button',dataset:{i}},h('b',null,t.name),h('span',null,t.info))));go('new')};
+$('tpl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;edit(null,TPL[+b.dataset.i].make())});
+
+/* ---------- builder ---------- */
+let dirty=false;
+function edit(f,fresh){S=f?JSON.parse(JSON.stringify({id:f.id,status:f.status,...f.schema})):fresh;S.sections.forEach(s=>s.fields.forEach(x=>{if(!x.id)x.id=uid()}));
+ $('ft').value=S.title||'';$('fd').value=S.desc||'';$('fth').value=S.thanks||'';$('etitle').textContent=f?'Edit form':'New form';$('em').textContent='';
+ saved(!!S.id);dirty=!f;rb();go('edit')}
+function saved(on){$('eshare').hidden=!on;$('eopen').hidden=!on;if(on)$('eopen').href=link(S.id)}
+function rb(){const b=$('builder'),n=S.sections.length;b.innerHTML='';$('scount').textContent=n;
+ S.sections.forEach((s,i)=>{const sec=h('div',{class:'sec'},
+  h('div',{class:'sechead'},h('span',{class:'pill'},'Section '+(i+1)+' of '+n),h('span',{style:'flex:1'}),
+   i>0?h('button',{type:'button',class:'mini',title:'Move section up',dataset:{act:'sup',s:i}},'↑'):null,
+   i<n-1?h('button',{type:'button',class:'mini',title:'Move section down',dataset:{act:'sdown',s:i}},'↓'):null,
+   n>1?h('button',{type:'button',class:'mini',title:'Remove section',dataset:{act:'sdel',s:i}},'×'):null),
+  h('input',{value:s.title||'',placeholder:'Section title (optional)',maxLength:120,dir:'auto',dataset:{s:i,k:'title'},'aria-label':'Section title'}),
+  h('textarea',{value:s.desc||'',placeholder:'Section description (optional)',rows:1,maxLength:1000,dir:'auto',dataset:{s:i,k:'desc'},style:'margin-top:8px','aria-label':'Section description'}));
+  if(!s.fields.length)sec.append(h('p',{class:'note'},'No questions in this section yet.'));
+  s.fields.forEach((f,j)=>{const sel=h('select',{dataset:{s:i,f:j,k:'type'},'aria-label':'Question type'},Object.entries(TYPES).map(([v,t])=>h('option',{value:v,selected:v===f.type},t)));
+   sec.append(h('div',{class:'fq'},h('div',{class:'g'},h('input',{value:f.label,placeholder:'Question',maxLength:200,dir:'auto',dataset:{s:i,f:j,k:'label'},'aria-label':'Question'}),sel),
+    h('input',{value:f.help||'',placeholder:'Help text (optional)',maxLength:300,dir:'auto',dataset:{s:i,f:j,k:'help'},style:'margin-top:8px','aria-label':'Help text'}),
+    CHOICE.includes(f.type)?h('textarea',{value:(f.options||[]).join('\n'),rows:Math.max(2,(f.options||[]).length),placeholder:'Options, one per line',dir:'auto',dataset:{s:i,f:j,k:'options'},style:'margin-top:8px','aria-label':'Options, one per line'}):null,
+    h('div',{class:'tools'},h('label',null,h('input',{type:'checkbox',checked:!!f.required,dataset:{s:i,f:j,k:'required'}}),'Required'),
+     h('button',{type:'button',class:'mini',title:'Move up',dataset:{act:'up',s:i,f:j}},'↑'),h('button',{type:'button',class:'mini',title:'Move down',dataset:{act:'down',s:i,f:j}},'↓'),
+     h('button',{type:'button',class:'mini',title:'Duplicate',dataset:{act:'dup',s:i,f:j}},'⧉'),h('button',{type:'button',class:'mini',title:'Remove question',dataset:{act:'del',s:i,f:j}},'×'))))});
+  sec.append(h('div',{class:'addq'},h('select',{'aria-label':'New question type'},Object.entries(TYPES).map(([v,t])=>h('option',{value:v},t))),h('button',{type:'button',class:'btn sm',dataset:{act:'add',s:i}},'Add question')));
+  b.append(sec)})}
+$('builder').addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.k==null)return;const o=d.f!=null?S.sections[d.s].fields[d.f]:S.sections[d.s];dirty=true;
+ if(d.k==='required')o.required=t.checked;else if(d.k==='options')o.options=t.value.split('\n').map(x=>x.trim()).filter(Boolean);
+ else if(d.k==='type'){o.type=t.value;if(CHOICE.includes(o.type)&&!(o.options||[]).length)o.options=['Option 1','Option 2'];rb()}else o[d.k]=t.value});
+$('builder').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const i=+b.dataset.s,j=+b.dataset.f,sec=S.sections[i],F=sec.fields;dirty=true;
+ const mv=(arr,a,c)=>{if(c<0||c>=arr.length)return;[arr[a],arr[c]]=[arr[c],arr[a]]};
+ switch(b.dataset.act){
+  case 'add':{const type=b.previousElementSibling.value;F.push(q(type,'',false,CHOICE.includes(type)?['Option 1','Option 2']:null));rb();const qs=$('builder').querySelectorAll('[data-k=label][data-s="'+i+'"]');qs[qs.length-1].focus();return}
+  case 'up':mv(F,j,j-1);break;case 'down':mv(F,j,j+1);break;
+  case 'dup':F.splice(j+1,0,{...JSON.parse(JSON.stringify(F[j])),id:uid()});break;
+  case 'del':F.splice(j,1);break;
+  case 'sup':mv(S.sections,i,i-1);break;case 'sdown':mv(S.sections,i,i+1);break;
+  case 'sdel':if(sec.fields.length&&!confirm('Remove section '+(i+1)+' and its '+sec.fields.length+' question(s)?'))return;S.sections.splice(i,1);break}
+ rb()});
+$('splus').onclick=()=>{if(S.sections.length>=20)return;S.sections.push({title:'',desc:'',fields:[]});dirty=true;rb();$('builder').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'})};
+$('sminus').onclick=()=>{const n=S.sections.length;if(n<=1)return;const l=S.sections[n-1];if(l.fields.length&&!confirm('Remove the last section and its '+l.fields.length+' question(s)?'))return;S.sections.pop();dirty=true;rb()};
+['ft','fd','fth'].forEach(id=>$(id).addEventListener('input',()=>{S[{ft:'title',fd:'desc',fth:'thanks'}[id]]=$(id).value;dirty=true}));
+$('save').onclick=async()=>{const m=$('em');if(!S.title.trim()){m.textContent='Give your form a title.';$('ft').focus();return}
+ const empty=S.sections.findIndex(s=>!s.fields.length);if(!S.sections.some(s=>s.fields.length)){m.textContent='Add at least one question.';return}
+ if(empty>=0&&!confirm('Section '+(empty+1)+' has no questions. Save anyway?'))return;
+ $('save').disabled=true;m.textContent='Saving…';
+ try{const r=await api({type:'formsave',id:S.id||'',schema:S});if(r.ok){S.id=r.id;dirty=false;saved(true);m.textContent='Saved. Share it with your clients.';api({type:'forms'}).then(x=>{if(x.ok)FORMS=x.forms})}
+  else m.textContent=r.error==='too_big'?'This form is too long. Remove some questions.':'Could not save.'}catch(_){m.textContent='Could not connect.'}
+ $('save').disabled=false};
+$('eshare').onclick=()=>share({id:S.id,title:S.title,status:S.status||'open'});
+addEventListener('beforeunload',e=>{if(dirty&&!$('v-edit').hidden){e.preventDefault();e.returnValue=''}});
+
+/* ---------- share ---------- */
+let SF=null;
+function share(f){SF=f;const l=link(f.id);$('sname').textContent=f.title;$('slink').value=l;$('sclosed').hidden=f.status==='open';$('sm').textContent='';$('scopy').textContent='Copy link';
+ $('swa').href='https://wa.me/?text='+encodeURIComponent(f.title+'\n'+l);$('smail').href='mailto:?subject='+encodeURIComponent(f.title)+'&body='+encodeURIComponent('Please fill in this form:\n'+l);$('sdlg').showModal()}
+$('scopy').onclick=async()=>{try{await navigator.clipboard.writeText($('slink').value);$('scopy').textContent='Copied'}catch(_){$('slink').select()}};
+$('sclose').onclick=()=>$('sdlg').close();
+$('ssend').onclick=async()=>{const emails=$('semails').value.split(/[\s,;]+/).filter(x=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x));if(!emails.length){$('sm').textContent='Add at least one email.';return}
+ $('ssend').disabled=true;$('sm').textContent='Sending…';try{const r=await api({type:'formsend',id:SF.id,emails,note:$('snote').value});
+  $('sm').textContent=r.ok?'Sent to '+r.sent+(r.sent===1?' person.':' people.'):r.error==='no_site'?'Set SITE_URL in Code.gs first.':r.error==='closed'?'Open the form first.':'Could not send.';if(r.ok)$('semails').value=''}catch(_){$('sm').textContent='Could not send.'}$('ssend').disabled=false};
+
+/* ---------- responses ---------- */
+const cols=sc=>sc.sections.flatMap(s=>s.fields);
+const show=v=>v==null?'':Array.isArray(v)?v.join(', '):typeof v==='object'?v.name:String(v);
+async function responses(f){$('rtitle').textContent=f.title;$('rtable').innerHTML='<p class="empty">Loading…</p>';go('resp');
+ const r=await api({type:'responses',id:f.id});if(!r.ok){$('rtable').innerHTML='<p class="empty">Could not load.</p>';return}RESP={...r,title:f.title};
+ const C=cols(r.schema);if(!r.rows.length){$('rtable').innerHTML='';$('rtable').append(h('p',{class:'empty'},'No responses yet. Share the form to start collecting.'));return}
+ const t=h('table',null,h('thead',null,h('tr',null,h('th',null,'Received'),C.map(c=>h('th',{dir:'auto'},c.label)))),
+  h('tbody',null,r.rows.map((x,i)=>h('tr',{class:'r',dataset:{i},tabIndex:0},h('td',null,time(x.time)),C.map(c=>{const v=x.data[c.id];if(v&&v.url&&/^https:\/\//.test(v.url))return h('td',null,h('a',{href:v.url,target:'_blank',rel:'noopener'},v.name));const s=show(v);return h('td',{dir:'auto'},s.length>120?s.slice(0,120)+'…':s)})))));
+ $('rtable').innerHTML='';$('rtable').append(t)}
+$('rtable').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr.r');if(!tr)return;const x=RESP.rows[+tr.dataset.i],b=$('rbody');b.innerHTML='';
+ b.append(h('h2',{style:"font:600 20px 'DM Sans',sans-serif;margin:0"},'Response'),h('span',{class:'note'},time(x.time)));
+ RESP.schema.sections.forEach((s,i)=>{b.append(h('b',{style:'color:var(--gold);margin-top:8px'},s.title||'Section '+(i+1)));s.fields.forEach(c=>{const v=x.data[c.id];
+  b.append(h('div',{class:'item'},h('span',{class:'note'},c.label),v&&v.url&&/^https:\/\//.test(v.url)?h('a',{href:v.url,target:'_blank',rel:'noopener',style:'display:block'},'Open '+v.name):h('p',{dir:'auto',style:'margin:2px 0 0;white-space:pre-wrap'},show(v)||'—')))})});
+ $('rdlg').showModal()});
+$('rtable').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr.r'))e.target.click()});
+$('csv').onclick=()=>{if(!RESP||!RESP.rows.length)return;const C=cols(RESP.schema),esc=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const rows=[['Received',...C.map(c=>c.label)],...RESP.rows.map(x=>[time(x.time),...C.map(c=>{const v=x.data[c.id];return v&&v.url?v.url:show(v)})])];
+ const blob=new Blob(['﻿'+rows.map(r=>r.map(esc).join(',')).join('\r\n')],{type:'text/csv'});const a=h('a',{href:URL.createObjectURL(blob),download:RESP.title.replace(/[^\w\- ]+/g,'').trim()+' responses.csv'});document.body.append(a);a.click();a.remove()};
+
+/* ---------- team accounts (owner) ---------- */
+async function loadTeam(){const box=$('accts');box.innerHTML='<p class="empty">Loading…</p>';const r=await api({type:'accounts'});box.innerHTML='';if(!r.ok)return;
+ if(!r.accounts.length){box.append(h('p',{class:'empty'},'No team accounts yet.'));return}
+ r.accounts.forEach(a=>box.append(h('div',{class:'item',style:'display:flex;gap:12px;align-items:center;flex-wrap:wrap'},h('div',{style:'flex:1'},h('b',null,a.name),h('span',{class:'note'},a.email+' · '+a.forms+' form'+(a.forms===1?'':'s')+' · since '+day(a.created))),
+  h('span',{class:'st '+(a.active?'open':'archived')},a.active?'Active':'Turned off'),h('button',{class:'btn sm ghost',dataset:{id:a.id,on:a.active?'':'1'}},a.active?'Turn off':'Turn on'))))}
+$('accts').addEventListener('click',async e=>{const b=e.target.closest('[data-id]');if(!b)return;b.disabled=true;await api({type:'acctset',id:b.dataset.id,active:!!b.dataset.on});loadTeam()});
+$('aform').addEventListener('submit',async e=>{e.preventDefault();$('am').textContent='';$('akey').hidden=true;
+ const r=await api({type:'acctadd',name:$('aname').value.trim(),email:$('aemail').value.trim()});
+ if(r.ok){$('akeyv').textContent=r.key;$('akey').hidden=false;$('aname').value='';$('aemail').value='';loadTeam()}else $('am').textContent=r.error==='exists'?'That email already has an account.':'Add a name and a valid email.'});
+
+start();
+}
+</script>
+</body>
+</html>

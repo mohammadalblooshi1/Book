@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0806;--card:#1A1411;--card2:#221A15;--line:#2E241E;--mut:#BCA99B;--dim:#8C7A6E;--or:#F26B1D;--or2:#FF9F43;--gold:#FFD45E;--ok:#4CC38A;--bad:#FF8A73}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.55 Inter,'Noto Kufi Arabic',system-ui,sans-serif}
+a{color:var(--gold)}
+button,input,select,textarea{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:#100B08;position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:8px;font:700 18px 'DM Sans',sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.logo svg{width:24px;height:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;color:#fff;background:linear-gradient(100deg,#D9480F,var(--or) 50%,var(--or2));border:0;border-radius:12px;padding:10px 16px;cursor:pointer;min-height:42px;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid #5A3A28}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{width:100%;color:#fff;background:#0E0A08;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);border-color:var(--or)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.note{color:var(--dim);font-size:13px}
+.err{color:var(--bad);font-size:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 12px;background:#100B08}
+.tabs button{flex:none;background:none;border:0;color:var(--mut);padding:12px 12px;font-weight:600;border-bottom:2px solid transparent;cursor:pointer;min-height:44px}
+.tabs button.on{color:#fff;border-color:var(--or)}
+.log{display:flex;flex-direction:column;gap:10px;padding:16px;overflow-y:auto}
+.msg{max-width:82%;align-self:flex-start}
+.msg.me{align-self:flex-end}
+.msg .who{font-size:12px;color:var(--dim);margin:0 6px 2px}
+.msg.me .who{text-align:right}
+.bub{background:var(--card2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me .bub{background:#3A1B0C;border-color:#5A3A28;border-radius:16px 16px 4px 16px}
+.msg.owner .bub{border-color:#7A5A1A}
+.bub a{display:block;margin-top:4px;font-weight:600}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#100B08;align-items:flex-end}
+.compose textarea{resize:none;min-height:44px;max-height:140px}
+.icon{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;cursor:pointer;font-size:20px}
+.list{display:grid;gap:8px;padding:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.item b{display:block}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid #5A3A28;color:var(--or2);margin-left:6px}
+.empty{color:var(--dim);text-align:center;padding:30px 16px}
+[hidden]{display:none!important}
+</style>
+<style>
+body{background:radial-gradient(900px 500px at 50% -10%,#2A1408,transparent 70%),var(--bg)}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 60px}
+.head h1{font:700 clamp(26px,5vw,34px)/1.15 'DM Sans',sans-serif;margin:18px 0 8px}
+.head p{color:var(--mut);white-space:pre-wrap;margin:0}
+.prog{height:6px;background:#2A1F19;border-radius:6px;margin:20px 0 6px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--or));width:0;transition:width .3s}
+.sec{background:var(--card);border:1px solid #3A2A20;border-radius:20px;padding:20px;margin-top:14px}
+.sec h2{font:600 20px 'DM Sans',sans-serif;margin:0 0 4px}
+.qq{margin-top:18px}
+.qq>b{display:block;font-weight:600;margin-bottom:4px}
+.qq>b em{color:var(--or2);font-style:normal}
+.qq .help{color:var(--dim);font-size:13px;margin:0 0 6px}
+.ch{display:grid;gap:8px}
+.ch label{display:flex;gap:10px;align-items:center;color:#fff;font-size:15px;margin:0;background:#120D0A;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.ch label:has(input:checked){border-color:var(--or)}
+.ch input{width:18px;height:18px;accent-color:var(--or);flex:none}
+.stars{display:flex;gap:8px}
+.stars label{flex:1;justify-content:center;font-weight:700}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.qq.bad input,.qq.bad textarea,.qq.bad select,.qq.bad .ch label{border-color:var(--bad)}
+.qq .msg{color:var(--bad);font-size:13px;margin:4px 0 0}
+.nav{display:flex;gap:8px;margin-top:18px;align-items:center}
+.done{text-align:center;padding:40px 10px}
+.done svg{width:46px;height:58px}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M118 262 L96 270 M134 230 L110 236 M150 200 L128 202 M168 170 L148 170 M186 140 L168 138 M150 236 L170 244 M168 206 L190 212 M186 176 L206 180 M202 146 L220 148" stroke="#8A4E00" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
+<div class="wrap">
+<a class="logo" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a>
+<p class="err" id="setup" hidden>This page isn't connected yet. Paste your Apps Script link into SCRIPT_URL.</p>
+<div id="state" class="empty">Loading…</div>
+<form id="f" hidden novalidate>
+<div class="head"><h1 id="t" dir="auto"></h1><p id="d" dir="auto"></p></div>
+<div class="prog" aria-hidden="true"><i id="bar"></i></div><span class="note" id="step"></span>
+<div id="secs"></div>
+<input class="hp" name="website" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="nav"><button type="button" class="btn ghost" id="back">Back</button><span style="flex:1"></span><button class="btn" id="next">Next</button></div>
+<p class="err" id="m" aria-live="polite"></p>
+</form>
+<div class="done" id="done" hidden><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg><h1 style="font:600 26px 'DM Sans',sans-serif">Sent</h1><p id="thanks" class="note" style="font-size:16px" dir="auto"></p></div>
+</div>
+<script>
+/* ==== Paste the same Apps Script web app link as on the booking page ==== */
+const SCRIPT_URL = '';
+/* ======================================================================= */
+{
+const $=i=>document.getElementById(i);
+const F=new URLSearchParams(location.search).get('f')||'';
+const SID=Math.random().toString(36).slice(2);
+let FORM=null,cur=0,MAX=10;
+const api=async b=>{const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)});return r.json()};
+const h=(t,a,...kids)=>{const e=document.createElement(t);for(const k in a||{}){const v=a[k];if(v==null)continue;if(k==='dataset')Object.assign(e.dataset,v);else if(k==='class')e.className=v;else if(k in e)e[k]=v;else e.setAttribute(k,v)}kids.flat().forEach(c=>c!=null&&e.append(c));return e};
+function field(q){const id='q_'+q.id,req=q.required,box=h('div',{class:'qq',dataset:{id:q.id}});
+ box.append(h('b',{dir:'auto'},q.label,req?h('em',null,' *'):null));if(q.help)box.append(h('p',{class:'help',dir:'auto'},q.help));
+ const inp={short:['text',300],email:['email',300],phone:['tel',30],number:['text',30],date:['date'],time:['time']}[q.type];
+ if(inp)box.append(h('input',{id,name:q.id,type:inp[0],maxLength:inp[1]||undefined,inputMode:q.type==='number'?'decimal':undefined,autocomplete:q.type==='email'?'email':q.type==='phone'?'tel':undefined,dir:'auto','aria-label':q.label}));
+ else if(q.type==='long')box.append(h('textarea',{id,name:q.id,rows:4,maxLength:5000,dir:'auto','aria-label':q.label}));
+ else if(q.type==='select')box.append(h('select',{id,name:q.id,'aria-label':q.label},h('option',{value:''},'Choose…'),q.options.map(o=>h('option',{value:o},o))));
+ else if(q.type==='radio'||q.type==='checkbox'||q.type==='yesno'){const opts=q.type==='yesno'?['Yes','No']:q.options;box.append(h('div',{class:'ch',role:q.type==='checkbox'?'group':'radiogroup','aria-label':q.label},opts.map(o=>h('label',{dir:'auto'},h('input',{type:q.type==='checkbox'?'checkbox':'radio',name:q.id,value:o}),o))))}
+ else if(q.type==='rating')box.append(h('div',{class:'ch stars',role:'radiogroup','aria-label':q.label},[1,2,3,4,5].map(n=>h('label',null,h('input',{type:'radio',name:q.id,value:String(n)}),String(n)))));
+ else if(q.type==='file')box.append(h('input',{id,name:q.id,type:'file','aria-label':q.label}),h('p',{class:'help'},'Up to '+MAX+' MB.'));
+ return box}
+function value(q){const f=$('f');if(q.type==='checkbox')return [...f.querySelectorAll('input[name="'+q.id+'"]:checked')].map(x=>x.value);
+ if(['radio','yesno','rating'].includes(q.type)){const x=f.querySelector('input[name="'+q.id+'"]:checked');return x?x.value:''}
+ if(q.type==='file'){const x=f.querySelector('input[name="'+q.id+'"]');return x.files[0]||null}
+ return (f.querySelector('[name="'+q.id+'"]').value||'').trim()}
+function check(i){let first=null;FORM.sections[i].fields.forEach(q=>{const box=$('f').querySelector('.qq[data-id="'+q.id+'"]'),v=value(q);let err='';
+  const empty=v==null||v===''||(Array.isArray(v)&&!v.length);
+  if(empty){if(q.required)err='This question is required.'}
+  else if(q.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))err='Enter a valid email.';
+  else if(q.type==='phone'&&v.replace(/\D/g,'').length<7)err='Enter a valid phone number.';
+  else if(q.type==='number'&&!isFinite(+v))err='Enter a number.';
+  else if(q.type==='file'&&v.size>MAX*1048576)err='Files up to '+MAX+' MB.';
+  box.classList.toggle('bad',!!err);const old=box.querySelector('.msg');if(old)old.remove();if(err){box.append(h('p',{class:'msg'},err));first=first||box}});
+ if(first){first.scrollIntoView({behavior:'smooth',block:'center'});const x=first.querySelector('input,textarea,select');if(x)x.focus({preventScroll:true})}return !first}
+function show(i){cur=i;const n=FORM.sections.length;[...$('secs').children].forEach((s,j)=>s.hidden=j!==i);$('bar').style.width=((i+1)/n*100)+'%';
+ $('step').textContent=n>1?'Section '+(i+1)+' of '+n:'';$('back').hidden=i===0;$('next').textContent=i===n-1?'Submit':'Next';$('m').textContent='';window.scrollTo({top:0,behavior:'smooth'})}
+$('back').onclick=()=>show(cur-1);
+$('f').addEventListener('submit',async e=>{e.preventDefault();if(!check(cur))return;if(cur<FORM.sections.length-1){show(cur+1);return}
+ const answers={};for(const s of FORM.sections)for(const q of s.fields){const v=value(q);if(q.type==='file'){if(v)answers[q.id]={name:v.name,mime:v.type,data:await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.readAsDataURL(v)})}}else answers[q.id]=v}
+ $('next').disabled=true;$('m').textContent='Sending…';
+ try{const r=await api({type:'submit',f:F,sid:SID,answers,website:$('hp').value});
+  if(r.ok){$('f').hidden=true;$('done').hidden=false;$('thanks').textContent=r.thanks||'Thank you. Your answers were sent.';window.scrollTo(0,0)}
+  else $('m').textContent=r.error==='required'||r.error==='invalid'?'Please check: '+(r.field||'a question')+'.':r.error==='slow_down'?'Please wait a few seconds and try again.':r.error==='too_big'?'Your files are too large.':r.error==='closed'?'This form is no longer accepting answers.':'Could not send. Please try again.'}
+ catch(_){$('m').textContent='Could not send. Check your connection and try again.'}$('next').disabled=false});
+$('f').addEventListener('input',e=>{const b=e.target.closest('.qq.bad');if(b){b.classList.remove('bad');const m=b.querySelector('.msg');if(m)m.remove()}});
+async function load(){if(!SCRIPT_URL){$('setup').hidden=false;$('state').hidden=true;return}
+ if(!/^[a-f0-9]{16}$/.test(F)){$('state').textContent='This form link is not valid.';return}
+ try{const r=await api({type:'form',f:F});if(!r.ok){$('state').textContent=r.error==='closed'?'This form is closed and no longer accepting answers.':'Form not found.';return}
+  FORM=r.form;MAX=r.maxMb||10;document.title=FORM.title+'';$('t').textContent=FORM.title;$('d').textContent=FORM.desc||'';
+  FORM.sections.forEach((s,i)=>$('secs').append(h('div',{class:'sec'},s.title?h('h2',{dir:'auto'},s.title):null,s.desc?h('p',{class:'note',dir:'auto',style:'white-space:pre-wrap;margin:0'},s.desc):null,s.fields.map(field))));
+  $('state').hidden=true;$('f').hidden=false;show(0)}catch(_){$('state').textContent='Could not load the form. Check your connection.'}}
+load();
+}
+</script>
+</body>
+</html>

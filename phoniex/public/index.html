@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a meeting</title>
+<meta name="description" content="Tell us about your business and book a meeting.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0806;--bg2:#141010;--card:#1A1411;--line:#2E241E;--ink:#fff;--mut:#BCA99B;--dim:#8C7A6E;--or:#F26B1D;--or2:#FF9F43;--gold:#FFD45E;--ok:#4CC38A;--bad:#FF8A73}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,#3A1B0C,var(--bg) 60%);background-color:var(--bg);color:var(--ink);font:16px/1.6 Inter,'Noto Kufi Arabic',system-ui,sans-serif;min-height:100vh}
+a{color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+.wrap{max-width:760px;margin:auto;padding:0 20px}
+header{padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;font:700 24px 'DM Sans',sans-serif;color:#fff;text-decoration:none}
+.logo svg{width:34px;height:43px}
+h1{font:600 clamp(32px,6vw,48px)/1.1 'DM Sans',sans-serif;margin:18px 0 10px;letter-spacing:-.01em}
+h1 span{background:linear-gradient(180deg,#FFF3C4,#FFB347 50%,#E8590C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:18px;margin:0 0 26px;max-width:560px}
+.steps{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.steps span{font:600 13px Inter;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.steps span.on{color:#fff;border-color:var(--or);background:#2A160B}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,32px);margin-bottom:40px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label{display:block;font:500 14px Inter;color:var(--mut);margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:16px Inter,'Noto Kufi Arabic',sans-serif;color:#fff;background:#0E0A08;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);border-color:var(--or)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 17px 'DM Sans',sans-serif;color:#fff;background:linear-gradient(100deg,#D9480F,var(--or) 50%,var(--or2));border:0;border-radius:14px;padding:15px 26px;cursor:pointer;min-height:52px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;border:1px solid #5A3A28}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.msg{font-size:15px;color:var(--bad)}
+.note{color:var(--dim);font-size:13px;margin:6px 0 14px}
+h2{font:600 22px 'DM Sans',sans-serif;margin:0 0 4px}
+/* calendar */
+.cal{border:1px solid var(--line);border-radius:18px;padding:14px;background:#0E0A08;margin:14px 0}
+.calhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calhd b{font:600 17px 'DM Sans'}
+.calhd button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:20px;cursor:pointer}
+.calhd button:disabled{opacity:.3;cursor:default}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.wk span{font-size:12px;color:var(--dim);padding:4px 0}
+.grid button{aspect-ratio:1;min-height:40px;border-radius:10px;border:1px solid transparent;background:#21170F;color:#fff;font:600 14px Inter;cursor:pointer}
+.grid button:disabled{background:transparent;color:#4A3D34;cursor:default;font-weight:400}
+.grid button.today{border-color:var(--or)}
+.grid button.on{background:var(--or)}
+.tg{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--mut)}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{font:600 14px Inter;color:#fff;background:#21170F;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}
+.slots button.on{background:var(--or);border-color:var(--or)}
+.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:default}
+.sum{background:#2A160B;border:1px solid #5A3A28;border-radius:14px;padding:12px 14px;margin:16px 0;font-weight:600}
+.done{text-align:center}
+.done svg.big{width:80px;height:100px}
+.meet{display:block;background:#0E0A08;border:1px solid #5A3A28;border-radius:14px;padding:14px;margin:16px auto;max-width:460px;word-break:break-all;font-weight:600}
+footer{color:var(--dim);font-size:13px;text-align:center;padding:10px 0 40px}
+[hidden]{display:none!important}
+@media(max-width:620px){.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M118 262 L96 270 M134 230 L110 236 M150 200 L128 202 M168 170 L148 170 M186 140 L168 138 M150 236 L170 244 M168 206 L190 212 M186 176 L206 180 M202 146 L220 148" stroke="#8A4E00" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
+<div class="wrap">
+<header><a class="logo" href="/" aria-label="Home"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a></header>
+
+<h1>Book a <span>meeting</span></h1>
+<p class="lead">Tell us about your business, then pick a time. You'll get your meeting link straight away.</p>
+<div class="steps" aria-hidden="true"><span id="s1" class="on">1 · Your details</span><span id="s2">2 · Pick a time</span><span id="s3">3 · Confirmed</span></div>
+
+<p class="msg" id="setupMsg" hidden>This page isn't connected yet. Paste your Apps Script web app link into SCRIPT_URL (see SETUP.md).</p>
+
+<!-- STEP 1 -->
+<form class="card" id="f1" novalidate>
+<div class="g2">
+<label>Your name<input id="name" maxlength="60" autocomplete="name" required></label>
+<label>Business name<input id="business" maxlength="80" autocomplete="organization" required></label>
+<label>Business type<select id="type"><option>Business</option><option>Consulting</option><option>Services</option><option>Education</option><option>Hospital</option><option>Other</option></select></label>
+<label>Phone / WhatsApp<input id="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="+971 5x xxx xxxx" required></label>
+</div>
+<label>Email<input id="email" type="email" maxlength="80" autocomplete="email" required></label>
+<label>What would you like to discuss? (optional)<textarea id="message" rows="3" maxlength="500" dir="auto"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="note">We use your details only to arrange this meeting.</p>
+<div class="row"><button class="btn" type="submit">Next: pick a time →</button><span class="msg" id="m1" aria-live="polite"></span></div>
+</form>
+
+<!-- STEP 2 -->
+<section class="card" id="f2" hidden>
+<h2>Pick a date and time</h2>
+<p class="note" style="margin:0" id="tzNote">All times are UAE time (GMT+4).</p>
+<div class="cal">
+<div class="calhd"><button type="button" id="prev" aria-label="Previous month">‹</button><b id="month"></b><button type="button" id="next" aria-label="Next month">›</button></div>
+<div class="wk"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+<div class="grid" id="days"></div>
+</div>
+<div id="times"><p class="note">Choose a date first.</p></div>
+<div class="sum" id="sum" hidden></div>
+<div class="row"><button class="btn" id="book" disabled>Confirm meeting</button><button class="btn ghost" type="button" id="back">← Back</button><span class="msg" id="m2" aria-live="polite"></span></div>
+<p class="note" style="margin-top:14px">Prefer not to book now? <a href="#" id="skip">Just send my details</a> and we'll contact you.</p>
+</section>
+
+<!-- STEP 3 -->
+<section class="card done" id="f3" hidden>
+<svg class="big" viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>
+<h2 id="doneTitle">You're booked</h2>
+<p id="doneWhen" style="color:var(--mut)"></p>
+<a class="meet" id="meet" href="#" target="_blank" rel="noopener" hidden></a>
+<p class="note">Your room has your video meeting, chat and files. Save the link; a calendar invitation with it is also on its way to your email.</p>
+<div class="row" style="justify-content:center"><button class="btn ghost" type="button" id="again">Book another meeting</button></div>
+</section>
+
+<footer>© 2026</footer>
+</div>
+
+<script>
+/* ==== Paste your Google Apps Script web app link here (see SETUP.md) ==== */
+const SCRIPT_URL = '';
+/* ======================================================================= */
+{
+const $=i=>document.getElementById(i);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const toT=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const OFF='+04:00';
+const ERR={missing:'Please add your name and business.',email:'Please enter a valid email.',phone:'Please enter a valid phone number.',taken:'Sorry, that time was just taken. Please pick another.',past:'That time has passed. Please pick another.',closed:'That time is outside meeting hours.',too_far:'That date is too far ahead.',slow_down:'Please wait a few seconds and try again.',bad_request:'Something went wrong. Please try again.'};
+let cfg={open:'08:00',close:'22:00',days:[0,1,2,3,4,5,6],slot:30,len:30,ahead:730};
+let form={},pick={day:null,time:null},busy={},month;
+if(!SCRIPT_URL)$('setupMsg').hidden=false;
+const dubaiToday=()=>new Date(Date.now()+4*3600e3).toISOString().slice(0,10);
+const firstMonth=()=>{const t=dubaiToday();return new Date(+t.slice(0,4),+t.slice(5,7)-1,1)};
+month=firstMonth();
+const lastDay=()=>new Date(Date.now()+4*3600e3+cfg.ahead*864e5).toISOString().slice(0,10);
+const step=n=>{['f1','f2','f3'].forEach((id,i)=>$(id).hidden=i!==n-1);['s1','s2','s3'].forEach((id,i)=>$(id).classList.toggle('on',i===n-1));scrollTo({top:0,behavior:'smooth'})};
+async function api(params,body){
+ if(!SCRIPT_URL)throw new Error('setup');
+ const url=SCRIPT_URL+(params?'?'+new URLSearchParams(params):'');
+ const r=body?await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}):await fetch(url);
+ return r.json();
+}
+(async()=>{try{const r=await api({action:'cfg'});if(r&&r.cfg)cfg=r.cfg;renderCal()}catch(_){}})();
+
+/* step 1 */
+$('f1').addEventListener('submit',e=>{e.preventDefault();const v=k=>$(k).value.trim();
+ form={name:v('name'),business:v('business'),type:$('type').value,phone:v('phone'),email:v('email'),message:v('message'),website:$('website').value};
+ const m=$('m1');m.textContent='';
+ if(!form.name||!form.business){m.textContent=ERR.missing;return}
+ if(form.phone.replace(/\D/g,'').length<7){m.textContent=ERR.phone;return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)){m.textContent=ERR.email;return}
+ step(2);renderCal()});
+$('back').onclick=()=>step(1);
+
+/* calendar */
+function dayOk(k){if(k<dubaiToday()||k>lastDay())return false;return cfg.days.includes(new Date(k+'T00:00').getDay())}
+function renderCal(){const y=month.getFullYear(),m=month.getMonth();$('month').textContent=month.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ const first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),t=dubaiToday();let h='';
+ for(let i=0;i<first;i++)h+='<span></span>';
+ for(let d=1;d<=n;d++){const k=y+'-'+pad(m+1)+'-'+pad(d);h+=`<button type="button" data-d="${k}" ${dayOk(k)?'':'disabled'} class="${k===pick.day?'on':''}${k===t?' today':''}">${d}</button>`}
+ $('days').innerHTML=h;const f=firstMonth();$('prev').disabled=month<=f;$('next').disabled=new Date(y,m+1,1)>new Date(lastDay()+'T00:00')}
+$('prev').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);renderCal()};
+$('next').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);renderCal()};
+$('days').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;pick.day=b.dataset.d;pick.time=null;
+ $('days').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('times').innerHTML='<p class="note">Loading free times…</p>';sync();
+ try{const r=await api({action:'busy',date:pick.day});busy[pick.day]=(r&&r.busy)||[];if(r&&r.cfg)cfg=r.cfg}catch(_){busy[pick.day]=[]}
+ renderTimes()});
+function renderTimes(){const d=pick.day;if(!d)return;const end=cfg.close==='24:00'?1440:toMin(cfg.close),b=busy[d]||[],out=[];
+ for(let m=toMin(cfg.open);m+cfg.len<=end;m+=cfg.slot){const s=Date.parse(d+'T'+toT(m)+':00'+OFF),e=s+cfg.len*60000;
+  const off=s<Date.now()+30*60000||b.some(([a,z])=>s<z&&e>a);out.push({t:toT(m),off})}
+ const G=[['Morning','00:00','12:00'],['Afternoon','12:00','17:00'],['Evening','17:00','24:00']];
+ const btn=s=>`<button type="button" data-t="${s.t}" ${s.off?'disabled':''} class="${s.t===pick.time?'on':''}">${s.t}</button>`;
+ const html=G.map(([n,a,z])=>{const g=out.filter(s=>s.t>=a&&s.t<z);return g.length?`<p class="tg">${n}</p><div class="slots">${g.map(btn).join('')}</div>`:''}).join('');
+ $('times').innerHTML=out.some(s=>!s.off)?html:'<p class="note">No free times on this date. Please pick another.</p>';sync()}
+$('times').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;pick.time=b.dataset.t;$('times').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sync()});
+function sync(){const ok=pick.day&&pick.time;$('sum').hidden=!ok;$('book').disabled=!ok;
+ if(ok)$('sum').textContent=new Date(pick.day+'T00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' at '+pick.time+' (UAE time) · '+cfg.len+' minutes'}
+
+/* book */
+async function send(withTime){const m=$('m2');m.textContent='';$('book').disabled=true;
+ try{const r=await api(null,{...form,start:withTime?pick.day+'T'+pick.time:''});
+  if(!r||!r.ok){m.textContent=ERR[(r&&r.error)]||ERR.bad_request;if(r&&r.error==='taken'){delete busy[pick.day];pick.time=null;try{const x=await api({action:'busy',date:pick.day});busy[pick.day]=x.busy||[]}catch(_){}renderTimes()}$('book').disabled=false;return}
+  $('doneTitle').textContent=withTime?'You’re booked':'Thank you, we’ll be in touch';
+  $('doneWhen').textContent=withTime?(r.when||''):'We received your details and will contact you within one working day.';
+  const a=$('meet');if(r.token&&/^[a-f0-9]{32}$/.test(r.token)){a.href=new URL('room.html?t='+r.token,location.href).href;a.textContent='Open your meeting room';a.hidden=false}else a.hidden=true;
+  document.querySelector('#f3 .note').hidden=!withTime;step(3)}
+ catch(err){m.textContent=err.message==='setup'?'This page is not connected yet.':'Could not connect. Please check your connection and try again.';$('book').disabled=false}}
+$('book').onclick=()=>send(true);
+$('skip').onclick=e=>{e.preventDefault();send(false)};
+$('again').onclick=()=>{pick={day:null,time:null};$('f1').reset();step(1);renderCal()};
+renderCal();
+}
+</script>
+</body>
+</html>
