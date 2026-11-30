@@ -7,6 +7,8 @@
 // Without either key it answers 503 and the page uses its built-in demo answers.
 import Anthropic from "@anthropic-ai/sdk";
 
+export const maxDuration = 120;
+
 const hits = new Map<string, number[]>();
 function limited(ip: string) {
   const now = Date.now();

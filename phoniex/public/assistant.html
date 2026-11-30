@@ -148,6 +148,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
   <button data-view="form"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Forms<span class="count" id="cForm"></span></button>
   <button data-view="reminder"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Reminders<span class="count" id="cReminder"></span></button>
   <button data-view="appointment"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Scheduled<span class="count" id="cAppointment"></span></button>
+  <a href="builder.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2"/></svg>Booking page builder</a>
   <a href="workforce.html"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.6 1.6-4.6 4-5"/></svg>AI Workforce</a>
  </nav>
  <button class="sec" id="pinT" aria-expanded="true">Pinned<svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 15 6-6 6 6"/></svg></button>
@@ -448,11 +449,12 @@ function hideDrop(){$('drop').classList.remove('show')}
 $('drop').addEventListener('mousedown',e=>{e.preventDefault();if(e.target.closest('[data-close]')){dropOff=true;hideDrop();q.focus();return}const b=e.target.closest('[data-s]');if(b){q.value=b.dataset.s+' ';dropOff=true;hideDrop();grow();sync();q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
 function popHtml(){const k=[['form','Create a form','M4 3h16v18H4zM8 8h8M8 12h8M8 16h5'],['reminder','Set a reminder','M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0'],['appointment','Book an appointment','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4']];
  return k.map(([v,l,d])=>`<button role="menuitem" data-pk="${v}" class="${kind===v?'on':''}"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>${l}</button>`).join('')
- +`<hr><div class="pg">Your field (helps the suggestions)</div>`+Object.entries(CATS).map(([v,c])=>`<button role="menuitem" data-pc="${v}" class="${cat===v?'on':''}">${c.name}</button>`).join('')
+ +`<button role="menuitem" data-pbuild><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Build my booking page</button>`+`<hr><div class="pg">Your field (helps the suggestions)</div>`+Object.entries(CATS).map(([v,c])=>`<button role="menuitem" data-pc="${v}" class="${cat===v?'on':''}">${c.name}</button>`).join('')
  +myCats.map(n=>`<button role="menuitem" data-pc="my:${esc(n)}" class="${cat==='my:'+n?'on':''}">${esc(n)}</button>`).join('')
  +`<button role="menuitem" data-pown>+ Your own field</button>${cat?'<button role="menuitem" data-pc="">No field</button>':''}<hr><button role="menuitem" data-pideas>Show ideas</button>`}
 $('ideas').onclick=e=>{e.stopPropagation();const p=$('pop');if(p.classList.toggle('show'))p.innerHTML=popHtml();hideDrop()};
 $('pop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=$('pop');
+ if(b.dataset.pbuild!==undefined){location.href='builder.html';return}
  if(b.dataset.pk){kind=kind===b.dataset.pk?'':b.dataset.pk;setKind()}
  else if(b.dataset.pc!==undefined){cat=b.dataset.pc;LS.set('phx_cat',cat)}
  else if(b.dataset.pown!==undefined){const n=(prompt('Your field, for example Law firm, Gym or School bus:')||'').trim().slice(0,40);if(n){if(!myCats.includes(n))myCats.push(n);LS.set('phx_mycats',myCats);cat='my:'+n;LS.set('phx_cat',cat)}}

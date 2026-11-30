@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
       { source: "/era/:file", destination: "/:file", permanent: false },
       { source: "/assistant", destination: "/assistant.html", permanent: false },
       { source: "/ai", destination: "/assistant.html", permanent: false },
+      { source: "/builder", destination: "/builder.html", permanent: false },
     ];
   },
 };
