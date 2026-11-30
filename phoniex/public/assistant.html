@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PHONIEX AI</title>
+<meta name="description" content="PHONIEX AI: create forms, reminders and appointments by typing or speaking.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0806;--side:#120D0A;--card:#1A1411;--card2:#221A15;--line:#2E241E;--mut:#BCA99B;--dim:#8C7A6E;--or:#F26B1D;--or2:#FF9F43;--gold:#FFD45E;--ok:#4CC38A;--bad:#FF8A73}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.55 Inter,'Noto Kufi Arabic',system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--or2);outline-offset:2px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app{display:flex;height:100vh;height:100dvh}
+/* sidebar (like the Claude app) */
+.side{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 12px 12px}
+.shead{display:flex;align-items:center;gap:8px;padding:6px 6px 14px}
+.brand{display:flex;align-items:center;gap:8px;font:700 22px 'DM Sans',sans-serif;flex:1;white-space:nowrap}
+.brand svg{width:22px;height:28px;flex:none}
+.round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:#fff}
+.nav a,.nav button{display:flex;align-items:center;gap:14px;width:100%;padding:11px 12px;border-radius:14px;border:0;background:none;color:#fff;font-size:16px;text-align:left}
+.nav a:hover,.nav button:hover,.nav .on{background:var(--card2)}
+.nav .count{margin-left:auto;font-size:12px;color:var(--dim)}
+.sec{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:14px;padding:16px 12px 6px;background:none;border:0;width:100%}
+.list{overflow-y:auto;flex:1;margin:0 -4px;padding:0 4px}
+.list button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:12px;background:none;color:#fff;text-align:left}
+.list button:hover{background:var(--card2)}
+.list button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .empty{color:var(--dim);font-size:13px;padding:6px 12px}
+.sfoot{display:flex;align-items:center;gap:10px;padding-top:10px}
+.me{width:44px;height:44px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-weight:700}
+.newchat{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:99px;border:0;background:#F7F1EA;color:#1A1411;font-weight:600;font-size:16px}
+/* main */
+.main{flex:1;display:flex;flex-direction:column;position:relative}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.top .menu{display:none}
+.top b{font:600 16px 'DM Sans',sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat{flex:1;overflow-y:auto;padding:24px 16px 8px}
+.inner{max-width:760px;margin:0 auto}
+.hello{text-align:center;padding:6vh 0 18px}
+.hello svg{width:44px;height:56px}
+.hello h1{font:600 clamp(26px,5vw,36px)/1.2 'DM Sans',sans-serif;margin:12px 0 6px}
+.hello p{color:var(--mut);margin:0}
+.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 14px}
+.cats button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 14px;font-weight:500}
+.cats button.on{border-color:var(--or);background:#2A160B}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ex button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.ex button:hover{border-color:#5A3A28}
+.ex b{font-weight:600}.ex span{color:var(--dim);font-size:13px}
+.ex .tag{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--or2);text-transform:uppercase}
+.msg{margin:18px 0}
+.msg.user{display:flex;justify-content:flex-end}
+.msg.user .bub{background:var(--card2);border:1px solid var(--line);border-radius:18px 18px 4px 18px;padding:10px 14px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.ai{display:flex;gap:12px}
+.msg.ai>svg{width:22px;height:28px;flex:none;margin-top:2px}
+.msg.ai .body{flex:1}
+.msg.ai p{margin:2px 0 10px;white-space:pre-wrap}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mut);margin-right:4px;animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:6px 0 10px}
+.card h3{font:600 18px 'DM Sans',sans-serif;margin:0 0 2px}
+.card .kind{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--or2);text-transform:uppercase}
+.card .d{color:var(--mut);font-size:14px;margin:2px 0 8px}
+.fld{border:1px solid var(--line);background:#120D0A;border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer}
+.fld.open{border-color:var(--or)}
+.fld .h{display:flex;align-items:center;gap:8px}
+.fld .h b{font-weight:600;flex:1}
+.fld .t{font-size:12px;color:var(--dim)}
+.fld .x{border:0;background:none;color:var(--dim);font-size:18px;line-height:1;padding:0 4px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opts span,.chip{font-size:13px;border:1px solid var(--line);background:var(--card2);border-radius:99px;padding:5px 10px}
+.chip{cursor:pointer;color:#fff}
+.chip:hover{border-color:var(--or)}
+.chip.add{border-style:dashed;color:var(--or2)}
+.sub{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.fld.open .sub{display:block}
+.sub small{color:var(--dim);display:block;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:9px 14px;font-weight:600;background:linear-gradient(100deg,#D9480F,var(--or) 50%,var(--or2));color:#fff;min-height:40px}
+.btn.ghost{background:transparent;border:1px solid #5A3A28}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 label{font-size:13px;color:var(--mut)}
+.grid2 input,.grid2 select{display:block;width:100%;margin-top:4px;background:#120D0A;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+/* composer */
+.compose{padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
+.box{max-width:760px;margin:0 auto;background:var(--card);border:1px solid #3A2A20;border-radius:24px;padding:10px 10px 8px 16px;position:relative}
+.box textarea{width:100%;border:0;background:none;resize:none;outline:none;max-height:180px;min-height:28px;padding:6px 0;font-size:16px}
+.tools{display:flex;align-items:center;gap:6px}
+.tools .sp{flex:1}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;color:#fff}
+.ib.rec{background:var(--bad);border-color:var(--bad);animation:p 1s infinite}
+@keyframes p{50%{opacity:.6}}
+.send{background:var(--or);border-color:var(--or)}
+.send:disabled{opacity:.35}
+.kind-btn{border:1px solid var(--line);background:var(--card2);border-radius:99px;padding:6px 10px;font-size:13px;color:var(--mut)}
+.kind-btn.on{color:#fff;border-color:var(--or)}
+.drop{position:absolute;left:0;right:0;bottom:calc(100% + 8px);background:var(--card);border:1px solid #3A2A20;border-radius:16px;padding:6px;display:none;max-height:260px;overflow-y:auto;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.drop.show{display:block}
+.drop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:9px 10px}
+.drop button:hover,.drop button.hl{background:var(--card2)}
+.drop small{display:block;color:var(--dim);font-size:12px;padding:4px 10px}
+.note{color:var(--dim);font-size:12px;text-align:center;margin-top:6px}
+.shade{display:none}
+[hidden]{display:none!important}
+@media(max-width:860px){
+ .side{position:fixed;inset:0 auto 0 0;z-index:40;width:min(86vw,340px);transform:translateX(-100%);transition:transform .25s}
+ .side.open{transform:none}
+ .shade.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:39}
+ .top .menu{display:grid}
+ .grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
+<div class="app">
+<aside class="side" id="side" aria-label="PHONIEX menu">
+ <div class="shead">
+  <a class="brand" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX</a>
+  <button class="round" id="searchBtn" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+ </div>
+ <input id="search" placeholder="Search your chats and items" hidden style="margin:0 6px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px">
+ <nav class="nav">
+  <a href="index.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Bookings</a>
+  <button data-view="form"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Forms<span class="count" id="cForm"></span></button>
+  <button data-view="reminder"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Reminders<span class="count" id="cReminder"></span></button>
+  <button data-view="appointment"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Scheduled<span class="count" id="cAppointment"></span></button>
+  <a href="workforce.html"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.6 1.6-4.6 4-5"/></svg>AI Workforce</a>
+ </nav>
+ <button class="sec" id="pinT" aria-expanded="true">Pinned<svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 15 6-6 6 6"/></svg></button>
+ <div class="list" id="pinned" style="flex:none;max-height:30vh"></div>
+ <div class="sec" style="cursor:default" id="recT">Recents</div>
+ <div class="list" id="recents"></div>
+ <div class="sfoot"><div class="me" id="meIni" title="You">P</div><button class="newchat" id="newChat"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New chat</button></div>
+</aside>
+<div class="shade" id="shade"></div>
+<main class="main">
+ <div class="top"><button class="round menu" id="openSide" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg></button><b id="title">PHONIEX AI</b><button class="round" id="pinBtn" aria-label="Pin this chat" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg></button><a class="round" href="index.html" aria-label="Book a meeting"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a></div>
+ <div class="chat" id="chat"><div class="inner" id="inner"></div></div>
+ <div class="compose">
+  <div class="box" id="box">
+   <div class="drop" id="drop" role="listbox" aria-label="Suggestions"></div>
+   <textarea id="q" rows="1" placeholder="Ask PHONIEX to create a form, reminder or appointment…" dir="auto" aria-label="Message"></textarea>
+   <div class="tools">
+    <button class="kind-btn" data-k="form">Form</button><button class="kind-btn" data-k="reminder">Reminder</button><button class="kind-btn" data-k="appointment">Appointment</button>
+    <span class="sp"></span>
+    <button class="ib" id="mic" aria-label="Speak"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="ib send" id="send" aria-label="Send" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+   </div>
+  </div>
+  <p class="note">PHONIEX AI can make mistakes. Check dates and details before you share.</p>
+ </div>
+</main>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+const FEATHER='<svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>';
+const pad=n=>String(n).padStart(2,'0');
+const uaeNow=()=>new Date(Date.now()+4*3600e3);
+const ymd=d=>d.toISOString().slice(0,10);
+const tomorrow=()=>ymd(new Date(uaeNow().getTime()+864e5));
+
+/* ---------- fields, examples and suggestions by area ---------- */
+const CATS={
+ education:{name:'Education',ex:[
+  ['form','Assignment submission','Students hand in assignments with a file','Create an assignment submission form'],
+  ['form','Test registration','Register students for a test','Create a test registration form'],
+  ['form','Project proposal','Teams propose their project','Create a project proposal form'],
+  ['reminder','Homework reminder','Remind students before the deadline','Remind my class about the homework tomorrow at 7 pm'],
+  ['appointment','Parent meeting','Book a parent–teacher meeting','Book a parent–teacher meeting next Monday at 10 am']],
+  sugg:['Assignment submission form for grade 8 science','Test registration form with subject and date','Project proposal form for team projects','Class attendance form','Course feedback form','Exam reminder for Thursday at 8 am']},
+ hospital:{name:'Hospital & clinic',ex:[
+  ['appointment','Patient appointment','Book a visit with a doctor','Book a dental appointment tomorrow at 4 pm'],
+  ['reminder','Follow-up reminder','Remind a patient about a follow-up','Remind me about the patient follow-up call in 3 days at 10 am'],
+  ['form','Patient intake','New patient details and history','Create a patient intake form'],
+  ['form','Appointment request','Patients request a time and department','Create a clinic appointment request form'],
+  ['reminder','Medication reminder','Daily medicine reminder','Remind me to take my medicine every day at 9 pm']],
+  sugg:['Patient intake form with insurance','Appointment request form for a clinic','Follow-up visit form after treatment','Patient satisfaction survey','Medication reminder every day at 9 pm','Lab results follow-up reminder']},
+ business:{name:'Business',ex:[
+  ['form','Client intake','New client details and needs','Create a client intake form'],
+  ['form','Service feedback','Rate the service after a visit','Create a service feedback form'],
+  ['appointment','Client meeting','Book a meeting with a client','Book a meeting with a new client on Wednesday at 11 am'],
+  ['reminder','Follow-up call','Remind me to call a lead','Remind me to follow up with the lead tomorrow at 10 am']],
+  sugg:['Client intake form','Service feedback form with rating','Job application form','Quote request form','Invoice payment reminder on the 1st of every month','Weekly team meeting every Sunday at 9 am']},
+ events:{name:'Events',ex:[
+  ['form','Event registration','Names, tickets and preferences','Create an event registration form'],
+  ['form','RSVP','Will you attend?','Create a wedding RSVP form'],
+  ['reminder','Event reminder','Remind guests the day before','Remind guests about the event on Friday at 6 pm']],
+  sugg:['Event registration form','Wedding RSVP form','Workshop sign-up form','Volunteer sign-up form','Event reminder the day before at 6 pm']},
+ salon:{name:'Salon & beauty',ex:[
+  ['appointment','Haircut booking','Book a stylist','Book a haircut on Saturday at 5 pm'],
+  ['form','Client preferences','Skin, hair and allergies','Create a salon client preferences form'],
+  ['reminder','Booking reminder','Remind clients a day before','Remind my client about her appointment tomorrow at 2 pm']],
+  sugg:['Salon booking form','Client preferences form','Treatment consent form','Appointment reminder the day before']},
+ restaurant:{name:'Restaurant',ex:[
+  ['appointment','Table booking','Reserve a table','Book a table for 4 on Friday at 8 pm'],
+  ['form','Catering request','Event catering details','Create a catering request form'],
+  ['form','Customer feedback','Rate food and service','Create a restaurant feedback form']],
+  sugg:['Table reservation form','Catering request form','Customer feedback form','Supplier order reminder every Monday at 8 am']}
+};
+/* options that appear when you tap a field */
+const OPTS=[
+ [/subject|مادة/i,['Math','Science','English','Arabic','Islamic Studies','Social Studies','Computer Science','Physics','Chemistry','Biology']],
+ [/grade|class|year|صف/i,['Grade 1','Grade 2','Grade 3','Grade 4','Grade 5','Grade 6','Grade 7','Grade 8','Grade 9','Grade 10','Grade 11','Grade 12','University']],
+ [/department|clinic|specialt|قسم/i,['General Medicine','Pediatrics','Dental','Cardiology','Dermatology','Orthopedics','ENT','Eye clinic','Gynecology','Physiotherapy']],
+ [/insurance|تأمين/i,['Daman','Thiqa','AXA','Oman Insurance','MetLife','Cash / no insurance']],
+ [/emirate|city|location|إمارة/i,['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Fujairah','Umm Al Quwain']],
+ [/time slot|preferred time|session/i,['Morning','Afternoon','Evening']],
+ [/service|treatment|خدمة/i,['Consultation','Haircut','Facial','Massage','Manicure','Check-up','Cleaning']],
+ [/type|category|نوع/i,['Option A','Option B','Option C','Other']],
+ [/symptom|أعراض/i,['Fever','Cough','Headache','Pain','Allergy','Other']],
+ [/attend|rsvp|coming|حضور/i,['Yes, I will attend','No, I can\'t attend','Maybe']]
+];
+const EXTRA={education:['Student ID','Teacher name','Due date','Upload file','Parent phone','Comments'],hospital:['Emirates ID','Date of birth','Allergies','Current medication','Emergency contact','Insurance'],business:['Company name','Budget','Preferred contact time','How did you hear about us?','Upload file'],events:['Number of guests','Dietary needs','Phone','T-shirt size'],salon:['Preferred stylist','Allergies','Preferred time slot','Phone'],restaurant:['Number of guests','Dietary needs','Occasion','Phone'],'':['Phone','Email','Date','Comments','Upload file','Rating']};
+
+/* ---------- built-in templates (work without AI) ---------- */
+const F=(label,type='short',required=true,options)=>({label,type,required,...(options?{options}:{})});
+const TPL={
+ assignment:{title:'Assignment submission',description:'Hand in your assignment before the deadline.',fields:[F('Student name'),F('Student ID'),F('Grade / class','select',true,OPTS[1][1]),F('Subject','select',true,OPTS[0][1]),F('Assignment title'),F('Upload your work','file'),F('Notes for the teacher','long',false)]},
+ test:{title:'Test registration',description:'Register for the upcoming test.',fields:[F('Student name'),F('Grade / class','select',true,OPTS[1][1]),F('Subject','select',true,OPTS[0][1]),F('Test date','date'),F('Need extra time or support?','yesno',false),F('Parent phone','phone')]},
+ project:{title:'Project proposal',description:'Tell us about your project idea.',fields:[F('Team members','long'),F('Project title'),F('Subject','select',true,OPTS[0][1]),F('What will you build or research?','long'),F('Deadline','date'),F('Upload a sketch or plan','file',false)]},
+ attendance:{title:'Class attendance',description:'',fields:[F('Student name'),F('Grade / class','select',true,OPTS[1][1]),F('Date','date'),F('Present?','radio',true,['Present','Absent','Late'])]},
+ intake:{title:'Patient intake',description:'Please complete before your visit.',fields:[F('Full name'),F('Date of birth','date'),F('Emirates ID'),F('Phone','phone'),F('Insurance','select',true,OPTS[3][1]),F('Allergies','long',false),F('Current medication','long',false),F('Reason for visit','long')]},
+ clinicreq:{title:'Appointment request',description:'Choose a department and a time that suits you.',fields:[F('Full name'),F('Phone','phone'),F('Department','select',true,OPTS[2][1]),F('Preferred date','date'),F('Preferred time slot','radio',true,OPTS[5][1]),F('Insurance','select',false,OPTS[3][1]),F('Reason for visit','long',false)]},
+ followup:{title:'Follow-up after your visit',description:'',fields:[F('Patient name'),F('Visit date','date'),F('How do you feel now?','rating'),F('Are you taking your medication?','yesno'),F('Any symptoms?','checkbox',false,OPTS[8][1]),F('Anything else?','long',false)]},
+ client:{title:'Client intake',description:'Tell us about you and what you need.',fields:[F('Full name'),F('Company name',undefined,false),F('Email','email'),F('Phone','phone'),F('Emirate','select',false,OPTS[4][1]),F('What do you need?','long'),F('Budget','select',false,['Under AED 5,000','AED 5,000–20,000','AED 20,000–100,000','Over AED 100,000'])]},
+ feedback:{title:'Service feedback',description:'Thank you for visiting us.',fields:[F('Your name',undefined,false),F('How was your experience?','rating'),F('What did you like?','long',false),F('What can we improve?','long',false),F('Would you recommend us?','yesno')]},
+ job:{title:'Job application',description:'',fields:[F('Full name'),F('Email','email'),F('Phone','phone'),F('Position','short'),F('Years of experience','number'),F('Upload your CV','file')]},
+ event:{title:'Event registration',description:'',fields:[F('Full name'),F('Email','email'),F('Phone','phone'),F('Number of guests','number'),F('Dietary needs','checkbox',false,['None','Vegetarian','Vegan','Gluten-free','Nut allergy'])]},
+ rsvp:{title:'RSVP',description:'Please let us know if you can come.',fields:[F('Full name'),F('Will you attend?','radio',true,OPTS[9][1]),F('Number of guests','number',false),F('Message','long',false)]},
+ salonpref:{title:'Client preferences',description:'',fields:[F('Full name'),F('Phone','phone'),F('Service','select',true,OPTS[6][1]),F('Preferred stylist',undefined,false),F('Allergies or sensitivities','long',false)]},
+ catering:{title:'Catering request',description:'',fields:[F('Full name'),F('Phone','phone'),F('Event date','date'),F('Number of guests','number'),F('Cuisine','checkbox',false,['Emirati','Arabic','Indian','Italian','Asian']),F('Details','long',false)]},
+ general:{title:'Request form',description:'',fields:[F('Full name'),F('Email','email'),F('Phone','phone'),F('Details','long')]}
+};
+function pickTpl(t,cat){t=t.toLowerCase();
+ const m=[[/assign|واجب/,'assignment'],[/test|exam|quiz|اختبار|امتحان/,'test'],[/project|مشروع/,'project'],[/attend|حضور/,'attendance'],[/intake|patient|مريض/,'intake'],[/follow/,'followup'],[/clinic|hospital|doctor|dental|عيادة|مستشفى/,'clinicreq'],[/feedback|survey|rate|تقييم/,'feedback'],[/job|cv|career|وظيف/,'job'],[/rsvp|wedding|زفاف/,'rsvp'],[/event|workshop|register|تسجيل/,'event'],[/salon|hair|beauty|صالون/,'salonpref'],[/cater|restaurant|مطعم/,'catering'],[/client|customer|lead|عميل/,'client']];
+ for(const [re,k] of m)if(re.test(t))return k;
+ return {education:'assignment',hospital:'intake',business:'client',events:'event',salon:'salonpref',restaurant:'catering'}[cat]||'general'}
+function whenFrom(t){const d=uaeNow();let day=null,time=null;const s=t.toLowerCase();
+ if(/today|اليوم/.test(s))day=ymd(d);else if(/tomorrow|بكرة|غدا|غداً/.test(s))day=tomorrow();
+ const inD=s.match(/in (\d+) days?/);if(inD)day=ymd(new Date(d.getTime()+inD[1]*864e5));
+ const days=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];days.forEach((n,i)=>{if(!day&&s.includes(n)){const diff=((i-d.getUTCDay())+7)%7||7;day=ymd(new Date(d.getTime()+diff*864e5))}});
+ const tm=s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|ص|م)?/);if(tm&&+tm[1]<=24){let h=+tm[1];const ap=tm[3];if((ap==='pm'||ap==='م')&&h<12)h+=12;if((ap==='am'||ap==='ص')&&h===12)h=0;time=pad(h)+':'+pad(+(tm[2]||0))}
+ return {date:day||tomorrow(),time:time||'09:00',repeat:/every day|daily|يومي/.test(s)?'daily':/every week|weekly|every (sun|mon|tue|wed|thu|fri|sat)/.test(s)?'weekly':/every month|monthly|شهري/.test(s)?'monthly':'none'}}
+function localAnswer(text,kind,cat){const t=text.toLowerCase();
+ const k=kind||(/remind|reminder|ذكر|تذكير/.test(t)?'reminder':/appointment|book |booking|reserve|meeting|موعد|حجز/.test(t)?'appointment':'form');
+ const title=text.replace(/^(please\s+)?(create|make|build|add|book|set|remind me( to| about)?|remind)\s+(a|an|the|me)?\s*/i,'').replace(/\b(today|tomorrow|at \d.*|on \w+day.*|every .*|in \d+ days?.*)$/i,'').trim();
+ const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+ if(k==='reminder'){const w=whenFrom(text);return {type:'reminder',reply:'Here is your reminder. Check the date and time, then add it to your calendar.',reminder:{title:cap(title)||'Reminder',...w,note:''},suggestions:['Make it repeat every week','Also remind me 1 hour before','Create a form for this']}}
+ if(k==='appointment'){const w=whenFrom(text);return {type:'appointment',reply:'Here is the appointment. Adjust anything, then add it to your calendar or share it.',appointment:{title:cap(title)||'Appointment',with:'',date:w.date,time:w.time,minutes:30,place:'',note:''},suggestions:['Add a reminder the day before','Create a booking form for this','Make it 60 minutes']}}
+ const f=JSON.parse(JSON.stringify(TPL[pickTpl(text,cat)]));if(/arabic|عربي/.test(t))f.description+=' (Arabic and English)';
+ return {type:'form',reply:'Here is a form to start with. Tap any field to see options, or add more fields below.',form:f,suggestions:['Add a rating question','Make it shorter','Add a file upload','Create a reminder for the deadline']}}
+
+/* ---------- state ---------- */
+let cat=LS.get('phx_cat',''),kind='',chats=LS.get('phx_chats',[]),items=LS.get('phx_items',[]),pins=LS.get('phx_pins',[]),cur=null,busy=false;
+const save=()=>{LS.set('phx_chats',chats.slice(0,40));LS.set('phx_items',items.slice(0,200));LS.set('phx_pins',pins);renderSide()};
+function newChat(){cur={id:Date.now().toString(36),title:'New chat',msgs:[]};render();closeSide();$('q').focus()}
+function openChat(id){const c=chats.find(x=>x.id===id);if(c){cur=c;render();closeSide()}}
+
+/* ---------- sidebar ---------- */
+function renderSide(){
+ ['form','reminder','appointment'].forEach(k=>{const n=items.filter(i=>i.type===k).length;$('c'+k[0].toUpperCase()+k.slice(1)).textContent=n||''});
+ const term=($('search').value||'').toLowerCase();
+ const pinned=chats.filter(c=>pins.includes(c.id));
+ $('pinned').innerHTML=$('pinT').getAttribute('aria-expanded')==='false'?'':(pinned.length?pinned.map(c=>row(c,true)).join(''):'<p class="empty" style="color:var(--dim);font-size:13px;padding:2px 12px;margin:0">Pin a chat to keep it here.</p>');
+ const rec=chats.filter(c=>!pins.includes(c.id)&&(!term||c.title.toLowerCase().includes(term)));
+ $('recents').innerHTML=rec.length?rec.map(c=>row(c,false)).join(''):'<p class="empty">Your chats will appear here.</p>';
+ const n=(LS.get('phx_name','')||'P').trim()[0]||'P';$('meIni').textContent=n.toUpperCase()}
+const row=(c,p)=>`<button data-open="${c.id}"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>${esc(c.title)}</span></button>`;
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openChat(o.dataset.open)});
+$('pinT').onclick=()=>{const b=$('pinT');b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true');b.querySelector('svg').style.transform=b.getAttribute('aria-expanded')==='true'?'':'rotate(180deg)';renderSide()};
+$('searchBtn').onclick=()=>{$('search').hidden=!$('search').hidden;if(!$('search').hidden)$('search').focus()};
+$('search').oninput=renderSide;
+$('newChat').onclick=newChat;
+$('pinBtn').onclick=()=>{if(!cur)return;pins=pins.includes(cur.id)?pins.filter(x=>x!==cur.id):[cur.id,...pins];save();render()};
+const closeSide=()=>{$('side').classList.remove('open');$('shade').classList.remove('open')};
+$('openSide').onclick=()=>{$('side').classList.add('open');$('shade').classList.add('open')};
+$('shade').onclick=closeSide;
+document.querySelectorAll('.nav [data-view]').forEach(b=>b.onclick=()=>{showSaved(b.dataset.view);closeSide()});
+
+/* ---------- main view ---------- */
+function render(){$('title').textContent=cur&&cur.msgs.length?cur.title:'PHONIEX AI';$('pinBtn').hidden=!(cur&&cur.msgs.length);if(cur)$('pinBtn').style.borderColor=pins.includes(cur.id)?'var(--or)':'';
+ const inner=$('inner');inner.innerHTML='';
+ if(!cur||!cur.msgs.length){inner.innerHTML=welcome();bindWelcome();return}
+ cur.msgs.forEach(m=>inner.append(msgEl(m)));scrollEnd()}
+function welcome(){const h=uaeNow().getUTCHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';const c=CATS[cat];
+ return `<div class="hello">${FEATHER}<h1>${g}. What shall we create?</h1><p>Type or speak: a form, a reminder or an appointment, for any field.</p></div>
+ <div class="cats" role="group" aria-label="Choose your field">${Object.entries(CATS).map(([k,v])=>`<button data-cat="${k}" class="${k===cat?'on':''}">${v.name}</button>`).join('')}<button data-cat="" class="${!cat?'on':''}">Other</button></div>
+ <div class="ex">${(c?c.ex:[['form','Booking form','Name, phone and preferred time','Create a booking form'],['reminder','Reminder','Never miss a task','Remind me to call the client tomorrow at 10 am'],['appointment','Appointment','Add a meeting to your calendar','Book a meeting on Sunday at 11 am'],['form','Feedback form','Ask customers how it went','Create a feedback form']]).map(([k,b,s,p])=>`<button data-ask="${esc(p)}" data-kind="${k}"><span class="tag">${k}</span><b>${esc(b)}</b><span>${esc(s)}</span></button>`).join('')}</div>`}
+function bindWelcome(){document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;LS.set('phx_cat',cat);render()});
+ document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;setKind();ask(b.dataset.ask)})}
+function msgEl(m){const d=document.createElement('div');d.className='msg '+(m.role==='user'?'user':'ai');
+ if(m.role==='user'){d.innerHTML=`<div class="bub" dir="auto">${esc(m.text)}</div>`;return d}
+ d.innerHTML=FEATHER+'<div class="body"></div>';const body=d.querySelector('.body');
+ if(m.loading){body.innerHTML='<p class="dots"><span></span><span></span><span></span></p>';return d}
+ body.innerHTML=`<p dir="auto">${esc(m.data.reply||'')}</p>`;
+ const r=m.data;if(r.type==='form'&&r.form)body.append(formCard(r.form,m));
+ if(r.type==='reminder'&&r.reminder)body.append(timeCard('reminder',r.reminder,m));
+ if(r.type==='appointment'&&r.appointment)body.append(timeCard('appointment',r.appointment,m));
+ if(r.suggestions&&r.suggestions.length){const s=document.createElement('div');s.className='sugg';s.innerHTML=r.suggestions.slice(0,5).map(x=>`<span class="chip" data-ask="${esc(x)}">${esc(x)}</span>`).join('');s.onclick=e=>{const c=e.target.closest('[data-ask]');if(c)ask(c.dataset.ask)};body.append(s)}
+ return d}
+const TYPES={short:'Short answer',long:'Paragraph',email:'Email',phone:'Phone',number:'Number',date:'Date',time:'Time',select:'Dropdown',radio:'Multiple choice',checkbox:'Checkboxes',rating:'Rating 1–5',yesno:'Yes / No',file:'File upload'};
+function optsFor(label){for(const [re,o] of OPTS)if(re.test(label))return o;return null}
+function formCard(f,m){const el=document.createElement('div');el.className='card';
+ const draw=()=>{const extra=(EXTRA[cat]||EXTRA['']).filter(x=>!f.fields.some(q=>q.label.toLowerCase()===x.toLowerCase()));
+  el.innerHTML=`<span class="kind">Form</span><h3 dir="auto" contenteditable="true" spellcheck="false" data-edit="title">${esc(f.title)}</h3>${f.description?`<p class="d" dir="auto">${esc(f.description)}</p>`:''}
+  ${f.fields.map((q,i)=>{const sug=optsFor(q.label);return `<div class="fld" data-i="${i}" tabindex="0"><div class="h"><b dir="auto">${esc(q.label)}${q.required?' <span style="color:var(--or2)">*</span>':''}</b><span class="t">${TYPES[q.type]||q.type}</span><button class="x" data-del="${i}" aria-label="Remove ${esc(q.label)}">×</button></div>
+   ${q.options&&q.options.length?`<div class="opts">${q.options.slice(0,8).map(o=>`<span>${esc(o)}</span>`).join('')}${q.options.length>8?`<span>+${q.options.length-8}</span>`:''}</div>`:''}
+   <div class="sub"><small>Tap to change this field:</small><div class="opts">
+    ${Object.entries(TYPES).slice(0,13).map(([k,v])=>`<span class="chip" data-type="${k}" data-i="${i}" style="${k===q.type?'border-color:var(--or)':''}">${v}</span>`).join('')}
+    <span class="chip" data-req="${i}">${q.required?'Make optional':'Make required'}</span></div>
+    ${sug?`<small style="margin-top:8px">Suggested options:</small><div class="opts">${sug.map(o=>`<span class="chip" data-opt="${esc(o)}" data-i="${i}" style="${(q.options||[]).includes(o)?'border-color:var(--or)':''}">${esc(o)}</span>`).join('')}</div>`:''}
+   </div></div>`}).join('')}
+  <small style="display:block;color:var(--dim);margin-top:12px">Add a field:</small><div class="opts">${extra.slice(0,8).map(x=>`<span class="chip add" data-addf="${esc(x)}">+ ${esc(x)}</span>`).join('')}</div>
+  <div class="row"><button class="btn" data-act="save">Save form</button><button class="btn ghost" data-act="copy">Copy</button><button class="btn ghost" data-act="wa">Share on WhatsApp</button></div>`};
+ draw();
+ el.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('[data-del]')){f.fields.splice(+t.closest('[data-del]').dataset.del,1);draw();persist(m);return}
+  const ty=t.closest('[data-type]');if(ty){const q=f.fields[+ty.dataset.i];q.type=ty.dataset.type;if(['select','radio','checkbox'].includes(q.type)&&!(q.options||[]).length)q.options=optsFor(q.label)||['Option 1','Option 2','Option 3'];draw();el.querySelector(`.fld[data-i="${ty.dataset.i}"]`).classList.add('open');persist(m);return}
+  const rq=t.closest('[data-req]');if(rq){const q=f.fields[+rq.dataset.req];q.required=!q.required;draw();el.querySelector(`.fld[data-i="${rq.dataset.req}"]`).classList.add('open');persist(m);return}
+  const op=t.closest('[data-opt]');if(op){const q=f.fields[+op.dataset.i];q.options=q.options||[];const k=q.options.indexOf(op.dataset.opt);k>=0?q.options.splice(k,1):q.options.push(op.dataset.opt);if(!['select','radio','checkbox'].includes(q.type))q.type='select';draw();el.querySelector(`.fld[data-i="${op.dataset.i}"]`).classList.add('open');persist(m);return}
+  const ad=t.closest('[data-addf]');if(ad){const l=ad.dataset.addf;const o=optsFor(l);f.fields.push({label:l,type:/date/i.test(l)?'date':/upload|file|cv/i.test(l)?'file':/phone/i.test(l)?'phone':/email/i.test(l)?'email':/rating/i.test(l)?'rating':/number|guests/i.test(l)?'number':o?'select':/comment|allerg|medication/i.test(l)?'long':'short',required:false,...(o?{options:o}:{})});draw();persist(m);return}
+  const act=t.closest('[data-act]');if(act){const txt=f.title+'\n\n'+f.fields.map((q,i)=>`${i+1}. ${q.label}${q.required?' *':''} (${TYPES[q.type]||q.type})${q.options&&q.options.length?': '+q.options.join(', '):''}`).join('\n');
+   if(act.dataset.act==='save'){saveItem('form',f.title,f);act.textContent='Saved ✓'}
+   if(act.dataset.act==='copy'){navigator.clipboard&&navigator.clipboard.writeText(txt);act.textContent='Copied ✓'}
+   if(act.dataset.act==='wa')window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');return}
+  const fl=t.closest('.fld');if(fl&&!t.closest('.sub')){const was=fl.classList.contains('open');el.querySelectorAll('.fld.open').forEach(x=>x.classList.remove('open'));if(!was)fl.classList.add('open')}});
+ el.addEventListener('input',e=>{if(e.target.dataset.edit==='title'){f.title=e.target.textContent.trim();persist(m)}});
+ return el}
+function timeCard(k,o,m){const el=document.createElement('div');el.className='card';const isA=k==='appointment';
+ el.innerHTML=`<span class="kind">${isA?'Appointment':'Reminder'}</span><h3 dir="auto" contenteditable="true" spellcheck="false">${esc(o.title)}</h3>
+ <div class="grid2" style="margin-top:10px"><label>Date<input type="date" value="${esc(o.date)}" data-k="date"></label><label>Time<input type="time" value="${esc(o.time)}" data-k="time"></label>
+ ${isA?`<label>With<input value="${esc(o.with||'')}" data-k="with" placeholder="Name"></label><label>Length<select data-k="minutes">${[15,30,45,60,90].map(n=>`<option ${+o.minutes===n?'selected':''}>${n}</option>`).join('')}</select></label><label style="grid-column:1/-1">Place or link<input value="${esc(o.place||'')}" data-k="place" placeholder="Clinic, office or video link"></label>`
+ :`<label style="grid-column:1/-1">Repeat<select data-k="repeat">${['none','daily','weekly','monthly'].map(r=>`<option value="${r}" ${o.repeat===r?'selected':''}>${r==='none'?'Does not repeat':'Every '+{daily:'day',weekly:'week',monthly:'month'}[r]}</option>`).join('')}</select></label>`}</div>
+ <div class="row"><button class="btn" data-act="cal">Add to calendar</button><button class="btn ghost" data-act="save">Save</button><button class="btn ghost" data-act="wa">Share on WhatsApp</button>${isA?'<a class="btn ghost" href="index.html">Book with PHONIEX</a>':''}</div>`;
+ el.addEventListener('input',e=>{const t=e.target;if(t.dataset.k)o[t.dataset.k]=t.value;if(t.tagName==='H3')o.title=t.textContent.trim();persist(m)});
+ el.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;
+  const when=new Date(o.date+'T'+(o.time||'09:00')+':00+04:00');const txt=`${o.title}\n${when.toLocaleString('en-GB',{timeZone:'Asia/Dubai',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} (UAE)${o.with?'\nWith: '+o.with:''}${o.place?'\n'+o.place:''}`;
+  if(a.dataset.act==='cal')ics(o,isA,when);
+  if(a.dataset.act==='save'){saveItem(k,o.title,o);a.textContent='Saved ✓'}
+  if(a.dataset.act==='wa')window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')});
+ return el}
+function ics(o,isA,start){const end=new Date(start.getTime()+(isA?(+o.minutes||30):15)*60000);const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const rr=!isA&&o.repeat&&o.repeat!=='none'?'RRULE:FREQ='+o.repeat.toUpperCase()+'\r\n':'';
+ const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PHONIEX//AI//EN','BEGIN:VEVENT','UID:'+Date.now()+'@phoniexintelligence.com','DTSTAMP:'+f(new Date()),'DTSTART:'+f(start),'DTEND:'+f(end),'SUMMARY:'+(o.title||'PHONIEX').replace(/[\n,;]/g,' '),o.place?'LOCATION:'+o.place.replace(/[\n,;]/g,' '):'',o.with?'DESCRIPTION:With '+o.with.replace(/[\n,;]/g,' '):'',rr.trim(),'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Reminder','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download=(o.title||'phoniex').replace(/[^\w\- ]/g,'').slice(0,40)+'.ics';document.body.append(a);a.click();a.remove()}
+function saveItem(type,title,data){items.unshift({id:Date.now().toString(36),type,title,data:JSON.parse(JSON.stringify(data)),at:Date.now()});save()}
+function persist(){save()}
+function showSaved(type){const list=items.filter(i=>i.type===type);const name={form:'Forms',reminder:'Reminders',appointment:'Scheduled'}[type];
+ cur=null;$('title').textContent=name;$('pinBtn').hidden=true;const inner=$('inner');
+ inner.innerHTML=`<h2 style="font:600 24px 'DM Sans',sans-serif;margin:8px 0 14px">${name}</h2>`+(list.length?'':`<p style="color:var(--mut)">Nothing saved yet. Ask PHONIEX AI to create one, then tap Save.</p>`);
+ list.forEach(it=>{const wrap=document.createElement('div');const fake={data:{}};wrap.append(type==='form'?formCard(it.data,fake):timeCard(type,it.data,fake));
+  const del=document.createElement('button');del.className='btn ghost';del.textContent='Delete';del.style.marginTop='-4px';del.onclick=()=>{items=items.filter(x=>x.id!==it.id);save();showSaved(type)};wrap.append(del);inner.append(wrap)})}
+
+/* ---------- asking ---------- */
+async function ask(text){text=text.trim();if(!text||busy)return;
+ if(!cur)cur={id:Date.now().toString(36),title:'New chat',msgs:[]};
+ if(!chats.includes(cur))chats.unshift(cur);
+ if(!cur.msgs.length)cur.title=text.slice(0,48);
+ cur.msgs.push({role:'user',text});const wait={role:'ai',loading:true};cur.msgs.push(wait);render();save();
+ $('q').value='';grow();hideDrop();busy=true;sync();
+ const hist=cur.msgs.filter(m=>!m.loading).slice(-7,-1).map(m=>({role:m.role==='user'?'user':'assistant',content:m.role==='user'?m.text:(m.data&&m.data.reply)||''}));
+ let data=null;
+ try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:(kind?`[Create a ${kind}] `:'')+text,category:CATS[cat]?.name||'',history:hist})});if(r.ok)data=await r.json()}catch(_){}
+ if(!data||!data.type)data=localAnswer(text,kind,cat);
+ delete wait.loading;wait.data=data;busy=false;kind='';setKind();render();save();sync()}
+function scrollEnd(){const c=$('chat');c.scrollTop=c.scrollHeight}
+
+/* ---------- composer ---------- */
+const q=$('q');
+function grow(){q.style.height='auto';q.style.height=Math.min(q.scrollHeight,180)+'px'}
+function sync(){$('send').disabled=busy||!q.value.trim()}
+q.addEventListener('input',()=>{grow();sync();showDrop()});
+q.addEventListener('focus',showDrop);
+q.addEventListener('keydown',e=>{const d=$('drop');const bs=[...d.querySelectorAll('button')];let k=bs.findIndex(b=>b.classList.contains('hl'));
+ if(d.classList.contains('show')&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();bs.forEach(b=>b.classList.remove('hl'));k=e.key==='ArrowDown'?(k+1)%bs.length:(k-1+bs.length)%bs.length;bs[k]&&bs[k].classList.add('hl');return}
+ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(k>=0&&d.classList.contains('show')){q.value=bs[k].dataset.s;hideDrop();grow();sync()}else ask(q.value)}
+ if(e.key==='Escape')hideDrop()});
+$('send').onclick=()=>ask(q.value);
+function showDrop(){const v=q.value.trim().toLowerCase();const pool=[...(CATS[cat]?CATS[cat].sugg:[]),...Object.values(CATS).flatMap(c=>c.sugg)];
+ const kindWord={form:'form',reminder:'remind',appointment:'book'}[kind]||'';
+ const list=[...new Set(pool)].filter(s=>(!v||s.toLowerCase().includes(v)||v.split(/\s+/).every(w=>s.toLowerCase().includes(w)))&&(!kindWord||s.toLowerCase().includes(kindWord==='book'?'':kindWord))).slice(0,7);
+ const d=$('drop');if(!list.length||busy){hideDrop();return}
+ d.innerHTML=`<small>${CATS[cat]?CATS[cat].name+' ideas':'Ideas'}</small>`+list.map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('');d.classList.add('show')}
+function hideDrop(){$('drop').classList.remove('show')}
+$('drop').addEventListener('mousedown',e=>{e.preventDefault();const b=e.target.closest('[data-s]');if(b){q.value=b.dataset.s;hideDrop();grow();sync();q.focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('#box'))hideDrop()});
+document.querySelectorAll('.kind-btn').forEach(b=>b.onclick=()=>{kind=kind===b.dataset.k?'':b.dataset.k;setKind();q.focus();showDrop()});
+function setKind(){document.querySelectorAll('.kind-btn').forEach(b=>b.classList.toggle('on',b.dataset.k===kind));q.placeholder=kind?{form:'Describe the form you need…',reminder:'What should I remind you about, and when?',appointment:'Who is the appointment with, and when?'}[kind]:'Ask PHONIEX to create a form, reminder or appointment…'}
+
+/* ---------- voice ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+if(!SR)$('mic').title='Voice input is not supported in this browser';
+$('mic').onclick=()=>{if(!SR){alert('Voice input works in Chrome and Safari.');return}
+ if(rec){rec.stop();return}
+ rec=new SR();rec.lang=/[؀-ۿ]/.test(q.value)||(navigator.language||'').startsWith('ar')?'ar-AE':'en-US';rec.interimResults=true;rec.continuous=false;
+ const base=q.value?q.value+' ':'';$('mic').classList.add('rec');
+ rec.onresult=e=>{q.value=base+[...e.results].map(r=>r[0].transcript).join('');grow();sync()};
+ rec.onend=()=>{$('mic').classList.remove('rec');rec=null;q.focus()};rec.onerror=rec.onend;rec.start()};
+
+/* ---------- start ---------- */
+chats.forEach(c=>c.msgs=c.msgs.filter(m=>!m.loading));
+renderSide();render();sync();
+}
+</script>
+</body>
+</html>

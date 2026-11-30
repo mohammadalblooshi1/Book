@@ -206,10 +206,11 @@ footer{border-top:1px solid var(--line);padding:64px 0 40px;color:var(--mut);fon
 <header>
 <div class="nav">
 <a class="logo" href="/" style="font-size:clamp(18px,2.2vw,24px)"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a>
-<nav class="links"><a href="#remember">Product</a><a href="#roles">Solutions</a><a href="#tools">Integrations</a><a href="home.html">Resources</a><a href="#privacy">Enterprise</a><a href="#faq">Pricing</a></nav>
+<nav class="links"><a href="assistant.html">PHONIEX AI</a><a href="#remember">Product</a><a href="#roles">Solutions</a><a href="#tools">Integrations</a><a href="home.html">Resources</a><a href="#privacy">Enterprise</a><a href="#faq">Pricing</a></nav>
 <div class="right"><a class="btn ghost" href="index.html">Log in</a><a class="btn" href="index.html">Get Started</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div>
 <div class="menu" id="menu">
+<a href="assistant.html" style="display:block;padding:14px 0;font-weight:600;border-bottom:1px solid var(--line)">PHONIEX AI</a>
 <details><summary>Product</summary><a href="#remember">Booking page</a><a href="#answers">Customer search</a><a href="#next">Ask PHONIEX Intelligence &amp; PHONIEX Intelligence Bots</a><a href="index.html">Dashboard</a></details>
 <details><summary>Solutions</summary><a href="#roles">Businesses</a><a href="#roles">Consulting</a><a href="#roles">Services</a><a href="#roles">Education</a><a href="#roles">Hospitals</a></details>
 <details><summary>Integration</summary><a href="#tools">Calendars</a><a href="#tools">WhatsApp</a></details>
@@ -435,7 +436,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 40px;color:var(--mut);fon
 </div>
 </footer>
 
-<button class="fab" id="fab" aria-label="Chat with PHONIEX Intelligence" aria-expanded="false"><svg class="i ff" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></button>
+<button class="fab" id="fab" aria-label="Open PHONIEX AI" aria-expanded="false"><svg class="i ff" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C13 3.5 7.5 8.5 6.5 15.5L4 21l1.6-.8 1.9-3.2C14.5 16 19.5 10.5 20 3z" fill="url(#ff)"/><path d="M5.6 20.2L15.2 9.4" stroke="#7A4400" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M9.5 15.2l-1.6-.3M11.6 12.9l-1.9-.2M13.6 10.7l-1.8-.2" stroke="#7A4400" stroke-width=".8" stroke-linecap="round" fill="none" opacity=".7"/><path d="M19.6 1.2c1.4 1.6 1.4 3.6.3 5.1-.1-1-.7-1.6-1.5-1.9.9-.9 1.3-2 1.2-3.2z" fill="#FF8A2A"/><path d="M20 3c.9 1.8.6 3.4-.4 4.4.1-1-.5-1.8-1.3-2.1.9-.6 1.5-1.4 1.7-2.3z" fill="#FFF3C4"/></svg></button>
 <div class="chatbox" id="chatbox" role="dialog" aria-label="PHONIEX Intelligence chat">
 <div class="hd"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</div>
 <div class="msg" id="cmsg">Hi! I'm PHONIEX Intelligence What would you like to know?</div>
@@ -559,7 +560,7 @@ function pick(k){cur=k;items.forEach((x,i)=>{x.classList.toggle('on',i===k);cons
 items.forEach((x,i)=>x.onclick=()=>pick(i));pick(0);
 /* chat */
 const A={'How do I book?':'Tap "Book now", pick a service, a day and a free time, then add your name and phone. That’s it!','Is PHONIEX Intelligence free?':'Yes, PHONIEX Intelligence is free to try while it’s new.','Which tools does PHONIEX Intelligence work with?':'Calendars (Google, Apple, Outlook), WhatsApp, HubSpot, Dify, Flowise and Ollama.'};
-$('fab').onclick=()=>{const o=$('chatbox').classList.toggle('open');$('fab').setAttribute('aria-expanded',o);$('fab').innerHTML=o?FX:FC};
+$('fab').onclick=()=>{location.href='assistant.html'};
 $('qs').onclick=e=>{const b=e.target.closest('button');if(b)$('cmsg').textContent=A[b.textContent]};
 }
 </script>

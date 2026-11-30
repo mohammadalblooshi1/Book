@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
       ...toBooking.map((source) => ({ source, destination: "/index.html", permanent: false })),
       ...toHome.map((source) => ({ source, destination: "/", permanent: false })),
       { source: "/era/:file", destination: "/:file", permanent: false },
+      { source: "/assistant", destination: "/assistant.html", permanent: false },
+      { source: "/ai", destination: "/assistant.html", permanent: false },
     ];
   },
 };
