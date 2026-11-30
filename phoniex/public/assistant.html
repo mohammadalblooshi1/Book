@@ -89,6 +89,9 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .grid2 label{font-size:13px;color:var(--mut)}
 .grid2 input,.grid2 select{display:block;width:100%;margin-top:4px;background:#120D0A;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
 .sugg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.inp{width:100%;background:#120D0A;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.addrow{display:flex;gap:8px;margin-top:8px}
+.btn.sm{min-height:38px;padding:7px 12px}
 /* composer */
 .compose{padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
 .box{max-width:760px;margin:0 auto;background:var(--card);border:1px solid #3A2A20;border-radius:24px;padding:10px 10px 8px 16px;position:relative}
@@ -262,8 +265,10 @@ function localAnswer(text,kind,cat){const t=text.toLowerCase();
  const f=JSON.parse(JSON.stringify(TPL[pickTpl(text,cat)]));if(/arabic|عربي/.test(t))f.description+=' (Arabic and English)';
  return {type:'form',reply:'Here is a form to start with. Tap any field to see options, or add more fields below.',form:f,suggestions:['Add a rating question','Make it shorter','Add a file upload','Create a reminder for the deadline']}}
 
+/* your own fields (areas) */
+function C(k){if(CATS[k])return CATS[k];if(k&&k.startsWith('my:')){const n=k.slice(3);return {name:n,ex:[['form',`${n} booking form`,'Name, phone and preferred time',`Create a booking form for ${n}`],['form',`${n} registration`,'Collect details from new people',`Create a registration form for ${n}`],['appointment',`${n} appointment`,'Add a meeting to your calendar',`Book a ${n} appointment tomorrow at 10 am`],['reminder',`${n} reminder`,'Never miss a task',`Remind me about ${n} tomorrow at 9 am`],['form',`${n} feedback`,'Ask people how it went',`Create a feedback form for ${n}`]],sugg:[`Booking form for ${n}`,`Registration form for ${n}`,`Feedback form for ${n}`,`Request form for ${n}`,`Reminder for ${n} every week`]}}return null}
 /* ---------- state ---------- */
-let cat=LS.get('phx_cat',''),kind='',chats=LS.get('phx_chats',[]),items=LS.get('phx_items',[]),pins=LS.get('phx_pins',[]),cur=null,busy=false;
+let myCats=LS.get('phx_mycats',[]),cat=LS.get('phx_cat',''),kind='',chats=LS.get('phx_chats',[]),items=LS.get('phx_items',[]),pins=LS.get('phx_pins',[]),cur=null,busy=false;
 const save=()=>{LS.set('phx_chats',chats.slice(0,40));LS.set('phx_items',items.slice(0,200));LS.set('phx_pins',pins);renderSide()};
 function newChat(){cur={id:Date.now().toString(36),title:'New chat',msgs:[]};render();closeSide();$('q').focus()}
 function openChat(id){const c=chats.find(x=>x.id===id);if(c){cur=c;render();closeSide()}}
@@ -294,11 +299,15 @@ function render(){$('title').textContent=cur&&cur.msgs.length?cur.title:'PHONIEX
  const inner=$('inner');inner.innerHTML='';
  if(!cur||!cur.msgs.length){inner.innerHTML=welcome();bindWelcome();return}
  cur.msgs.forEach(m=>inner.append(msgEl(m)));scrollEnd()}
-function welcome(){const h=uaeNow().getUTCHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';const c=CATS[cat];
+function welcome(){const h=uaeNow().getUTCHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';const c=C(cat);
  return `<div class="hello">${FEATHER}<h1>${g}. What shall we create?</h1><p>Type or speak: a form, a reminder or an appointment, for any field.</p></div>
- <div class="cats" role="group" aria-label="Choose your field">${Object.entries(CATS).map(([k,v])=>`<button data-cat="${k}" class="${k===cat?'on':''}">${v.name}</button>`).join('')}<button data-cat="" class="${!cat?'on':''}">Other</button></div>
+ <div class="cats" role="group" aria-label="Choose your field">${Object.entries(CATS).map(([k,v])=>`<button data-cat="${k}" class="${k===cat?'on':''}">${v.name}</button>`).join('')}${myCats.map(n=>`<button data-cat="my:${esc(n)}" class="${cat==='my:'+n?'on':''}">${esc(n)}</button>`).join('')}<button data-cat="" class="${!cat?'on':''}">Other</button><button id="addCat" style="border-style:dashed;color:var(--or2)">+ Your own field</button></div>
+ <div id="catForm" hidden style="max-width:420px;margin:0 auto 14px"><div class="addrow"><input class="inp" id="catName" placeholder="Your field, e.g. Law firm, Gym, School bus…" dir="auto" aria-label="Your own field"><button class="btn sm" id="catAdd">Add</button></div></div>
  <div class="ex">${(c?c.ex:[['form','Booking form','Name, phone and preferred time','Create a booking form'],['reminder','Reminder','Never miss a task','Remind me to call the client tomorrow at 10 am'],['appointment','Appointment','Add a meeting to your calendar','Book a meeting on Sunday at 11 am'],['form','Feedback form','Ask customers how it went','Create a feedback form']]).map(([k,b,s,p])=>`<button data-ask="${esc(p)}" data-kind="${k}"><span class="tag">${k}</span><b>${esc(b)}</b><span>${esc(s)}</span></button>`).join('')}</div>`}
 function bindWelcome(){document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;LS.set('phx_cat',cat);render()});
+ const ac=$('addCat');if(ac)ac.onclick=()=>{$('catForm').hidden=false;$('catName').focus()};
+ const addC=()=>{const n=$('catName').value.trim().slice(0,40);if(!n)return;if(!myCats.includes(n))myCats.push(n);LS.set('phx_mycats',myCats);cat='my:'+n;LS.set('phx_cat',cat);render()};
+ if($('catAdd')){$('catAdd').onclick=addC;$('catName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addC()}}}
  document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;setKind();ask(b.dataset.ask)})}
 function msgEl(m){const d=document.createElement('div');d.className='msg '+(m.role==='user'?'user':'ai');
  if(m.role==='user'){d.innerHTML=`<div class="bub" dir="auto">${esc(m.text)}</div>`;return d}
@@ -312,31 +321,49 @@ function msgEl(m){const d=document.createElement('div');d.className='msg '+(m.ro
  return d}
 const TYPES={short:'Short answer',long:'Paragraph',email:'Email',phone:'Phone',number:'Number',date:'Date',time:'Time',select:'Dropdown',radio:'Multiple choice',checkbox:'Checkboxes',rating:'Rating 1–5',yesno:'Yes / No',file:'File upload'};
 function optsFor(label){for(const [re,o] of OPTS)if(re.test(label))return o;return null}
-function formCard(f,m){const el=document.createElement('div');el.className='card';
+function formCard(f,m){const el=document.createElement('div');el.className='card';let open=null;
+ const isChoice=t=>['select','radio','checkbox'].includes(t);
  const draw=()=>{const extra=(EXTRA[cat]||EXTRA['']).filter(x=>!f.fields.some(q=>q.label.toLowerCase()===x.toLowerCase()));
   el.innerHTML=`<span class="kind">Form</span><h3 dir="auto" contenteditable="true" spellcheck="false" data-edit="title">${esc(f.title)}</h3>${f.description?`<p class="d" dir="auto">${esc(f.description)}</p>`:''}
-  ${f.fields.map((q,i)=>{const sug=optsFor(q.label);return `<div class="fld" data-i="${i}" tabindex="0"><div class="h"><b dir="auto">${esc(q.label)}${q.required?' <span style="color:var(--or2)">*</span>':''}</b><span class="t">${TYPES[q.type]||q.type}</span><button class="x" data-del="${i}" aria-label="Remove ${esc(q.label)}">×</button></div>
-   ${q.options&&q.options.length?`<div class="opts">${q.options.slice(0,8).map(o=>`<span>${esc(o)}</span>`).join('')}${q.options.length>8?`<span>+${q.options.length-8}</span>`:''}</div>`:''}
-   <div class="sub"><small>Tap to change this field:</small><div class="opts">
-    ${Object.entries(TYPES).slice(0,13).map(([k,v])=>`<span class="chip" data-type="${k}" data-i="${i}" style="${k===q.type?'border-color:var(--or)':''}">${v}</span>`).join('')}
+  ${f.fields.map((q,i)=>{const sug=(optsFor(q.label)||[]).filter(o=>!(q.options||[]).includes(o));return `<div class="fld${i===open?' open':''}" data-i="${i}" tabindex="0"><div class="h"><b dir="auto">${esc(q.label)}${q.required?' <span style="color:var(--or2)">*</span>':''}</b><span class="t">${TYPES[q.type]||q.type}</span><button class="x" data-del="${i}" aria-label="Remove ${esc(q.label)}">×</button></div>
+   ${q.options&&q.options.length&&i!==open?`<div class="opts">${q.options.slice(0,8).map(o=>`<span>${esc(o)}</span>`).join('')}${q.options.length>8?`<span>+${q.options.length-8}</span>`:''}</div>`:''}
+   <div class="sub"><small>Question</small><input class="inp" data-label="${i}" value="${esc(q.label)}" dir="auto" aria-label="Question text">
+    <small style="margin-top:10px">Answer type</small><div class="opts">
+    ${Object.entries(TYPES).map(([k,v])=>`<span class="chip" data-type="${k}" data-i="${i}" style="${k===q.type?'border-color:var(--or);background:#2A160B':''}">${v}</span>`).join('')}
     <span class="chip" data-req="${i}">${q.required?'Make optional':'Make required'}</span></div>
-    ${sug?`<small style="margin-top:8px">Suggested options:</small><div class="opts">${sug.map(o=>`<span class="chip" data-opt="${esc(o)}" data-i="${i}" style="${(q.options||[]).includes(o)?'border-color:var(--or)':''}">${esc(o)}</span>`).join('')}</div>`:''}
+    <small style="margin-top:10px">Choices ${isChoice(q.type)?'':'(adding one turns this into a dropdown)'}</small>
+    <div class="opts">${(q.options||[]).map((o,j)=>`<span class="chip" style="border-color:var(--or)">${esc(o)} <b data-rmopt="${j}" data-i="${i}" role="button" aria-label="Remove ${esc(o)}" style="margin-left:4px;color:var(--mut)">×</b></span>`).join('')||'<span style="color:var(--dim);border:0;background:none;padding:0">No choices yet</span>'}</div>
+    <div class="addrow"><input class="inp" data-newopt="${i}" placeholder="Add your own choice…" dir="auto" aria-label="New choice"><button class="btn ghost sm" data-addopt="${i}">Add</button></div>
+    ${sug.length?`<small style="margin-top:8px">Suggested choices:</small><div class="opts">${sug.map(o=>`<span class="chip add" data-opt="${esc(o)}" data-i="${i}">+ ${esc(o)}</span>`).join('')}</div>`:''}
    </div></div>`}).join('')}
-  <small style="display:block;color:var(--dim);margin-top:12px">Add a field:</small><div class="opts">${extra.slice(0,8).map(x=>`<span class="chip add" data-addf="${esc(x)}">+ ${esc(x)}</span>`).join('')}</div>
+  <small style="display:block;color:var(--dim);margin-top:14px">Add your own question:</small>
+  <div class="addrow"><input class="inp" data-newf placeholder="Type any question, e.g. Favourite colour" dir="auto" aria-label="New question"><select class="inp" data-newft aria-label="Answer type" style="max-width:150px">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="btn ghost sm" data-addown>Add</button></div>
+  ${extra.length?`<small style="display:block;color:var(--dim);margin-top:10px">Or pick one:</small><div class="opts">${extra.slice(0,8).map(x=>`<span class="chip add" data-addf="${esc(x)}">+ ${esc(x)}</span>`).join('')}</div>`:''}
   <div class="row"><button class="btn" data-act="save">Save form</button><button class="btn ghost" data-act="copy">Copy</button><button class="btn ghost" data-act="wa">Share on WhatsApp</button></div>`};
  draw();
+ const addOpt=(i,val)=>{val=(val||'').trim();if(!val)return;const q=f.fields[i];q.options=q.options||[];if(!q.options.includes(val))q.options.push(val);if(!isChoice(q.type))q.type='select';open=i;draw();persist(m);const n=el.querySelector(`[data-newopt="${i}"]`);n&&n.focus()};
+ const addOwn=()=>{const inp=el.querySelector('[data-newf]'),ty=el.querySelector('[data-newft]').value,l=inp.value.trim();if(!l)return;const o=optsFor(l);f.fields.push({label:l,type:ty,required:false,...(isChoice(ty)?{options:o||[]}:{})});open=isChoice(ty)?f.fields.length-1:null;draw();persist(m)};
  el.addEventListener('click',e=>{const t=e.target;
-  if(t.closest('[data-del]')){f.fields.splice(+t.closest('[data-del]').dataset.del,1);draw();persist(m);return}
-  const ty=t.closest('[data-type]');if(ty){const q=f.fields[+ty.dataset.i];q.type=ty.dataset.type;if(['select','radio','checkbox'].includes(q.type)&&!(q.options||[]).length)q.options=optsFor(q.label)||['Option 1','Option 2','Option 3'];draw();el.querySelector(`.fld[data-i="${ty.dataset.i}"]`).classList.add('open');persist(m);return}
-  const rq=t.closest('[data-req]');if(rq){const q=f.fields[+rq.dataset.req];q.required=!q.required;draw();el.querySelector(`.fld[data-i="${rq.dataset.req}"]`).classList.add('open');persist(m);return}
-  const op=t.closest('[data-opt]');if(op){const q=f.fields[+op.dataset.i];q.options=q.options||[];const k=q.options.indexOf(op.dataset.opt);k>=0?q.options.splice(k,1):q.options.push(op.dataset.opt);if(!['select','radio','checkbox'].includes(q.type))q.type='select';draw();el.querySelector(`.fld[data-i="${op.dataset.i}"]`).classList.add('open');persist(m);return}
-  const ad=t.closest('[data-addf]');if(ad){const l=ad.dataset.addf;const o=optsFor(l);f.fields.push({label:l,type:/date/i.test(l)?'date':/upload|file|cv/i.test(l)?'file':/phone/i.test(l)?'phone':/email/i.test(l)?'email':/rating/i.test(l)?'rating':/number|guests/i.test(l)?'number':o?'select':/comment|allerg|medication/i.test(l)?'long':'short',required:false,...(o?{options:o}:{})});draw();persist(m);return}
+  if(t.closest('[data-del]')){f.fields.splice(+t.closest('[data-del]').dataset.del,1);open=null;draw();persist(m);return}
+  const ty=t.closest('[data-type]');if(ty){const i=+ty.dataset.i,q=f.fields[i];q.type=ty.dataset.type;if(isChoice(q.type)&&!(q.options||[]).length)q.options=(optsFor(q.label)||[]).slice(0,4);open=i;draw();persist(m);return}
+  const rq=t.closest('[data-req]');if(rq){const i=+rq.dataset.req;f.fields[i].required=!f.fields[i].required;open=i;draw();persist(m);return}
+  const rm=t.closest('[data-rmopt]');if(rm){const i=+rm.dataset.i;f.fields[i].options.splice(+rm.dataset.rmopt,1);open=i;draw();persist(m);return}
+  const op=t.closest('[data-opt]');if(op){addOpt(+op.dataset.i,op.dataset.opt);return}
+  const ao=t.closest('[data-addopt]');if(ao){const i=+ao.dataset.addopt;addOpt(i,el.querySelector(`[data-newopt="${i}"]`).value);return}
+  if(t.closest('[data-addown]')){addOwn();return}
+  const ad=t.closest('[data-addf]');if(ad){const l=ad.dataset.addf;const o=optsFor(l);f.fields.push({label:l,type:/date/i.test(l)?'date':/upload|file|cv/i.test(l)?'file':/phone/i.test(l)?'phone':/email/i.test(l)?'email':/rating/i.test(l)?'rating':/number|guests/i.test(l)?'number':o?'select':/comment|allerg|medication/i.test(l)?'long':'short',required:false,...(o?{options:o.slice(0,4)}:{})});draw();persist(m);return}
   const act=t.closest('[data-act]');if(act){const txt=f.title+'\n\n'+f.fields.map((q,i)=>`${i+1}. ${q.label}${q.required?' *':''} (${TYPES[q.type]||q.type})${q.options&&q.options.length?': '+q.options.join(', '):''}`).join('\n');
    if(act.dataset.act==='save'){saveItem('form',f.title,f);act.textContent='Saved ✓'}
    if(act.dataset.act==='copy'){navigator.clipboard&&navigator.clipboard.writeText(txt);act.textContent='Copied ✓'}
    if(act.dataset.act==='wa')window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');return}
-  const fl=t.closest('.fld');if(fl&&!t.closest('.sub')){const was=fl.classList.contains('open');el.querySelectorAll('.fld.open').forEach(x=>x.classList.remove('open'));if(!was)fl.classList.add('open')}});
- el.addEventListener('input',e=>{if(e.target.dataset.edit==='title'){f.title=e.target.textContent.trim();persist(m)}});
+  if(t.closest('input,select,.sub'))return;
+  const fl=t.closest('.fld');if(fl){const i=+fl.dataset.i;open=open===i?null:i;draw()}});
+ el.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;
+  if(t.dataset.newopt!==undefined){e.preventDefault();addOpt(+t.dataset.newopt,t.value)}
+  else if(t.dataset.newf!==undefined){e.preventDefault();addOwn()}
+  else if(t.dataset.label!==undefined){e.preventDefault();t.blur()}});
+ el.addEventListener('input',e=>{const t=e.target;if(t.dataset.edit==='title'){f.title=t.textContent.trim();persist(m)}
+  if(t.dataset.label!==undefined){const i=+t.dataset.label;f.fields[i].label=t.value;const b=el.querySelector(`.fld[data-i="${i}"] .h b`);if(b)b.textContent=t.value;persist(m)}});
  return el}
 function timeCard(k,o,m){const el=document.createElement('div');el.className='card';const isA=k==='appointment';
  el.innerHTML=`<span class="kind">${isA?'Appointment':'Reminder'}</span><h3 dir="auto" contenteditable="true" spellcheck="false">${esc(o.title)}</h3>
@@ -372,7 +399,7 @@ async function ask(text){text=text.trim();if(!text||busy)return;
  $('q').value='';grow();hideDrop();busy=true;sync();
  const hist=cur.msgs.filter(m=>!m.loading).slice(-7,-1).map(m=>({role:m.role==='user'?'user':'assistant',content:m.role==='user'?m.text:(m.data&&m.data.reply)||''}));
  let data=null;
- try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:(kind?`[Create a ${kind}] `:'')+text,category:CATS[cat]?.name||'',history:hist})});if(r.ok)data=await r.json()}catch(_){}
+ try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:(kind?`[Create a ${kind}] `:'')+text,category:C(cat)?.name||'',history:hist})});if(r.ok)data=await r.json()}catch(_){}
  if(!data||!data.type)data=localAnswer(text,kind,cat);
  delete wait.loading;wait.data=data;busy=false;kind='';setKind();render();save();sync()}
 function scrollEnd(){const c=$('chat');c.scrollTop=c.scrollHeight}
@@ -388,11 +415,11 @@ q.addEventListener('keydown',e=>{const d=$('drop');const bs=[...d.querySelectorA
  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(k>=0&&d.classList.contains('show')){q.value=bs[k].dataset.s;hideDrop();grow();sync()}else ask(q.value)}
  if(e.key==='Escape')hideDrop()});
 $('send').onclick=()=>ask(q.value);
-function showDrop(){const v=q.value.trim().toLowerCase();const pool=[...(CATS[cat]?CATS[cat].sugg:[]),...Object.values(CATS).flatMap(c=>c.sugg)];
+function showDrop(){const v=q.value.trim().toLowerCase();const pool=[...(C(cat)?C(cat).sugg:[]),...Object.values(CATS).flatMap(c=>c.sugg)];
  const kindWord={form:'form',reminder:'remind',appointment:'book'}[kind]||'';
  const list=[...new Set(pool)].filter(s=>(!v||s.toLowerCase().includes(v)||v.split(/\s+/).every(w=>s.toLowerCase().includes(w)))&&(!kindWord||s.toLowerCase().includes(kindWord==='book'?'':kindWord))).slice(0,7);
  const d=$('drop');if(!list.length||busy){hideDrop();return}
- d.innerHTML=`<small>${CATS[cat]?CATS[cat].name+' ideas':'Ideas'}</small>`+list.map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('');d.classList.add('show')}
+ d.innerHTML=`<small>${C(cat)?C(cat).name+' ideas':'Ideas'}</small>`+list.map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('');d.classList.add('show')}
 function hideDrop(){$('drop').classList.remove('show')}
 $('drop').addEventListener('mousedown',e=>{e.preventDefault();const b=e.target.closest('[data-s]');if(b){q.value=b.dataset.s;hideDrop();grow();sync();q.focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('#box'))hideDrop()});
