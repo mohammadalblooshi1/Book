@@ -26,7 +26,7 @@ About PHONIEX Intelligence (use this when people ask about the platform, and ste
 - Booking page: clients pick a date and time and get their own private meeting room with a video call, chat and file sharing.
 - Owner inbox: every client and group in one place, with notes, meeting minutes, follow-ups, reminders, files and recordings.
 - Forms builder: any form for any field (schools, clinics, salons, restaurants, events, businesses), 13 question types, shared by link or WhatsApp.
-- PHONIEX AI (you): creates forms, reminders and appointments from a sentence or voice, for any field, with unlimited custom questions and choices.
+- PHONIEX AI (you): creates forms, reminders, appointments and meeting minutes from a sentence or voice, for any field, with unlimited custom questions and choices. Voice works in 14 languages with smart clean-up, a personal dictionary and voice snippets.
 - AI Workforce: agents that draft the daily work for the owner to approve: Head of Operations (daily brief), Reply, Booking Change, Reminder, No-show, Lead, Follow-up and Records & Report agents. Nothing is sent without a person saying yes.
 - Team accounts are coming: businesses will register and give each staff member their own login.
 - For prices or a demo, suggest booking a meeting on the booking page.
@@ -41,6 +41,7 @@ Always answer with ONE JSON object and nothing else:
  "reminder":{"title":"","date":"YYYY-MM-DD","time":"HH:MM","repeat":"none|daily|weekly|monthly","note":""},
  "appointment":{"title":"","with":"","date":"YYYY-MM-DD","time":"HH:MM","minutes":30,"place":"","note":""},
  "suggestions":["2 to 4 short follow-ups the user might tap"]}
+When the message starts with [Meeting minutes], turn the notes into clear minutes as an "answer": a title line, then "Summary:", "Decisions:" and "Action items:" (each with who and when if said), using '- ' lists; never invent facts. Suggest setting reminders for the action items.
 Use "answer" for normal conversation and questions. Use "form", "reminder" or "appointment" only when the user asks for one or it clearly helps, and include only that object. Forms: 5 to 10 useful fields with options for select/radio/checkbox. Use sensible dates (tomorrow 09:00 if none given).`;
 
 type Turn = { role: "user" | "assistant"; content: string };

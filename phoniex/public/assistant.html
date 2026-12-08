@@ -125,6 +125,26 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .note{color:var(--dim);font-size:12px;text-align:center;margin-top:6px}
 .shade{display:none}
 [hidden]{display:none!important}
+/* voice & dictionary panel */
+dialog.vset{width:min(560px,94vw);max-height:88dvh;overflow-y:auto;background:var(--card);color:#fff;border:1px solid #3A2A20;border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+dialog.vset::backdrop{background:rgba(0,0,0,.6)}
+.vset .vh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.vset .vh b{font:600 20px 'DM Sans',sans-serif}
+.vset h4{font:600 16px 'DM Sans',sans-serif;margin:18px 0 2px}
+.vset small{color:var(--dim);display:block;font-size:13px}
+.vset .vrow{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:14px;color:var(--mut)}
+.vset select{background:#120D0A;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.vset .chk{flex-direction:row;align-items:flex-start;gap:10px;color:#fff;cursor:pointer}
+.vset .chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--or)}
+.vset .addrow{flex-wrap:wrap}.vset .addrow .inp{flex:1 1 160px}
+.vset textarea.inp{margin-top:8px;resize:vertical}
+.vlist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.vlist div{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#120D0A;border-radius:10px;padding:8px 10px;font-size:14px}
+.vlist div span{flex:1;overflow-wrap:anywhere}
+.vlist div em{color:var(--dim);font-style:normal}
+.vlist .x{border:0;background:none;color:var(--dim);font-size:18px;line-height:1;padding:0 4px}
+.dx{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;padding:0}
+.lnk{border:0;background:none;color:var(--or2);font-weight:600;padding:0 0 0 6px;text-decoration:underline}
 @media(max-width:860px){
  .side{position:fixed;inset:0 auto 0 0;z-index:40;width:min(86vw,340px);transform:translateX(-100%);transition:transform .25s}
  .side.open{transform:none}
@@ -148,6 +168,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
   <button data-view="form"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Forms<span class="count" id="cForm"></span></button>
   <button data-view="reminder"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Reminders<span class="count" id="cReminder"></span></button>
   <button data-view="appointment"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Scheduled<span class="count" id="cAppointment"></span></button>
+  <button data-voice><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice &amp; dictionary</button>
   <a href="builder.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2"/></svg>Booking page builder</a>
   <a href="workforce.html"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.6 1.6-4.6 4-5"/></svg>AI Workforce</a>
  </nav>
@@ -177,6 +198,22 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
  </div>
 </main>
 </div>
+<dialog class="vset" id="vset" aria-labelledby="vsetT">
+ <div class="vh"><b id="vsetT">Voice &amp; dictionary</b><button type="button" class="dx" data-vclose aria-label="Close">✕</button></div>
+ <small>Speak naturally. PHONIEX writes it clean, spells your words right and fills in your saved text.</small>
+ <label class="vrow">Voice language<select id="vLang"></select></label>
+ <label class="vrow chk"><input type="checkbox" id="vClean"><span><b>Smart clean-up</b><small>Removes “um” and “uh”, repeated words and fixes punctuation. Say “scratch that” or “I mean” to correct yourself. You can always undo it.</small></span></label>
+ <h4>My dictionary</h4><small>Names and words PHONIEX should always spell right: your business, services, clients.</small>
+ <div class="addrow"><input class="inp" id="dWrite" placeholder="Write it as, e.g. PHONIEX" maxlength="60"><input class="inp" id="dSay" placeholder="It hears, e.g. phoenix (optional)" maxlength="60"><button type="button" class="btn sm" id="dAdd">Add</button></div>
+ <div class="vlist" id="dList"></div>
+ <h4>Snippets</h4><small>Say or type a short phrase and PHONIEX writes your full text.</small>
+ <div class="addrow"><input class="inp" id="sSay" placeholder="When I say, e.g. booking link" maxlength="40"></div>
+ <textarea class="inp" id="sText" rows="2" maxlength="2000" placeholder="Write this, e.g. Book your meeting here: phoniexintelligence.com"></textarea>
+ <div class="row" style="margin-top:8px"><button type="button" class="btn sm" id="sAdd">Add snippet</button></div>
+ <div class="vlist" id="sList"></div>
+ <h4>Share with my team</h4><small>Send your dictionary and snippets to a colleague as a file. With team accounts this will happen automatically.</small>
+ <div class="row"><button type="button" class="btn ghost sm" id="vExp">Download file</button><label class="btn ghost sm" style="cursor:pointer">Import file<input type="file" id="vImp" accept=".json,application/json" hidden></label></div>
+</dialog>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -271,6 +308,8 @@ function whenFrom(t){const d=uaeNow();let day=null,time=null;const s=t.toLowerCa
  const tm=s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|ص|م)?/);if(tm&&+tm[1]<=24){let h=+tm[1];const ap=tm[3];if((ap==='pm'||ap==='م')&&h<12)h+=12;if((ap==='am'||ap==='ص')&&h===12)h=0;time=pad(h)+':'+pad(+(tm[2]||0))}
  return {date:day||tomorrow(),time:time||'09:00',repeat:/every day|daily|يومي/.test(s)?'daily':/every week|weekly|every (sun|mon|tue|wed|thu|fri|sat)/.test(s)?'weekly':/every month|monthly|شهري/.test(s)?'monthly':'none'}}
 function localAnswer(text,kind,cat){const t=text.toLowerCase();
+ if(kind==='minutes'){const pts=text.split(/(?<=[.!?؟])\s+|\n+/).map(x=>x.trim()).filter(Boolean);const acts=pts.filter(x=>/\b(will|need to|must|should|todo|to do|follow up|send|call|by (sun|mon|tue|wed|thu|fri|sat)\w*|tomorrow|next week)\b|سوف|لازم|يجب/i.test(x));
+  return {type:'answer',reply:'Meeting minutes ('+new Date().toLocaleDateString()+')\n\nNotes:\n'+pts.map(x=>'- '+x).join('\n')+(acts.length?'\n\nAction items:\n'+acts.map(x=>'- '+x).join('\n'):''),suggestions:['Set a reminder for the action items','Make it shorter','Share it on WhatsApp']}}
  if(/(are|r) (you|u) (an? )?(ai|bot|robot|agent|human|real)|who are you|what are you|what can you do|introduce yourself|من انت|من أنت|هل انت|ماذا تستطيع/.test(t))
   return {type:'answer',reply:"Yes. I'm PHONIEX AI, an AI agent from PHONIEX Intelligence. You can talk to me like a normal chat: ask questions, plan your work, or ask me to create forms, reminders and appointments for any field, such as schools, clinics, salons or your own business. What would you like to do?",suggestions:['What can you do for a school?','Help me plan my week','Create a booking form for my business']};
  if(/^(hi|hello|hey|salam|السلام|مرحبا|اهلا|أهلا)\b/.test(t))return {type:'answer',reply:"Hello! I'm PHONIEX AI. Ask me anything, or tell me what you'd like to organise today.",suggestions:['What can you do?','Create a booking form','Remind me to call a client tomorrow at 10 am']};
@@ -412,7 +451,7 @@ async function ask(text){text=text.trim();if(!text||busy)return;
  $('q').value='';grow();hideDrop();dropOff=false;busy=true;sync();
  const hist=cur.msgs.filter(m=>!m.loading).slice(-7,-1).map(m=>({role:m.role==='user'?'user':'assistant',content:m.role==='user'?m.text:(m.data&&m.data.reply)||''}));
  let data=null;
- try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:(kind?`[Create a ${kind}] `:'')+text,category:C(cat)?.name||'',history:hist})});if(r.ok)data=await r.json()}catch(_){}
+ try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:(kind==='minutes'?'[Meeting minutes] ':kind?`[Create a ${kind}] `:'')+text,category:C(cat)?.name||'',history:hist})});if(r.ok)data=await r.json()}catch(_){}
  if(!data||!data.type){data=localAnswer(text,kind,cat);data.offline=true}
  delete wait.loading;wait.data=data;busy=false;kind='';setKind();render();save();sync()}
 function scrollEnd(){const c=$('chat');c.scrollTop=c.scrollHeight}
@@ -435,6 +474,8 @@ function showDrop(force){const v=q.value.trim();const low=v.toLowerCase();
  if((!force&&(dropOff||v.length<2))||busy){hideDrop();return}
  const topics=[...new Set([...TOPIC.filter(([re])=>re.test(v)).map(t=>t[1]),...(C(cat)?[cat]:[])])];
  const groups=[];
+ const sn=(V.snips||[]).filter(x=>x.say&&x.text).map(x=>{const k=x.say.toLowerCase();if(low.endsWith(k))return v.slice(0,v.length-k.length)+x.text;if(k.startsWith(low)&&low.length>=2)return x.text;return ''}).filter(Boolean);
+ if(sn.length)groups.push(['Your snippets',sn]);
  topics.forEach(k=>{const c=C(k);if(c)groups.push([c.name,[...c.ex.map(e=>e[3]),...c.sugg]])});
  const words=low.split(/\s+/).filter(w=>w.length>2);
  const all=[...new Set(Object.values(CATS).flatMap(c=>[...c.ex.map(e=>e[3]),...c.sugg]))];
@@ -447,14 +488,15 @@ function showDrop(force){const v=q.value.trim();const low=v.toLowerCase();
  d.innerHTML=`<div class="dh"><span>Suggestions · tap to use, or keep typing</span><button type="button" class="dx" data-close aria-label="Hide suggestions">✕</button></div>`+html;d.classList.add('show')}
 function hideDrop(){$('drop').classList.remove('show')}
 $('drop').addEventListener('mousedown',e=>{e.preventDefault();if(e.target.closest('[data-close]')){dropOff=true;hideDrop();q.focus();return}const b=e.target.closest('[data-s]');if(b){q.value=b.dataset.s+' ';dropOff=true;hideDrop();grow();sync();q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
-function popHtml(){const k=[['form','Create a form','M4 3h16v18H4zM8 8h8M8 12h8M8 16h5'],['reminder','Set a reminder','M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0'],['appointment','Book an appointment','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4']];
+function popHtml(){const k=[['form','Create a form','M4 3h16v18H4zM8 8h8M8 12h8M8 16h5'],['reminder','Set a reminder','M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0'],['appointment','Book an appointment','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4'],['minutes','Meeting minutes from notes','M5 3h14v18H5zM9 8h6M9 12h6M9 16h3']];
  return k.map(([v,l,d])=>`<button role="menuitem" data-pk="${v}" class="${kind===v?'on':''}"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>${l}</button>`).join('')
- +`<button role="menuitem" data-pbuild><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Build my booking page</button>`+`<hr><div class="pg">Your field (helps the suggestions)</div>`+Object.entries(CATS).map(([v,c])=>`<button role="menuitem" data-pc="${v}" class="${cat===v?'on':''}">${c.name}</button>`).join('')
+ +`<button role="menuitem" data-pbuild><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Build my booking page</button>`+`<button role="menuitem" data-voice><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice &amp; dictionary</button>`+`<hr><div class="pg">Your field (helps the suggestions)</div>`+Object.entries(CATS).map(([v,c])=>`<button role="menuitem" data-pc="${v}" class="${cat===v?'on':''}">${c.name}</button>`).join('')
  +myCats.map(n=>`<button role="menuitem" data-pc="my:${esc(n)}" class="${cat==='my:'+n?'on':''}">${esc(n)}</button>`).join('')
  +`<button role="menuitem" data-pown>+ Your own field</button>${cat?'<button role="menuitem" data-pc="">No field</button>':''}<hr><button role="menuitem" data-pideas>Show ideas</button>`}
 $('ideas').onclick=e=>{e.stopPropagation();const p=$('pop');if(p.classList.toggle('show'))p.innerHTML=popHtml();hideDrop()};
 $('pop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=$('pop');
  if(b.dataset.pbuild!==undefined){location.href='builder.html';return}
+ if(b.dataset.voice!==undefined){p.classList.remove('show');openVoice();return}
  if(b.dataset.pk){kind=kind===b.dataset.pk?'':b.dataset.pk;setKind()}
  else if(b.dataset.pc!==undefined){cat=b.dataset.pc;LS.set('phx_cat',cat)}
  else if(b.dataset.pown!==undefined){const n=(prompt('Your field, for example Law firm, Gym or School bus:')||'').trim().slice(0,40);if(n){if(!myCats.includes(n))myCats.push(n);LS.set('phx_mycats',myCats);cat='my:'+n;LS.set('phx_cat',cat)}}
@@ -463,27 +505,92 @@ $('pop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('click',e=>{if(!e.target.closest('#pop')&&!e.target.closest('#ideas'))$('pop').classList.remove('show')});
 document.addEventListener('click',e=>{if(!e.target.closest('#box'))hideDrop()});
 
-function setKind(){q.placeholder=kind?{form:'Describe the form you need…',reminder:'What should I remind you about, and when?',appointment:'Who is the appointment with, and when?'}[kind]:'Message PHONIEX AI… ask anything, or describe a form, reminder or appointment'}
+function setKind(){q.placeholder=kind?{form:'Describe the form you need…',reminder:'What should I remind you about, and when?',appointment:'Who is the appointment with, and when?',minutes:'Speak or paste your meeting notes, then send…'}[kind]:'Message PHONIEX AI… ask anything, or describe a form, reminder or appointment'}
 
-/* ---------- voice ---------- */
+/* ---------- voice: languages, smart clean-up, dictionary, snippets ---------- */
+const LANGS=[['en-US','English','EN'],['ar-AE','العربية (Arabic)','ع'],['hi-IN','हिन्दी (Hindi)','HI'],['ur-PK','اردو (Urdu)','UR'],['ml-IN','മലയാളം (Malayalam)','ML'],['tl-PH','Filipino (Tagalog)','TL'],['bn-BD','বাংলা (Bengali)','BN'],['fa-IR','فارسی (Persian)','FA'],['fr-FR','Français (French)','FR'],['ru-RU','Русский (Russian)','RU'],['zh-CN','中文 (Chinese)','中'],['es-ES','Español (Spanish)','ES'],['de-DE','Deutsch (German)','DE'],['tr-TR','Türkçe (Turkish)','TR']];
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,heard=false;
 let vlang=LS.get('phx_vlang',(navigator.language||'').startsWith('ar')?'ar-AE':'en-US');
-const setLang=()=>{$('lang').textContent=vlang==='ar-AE'?'ع':'EN';$('lang').title=vlang==='ar-AE'?'Voice: Arabic (tap for English)':'Voice: English (tap for Arabic)'};setLang();
-$('lang').onclick=()=>{vlang=vlang==='ar-AE'?'en-US':'ar-AE';LS.set('phx_vlang',vlang);setLang();say(vlang==='ar-AE'?'Voice set to Arabic':'Voice set to English')};
+if(!LANGS.some(l=>l[0]===vlang))vlang='en-US';
+const setLang=()=>{const l=LANGS.find(x=>x[0]===vlang);$('lang').textContent=l[2];$('lang').title='Voice language: '+l[1]+' (tap to change)'};setLang();
+$('lang').onclick=()=>openVoice();
 function say(t){$('voiceMsg').textContent=t;clearTimeout(say.t);if(t)say.t=setTimeout(()=>{if(!rec)$('voiceMsg').textContent=''},6000)}
+function sayUndo(t,undo){const m=$('voiceMsg');m.innerHTML=esc(t)+'<button type="button" class="lnk" id="vUndo">Undo</button>';$('vUndo').onclick=()=>{undo();m.textContent='Back to your exact words.';q.focus()};clearTimeout(say.t);say.t=setTimeout(()=>{if(!rec)m.textContent=''},10000)}
+
+const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const phraseRe=x=>new RegExp('(?<![\\p{L}\\p{N}])'+reEsc(x.trim()).replace(/\s+/g,'\\s+')+'(?![\\p{L}\\p{N}])','giu');
+function applyDict(t){V.dict.forEach(d=>{if(!d.write)return;[d.say,d.write].filter(Boolean).forEach(x=>{t=t.replace(phraseRe(x),()=>d.write)})});return t}
+function quickClean(t){
+ t=t.replace(/(?<![\p{L}])(u+m+|u+h+m*|e+r+m*|h+m+|a+h+|ا+م+|م{3,})(?![\p{L}])[,.]?/giu,'');
+ t=t.replace(/(?<![\p{L}\p{N}])([\p{L}\p{N}']+)(\s+\1)+(?![\p{L}\p{N}])/giu,'$1');
+ t=t.replace(/\s+([,.!?؟،])/g,'$1').replace(/[ \t]{2,}/g,' ').trim();
+ t=t.replace(/^[a-z]/,c=>c.toUpperCase()).replace(/([.!?]\s+)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+ if(t.split(/\s+/).length>=4&&/[\p{L}\p{N}]$/u.test(t))t+='.';
+ return t}
+let V=Object.assign({clean:true,dict:[],snips:[]},LS.get('phx_voice',{}));
+const saveV=()=>LS.set('phx_voice',V);
+
+async function finishVoice(base,raw){
+ raw=raw.replace(/\s+/g,' ').trim();if(!raw)return;
+ const toks=[];let t=raw;
+ V.snips.forEach(x=>{if(x.say&&x.text)t=t.replace(phraseRe(x.say),()=>{toks.push(x.text);return '[['+toks.length+']]'})});
+ t=applyDict(t);
+ const fill=x=>x.replace(/\[\[(\d+)\]\]/g,(m,n)=>toks[n-1]??m);
+ const put=x=>{q.value=(base+fill(x)).trimStart();grow();sync()};
+ const exact=()=>put(raw);
+ const quick=V.clean?quickClean(t):t;put(quick);
+ if(!V.clean){toks.length?sayUndo('Snippet added.',exact):say('Got it. Edit if needed, then send.');showDrop();return}
+ const shown=q.value;say('Cleaning up your words…');
+ let out=null;
+ try{const r=await fetch('/api/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,lang:vlang,words:V.dict.map(d=>d.write).filter(Boolean)})});
+  if(r.ok){const j=await r.json();if(typeof j.text==='string'&&j.text.trim()){out=applyDict(j.text.trim());if(toks.some((_,i)=>!out.includes('[['+(i+1)+']]')))out=null}}}catch(_){}
+ if(q.value!==shown){say('');return}
+ if(out)put(out);
+ if(q.value.trim()!==(base+raw).trim())sayUndo(out?'Cleaned up ✓':'Tidied up ✓',exact);else say('Got it. Edit if needed, then send.');
+ showDrop()}
+
 const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/i.test(navigator.userAgent);
 $('mic').onclick=()=>{
  if(!SR){say(inApp?'Open this page in Safari or Chrome to use the mic, or use your keyboard’s mic.':'Voice isn’t supported here. Use your keyboard’s mic button.');q.focus();return}
  if(rec){rec.stop();return}
  try{rec=new SR()}catch(_){say('Voice isn’t available. Use your keyboard’s mic button.');return}
  rec.lang=vlang;rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;heard=false;
- const base=q.value.trim()?q.value.trim()+' ':'';let finalText='';
+ const base=q.value.trim()?q.value.trim()+' ':'';let finalText='',lastText='';
  $('mic').classList.add('rec');say('Listening… tap the mic again to stop');
  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t+' ';else interim+=t}
-  heard=true;q.value=(base+finalText+interim).replace(/\s+/g,' ').trimStart();grow();sync()};
- rec.onerror=ev=>{const m={'not-allowed':'Microphone is blocked. Allow it: Settings → Safari → Microphone.','service-not-allowed':'Voice is turned off. On iPhone, turn on Dictation in Settings → General → Keyboard.','no-speech':'I didn’t hear anything. Try again closer to the phone.','audio-capture':'No microphone found.','network':'Voice needs an internet connection.'}[ev.error]||'Voice stopped. Try again, or use your keyboard’s mic.';say(m)};
- rec.onend=()=>{$('mic').classList.remove('rec');rec=null;if(heard){say('Got it. Edit if needed, then send.');showDrop()}else if($('voiceMsg').textContent.startsWith('Listening'))say('I didn’t catch that. Tap the mic and try again.');q.focus()};
+  heard=true;lastText=finalText+interim;q.value=(base+lastText).replace(/\s+/g,' ').trimStart();grow();sync()};
+ rec.onerror=ev=>{const m={'not-allowed':'Microphone is blocked. Allow it: Settings → Safari → Microphone.','service-not-allowed':'Voice is turned off. On iPhone, turn on Dictation in Settings → General → Keyboard.','no-speech':'I didn’t hear anything. Try again closer to the phone.','audio-capture':'No microphone found.','network':'Voice needs an internet connection.','language-not-supported':'This language isn’t supported by your browser’s voice. Pick another in Voice & dictionary.'}[ev.error]||'Voice stopped. Try again, or use your keyboard’s mic.';say(m)};
+ rec.onend=()=>{$('mic').classList.remove('rec');rec=null;if(heard)finishVoice(base,lastText);else if($('voiceMsg').textContent.startsWith('Listening'))say('I didn’t catch that. Tap the mic and try again.');q.focus()};
  try{rec.start()}catch(_){$('mic').classList.remove('rec');rec=null;say('Voice isn’t available. Use your keyboard’s mic button.')}};
+
+/* voice & dictionary panel */
+const vset=$('vset');
+$('vLang').innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join('');
+function renderVoice(){
+ $('vLang').value=vlang;$('vClean').checked=!!V.clean;
+ $('dList').innerHTML=V.dict.length?V.dict.map((d,i)=>`<div><span><b>${esc(d.write)}</b>${d.say?` <em>· when it hears “${esc(d.say)}”</em>`:''}</span><button type="button" class="x" data-dx="${i}" aria-label="Remove ${esc(d.write)}">×</button></div>`).join(''):'<small>No words yet.</small>';
+ $('sList').innerHTML=V.snips.length?V.snips.map((x,i)=>`<div><span><b>“${esc(x.say)}”</b> <em>→</em> ${esc(x.text.length>120?x.text.slice(0,120)+'…':x.text)}</span><button type="button" class="x" data-sx="${i}" aria-label="Remove snippet ${esc(x.say)}">×</button></div>`).join(''):'<small>No snippets yet.</small>'}
+function openVoice(){renderVoice();$('side').classList.remove('open');$('shade').classList.remove('open');if(vset.showModal)vset.showModal();else vset.setAttribute('open','')}
+document.querySelectorAll('[data-voice]').forEach(b=>b.addEventListener('click',openVoice));
+vset.addEventListener('click',e=>{
+ if(e.target===vset||e.target.closest('[data-vclose]')){vset.close?vset.close():vset.removeAttribute('open');q.focus();return}
+ const dx=e.target.closest('[data-dx]');if(dx){V.dict.splice(+dx.dataset.dx,1);saveV();renderVoice();return}
+ const sx=e.target.closest('[data-sx]');if(sx){V.snips.splice(+sx.dataset.sx,1);saveV();renderVoice()}});
+$('vLang').onchange=()=>{vlang=$('vLang').value;LS.set('phx_vlang',vlang);setLang();say('Voice set to '+LANGS.find(l=>l[0]===vlang)[1])};
+$('vClean').onchange=()=>{V.clean=$('vClean').checked;saveV()};
+$('dAdd').onclick=()=>{const w=$('dWrite').value.trim(),h=$('dSay').value.trim();if(!w){$('dWrite').focus();return}
+ V.dict=V.dict.filter(d=>d.write.toLowerCase()!==w.toLowerCase()||(d.say||'')!==h);V.dict.push({write:w,say:h});V.dict=V.dict.slice(-200);saveV();$('dWrite').value='';$('dSay').value='';renderVoice();$('dWrite').focus()};
+[$('dWrite'),$('dSay')].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('dAdd').click()}}));
+$('sAdd').onclick=()=>{const k=$('sSay').value.trim(),t=$('sText').value.trim();if(!k){$('sSay').focus();return}if(!t){$('sText').focus();return}
+ V.snips=V.snips.filter(x=>x.say.toLowerCase()!==k.toLowerCase());V.snips.push({say:k,text:t});V.snips=V.snips.slice(-100);saveV();$('sSay').value='';$('sText').value='';renderVoice();$('sSay').focus()};
+$('vExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({phoniex:'voice',dict:V.dict,snips:V.snips},null,2)],{type:'application/json'}));a.download='phoniex-dictionary.json';document.body.append(a);a.click();a.remove()};
+$('vImp').onchange=async()=>{const f=$('vImp').files[0];$('vImp').value='';if(!f)return;
+ try{const j=JSON.parse(await f.text());const okD=(Array.isArray(j.dict)?j.dict:[]).filter(d=>d&&typeof d.write==='string'&&d.write.trim()).map(d=>({write:d.write.trim().slice(0,60),say:typeof d.say==='string'?d.say.trim().slice(0,60):''}));
+  const okS=(Array.isArray(j.snips)?j.snips:[]).filter(x=>x&&typeof x.say==='string'&&typeof x.text==='string'&&x.say.trim()&&x.text.trim()).map(x=>({say:x.say.trim().slice(0,40),text:x.text.trim().slice(0,2000)}));
+  okD.forEach(d=>{if(!V.dict.some(x=>x.write===d.write&&(x.say||'')===d.say))V.dict.push(d)});
+  okS.forEach(s2=>{V.snips=V.snips.filter(x=>x.say.toLowerCase()!==s2.say.toLowerCase());V.snips.push(s2)});
+  V.dict=V.dict.slice(-200);V.snips=V.snips.slice(-100);saveV();renderVoice();alert(`Added ${okD.length} words and ${okS.length} snippets.`)}
+ catch(_){alert('That file isn’t a PHONIEX dictionary file.')}};
 
 /* ---------- start ---------- */
 chats.forEach(c=>c.msgs=c.msgs.filter(m=>!m.loading));
