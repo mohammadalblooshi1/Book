@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
       { source: "/assistant", destination: "/assistant.html", permanent: false },
       { source: "/ai", destination: "/assistant.html", permanent: false },
       { source: "/builder", destination: "/builder.html", permanent: false },
+      { source: "/followup", destination: "/followup.html", permanent: false },
     ];
   },
 };

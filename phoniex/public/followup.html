@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/i18n/ar-ae.js"></script><script src="/i18n.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Follow-up agent · PHONIEX Intelligence</title>
+<meta name="description" content="After a client books, PHONIEX plans the WhatsApp and email reminders and follow-ups, writes them for you, and sends you a daily brief.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0806;--card:#1A1411;--card2:#221A15;--line:#2E241E;--mut:#BCA99B;--dim:#8C7A6E;--or:#F26B1D;--or2:#FF9F43;--ok:#4CC38A;--bad:#FF8A73;--wa:#25D366}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.55 Inter,'Noto Kufi Arabic',system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--or2)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--or2);outline-offset:2px}
+h1,h2,h3{font-family:'DM Sans',sans-serif;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1120px;margin:auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{background:radial-gradient(120% 120% at 100% 0%,#4A200C,#1A0E08 55%,var(--bg));border-bottom:1px solid var(--line);padding:26px 0 24px}
+.nav{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.nav .logo{display:flex;align-items:center;gap:8px;font:700 17px 'DM Sans',sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+.nav .logo svg{width:22px;height:28px;flex:none}
+.nav a.l{color:var(--mut);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:10px}
+.nav a.l:hover{background:var(--card2);color:#fff}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.05;font-weight:700}
+.sub{color:var(--mut);margin:10px 0 0;max-width:48ch}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.steps span{font-size:13px;border:1px solid var(--line);background:rgba(26,20,17,.8);border-radius:99px;padding:5px 10px;color:var(--mut)}
+.brief{background:var(--card);border:1px solid #5A3A28;border-radius:20px;padding:18px}
+.brief h2{font-size:20px;display:flex;align-items:center;gap:8px}
+.brief .date{color:var(--dim);font-size:14px;margin:2px 0 12px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.nums div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px}
+.nums b{display:block;font:700 28px/1.1 'DM Sans',sans-serif;color:var(--or2);font-variant-numeric:tabular-nums}
+.nums div.warn b{color:var(--bad)}
+.nums span{font-size:13px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:9px 14px;font-weight:600;background:linear-gradient(100deg,#D9480F,var(--or) 50%,var(--or2));color:#fff;min-height:42px;text-decoration:none;font-size:15px}
+.btn.ghost{background:transparent;border:1px solid #5A3A28;color:#fff}
+.btn.wa{background:var(--wa);color:#05230F}
+.btn.sm{min-height:36px;padding:6px 11px;font-size:14px}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{padding:28px 0 48px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+h2.t{font-size:22px;margin-bottom:4px}
+.lead{color:var(--dim);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.q .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.q .who b{font-weight:600}
+.pill{font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--card2);border:1px solid var(--line);color:var(--mut)}
+.pill.due{color:var(--or2);border-color:#5A3A28}
+.pill.late{color:var(--bad);border-color:#5A2A22}
+.pill.ok{color:var(--ok);border-color:#1E4A33}
+.pill.ex{color:var(--dim)}
+.q textarea{width:100%;margin-top:10px;background:#120D0A;border:1px solid var(--line);border-radius:12px;padding:10px;resize:vertical;min-height:84px;font-size:15px}
+.empty{color:var(--dim);border:1px dashed var(--line);border-radius:16px;padding:18px;text-align:center}
+.bk h3{font-size:17px}
+.bk .meta{color:var(--mut);font-size:14px;margin:2px 0 10px}
+.tl{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin-left:7px;padding-left:16px}
+.tl div{position:relative;padding:5px 0;font-size:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.tl div::before{content:"";position:absolute;left:-23px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--dim)}
+.tl div.s::before{background:var(--ok);border-color:var(--ok)}
+.tl div.d::before{border-color:var(--or2);background:var(--or2)}
+.tl div.l::before{border-color:var(--bad);background:var(--bad)}
+.tl div.k{color:var(--dim);text-decoration:line-through}
+.tl small{color:var(--dim)}
+.lnk{border:0;background:none;color:var(--or2);padding:0;font-size:14px;text-decoration:underline}
+form .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+label.f input,label.f select,label.f textarea{background:#120D0A;border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:#fff;font-size:16px}
+label.c{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0}
+label.c input{width:18px;height:18px;accent-color:var(--or)}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+summary{cursor:pointer;font:600 17px 'DM Sans',sans-serif}
+.note{color:var(--dim);font-size:13px;margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#F7F1EA;color:#1A1411;border-radius:12px;padding:10px 16px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:860px){.head,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}form .g{grid-template-columns:minmax(0,1fr)}.nav a.l{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
+
+<header>
+ <div class="wrap">
+  <nav class="nav"><a class="logo" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a><a class="l" href="assistant.html">PHONIEX AI</a><a class="l" href="workforce.html">AI Workforce</a><a class="l" href="inbox.html">Inbox</a></nav>
+  <div class="head">
+   <div>
+    <h1>Follow-up agent</h1>
+    <p class="sub">When a client books, PHONIEX plans every reminder and follow-up on WhatsApp and email and writes each message for you. You check it and tap send.</p>
+    <div class="steps"><span>1 · Booking confirmed</span><span>2 · Reminder the day before</span><span>3 · Reminder 1 hour before</span><span>4 · Thank you after</span><span>5 · Follow-up later</span></div>
+   </div>
+   <div class="brief" aria-live="polite">
+    <h2><svg viewBox="0 0 300 380" style="width:18px;height:23px" aria-hidden="true"><use href="#bot"/></svg>Today's brief</h2>
+    <p class="date" id="bDate"></p>
+    <div class="nums"><div><b id="nMeet">0</b><span>Meetings today</span></div><div><b id="nNow">0</b><span>To send now</span></div><div id="lateBox"><b id="nLate">0</b><span>Overdue</span></div><div><b id="nWeek">0</b><span>Follow-ups this week</span></div></div>
+    <div class="row"><a class="btn wa sm" id="briefWa" target="_blank" rel="noopener">Send to my WhatsApp</a><a class="btn ghost sm" id="briefMail">Email it to me</a><button class="btn ghost sm" id="briefCopy" type="button">Copy</button></div>
+    <p class="note" id="briefNote"></p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="cols">
+  <section aria-labelledby="qT">
+   <h2 class="t" id="qT">Messages to send</h2>
+   <p class="lead">Due now and overdue. Edit the text if you like, then send. Nothing goes out without you.</p>
+   <div id="queue"></div>
+   <h2 class="t" style="margin-top:26px">Coming up</h2>
+   <p class="lead">The next messages the agent has planned.</p>
+   <div id="soon"></div>
+  </section>
+  <aside>
+   <details open id="addBox"><summary>Add a booking</summary>
+    <form id="addF" style="margin-top:12px">
+     <div class="g">
+      <label class="f">Client name<input id="fName" required maxlength="60" placeholder="e.g. Fatima Al Mansoori"></label>
+      <label class="f">Service<input id="fSvc" maxlength="60" placeholder="e.g. Consultation"></label>
+      <label class="f">WhatsApp number<input id="fPhone" inputmode="tel" maxlength="20" placeholder="e.g. 0501234567"></label>
+      <label class="f">Email<input id="fEmail" type="email" maxlength="80" placeholder="name@example.com"></label>
+      <label class="f">Date<input id="fDate" type="date" required></label>
+      <label class="f">Time<input id="fTime" type="time" required value="10:00"></label>
+      <label class="f">Length (minutes)<input id="fMin" type="number" min="5" max="600" value="30"></label>
+      <label class="f">Place or meeting link<input id="fPlace" maxlength="120" placeholder="e.g. Online, or Dubai Marina office"></label>
+     </div>
+     <div class="row"><button class="btn" type="submit">Add and plan messages</button><button class="btn ghost" type="button" id="importAi">Import from PHONIEX AI</button></div>
+    </form>
+   </details>
+   <h2 class="t" style="margin:18px 0 4px">Bookings</h2>
+   <p class="lead" id="bkLead"></p>
+   <div id="books"></div>
+   <details id="setBox"><summary>Agent settings</summary>
+    <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+     <label class="f">Business name<input id="sBiz" maxlength="60" placeholder="e.g. Al Noor Clinic"></label>
+     <label class="f">My WhatsApp (for the daily brief)<input id="sPhone" inputmode="tel" maxlength="20" placeholder="e.g. 0501234567"></label>
+     <label class="f">My email (for the daily brief)<input id="sEmail" type="email" maxlength="80"></label>
+     <label class="f">Message language<select id="sLang"><option value="en">English</option><option value="ar">العربية (Arabic)</option><option value="both">Both</option></select></label>
+     <label class="f">Feedback link (optional)<input id="sFeed" maxlength="200" placeholder="e.g. a form link"></label>
+     <label class="f">Booking link for follow-ups<input id="sBook" maxlength="200"></label>
+     <label class="f">Follow up after (days)<input id="sDays" type="number" min="1" max="30"></label>
+     <div><b style="font-size:14px">Messages to plan</b>
+      <label class="c"><input type="checkbox" data-step="confirm">Booking confirmation</label>
+      <label class="c"><input type="checkbox" data-step="day">Reminder the day before</label>
+      <label class="c"><input type="checkbox" data-step="hour">Reminder 1 hour before</label>
+      <label class="c"><input type="checkbox" data-step="thanks">Thank you after the meeting</label>
+      <label class="c"><input type="checkbox" data-step="follow">Follow-up later</label></div>
+     <p class="note">Saved on this device. With PHONIEX accounts, bookings from your booking page will arrive here by themselves and the brief can be sent to you every morning.</p>
+    </div>
+   </details>
+  </aside>
+ </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+const H=36e5,D=864e5;
+const pad=n=>String(n).padStart(2,'0');
+const localYmd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const T=s=>(window.PHX_t||(x=>x))(s),AR=window.PHX_LANG!=='en';
+const S=Object.assign({biz:'',phone:'',email:'',lang:AR?'ar':'en',feed:'',book:location.origin+'/index.html',days:3,steps:{confirm:true,day:true,hour:true,thanks:true,follow:true}},LS.get('phx_fu_set',{}));
+let B=LS.get('phx_fu_books',null);
+const save=()=>{LS.set('phx_fu_books',B);LS.set('phx_fu_set',S)};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+
+/* examples on first visit, clearly marked */
+if(!B){const t=new Date();const at=(dd,h,m)=>{const x=new Date(t);x.setDate(x.getDate()+dd);x.setHours(h,m,0,0);return x.getTime()};
+ B=[{id:'ex1',ex:1,name:'Fatima Al Mansoori',svc:'Consultation',phone:'0501234567',email:'',start:at(1,11,0),min:30,place:'Online',made:Date.now()-2*H,sent:{confirm:Date.now()-2*H}},
+  {id:'ex2',ex:1,name:'Omar Haddad',svc:'Site visit',phone:'0559876543',email:'omar@example.com',start:at(0,Math.min(new Date().getHours()+1,22),30),min:60,place:'Dubai Marina office',made:Date.now()-3*D,sent:{confirm:Date.now()-3*D,day:Date.now()-D}},
+  {id:'ex3',ex:1,name:'Sara Khalid',svc:'Follow-up meeting',phone:'0524445566',email:'',start:at(-3,15,0),min:30,place:'Online',made:Date.now()-6*D,sent:{confirm:Date.now()-6*D,day:Date.now()-4*D,hour:Date.now()-3*D-H}}];save()}
+
+const STEPS=[['confirm','Booking confirmation'],['day','Reminder the day before'],['hour','Reminder 1 hour before'],['thanks','Thank you after'],['follow','Follow-up']];
+const fmtDay=(ms,ar)=>new Date(ms).toLocaleDateString(ar?'ar-AE':'en-GB',{weekday:'long',day:'numeric',month:'long'});
+const fmtTime=(ms,ar)=>new Date(ms).toLocaleTimeString(ar?'ar-AE':'en-US',{hour:'numeric',minute:'2-digit'});
+function dueOf(b,k){const end=b.start+b.min*6e4;
+ if(k==='confirm')return b.made;if(k==='day')return b.start-24*H;if(k==='hour')return b.start-H;if(k==='thanks')return end+30*6e4;
+ const f=new Date(end+(+S.days||3)*D);f.setHours(10,0,0,0);return f.getTime()}
+function text(b,k,ar){const biz=S.biz||(ar?'فريقنا':'our team'),svc=b.svc||(ar?'موعدك':'appointment'),first=b.name.split(' ')[0];
+ const day=fmtDay(b.start,ar),tm=fmtTime(b.start,ar),pl=b.place?(ar?' المكان: ':' Place: ')+b.place+'.':'';
+ if(ar)return {confirm:`مرحباً ${first}، تم تأكيد ${svc} مع ${biz} يوم ${day} الساعة ${tm}.${pl} إذا احتجت تغيير الموعد، ردّ على هذه الرسالة.`,
+  day:`مرحباً ${first}، تذكير بموعدك غداً ${day} الساعة ${tm} مع ${biz}.${pl} ردّ بـ "نعم" للتأكيد، أو أخبرنا إذا احتجت وقتاً آخر.`,
+  hour:`مرحباً ${first}، نراك بعد ساعة الساعة ${tm}.${pl}`,
+  thanks:b.noshow?`مرحباً ${first}، افتقدناك اليوم. يسعدنا حجز موعد جديد لك: ${S.book}`:`شكراً لك ${first} على لقائك مع ${biz} اليوم.${S.feed?' يسعدنا سماع رأيك: '+S.feed:''}`,
+  follow:`مرحباً ${first}، نتابع معك بخصوص لقائنا يوم ${day}. هل تودّ حجز الخطوة التالية؟ ${S.book}`}[k];
+ return {confirm:`Hi ${first}, your ${svc} with ${biz} is confirmed for ${day} at ${tm}.${pl} If you need to change it, just reply to this message.`,
+  day:`Hi ${first}, a reminder that your ${svc} with ${biz} is tomorrow, ${day} at ${tm}.${pl} Reply YES to confirm, or tell us if you need another time.`,
+  hour:`Hi ${first}, see you in 1 hour, at ${tm}.${pl}`,
+  thanks:b.noshow?`Hi ${first}, we missed you today. We'd be happy to book a new time for you: ${S.book}`:`Thank you for meeting ${biz} today, ${first}.${S.feed?' We would love your feedback: '+S.feed:''}`,
+  follow:`Hi ${first}, just following up on our meeting on ${day}. Would you like to book the next step? ${S.book}`}[k]}
+const msg=(b,k)=>b.edit&&b.edit[k]!=null?b.edit[k]:S.lang==='both'?text(b,k,false)+'\n\n'+text(b,k,true):text(b,k,S.lang==='ar');
+const subj={confirm:'Your booking is confirmed',day:'Reminder: your appointment tomorrow',hour:'See you soon',thanks:'Thank you',follow:'Following up'};
+function waNum(p){let d=String(p||'').replace(/\D/g,'');if(!d)return '';if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='971'+d.slice(1);else if(d.length===9&&d.startsWith('5'))d='971'+d;return d}
+function stateOf(b,k){const now=Date.now(),due=dueOf(b,k);
+ if(b.sent&&b.sent[k])return 's';if(!S.steps[k]||(b.skip&&b.skip[k]))return 'k';
+ if((k==='day'||k==='hour')&&due<b.made-5*6e4)return 'k';
+ if((k==='day'||k==='hour')&&now>b.start)return 'k';
+ if(due>now)return 'u';return now-due>(k==='hour'?30*6e4:6*H)?'l':'d'}
+function tasks(){const out=[];B.forEach(b=>STEPS.forEach(([k,n])=>{const st=stateOf(b,k);out.push({b,k,n,st,due:dueOf(b,k)})}));return out.sort((a,b)=>a.due-b.due)}
+const when=ms=>{const d=new Date(ms),t=new Date();const same=localYmd(d)===localYmd(t);const tm=new Date(new Date(t).setDate(t.getDate()+1));
+ return (same?T('Today'):localYmd(d)===localYmd(tm)?T('Tomorrow'):d.toLocaleDateString(AR?'ar-AE':'en-GB',{weekday:'short',day:'numeric',month:'short'}))+(AR?'، ':', ')+fmtTime(ms,AR)};
+
+function render(){
+ const T=tasks(),now=Date.now();
+ const live=T.filter(t=>t.st==='d'||t.st==='l');
+ $('queue').innerHTML=live.length?live.map(t=>{const b=t.b,ph=waNum(b.phone);const m=msg(b,t.k);
+  return `<div class="card q" data-id="${esc(b.id)}" data-k="${t.k}"><div class="who"><b>${esc(b.name)}</b><span class="pill ${t.st==='l'?'late':'due'}">${t.st==='l'?'Overdue':'Due now'}</span><span class="pill">${esc(t.n)}</span>${b.ex?'<span class="pill ex">Example</span>':''}</div>
+  <textarea aria-label="Message to ${esc(b.name)}" dir="auto">${esc(m)}</textarea>
+  <div class="row">${ph?`<a class="btn wa sm" data-send="wa" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(m)}">WhatsApp</a>`:''}${b.email?`<a class="btn ghost sm" data-send="mail" href="mailto:${esc(b.email)}?subject=${encodeURIComponent(subj[t.k])}&body=${encodeURIComponent(m)}">Email</a>`:''}${!ph&&!b.email?'<span class="note" style="margin:0">Add a phone or email to send.</span>':''}<button class="btn ghost sm" data-done>Mark sent</button><button class="btn ghost sm" data-skip>Skip</button>${t.k==='thanks'?`<button class="btn ghost sm" data-noshow>${b.noshow?'They came':'No-show'}</button>`:''}</div></div>`}).join('')
+  :'<div class="empty">All caught up. New messages appear here when they are due.</div>';
+ const soon=T.filter(t=>t.st==='u').slice(0,6);
+ $('soon').innerHTML=soon.length?soon.map(t=>`<div class="card" style="padding:12px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline"><b style="font-weight:600">${esc(t.b.name)}</b><span class="pill">${esc(t.n)}</span><span style="color:var(--mut);font-size:14px;margin-left:auto;white-space:nowrap">${when(t.due)}</span></div>`).join(''):'<div class="empty">Nothing planned yet.</div>';
+ const sorted=[...B].sort((a,b)=>a.start-b.start);
+ $('bkLead').textContent=B.length?`${B.length} booking${B.length>1?'s':''}${B.some(b=>b.ex)?'. The examples show how it works.':''}`:'No bookings yet. Add one above.';
+ $('books').innerHTML=sorted.map(b=>`<div class="card bk"><h3>${esc(b.name)} ${b.ex?'<span class="pill ex">Example</span>':''}${b.noshow?' <span class="pill late">No-show</span>':''}</h3>
+  <p class="meta">${esc(b.svc||'Appointment')} · ${when(b.start)} · ${b.min} min${b.place?' · '+esc(b.place):''}</p>
+  <div class="tl">${STEPS.map(([k,n])=>{const st=stateOf(b,k);const lab={s:'Sent',u:when(dueOf(b,k)),d:'Due now',l:'Overdue',k:'Skipped'}[st];return `<div class="${st}">${esc(n)} <small>${esc(lab)}</small></div>`}).join('')}</div>
+  <div class="row"><button class="lnk" data-del="${esc(b.id)}">Remove booking</button></div></div>`).join('')+(B.some(b=>b.ex)?'<button class="btn ghost sm" id="clearEx">Clear examples</button>':'');
+ brief(T)}
+
+function brief(T){const t=new Date(),today=localYmd(t);
+ const meet=B.filter(b=>localYmd(new Date(b.start))===today).sort((a,b)=>a.start-b.start);
+ const now=T.filter(x=>x.st==='d'),late=T.filter(x=>x.st==='l');
+ const week=T.filter(x=>(x.k==='follow'||x.k==='thanks')&&x.st!=='s'&&x.st!=='k'&&x.due<Date.now()+7*D);
+ $('bDate').textContent=t.toLocaleDateString(AR?'ar-AE':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('nMeet').textContent=meet.length;$('nNow').textContent=now.length;$('nLate').textContent=late.length;$('nWeek').textContent=week.length;
+ $('lateBox').classList.toggle('warn',late.length>0);
+ const lines=[`PHONIEX daily brief${S.biz?' · '+S.biz:''}`,$('bDate').textContent,'',`Meetings today: ${meet.length}`,...meet.map(b=>`- ${fmtTime(b.start)} ${b.name}${b.svc?' ('+b.svc+')':''}`),'',`Messages to send now: ${now.length}`,`Overdue: ${late.length}`,...late.slice(0,5).map(x=>`- ${x.b.name}: ${x.n}`),`Follow-ups this week: ${week.length}`,'','Open your follow-up agent: '+location.origin+'/followup.html'];
+ const rep=lines.join('\n');brief.text=rep;
+ const ph=waNum(S.phone);const wa=$('briefWa');wa.href=ph?`https://wa.me/${ph}?text=${encodeURIComponent(rep)}`:'#';
+ $('briefMail').href=`mailto:${encodeURIComponent(S.email||'')}?subject=${encodeURIComponent('PHONIEX daily brief')}&body=${encodeURIComponent(rep)}`;
+ $('briefNote').textContent=ph?'':'Add your WhatsApp number in Agent settings to send the brief to yourself.'}
+
+/* actions */
+const find=id=>B.find(b=>b.id===id);
+document.addEventListener('input',e=>{const c=e.target.closest('.q');if(!c||e.target.tagName!=='TEXTAREA')return;const b=find(c.dataset.id);b.edit=b.edit||{};b.edit[c.dataset.k]=e.target.value;
+ const v=encodeURIComponent(e.target.value);const wa=c.querySelector('[data-send=wa]');if(wa)wa.href=wa.href.replace(/text=.*/,'text='+v);const ml=c.querySelector('[data-send=mail]');if(ml)ml.href=ml.href.replace(/body=.*/,'body='+v);save()});
+document.addEventListener('click',e=>{const c=e.target.closest('.q');
+ if(c){const b=find(c.dataset.id),k=c.dataset.k;
+  if(e.target.closest('[data-send]')||e.target.closest('[data-done]')){b.sent=b.sent||{};b.sent[k]=Date.now();save();setTimeout(render,300);toast('Marked as sent');return}
+  if(e.target.closest('[data-skip]')){b.skip=b.skip||{};b.skip[k]=true;save();render();toast('Skipped');return}
+  if(e.target.closest('[data-noshow]')){b.noshow=!b.noshow;if(b.edit)delete b.edit.thanks;save();render();return}}
+ const del=e.target.closest('[data-del]');if(del){B=B.filter(b=>b.id!==del.dataset.del);save();render();toast('Booking removed');return}
+ if(e.target.id==='clearEx'){B=B.filter(b=>!b.ex);save();render();toast('Examples cleared')}});
+$('briefWa').addEventListener('click',e=>{if(!waNum(S.phone)){e.preventDefault();$('setBox').open=true;$('sPhone').focus()}});
+$('briefCopy').onclick=async()=>{try{await navigator.clipboard.writeText(brief.text);toast('Brief copied')}catch(_){toast('Copy did not work here')}};
+
+$('fDate').value=localYmd(new Date(Date.now()+D));
+$('addF').addEventListener('submit',e=>{e.preventDefault();const st=new Date($('fDate').value+'T'+$('fTime').value);if(isNaN(st)){toast('Check the date and time');return}
+ B.push({id:Date.now().toString(36),name:$('fName').value.trim(),svc:$('fSvc').value.trim(),phone:$('fPhone').value.trim(),email:$('fEmail').value.trim(),start:st.getTime(),min:Math.max(5,+$('fMin').value||30),place:$('fPlace').value.trim(),made:Date.now(),sent:{}});
+ save();e.target.reset();$('fDate').value=localYmd(new Date(Date.now()+D));$('fTime').value='10:00';$('fMin').value=30;render();toast('Booking added. Messages planned.')});
+$('importAi').onclick=()=>{const it=LS.get('phx_items',[]).filter(i=>i.type==='appointment');let n=0;
+ it.forEach(i=>{const a=i.data||{};if(!a.date||B.some(b=>b.src===i.id))return;const st=new Date(a.date+'T'+(a.time||'09:00'));if(isNaN(st))return;
+  B.push({id:'ai'+i.id,src:i.id,name:a.with||a.title||'Client',svc:a.title||'',phone:'',email:'',start:st.getTime(),min:+a.minutes||30,place:a.place||'',made:Date.now(),sent:{}});n++});
+ save();render();toast(n?`Imported ${n} appointment${n>1?'s':''}. Add their phone or email to send.`:'No new appointments saved in PHONIEX AI.')};
+
+/* settings */
+const bind=(id,key,num)=>{const el=$(id);el.value=S[key];el.addEventListener('input',()=>{S[key]=num?Math.max(1,+el.value||3):el.value.trim();save();render()})};
+bind('sBiz','biz');bind('sPhone','phone');bind('sEmail','email');bind('sFeed','feed');bind('sBook','book');bind('sDays','days',1);
+$('sLang').value=S.lang;$('sLang').onchange=()=>{S.lang=$('sLang').value;save();render()};
+document.querySelectorAll('[data-step]').forEach(c=>{c.checked=!!S.steps[c.dataset.step];c.onchange=()=>{S.steps[c.dataset.step]=c.checked;save();render()}});
+
+render();setInterval(render,60000);
+}
+</script>
+</body>
+</html>

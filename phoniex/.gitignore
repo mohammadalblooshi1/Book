@@ -47,3 +47,7 @@ next-env.d.ts
 # copied from node_modules by scripts/copy-vendor-assets.mjs
 /public/maplibre
 /public/draco
+
+# iPhone app (ios-app): generated files
+/ios-app/node_modules
+/ios-app/www

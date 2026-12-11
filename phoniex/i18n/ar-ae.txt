@@ -1,0 +1,1167 @@
+# PHONIEX Intelligence: Emirati Arabic text for the website. One line per phrase:
+#   English || Emirati
+# Run `node scripts/build-i18n.mjs` to turn this into public/i18n/ar-ae.json.
+# `node scripts/translate-site.mjs` adds missing phrases with your AI (Qwen on Ollama or Claude).
+
++971 5x xxx xxxx || ‎+971 5x xxx xxxx
+Add a meeting to your calendar || ضيف موعد في تقويمك
+Ask people how it went || اسأل الناس شو رايهم
+Collect details from new people || خذ بيانات الناس اليدد
+Name, phone and preferred time || الاسم والرقم والوقت اللي يناسب
+Never miss a task || لا تفوتك أي مهمة
+1 day || يوم
+1 day before || قبل بيوم
+1 hour || ساعة
+1 hour before || قبل بساعة
+1 section: rating and comments || قسم واحد: تقييم وملاحظات
+1 · Your details || ١ · بياناتك
+15 min || ربع ساعة
+15 min before || قبل بربع ساعة
+2 hours || ساعتين
+2 hours before || قبل بساعتين
+2 sections: attendee and session || قسمين: الحضور والجلسة
+2 · Pick a time || ٢ · اختار الوقت
+2:00 pm || ٢:٠٠ الظهر
+3 matches || ٣ نتايج
+3 sections: contact, needs, documents || ٣ أقسام: التواصل، الطلب، المستندات
+3 · Confirmed || ٣ · تم التأكيد
+3:30 pm || ٣:٣٠ العصر
+5:00 pm || ٥:٠٠ العصر
+A booking page, a dashboard with your bookings, settings for services and hours, calendar reminders and simple exports. || صفحة حجز، ولوحة فيها كل حجوزاتك، وإعدادات للخدمات والأوقات، وتذكيرات في التقويم، وتصدير سهل.
+A morning summary of who's coming and what they booked. || ملخص الصبح: منو ياي وشو حاجز.
+A taken time is locked, so two customers can't book the same slot. || الوقت المحجوز ينقفل، فما يقدرون عميلين يحجزون نفس الموعد.
+AED 20,000 to 50,000 || من ٢٠,٠٠٠ إلى ٥٠,٠٠٠ درهم
+AED 20,000–100,000 || ٢٠,٠٠٠–١٠٠,٠٠٠ درهم
+AED 5,000 to 20,000 || من ٥,٠٠٠ إلى ٢٠,٠٠٠ درهم
+AED 5,000–20,000 || ٥,٠٠٠–٢٠,٠٠٠ درهم
+AI Workforce || فريق الذكاء الاصطناعي
+AI and automation || الذكاء الاصطناعي والأتمتة
+About || عنّا
+About you || عنك
+Above AED 50,000 || أكثر من ٥٠,٠٠٠ درهم
+Absent || غايب
+Abu Dhabi || أبوظبي
+Account created and the key was emailed. You can also copy it now; it won't be shown again: || انسوى الحساب وانرسل المفتاح على الإيميل. تقدر تنسخه الحين، لأنه ما بيطلع مرة ثانية:
+Account key || مفتاح الحساب
+Accounting & tax || المحاسبة والضريبة
+Action items: || المهام:
+Active || فعّال
+Add || ضيف
+Add a file upload || ضيف رفع ملف
+Add a name and a valid email. || اكتب الاسم وإيميل صحيح.
+Add a rating question || ضيف سؤال تقييم
+Add at least one email. || ضيف إيميل واحد على الأقل.
+Add at least one question. || ضيف سؤال واحد على الأقل.
+Add member || ضيف عضو
+Add question || ضيف سؤال
+Add reminder || ضيف تذكير
+Add to calendar || ضيفه للتقويم
+Add what to do and when. || اكتب شو المطلوب ومتى.
+Afternoon || العصر
+Ahmed || أحمد
+Ahmed K. · Strategy consultation || أحمد خ. · استشارة استراتيجية
+Ajman || عجمان
+All integrations || كل الربط
+All times are UAE time (GMT+4). || كل الأوقات بتوقيت الإمارات (GMT+4).
+All your bookings and customers in one searchable place. || كل حجوزاتك وعملائك في مكان واحد، وتقدر تدوّر فيه.
+Allergies || الحساسية
+Allergies or sensitivities || حساسية أو تحسس
+Allergy || حساسية
+Also remind me 1 hour before || ذكرني بعد قبل بساعة
+An assistant that handles the routine parts of bookings for you: free times, reminders, exports and customer questions. || مساعد يشيل عنك الشغل الروتيني في الحجوزات: الأوقات الفاضية، التذكيرات، التصدير وأسئلة العملاء.
+Analytics || الإحصائيات
+Android app || تطبيق أندرويد
+Any symptoms? || عندك أعراض؟
+Anything else? || شي ثاني؟
+Apple Calendar || تقويم أبل
+Appointment || موعد
+Appointment reminder the day before || تذكير بالموعد قبل بيوم
+Appointment request || طلب موعد
+Appointment request form for a clinic || نموذج طلب موعد لعيادة
+Arabic || عربي
+Arabic & English || عربي وإنجليزي
+Arabic and English. || عربي وإنجليزي.
+Archive || أرشفة
+Archived || مؤرشف
+Are you taking your medication? || قاعد تاخذ دواك؟
+Area || المنطقة
+Asian || آسيوي
+Ask PHONIEX Intelligence || اسأل PHONIEX Intelligence
+Ask PHONIEX Intelligence & PHONIEX Intelligence Bots || اسأل PHONIEX Intelligence وبوتات PHONIEX Intelligence
+Ask PHONIEX Intelligence anything about your bookings. It finds free times and answers customers' questions. || اسأل PHONIEX Intelligence أي شي عن حجوزاتك. يلقى لك الأوقات الفاضية ويرد على أسئلة العملاء.
+Ask a question || اسأل سؤال
+Ask questions, give instructions and get bookings done without repeating yourself. || اسأل، وعطه تعليمات، وخلّص حجوزاتك بدون ما تعيد كلامك.
+Assignment submission || تسليم الواجب
+Assignment submission form for grade 8 science || نموذج تسليم واجب العلوم للصف الثامن
+Assignment title || عنوان الواجب
+At the time || وقت الموعد
+Attach a file || أرفق ملف
+Attendee || الحاضر
+Back || رجوع
+Back to the fire || رجعة للنار
+Be one of PHONIEX Intelligence's first businesses || كن من أول الشركات مع PHONIEX Intelligence
+Biology || أحياء
+Blank form || نموذج فاضي
+Blog || المدونة
+Book a || احجز
+Book a demo || احجز عرض تجريبي
+Book a dental appointment tomorrow at 4 pm || احجز لي موعد أسنان باچر الساعة ٤ العصر
+Book a haircut on Saturday at 5 pm || احجز لي حلاقة يوم السبت الساعة ٥ العصر
+Book a meeting || احجز اجتماع
+Book a meeting on Sunday at 11 am || احجز لي اجتماع يوم الأحد الساعة ١١ الصبح
+Book a meeting with Ahmed on Sunday at 11 am || احجز لي اجتماع ويا أحمد يوم الأحد الساعة ١١ الصبح
+Book a meeting with a client || احجز اجتماع ويا عميل
+Book a meeting with a new client on Wednesday at 11 am || احجز لي اجتماع ويا عميل يديد يوم الأربعاء الساعة ١١ الصبح
+Book a parent–teacher meeting || احجز اجتماع أولياء الأمور
+Book a parent–teacher meeting next Monday at 10 am || احجز اجتماع أولياء أمور يوم الاثنين الياي الساعة ١٠ الصبح
+Book a stylist || احجز ويا الكوافيرة
+Book a table for 4 on Friday at 8 pm || احجز طاولة لأربعة يوم الجمعة الساعة ٨ الليل
+Book a visit with a doctor || احجز زيارة عند الدكتور
+Book an appointment || احجز موعد
+Book an appointment for this || احجز موعد لهالشي
+Book another meeting || احجز اجتماع ثاني
+Book now || احجز الحين
+Book, remind, note or register… English · عربي · إماراتي || احجز، ذكّر، دوّن أو سجّل… إماراتي · عربي · English
+Booking and scheduling || الحجز والمواعيد
+Booking page || صفحة الحجز
+Booking reminder || تذكير بالحجز
+Bookings || الحجوزات
+Bookings, Handled. || الحجوزات… خلاص عليها.
+Budget || الميزانية
+Business || الأعمال
+Business name || اسم الشركة
+Business type || نوع النشاط
+Businesses || الشركات
+Calendars || التقاويم
+Can I use PHONIEX Intelligence for free? || أقدر أستخدم PHONIEX Intelligence ببلاش؟
+Cancel || إلغاء
+Cancelled or missed? Reach the customer on WhatsApp in one tap. || ألغى أو ما يا؟ كلّم العميل على الواتساب بضغطة وحدة.
+Car service centres || مراكز صيانة السيارات
+Cardiology || القلب
+Careers || الوظايف
+Cash / no insurance || كاش / بدون تأمين
+Catering request || طلب ضيافة
+Catering request form || نموذج طلب ضيافة
+Chat || المحادثة
+Checkboxes || خيارات متعددة
+Chemistry || كيمياء
+Choose a conversation. || اختار محادثة.
+Choose a date first. || اختار التاريخ أول.
+Choose a department and a time that suits you. || اختار القسم والوقت اللي يناسبك.
+Chrome extension || إضافة كروم
+Class attendance || حضور الصف
+Class attendance form || نموذج حضور الصف
+Cleaning || تنظيف
+Client || العميل
+Client follow-ups || متابعة العملاء
+Client intake || بيانات عميل يديد
+Client intake form || نموذج بيانات عميل يديد
+Client meeting || اجتماع عميل
+Client preferences || تفضيلات العميل
+Client preferences form || نموذج تفضيلات العميل
+Close || سكّر
+Closed || مسكّر
+Coming soon || قريب
+Comments || ملاحظات
+Community || المجتمع
+Company || الشركة
+Company name || اسم الشركة
+Company or organisation || الشركة أو الجهة
+Computer Science || علوم الحاسوب
+Confirm booking || أكّد الحجز
+Confirm meeting || أكّد الاجتماع
+Consultation || استشارة
+Consulting || الاستشارات
+Contact & help || التواصل والمساعدة
+Contact us || تواصل ويانا
+Conversation || المحادثة
+Copied || انْسخ
+Copied ✓ || انْسخ ✓
+Copy link || انسخ الرابط
+Copy personal link || انسخ الرابط الخاص
+Copy this link || انسخ هالرابط
+Cough || كحة
+Could not connect. || ما قدرنا نتصل.
+Could not connect. Please check your connection and try again. || ما قدرنا نتصل. شيّك على الإنترنت وحاول مرة ثانية.
+Could not open. || ما انفتح.
+Could not save the recording. || ما قدرنا نحفظ التسجيل.
+Could not save. || ما انحفظ.
+Could not send. || ما انرسل.
+Could not send. Please try again. || ما انرسل. حاول مرة ثانية.
+Could not share. || ما قدرنا نشارك.
+Count bookings by day and week, and export everything as a spreadsheet. || احسب الحجوزات باليوم والأسبوع، وصدّر كل شي في ملف إكسل.
+Course feedback form || نموذج تقييم المادة
+Create a booking form || سوّ نموذج حجز
+Create a booking form for this || سوّ نموذج حجز لهالشي
+Create a catering request form || سوّ نموذج طلب ضيافة
+Create a client intake form || سوّ نموذج بيانات عميل يديد
+Create a clinic appointment request form || سوّ نموذج طلب موعد للعيادة
+Create a feedback form || سوّ نموذج تقييم
+Create a form for this || سوّ نموذج لهالشي
+Create a form or registration || سوّ نموذج أو تسجيل
+Create a patient intake form || سوّ نموذج بيانات مريض
+Create a project proposal form || سوّ نموذج مقترح مشروع
+Create a registration form || سوّ نموذج تسجيل
+Create a reminder for the deadline || سوّ تذكير قبل آخر موعد
+Create a restaurant feedback form || سوّ نموذج تقييم مطعم
+Create a salon client preferences form || سوّ نموذج تفضيلات عميلات الصالون
+Create a service feedback form || سوّ نموذج تقييم الخدمة
+Create a test registration form || سوّ نموذج تسجيل اختبار
+Create a wedding RSVP form || سوّ نموذج تأكيد حضور عرس
+Create an assignment submission form || سوّ نموذج تسليم واجب
+Create an event registration form || سوّ نموذج تسجيل في فعالية
+Create group || سوّ مجموعة
+Cuisine || نوع الأكل
+Current medication || الأدوية الحالية
+Customer details are visible only to you as the owner. Each customer sees only their own bookings. || بيانات العملاء تشوفها إنت بس كصاحب الشغل. وكل عميل يشوف حجوزاته هو بس.
+Customer feedback || آراء العملاء
+Customer feedback form || نموذج آراء العملاء
+Customer list || قايمة العملاء
+Customer names, phones and notes are visible only to you as the owner. || أسماء العملاء وأرقامهم وملاحظاتهم تشوفها إنت بس كصاحب الشغل.
+Customer search || البحث عن عميل
+Customers || العملاء
+Customers can write their names and notes in Arabic or English. || العملاء يقدرون يكتبون أساميهم وملاحظاتهم بالعربي أو الإنجليزي.
+Customers pick a service, a day and a free time. Taken slots can't be double-booked. || العميل يختار الخدمة واليوم والوقت الفاضي. والوقت المحجوز ما ينحجز مرتين.
+Customers stay in control || العميل يتحكم في حجزه
+DEMO || تجريبي
+Daily brief || ملخص اليوم
+Daily medicine reminder || تذكير يومي بالدوا
+Daman || ضمان
+Dashboard || لوحة التحكم
+Date || التاريخ
+Date of birth || تاريخ الميلاد
+Deadline || آخر موعد
+Delete || حذف
+Dental || الأسنان
+Department || القسم
+Dermatology || الجلدية
+Describe the form or registration you need… || وصّف النموذج أو التسجيل اللي تباه…
+Describe what you need || وصّف شو تحتاج
+Description (optional) || الوصف (اختياري)
+Desktop app || تطبيق الكمبيوتر
+Details || التفاصيل
+Dietary needs || احتياجات الأكل
+Do customers need an account? || العملاء يحتاجون حساب؟
+Do you have anything free on Thursday afternoon? || عندك شي فاضي يوم الخميس العصر؟
+Documents || المستندات
+Does not repeat || ما يتكرر
+Download || تنزيل
+Download CSV || نزّل ملف CSV
+Download all your bookings any time as a spreadsheet. || نزّل كل حجوزاتك أي وقت في ملف إكسل.
+Dropdown || قايمة منسدلة
+Dubai || دبي
+Due || الموعد
+Due date || تاريخ التسليم
+Duplicate || نسخة
+Each customer sees and cancels only their own bookings. || كل عميل يشوف ويلغي حجوزاته هو بس.
+Each member gets a personal link by email (if your SITE_URL is set) to chat, share files and join the group's video room. || كل عضو يوصله رابط خاص على الإيميل (إذا SITE_URL مضبوط) عشان يسولف ويشارك ملفات ويدخل غرفة الفيديو.
+Edit || تعديل
+Edit form || عدّل النموذج
+Education || التعليم
+Email || الإيميل
+Email (optional) || الإيميل (اختياري)
+Email app || تطبيق الإيميل
+Emergency contact || رقم للطوارئ
+Emirate || الإمارة
+Emirates ID || الهوية الإماراتية
+Emirati || إماراتي
+Enter a number. || اكتب رقم.
+Enter a valid email. || اكتب إيميل صحيح.
+Enterprise || الشركات الكبيرة
+Evening || المسا
+Event catering details || تفاصيل ضيافة الفعالية
+Event date || تاريخ الفعالية
+Event registration || التسجيل في الفعالية
+Event registration form || نموذج التسجيل في الفعالية
+Event reminder || تذكير بالفعالية
+Event reminder the day before at 6 pm || تذكير بالفعالية قبل بيوم الساعة ٦ المسا
+Events || الفعاليات
+Every || كل
+Every booking can be added to Google, Apple or Outlook calendars with a reminder. || كل حجز ينضاف لتقويم جوجل أو أبل أو أوتلوك ويا تذكير.
+Every booking can go straight into the customer's calendar with a reminder the day before. || كل حجز يروح على طول لتقويم العميل ويا تذكير قبل بيوم.
+Every booking keeps the name, phone, service and notes, ready when you need them. || كل حجز محفوظ فيه الاسم والرقم والخدمة والملاحظات، جاهزة وقت ما تحتاجها.
+Exam reminder for Thursday at 8 am || تذكير بالامتحان يوم الخميس الساعة ٨ الصبح
+Export || تصدير
+Export this week's bookings || صدّر حجوزات هالأسبوع
+Eye clinic || عيادة العيون
+FAQ || الأسئلة الشايعة
+Facial || تنظيف بشرة
+Fever || حرارة
+Fewer sections || أقسام أقل
+File || ملف
+File upload || رفع ملف
+Files || الملفات
+Files up to || الملفات لين
+Files up to 10 MB. || الملفات لين ١٠ ميجا.
+Financial advisory || الاستشارات المالية
+Follow-up || متابعة
+Follow-up after your visit || متابعة بعد زيارتك
+Follow-up call || مكالمة متابعة
+Follow-up reminder || تذكير بالمتابعة
+Follow-up visit form after treatment || نموذج زيارة متابعة بعد العلاج
+Follow-ups || المتابعات
+For || لـ
+Form || نموذج
+Form link || رابط النموذج
+Form not found. || النموذج مب موجود.
+Form title || عنوان النموذج
+Forms || النماذج
+Forms & registrations || النماذج والتسجيلات
+Frequently Asked Questions || الأسئلة الشايعة
+Fri || الجمعة
+From the ashes || من الرماد
+From the ashes… || من الرماد…
+Fujairah || الفجيرة
+Full name || الاسم الكامل
+General Medicine || الطب العام
+Get Started || يلا نبدأ
+Get Started For Free || ابدأ ببلاش
+Get Started → || يلا نبدأ ←
+Get started || يلا نبدأ
+Give account || عطه حساب
+Give the group a name. || عط المجموعة اسم.
+Give your form a title. || عط النموذج عنوان.
+Good afternoon || مساك الله بالخير
+Good evening || مساك الله بالخير
+Good morning || صباح الخير
+Good afternoon. What should I keep track of? || مساك الله بالخير. شو تباني أتابع لك؟
+Good evening. What should I keep track of? || مساك الله بالخير. شو تباني أتابع لك؟
+Good morning. What should I keep track of? || صباح الخير. شو تباني أتابع لك؟
+Google Calendar || تقويم جوجل
+Google, Apple and Outlook calendars, WhatsApp and phone. || تقاويم جوجل وأبل وأوتلوك، والواتساب والتيلفون.
+Got it. Edit if needed, then send. || تمام. عدّل إذا تبا، وبعدين أرسل.
+Government services || الخدمات الحكومية
+Grade / class || الصف / الشعبة
+Grade 1 || الصف الأول
+Grade 2 || الصف الثاني
+Grade 3 || الصف الثالث
+Grade 4 || الصف الرابع
+Grade 5 || الصف الخامس
+Grade 6 || الصف السادس
+Grade 7 || الصف السابع
+Grade 8 || الصف الثامن
+Grade 9 || الصف التاسع
+Grade 10 || الصف العاشر
+Grade 11 || الصف الحادي عشر
+Grade 12 || الصف الثاني عشر
+Group || مجموعة
+Group name || اسم المجموعة
+Group · || مجموعة ·
+Gynecology || النسا والولادة
+Haircut || حلاقة
+Haircut booking || حجز حلاقة
+Hand in your assignment before the deadline. || سلّم واجبك قبل آخر موعد.
+Headache || صداع
+Help center || مركز المساعدة
+Help text || نص المساعدة
+Help us improve. Thank you for your time. || ساعدنا نتحسن. مشكور على وقتك.
+Here is a form to start with. Tap any field to see options, or add more fields below. || هذا نموذج تبدأ فيه. اضغط على أي خانة تشوف الخيارات، أو ضيف خانات تحت.
+Here is the appointment. Adjust anything, then add it to your calendar or share it. || هذا الموعد. عدّل اللي تباه، وبعدين ضيفه لتقويمك أو شاركه.
+Here is your note. Edit anything, then tap Save. || هذي ملاحظتك. عدّل اللي تباه واضغط حفظ.
+Here is your reminder. Check the date and time, then add it to your calendar. || هذا تذكيرك. شيّك على التاريخ والوقت، وبعدين ضيفه لتقويمك.
+Hi! I'm PHONIEX Intelligence What would you like to know? || هلا! أنا PHONIEX Intelligence، شو تبا تعرف؟
+Hi, how can I help today? || هلا والله، شو أقدر أسوي لك اليوم؟
+Home || الرئيسية
+Homework reminder || تذكير بالواجب
+Hospital || مستشفى
+Hospital & clinic || المستشفيات والعيادات
+Hospitals || المستشفيات
+How did you hear about us? || من وين سمعت عنّا؟
+How do I book? || شلون أحجز؟
+How do you feel now? || شلونك الحين؟
+How is PHONIEX Intelligence different from other booking tools? || شو اللي يميز PHONIEX Intelligence عن غيره؟
+How was your experience? || شلون كانت تجربتك؟
+How would you rate our service? || كم تعطي خدمتنا؟
+I didn’t catch that. Tap the mic and try again. || ما لقطت كلامك. اضغط المايك وحاول مرة ثانية.
+I didn’t hear anything. Try again closer to the phone. || ما سمعت شي. قرّب من التيلفون وحاول مرة ثانية.
+I want to || أبا
+Ideas || أفكار
+In || بعد
+Inbox || صندوق الوارد
+Indian || هندي
+Insurance || التأمين
+Integration || الربط
+Integrations || الربط ويا الأدوات
+Invoice payment reminder on the 1st of every month || تذكير بدفع الفاتورة يوم ١ كل شهر
+Is PHONIEX Intelligence free? || PHONIEX Intelligence ببلاش؟
+Is my data safe with PHONIEX Intelligence? || بياناتي في أمان ويا PHONIEX Intelligence؟
+Islamic Studies || التربية الإسلامية
+Italian || إيطالي
+Jitsi Meet app || تطبيق Jitsi Meet
+Job application || طلب وظيفة
+Job application form || نموذج طلب وظيفة
+Job title || المسمى الوظيفي
+Join video meeting || ادخل اجتماع الفيديو
+Just send my details || بس أرسل بياناتي
+Lab results follow-up reminder || تذكير بمتابعة نتايج التحاليل
+Language || اللغة
+Language people speak || لغة الكلام
+Last meeting: || آخر اجتماع:
+Late || متأخر
+Learn || تعلّم
+Leave without saving your changes? || بتطلع بدون ما تحفظ التعديلات؟
+Legal services || الخدمات القانونية
+Let PHONIEX Intelligence fill your calendar while you look after your customers. || خل PHONIEX Intelligence يعبي تقويمك وإنت التفت لعملائك.
+Link not found. || الرابط مب موجود.
+Listening || يسمعك
+Listening… tap the mic again to stop || أسمعك… اضغط المايك مرة ثانية عشان توقف
+Live Assist || مساعدة مباشرة
+Live demo sessions || جلسات عرض مباشرة
+Loading… || لحظة…
+Log in || دخول
+Make it 60 minutes || خلّه ساعة
+Make it a checklist || خلّها قايمة مهام
+Make it repeat every week || خلّه يتكرر كل أسبوع
+Make it shorter || خلّه أقصر
+Make minutes || اكتب المحضر
+Make optional || خلّه اختياري
+Make required || خلّه إجباري
+Manicure || مناكير
+Massage || مساج
+Matches || النتايج
+Math || رياضيات
+Maybe || يمكن
+Media kit || الملف الإعلامي
+Medical centres || المراكز الطبية
+Medication reminder || تذكير بالدوا
+Medication reminder every day at 9 pm || تذكير بالدوا كل يوم الساعة ٩ الليل
+Meet PHONIEX Intelligence || تعرّف على PHONIEX Intelligence
+Meet PHONIEX Intelligence, your new AI teammate for bookings. || تعرّف على PHONIEX Intelligence، زميلك الجديد بالذكاء الاصطناعي للحجوزات.
+Meeting booked · Mon 10 am || انحجز الاجتماع · الاثنين ١٠ الصبح
+Meeting minutes || محضر الاجتماع
+Meeting recording || تسجيل الاجتماع
+Meetings, client calls and site visits booked in one place, with reminders that cut no-shows. || الاجتماعات ومكالمات العملاء والزيارات محجوزة في مكان واحد، ويا تذكيرات تقلل الغياب.
+Member || عضو
+Members || الأعضاء
+Members, one per line: Name, email || الأعضاء، كل واحد في سطر: الاسم، الإيميل
+Menu || القايمة
+Message || رسالة
+Message (optional) || رسالة (اختياري)
+Message or call any customer in one tap from the dashboard. || راسل أو اتصل بأي عميل بضغطة وحدة من اللوحة.
+Message or call any customer in one tap from your dashboard. || راسل أو اتصل بأي عميل بضغطة وحدة من لوحتك.
+Microphone is blocked. Allow it in your browser settings and try again. || المايك مقفول. فعّله من إعدادات المتصفح وحاول مرة ثانية.
+Microphone is blocked. Allow it: Settings → Safari → Microphone. || المايك مقفول. فعّله من: الإعدادات ← سفاري ← الميكروفون.
+Mon || الاثنين
+More || المزيد
+More options || خيارات زيادة
+More sections || أقسام أكثر
+Morning || الصبح
+Move 3 pm booking to 4 pm || غيّر حجز الساعة ٣ للساعة ٤
+Move section down || نزّل القسم
+Move section up || طلّع القسم
+Move up || فوق
+Multiple choice || اختيار من متعدد
+My forms || نماذجي
+NEW || يديد
+Name || الاسم
+Names, tickets and preferences || الأسماء والتذاكر والتفضيلات
+Need extra time or support? || تحتاج وقت زيادة أو مساعدة؟
+Never Re-Explain. || لا تعيد كلامك مرة ثانية.
+New chat || محادثة يديدة
+New client details and needs || بيانات العميل اليديد وطلباته
+New form || نموذج يديد
+New group || مجموعة يديدة
+New patient details and history || بيانات المريض اليديد وتاريخه الصحي
+New question type || نوع سؤال يديد
+Next || التالي
+Next meeting: Mon, 10:00 am || الاجتماع الياي: الاثنين، ١٠:٠٠ الصبح
+Next month || الشهر الياي
+Next: pick a time → || الخطوة الياية: اختار الوقت ←
+No || لا
+No double booking || ما في حجز مكرر
+No forms yet. Tap New form to create your first one. || ما عندك نماذج للحين. اضغط "نموذج يديد" وسوّ أول واحد.
+No messages yet. Say hello! || ما في رسايل للحين. سلّم عليهم!
+No microphone found. || ما لقينا مايك.
+No, I can't attend || لا، ما أقدر أحضر
+No. Anyone can book a meeting on the PHONIEX Intelligence website without an account. || لا. أي حد يقدر يحجز اجتماع من موقع PHONIEX Intelligence بدون حساب.
+None || ولا شي
+Note || ملاحظة
+Note: shopping list || دوّن: أغراض المقاضي
+Note: things to bring for the camping trip || دوّن: أغراض الكشتة
+Notes || الملاحظات
+Notes & records || الملاحظات والسجلات
+Notes for the teacher || ملاحظات للمعلم
+Nothing coming up. Try “Remind me to pay the rent on the 1st of every month at 9 am” or “ذكرني باچر الساعة 10”. || ما في شي ياي. جرّب "ذكرني أدفع الإيجار يوم ١ كل شهر الساعة ٩ الصبح" أو "ذكرني باچر الساعة ١٠".
+Notification || تنبيه
+Notifications are blocked for this site in your browser settings. Use || التنبيهات مقفولة لهالموقع في إعدادات المتصفح. استخدم
+Notifications on ✓ || التنبيهات شغالة ✓
+November 2026 || نوفمبر ٢٠٢٦
+Now || الحين
+Number || رقم
+Number of guests || عدد الضيوف
+Number of sections || عدد الأقسام
+Nut allergy || حساسية مكسرات
+Occasion || المناسبة
+Oman Insurance || عمان للتأمين
+One PHONIEX Intelligence. Many Roles. || PHONIEX Intelligence واحد… وأدوار وايد.
+Only you see details || التفاصيل لك إنت بس
+Only you. Customers can see and cancel their own bookings, and nothing else. || إنت بس. العملاء يشوفون ويلغون حجوزاتهم هم، ولا شي غيرها.
+Open || افتح
+Open PHONIEX AI || افتح مساعد العنقاء
+Open and closed || مفتوح ومسكّر
+Open form || افتح النموذج
+Open menu || افتح القايمة
+Open the form first. || افتح النموذج أول.
+Open this page in Safari or Chrome to use the mic, or use your keyboard’s mic. || افتح الصفحة في سفاري أو كروم عشان تستخدم المايك، أو استخدم مايك الكيبورد.
+Open your meeting room || افتح غرفة اجتماعك
+Option 1 || خيار ١
+Option 2 || خيار ٢
+Option A || خيار أ
+Option B || خيار ب
+Option C || خيار ج
+Optional. Share anything that helps us understand your request. || اختياري. قول أي شي يساعدنا نفهم طلبك.
+Options, one per line || الخيارات، كل خيار في سطر
+Or send it by email: client emails, one per line || أو أرسله بالإيميل: إيميلات العملاء، كل واحد في سطر
+Orthopedics || العظام
+Other || غيره
+Our team || فريقنا
+Outlook || أوتلوك
+Outpatient appointments and follow-ups across departments, with reminders the day before. || مواعيد العيادات الخارجية والمتابعات في كل الأقسام، ويا تذكير قبل بيوم.
+Over AED 100,000 || أكثر من ١٠٠,٠٠٠ درهم
+Owner || صاحب الشغل
+Owner key || مفتاح صاحب الشغل
+Owner sign-in || دخول صاحب الشغل
+PHONIEX AI can make mistakes. Check dates and details before you share. || مساعد العنقاء يمكن يغلط. شيّك على التواريخ والتفاصيل قبل ما تشارك.
+PHONIEX AI is writing the minutes… || مساعد العنقاء قاعد يكتب المحضر…
+PHONIEX Intelligence Bots handle routine work like reminders and exports, so you don't have to do it by hand. || بوتات PHONIEX Intelligence تشيل الشغل الروتيني مثل التذكيرات والتصدير، فما تحتاج تسويه بيدك.
+PHONIEX Intelligence Finds Answers || PHONIEX Intelligence يلقى لك الجواب
+PHONIEX Intelligence Handles What's Next || PHONIEX Intelligence يتكفل بالخطوة الياية
+PHONIEX Intelligence Remembers. || PHONIEX Intelligence ما ينسى.
+PHONIEX Intelligence chat || محادثة PHONIEX Intelligence
+PHONIEX Intelligence fits into the calendars and chats you already use. || PHONIEX Intelligence يشتغل ويا التقاويم والمحادثات اللي تستخدمها أصلاً.
+PHONIEX Intelligence for Startups || PHONIEX Intelligence للشركات الناشئة
+PHONIEX Intelligence is an AI booking assistant. Customers book on your page, and you manage everything from one dashboard. || PHONIEX Intelligence مساعد حجوزات بالذكاء الاصطناعي. العملاء يحجزون من صفحتك، وإنت تدير كل شي من لوحة وحدة.
+PHONIEX Intelligence is built for small businesses in the region and works in Arabic and English. || PHONIEX Intelligence مسوّى للشركات الصغيرة في المنطقة، ويشتغل بالعربي والإنجليزي.
+PHONIEX Intelligence is new. Your business could be one of the first stories here. || PHONIEX Intelligence يديد. شغلك ممكن يكون من أول القصص هني.
+PHONIEX Intelligence keeps every customer's details and past visits, so you never have to ask twice. || PHONIEX Intelligence يحفظ بيانات كل عميل وزياراته، فما تحتاج تسأل مرتين.
+PHONIEX Intelligence · Your AI Teammate for Bookings || PHONIEX Intelligence · زميلك بالذكاء الاصطناعي للحجوزات
+PHONIEX menu || قايمة PHONIEX
+Pain || ألم
+Paragraph || فقرة
+Parent meeting || اجتماع ولي الأمر
+Parent phone || رقم ولي الأمر
+Partnership || شراكة
+Paste the account key from your email. It stays on this device only. || الصق مفتاح الحساب من إيميلك. يبقى على هالجهاز بس.
+Paste the owner key that was emailed to you when you ran setup. It stays on this device only. || الصق مفتاح صاحب الشغل اللي وصلك بالإيميل وقت الإعداد. يبقى على هالجهاز بس.
+Patient appointment || موعد مريض
+Patient intake || بيانات المريض
+Patient intake form with insurance || نموذج بيانات المريض ويا التأمين
+Patient satisfaction survey || استبيان رضا المرضى
+Patients request a time and department || المرضى يطلبون الوقت والقسم
+Pediatrics || الأطفال
+People you add can sign in here, create their own forms and see only their own responses. You see everything. || اللي تضيفهم يقدرون يدخلون هني، ويسوون نماذجهم، ويشوفون ردودهم هم بس. وإنت تشوف كل شي.
+Phone || رقم التيلفون
+Phone / WhatsApp || التيلفون / الواتساب
+Physics || فيزياء
+Physiotherapy || العلاج الطبيعي
+Pick a date and time || اختار التاريخ والوقت
+Pin a chat to keep it here. || ثبّت محادثة عشان تبقى هني.
+Pin this chat || ثبّت المحادثة
+Pinned || المثبتة
+Please add your name and business. || لو سمحت اكتب اسمك واسم شغلك.
+Please check: || لو سمحت شيّك:
+Please complete before your visit. || لو سمحت عبّه قبل زيارتك.
+Please enter a valid email. || لو سمحت اكتب إيميل صحيح.
+Please enter a valid phone number. || لو سمحت اكتب رقم صحيح.
+Please let us know if you can come. || خبرنا لو بتقدر تيي.
+Please use the personal link from your email. || لو سمحت استخدم الرابط الخاص اللي في إيميلك.
+Please wait a few seconds and try again. || انطر شوي وحاول مرة ثانية.
+Please wait a minute and try again. || انطر دقيقة وحاول مرة ثانية.
+Please wait a second. || لحظة لو سمحت.
+Position || الوظيفة
+Prefer not to book now? || ما تبا تحجز الحين؟
+Preferred contact time || الوقت المناسب للتواصل
+Preferred date || التاريخ المناسب
+Preferred start date || تاريخ البداية المناسب
+Preferred stylist || الكوافيرة المفضلة
+Preferred time slot || الوقت المفضل
+Prefers: || يفضّل:
+Present || حاضر
+Previous month || الشهر اللي طاف
+Pricing || الأسعار
+Privacy || الخصوصية
+Privacy Built In || الخصوصية من الأساس
+Privacy Policy || سياسة الخصوصية
+Product || المنتج
+Product announcements || أخبار المنتج
+Professional services || الخدمات المهنية
+Project proposal || مقترح مشروع
+Project proposal form for team projects || نموذج مقترح مشروع للفرق
+Project title || عنوان المشروع
+Property management || إدارة العقارات
+Public demo. Sign-in accounts are coming. || نسخة تجريبية عامة. حسابات الدخول قريب.
+Put PHONIEX Intelligence in charge of routine work: reminders, exports and updates to your other tools. || خل PHONIEX Intelligence يتكفل بالشغل الروتيني: التذكيرات، والتصدير، وتحديث أدواتك الثانية.
+Question || سؤال
+Question type || نوع السؤال
+Questions for the speakers || أسئلة للمتحدثين
+Quick links || روابط سريعة
+Quote request form || نموذج طلب عرض سعر
+Ras Al Khaimah || رأس الخيمة
+Rate food and service || قيّم الأكل والخدمة
+Rate the service after a visit || قيّم الخدمة بعد الزيارة
+Rating || التقييم
+Rating 1–5 || تقييم ١–٥
+Real estate viewings || معاينات العقارات
+Reason for visit || سبب الزيارة
+Reborn || انبعاث
+Received || وصل
+Recents || الأخيرة
+Record & minutes || التسجيل والمحضر
+Record the meeting and PHONIEX AI writes the minutes for you: summary, decisions, action items and follow-up reminders. Works in English, Arabic and Emirati. || سجّل الاجتماع ومساعد العنقاء يكتب لك المحضر: ملخص، قرارات، مهام وتذكيرات متابعة. يشتغل بالإماراتي والعربي والإنجليزي.
+Recording isn’t supported in this browser. Open the room in Chrome or Safari. || التسجيل ما يشتغل في هالمتصفح. افتح الغرفة في كروم أو سفاري.
+Recruitment interviews || مقابلات التوظيف
+Register for the upcoming test. || سجّل في الاختبار الياي.
+Register students for a test || سجّل الطلاب في اختبار
+Remind || ذكّر
+Remind Ahmed about Monday 10 am || ذكّر أحمد بموعد الاثنين ١٠ الصبح
+Remind a patient about a follow-up || ذكّر مريض بموعد المتابعة
+Remind clients a day before || ذكّر العملاء قبل بيوم
+Remind guests about the event on Friday at 6 pm || ذكّر الضيوف بالفعالية يوم الجمعة الساعة ٦ المسا
+Remind guests the day before || ذكّر الضيوف قبل بيوم
+Remind me || ذكّرني
+Remind me about the patient follow-up call in 3 days at 10 am || ذكّرني بمكالمة متابعة المريض بعد ٣ أيام الساعة ١٠ الصبح
+Remind me about this tomorrow || ذكّرني فيها باچر
+Remind me about this tomorrow at 9 am || ذكّرني فيها باچر الساعة ٩ الصبح
+Remind me to call a client tomorrow at 10 am || ذكّرني أتصل بعميل باچر الساعة ١٠ الصبح
+Remind me to call a lead || ذكّرني أتصل بعميل محتمل
+Remind me to call the client tomorrow at 10 am || ذكّرني أتصل بالعميل باچر الساعة ١٠ الصبح
+Remind me to follow up with the lead tomorrow at 10 am || ذكّرني أتابع ويا العميل المحتمل باچر الساعة ١٠ الصبح
+Remind me to take my medicine every day at 9 pm || ذكّرني آخذ دواي كل يوم الساعة ٩ الليل
+Remind my class about the homework tomorrow at 7 pm || ذكّر صفي بالواجب باچر الساعة ٧ المسا
+Remind my client about her appointment tomorrow at 2 pm || ذكّر عميلتي بموعدها باچر الساعة ٢ الظهر
+Remind students before the deadline || ذكّر الطلاب قبل آخر موعد
+Reminder || تذكير
+Reminder added to calendar || انضاف التذكير للتقويم
+Reminders || التذكيرات
+Remove section || شيل القسم
+Reopen || افتح مرة ثانية
+Repairs, installations and home services: customers pick a time, you see every job for the day. || صيانة وتركيب وخدمات منزلية: العميل يختار الوقت، وإنت تشوف كل شغل اليوم.
+Report a bug || بلّغ عن مشكلة
+Request Demo || اطلب عرض تجريبي
+Request a Demo || اطلب عرض تجريبي
+Request form || نموذج طلب
+Required || إجباري
+Reschedule || غيّر الموعد
+Reserve a table || احجز طاولة
+Resources || المصادر
+Response || رد
+Responses || الردود
+Restaurant || مطعم
+Restore || رجّع
+Rising || ينهض
+Salon & beauty || الصالونات والتجميل
+Salon booking form || نموذج حجز صالون
+Sat || السبت
+Save || حفظ
+Save form || احفظ النموذج
+Save note || احفظ الملاحظة
+Save recording to Files || احفظ التسجيل في الملفات
+Saved · I’ll notify you ✓ || انحفظ · بنبهك ✓
+Saved ✓ || انحفظ ✓
+Saving recording… || قاعد يحفظ التسجيل…
+Saving… || قاعد يحفظ…
+Say "book Ahmed Monday at 5" and PHONIEX Intelligence fills it in. || قول "احجز لأحمد الاثنين الساعة ٥" وPHONIEX Intelligence يعبيه.
+Scheduled || المواعيد
+Schools & tutoring || المدارس والدروس الخصوصية
+Science || علوم
+Search || بحث
+Search conversations || دوّر في المحادثات
+Search your chats and items || دوّر في محادثاتك وأغراضك
+Section || قسم
+Section description || وصف القسم
+Section title || عنوان القسم
+Sections || الأقسام
+Security || الأمان
+See today, the next 7 days and everything upcoming in one dashboard. || شوف اليوم، والأسبوع الياي، وكل اللي ياي في لوحة وحدة.
+Send || أرسل
+Send request || أرسل الطلب
+Sending… || قاعد يرسل…
+Sent || انرسل
+Sent to || انرسل لـ
+Service || الخدمة
+Service feedback || تقييم الخدمة
+Service feedback form with rating || نموذج تقييم الخدمة ويا نجوم
+Services || الخدمات
+Session || الجلسة
+Set SITE_URL in Code.gs first. || اضبط SITE_URL في Code.gs أول.
+Set SITE_URL in Code.gs to get personal links. || اضبط SITE_URL في Code.gs عشان تطلع الروابط الخاصة.
+Set a reminder || سوّ تذكير
+Set it up once, and PHONIEX Intelligence answers booking calls for you. || اضبطه مرة وحدة، وPHONIEX Intelligence يرد على مكالمات الحجز عنك.
+Set up your booking page today and tell us how it goes. || سوّ صفحة الحجز مالتك اليوم، وخبرنا شلون الوضع.
+Share || شارك
+Share one link and let clients book strategy sessions that fit your hours, in Arabic or English. || شارك رابط واحد، وخل العملاء يحجزون جلسات استشارية في أوقاتك، بالعربي أو الإنجليزي.
+Share “ || شارك "
+Shared in the chat ✓ || انشارك في المحادثة ✓
+Sharjah || الشارقة
+Short answer || جواب قصير
+Short message (optional) || رسالة قصيرة (اختياري)
+Show || اعرض
+Show me today's bookings that need a reminder… || ورني حجوزات اليوم اللي تحتاج تذكير…
+Sign in || دخول
+Sign in to Forms || ادخل للنماذج
+Sign out || خروج
+Skin, hair and allergies || البشرة والشعر والحساسية
+Slide 1 || شريحة ١
+Slide 2 || شريحة ٢
+Slide 3 || شريحة ٣
+Slide 4 || شريحة ٤
+Slide 5 || شريحة ٥
+Smart booking page || صفحة حجز ذكية
+Social Studies || الدراسات الاجتماعية
+Solutions || الحلول
+Something went wrong. Please try again. || صار خطأ. حاول مرة ثانية.
+Soon || قريب
+Sorry, that time was just taken. Please pick another. || السموحة، هالوقت انحجز توه. اختار وقت ثاني.
+Speak || تكلّم
+Start free || ابدأ ببلاش
+Start from a template or a blank form. You can change everything after. || ابدأ من قالب أو نموذج فاضي. تقدر تغيّر كل شي بعدين.
+Start recording? Please tell everyone in the meeting that it is being recorded. || تبا تبدأ التسجيل؟ لو سمحت خبّر الكل في الاجتماع إنه قاعد يتسجل.
+Start video || شغّل الفيديو
+Start with one empty section || ابدأ بقسم واحد فاضي
+Stopped || وقف
+Student ID || رقم الطالب
+Student name || اسم الطالب
+Students hand in assignments with a file || الطلاب يسلمون الواجبات بملف
+Subject || المادة
+Suggest free times || اقترح أوقات فاضية
+Suggestions || اقتراحات
+Sun || الأحد
+Supplier order reminder every Monday at 8 am || تذكير بطلبية المورّد كل اثنين الساعة ٨ الصبح
+T-shirt size || مقاس التيشيرت
+Table booking || حجز طاولة
+Table reservation form || نموذج حجز طاولة
+Talk To PHONIEX Intelligence Wherever You Work || كلّم PHONIEX Intelligence من وين ما تشتغل
+Tap "Book now", pick a service, a day and a free time, then add your name and phone. That’s it! || اضغط "احجز الحين"، واختار الخدمة واليوم والوقت الفاضي، وبعدين اكتب اسمك ورقمك. وبس!
+Teacher name || اسم المعلم
+Team accounts || حسابات الفريق
+Team members || أعضاء الفريق
+Teams propose their project || الفرق تقدم مشاريعها
+Tell everyone before you start recording. || خبّر الكل قبل ما تبدأ التسجيل.
+Tell us about you and what you need. || خبرنا عنك وشو تحتاج.
+Tell us about you and what you need. It takes about 3 minutes. || خبرنا عنك وشو تحتاج. ياخذ حوالي ٣ دقايق.
+Tell us about your business, then pick a time. You'll get your meeting link straight away. || خبرنا عن شغلك، وبعدين اختار الوقت. بيوصلك رابط الاجتماع على طول.
+Tell us about your business. We'll set up PHONIEX Intelligence with your services and hours. || خبرنا عن شغلك. بنضبط لك PHONIEX Intelligence على خدماتك وأوقاتك.
+Tell us about your project idea. || خبرنا عن فكرة مشروعك.
+Terms of Service || شروط الخدمة
+Test date || تاريخ الاختبار
+Test registration || التسجيل في الاختبار
+Test registration form with subject and date || نموذج تسجيل اختبار ويا المادة والتاريخ
+Thank you for visiting us. || مشكور على زيارتك.
+Thank you for your feedback. || مشكور على رايك.
+Thank you, we’ll be in touch || مشكور، بنتواصل وياك
+Thank you. Our team will contact you within one working day. || مشكور. فريقنا بيتواصل وياك خلال يوم عمل واحد.
+Thank you. We'll be in touch soon. || مشكور. بنتواصل وياك قريب.
+Thank-you message || رسالة الشكر
+That date is too far ahead. || هالتاريخ وايد بعيد.
+That email already has an account. || هالإيميل عنده حساب من قبل.
+That time has passed. Please pick another. || هالوقت طاف. اختار وقت ثاني.
+That time is outside meeting hours. || هالوقت برع أوقات الاجتماعات.
+The fire returns || النار ترجع
+The recording is over || التسجيل أكبر من
+The words appear here as people speak. You can also type or paste notes from the call. || الكلام يطلع هني وقت ما الناس يتكلمون. وتقدر بعد تكتب أو تلصق ملاحظات من المكالمة.
+These reminders have no dates yet. || هالتذكيرات ما لها تواريخ للحين.
+Thiqa || ثقة
+This form is closed and no longer accepting answers. || هالنموذج مسكّر وما يستقبل ردود.
+This form is closed. Open it again so clients can fill it in. || هالنموذج مسكّر. افتحه مرة ثانية عشان العملاء يعبونه.
+This form is no longer accepting answers. || هالنموذج ما يستقبل ردود.
+This form is too long. Remove some questions. || هالنموذج وايد طويل. شيل كم سؤال.
+This form link is not valid. || رابط النموذج مب صحيح.
+This page is not connected yet. || هالصفحة مب مربوطة للحين.
+This page isn't connected yet. Paste your Apps Script link into SCRIPT_URL. || هالصفحة مب مربوطة للحين. الصق رابط Apps Script في SCRIPT_URL.
+This page isn't connected yet. Paste your Apps Script web app link into SCRIPT_URL (see SETUP.md). || هالصفحة مب مربوطة للحين. الصق رابط Apps Script في SCRIPT_URL (شوف SETUP.md).
+This question is required. || هالسؤال إجباري.
+Thu || الخميس
+Time || الوقت
+Today || اليوم
+Today at a glance || اليوم بنظرة
+Tomorrow || باچر
+Topics you are interested in || المواضيع اللي تهمك
+Training centres || مراكز التدريب
+Treatment consent form || نموذج الموافقة على العلاج
+Trusted By Teams Everywhere || فرق وايد تثق فينا
+Try it → || جرّبه ←
+Tue || الثلاثا
+Turn bookings into action. PHONIEX Intelligence handles the repetitive work so you can focus on customers. || حوّل الحجوزات لشغل منجز. PHONIEX Intelligence يشيل الشغل المكرر وإنت التفت لعملائك.
+Turn on || شغّل
+Turned off || طافي
+Tutoring, admissions interviews and parent meetings, booked by students and families any time. || دروس خصوصية، ومقابلات قبول، واجتماعات أولياء أمور، يحجزها الطلاب والأهالي أي وقت.
+Type || النوع
+Umm Al Quwain || أم القيوين
+Under AED 5,000 || أقل من ٥,٠٠٠ درهم
+Universities || الجامعات
+University || الجامعة
+Up to 10 MB. Saved in your Google Drive and shared with this conversation. || لين ١٠ ميجا. ينحفظ في جوجل درايف مالك وينشارك ويا هالمحادثة.
+Upcoming || الياي
+Update || تحديث
+Upload || ارفع
+Upload a document || ارفع مستند
+Upload a sketch or plan || ارفع رسمة أو مخطط
+Upload failed. || الرفع ما نجح.
+Upload file || ارفع ملف
+Upload your CV || ارفع سيرتك الذاتية
+Upload your work || ارفع شغلك
+Uploading || قاعد يرفع
+Use PHONIEX Intelligence in businesses, consulting, services, education and hospitals. || استخدم PHONIEX Intelligence في الشركات والاستشارات والخدمات والتعليم والمستشفيات.
+Use cases || الاستخدامات
+Usually books: || عادةً يحجز:
+Vegan || نباتي صرف
+Vegetarian || نباتي
+Voice Agents || الوكلاء الصوتيين
+Voice Agents will answer booking calls for you. They are coming soon. || الوكلاء الصوتيين بيردون على مكالمات الحجز عنك. قريب إن شاء الله.
+Voice is turned off. On iPhone, turn on Dictation in Settings → General → Keyboard. || الصوت طافي. في الآيفون شغّل الإملاء من الإعدادات ← عام ← لوحة المفاتيح.
+Voice isn’t available. Use your keyboard’s mic button. || الصوت مب متوفر. استخدم مايك الكيبورد.
+Voice isn’t supported here. Use your keyboard’s mic button. || الصوت ما يشتغل هني. استخدم مايك الكيبورد.
+Voice language || لغة الصوت
+Voice needs an internet connection. || الصوت يحتاج إنترنت.
+Voice set to Arabic || الصوت على العربي
+Voice set to English || الصوت على الإنجليزي
+Voice stopped. Try again, or use your keyboard’s mic. || الصوت وقف. حاول مرة ثانية أو استخدم مايك الكيبورد.
+Voice: English (tap for Arabic) || الصوت: إنجليزي (اضغط للعربي)
+Voice: Arabic (tap for English) || الصوت: عربي (اضغط للإنجليزي)
+Volunteer sign-up form || نموذج تسجيل متطوعين
+We use your details only to arrange this meeting. || نستخدم بياناتك بس عشان نرتب هالاجتماع.
+Website || الموقع
+Wed || الأربعاء
+Wedding RSVP form || نموذج تأكيد حضور عرس
+Weekly team meeting every Sunday at 9 am || اجتماع الفريق كل أحد الساعة ٩ الصبح
+What are PHONIEX Intelligence Bots? || شو هي بوتات PHONIEX Intelligence؟
+What are Voice Agents? || شو هم الوكلاء الصوتيين؟
+What can we improve? || شو نقدر نحسّن؟
+What can you do? || شو تقدر تسوي؟
+What did you like? || شو اللي عيبك؟
+What do you need? || شو تحتاج؟
+What does PHONIEX Intelligence offer? || شو يقدم PHONIEX Intelligence؟
+What is PHONIEX Intelligence? || شو هو PHONIEX Intelligence؟
+What is an AI teammate for bookings? || شو يعني زميل بالذكاء الاصطناعي للحجوزات؟
+What languages does PHONIEX Intelligence support? || أي لغات يدعم PHONIEX Intelligence؟
+What should I note down? || شو أدوّن لك؟
+What should I remind you about, and when? || بشو أذكرك، ومتى؟
+What this form is for || هالنموذج حق شو
+What tools does PHONIEX Intelligence work with? || ويا أي أدوات يشتغل PHONIEX Intelligence؟
+What was said || الكلام اللي انقال
+What went well? || شو اللي مشى زين؟
+What will you build or research? || شو بتبني أو بتبحث؟
+What would you like to discuss? (optional) || شو تبا نناقش؟ (اختياري)
+What you need || اللي تحتاجه
+WhatsApp & phone || واتساب وتيلفون
+WhatsApp follow-up || متابعة بالواتساب
+Which session will you attend? || أي جلسة بتحضر؟
+Which tools does PHONIEX Intelligence work with? || ويا أي أدوات يشتغل PHONIEX Intelligence؟
+While you talk to a customer, PHONIEX Intelligence suggests free times and fills in the booking. || وإنت تكلم العميل، PHONIEX Intelligence يقترح أوقات فاضية ويعبي الحجز.
+Who can see customer details? || منو يقدر يشوف بيانات العملاء؟
+Who is the appointment with, and when? || الموعد ويا منو، ومتى؟
+Will you attend? || بتحضر؟
+Works With The Tools You Already Use || يشتغل ويا الأدوات اللي تستخدمها
+Workshop sign-up form || نموذج تسجيل ورشة
+Would you recommend us? || تنصح فينا؟
+Write a message || اكتب رسالة
+Write a note || اكتب ملاحظة
+Write a note or the meeting minutes: summary, decisions, action items || اكتب ملاحظة أو محضر الاجتماع: ملخص، قرارات، مهام
+Write your reply || اكتب ردك
+Years of experience || سنين الخبرة
+Yes || هيه
+Yes / No || هيه / لا
+Yes, I will attend || هيه، بحضر
+Yes, PHONIEX Intelligence is free to try while it’s new. || هيه، PHONIEX Intelligence تقدر تجربه ببلاش دامه يديد.
+Yes, here are Thursday's free times: || هيه، هذي الأوقات الفاضية يوم الخميس:
+Yes. PHONIEX Intelligence is free to try while it's new. || هيه. PHONIEX Intelligence تقدر تجربه ببلاش دامه يديد.
+You || إنت
+You'll get an email when it's due (UAE time). || بيوصلك إيميل وقت الموعد (بتوقيت الإمارات).
+You're booked || انحجز موعدك
+You’re booked || انحجز موعدك
+Your AI Teammate || زميلك بالذكاء الاصطناعي
+Your chats will appear here. || محادثاتك بتطلع هني.
+Your customers trust you with their details. PHONIEX Intelligence keeps them where they belong. || عملاءك يأمنونك على بياناتهم. وPHONIEX Intelligence يحفظها في مكانها.
+Your data, your export || بياناتك، وتصدّرها وقت ما تبا
+Your details are saved privately for the PHONIEX Intelligence team only. || بياناتك محفوظة بخصوصية لفريق PHONIEX Intelligence بس.
+Your experience || تجربتك
+Your field, for example Law firm, Gym or School bus: || مجالك، مثلاً مكتب محاماة، نادي رياضي أو باص مدرسة:
+Your files are too large. || ملفاتك وايد كبيرة.
+Your meeting room || غرفة اجتماعك
+Your name || اسمك
+Your room has your video meeting, chat and files. Save the link; a calendar invitation with it is also on its way to your email. || غرفتك فيها اجتماع الفيديو والمحادثة والملفات. احفظ الرابط؛ ودعوة التقويم بعد في الطريق لإيميلك.
+a monthly business review. || مراجعة شهرية للشغل.
+asked for the same consultant and a project update. || طلب نفس المستشار وتحديث عن المشروع.
+e.g. Client intake form || مثلاً: نموذج بيانات عميل يديد
+e.g. Khalid Consulting project team || مثلاً: فريق مشروع خالد للاستشارات
+e.g. Send the proposal to Ahmed || مثلاً: أرسل العرض لأحمد
+has no questions. Save anyway? || ما فيه أسئلة. تحفظه جذي؟
+iOS app || تطبيق iOS
+meeting || اجتماع
+morning meetings, WhatsApp reminders. || اجتماعات الصبح، وتذكيرات الواتساب.
+so your phone reminds you. || عشان تيلفونك يذكرك.
+© 2026 PHONIEX Intelligence. All rights reserved. || © ٢٠٢٦ PHONIEX Intelligence. كل الحقوق محفوظة.
+· "Same consultant please" || · "نفس المستشار لو سمحت"
+· Consultation || · استشارة
+· Follow-up || · متابعة
+· Owner page || · صفحة صاحب الشغل
+· Past meeting · 3 Nov || · اجتماع سابق · ٣ نوفمبر
+· Strategy consultation · Mon 10:00 am || · استشارة استراتيجية · الاثنين ١٠:٠٠ الصبح
+· by || · من
+· every || · كل
+••• PHONIEX Intelligence is ready… || ••• PHONIEX Intelligence جاهز…
+← Back || رجوع →
+■ Stop || ■ وقّف
+● Start recording || ● ابدأ التسجيل
+Mohammad (you) || محمد (إنت)
+Make the list. || سوّ القايمة.
+Morning brief || ملخص الصبح
+New || يديد
+Bookings, appointments, reminders, notes and registrations, in English, عربي or إماراتي. I'll notify you so nothing gets missed. || الحجوزات والمواعيد والتذكيرات والملاحظات والتسجيلات، بالإماراتي أو العربي أو الإنجليزي. وبنبهك عشان ما يفوتك شي.
+Remind me to call the client tomorrow at 10 am || ذكّرني أتصل بالعميل باچر الساعة ١٠ الصبح
+Note: things to bring for the camping trip || دوّن: أغراض الكشتة
+Notify me || نبهني
+Save &amp; notify me || احفظ ونبهني
+Save & notify me || احفظ ونبهني
+Add to calendar || ضيفه للتقويم
+Share on WhatsApp || شارك على الواتساب
+Book with PHONIEX || احجز ويا PHONIEX
+Remind me about this || ذكّرني فيها
+Copy || انسخ
+Date || التاريخ
+With || ويا
+Length || المدة
+Place or link || المكان أو الرابط
+Repeat || التكرار
+Every day || كل يوم
+Every week || كل أسبوع
+Every month || كل شهر
+Clinic, office or video link || عيادة، مكتب أو رابط فيديو
+Upcoming || الياي
+Calendar || التقويم
+Turn on notifications || شغّل التنبيهات
+Download Word || نزّل Word
+Print / PDF || اطبع / PDF
+Share in chat || شارك في المحادثة
+Add reminders to calendar || ضيف التذكيرات للتقويم
+Save recording to Files || احفظ التسجيل في الملفات
+Summary || الملخص
+Decisions || القرارات
+Main points || أهم النقاط
+Kind || النوع
+Delete || حذف
+Forms & registrations || النماذج والتسجيلات
+Bookings || الحجوزات
+Pinned || المثبتة
+Recents || الأخيرة
+New chat || محادثة يديدة
+Search || بحث
+Book a meeting || احجز اجتماع
+Pin this chat || ثبّت المحادثة
+Speak || تكلّم
+Send || أرسل
+Message || رسالة
+Simple demo answer: the full AI is not connected right now. || جواب تجريبي بسيط: الذكاء الاصطناعي الكامل مب مربوط الحين.
+Your field (helps the suggestions) || مجالك (يساعد في الاقتراحات)
++ Your own field || + مجالك الخاص
+No field || بدون مجال
+Show ideas || اعرض أفكار
+Write a note || اكتب ملاحظة
+Set a reminder || سوّ تذكير
+Book an appointment || احجز موعد
+Suggestions · tap to use, or keep typing || اقتراحات · اضغط عشان تستخدمها، أو كمّل كتابة
+Hide suggestions || خفّ الاقتراحات
+Nothing saved yet. Ask PHONIEX AI to create one, then tap Save. || ما في شي محفوظ للحين. اطلب من مساعد العنقاء يسويه، وبعدين اضغط حفظ.
+Question || سؤال
+Answer type || نوع الجواب
+Choices || الخيارات
+Add your own question: || ضيف سؤالك:
+Or pick one: || أو اختار واحد:
+Suggested choices: || خيارات مقترحة:
+No choices yet || ما في خيارات للحين
+Add your own choice… || ضيف خيارك…
+Type any question, e.g. Favourite colour || اكتب أي سؤال، مثلاً اللون المفضل
+Short answer || جواب قصير
+Email || الإيميل
+Phone || رقم التيلفون
+Number || رقم
+Time || الوقت
+Rating 1–5 || تقييم ١–٥
+Yes / No || هيه / لا
+File upload || رفع ملف
+and we'll contact you. || وبنتواصل وياك.
+
+PHONIEX AI || مساعد العنقاء
+PHONIEX AI · PHONIEX Intelligence || مساعد العنقاء · PHONIEX Intelligence
+# Snap it, book it (photo of a card or slip -> appointment or reminder)
+Snap it, book it || صوّرها واحجزها
+Photo of a card or appointment slip || صورة كرت أو ورقة موعد
+Snap a card or slip || صوّر كرت أو ورقة موعد
+Photo of a card or slip || صورة كرت أو ورقة موعد
+📷 Photo of a card or slip || 📷 صورة كرت أو ورقة موعد
+Snap an invitation card or appointment slip, and I’ll book it || صوّر كرت العزيمة أو ورقة الموعد، وأنا أحجزه لك
+That file isn’t a photo. || هالملف مب صورة.
+I couldn’t open that photo. Try another one. || ما قدرت أفتح الصورة. جرّب صورة ثانية.
+Your photo is only used to read the details. PHONIEX doesn’t keep it. || الصورة بس عشان أقرا التفاصيل، وPHONIEX ما يحتفظ فيها.
+I couldn’t read the photo right now. Type the date, time and place, and I’ll set it up. || ما قدرت أقرا الصورة الحين. اكتب لي التاريخ والوقت والمكان وأنا أرتبها لك.
+Sorry, I can't help with that photo. Type the date, time and place, and I'll set it up. || السموحة، ما أقدر أساعد في هالصورة. اكتب لي التاريخ والوقت والمكان وأنا أرتبها لك.
+Sorry, I couldn't read that photo. Type the date, time and place, and I'll set it up. || السموحة، ما قدرت أقرا الصورة. اكتب لي التاريخ والوقت والمكان وأنا أرتبها لك.
+Can PHONIEX AI book something from a photo? || مساعد العنقاء يقدر يحجز من صورة؟
+Yes. In PHONIEX AI, tap the camera and snap an invitation card, a clinic appointment slip or a school notice. It reads the date, time and place and sets up the appointment with up to 3 reminders. Check the details, then save. The photo is only used to read the details and is not kept. || هيه. في مساعد العنقاء اضغط الكاميرا وصوّر كرت العزيمة أو ورقة موعد العيادة أو تعميم المدرسة. يقرا التاريخ والوقت والمكان ويرتب لك الموعد مع ٣ تنبيهات بالأكثر. شيّك على التفاصيل وبعدين احفظ. الصورة بس عشان يقرا التفاصيل وما نحتفظ فيها.
+Family helper || وكيل العائلة
+A son or daughter can manage a parent's bookings. It starts only when the parent agrees from their own phone. || ولدك أو بنتك يقدرون يرتبون مواعيد الوالد أو الوالدة. وما يشتغل إلا لين يوافق الوالد من تيليفونه.
+What is Family helper? || شو هو وكيل العائلة؟
+Family helper will let a family member book and manage appointments for a parent. The parent agrees once on WhatsApp or SMS, chooses what the helper can do, and can stop it at any time. Reminders stay at 3 per appointment. It is coming soon. || وكيل العائلة بيخلي حد من العيال يحجز ويرتب المواعيد عن الوالد أو الوالدة. الوالد يوافق مرة وحدة على الواتساب أو المسج، ويختار شو يقدر يسوي الوكيل، ويقدر يوقفه متى ما بغى. والتذكيرات تظل ٣ بس لكل موعد. قريب إن شاء الله.
+Business page from a photo || صفحة محلك من صورة
+No website? Send PHONIEX AI a photo of your price list, a file or a voice note, and it builds your booking page. || ما عندك موقع؟ صوّر لمساعد العنقاء لوحة الأسعار، أو أرسل له ملف أو مسج صوتي، وهو يسوي لك صفحة الحجز.
+Can I set up my business without a website? || أقدر أسجل محلي بدون موقع؟
+Yes, soon. Tell PHONIEX AI about your business and send a photo of your price board or menu, a PDF, Word or Excel file, or a voice note. It sets out your services, prices and opening hours for you to check before anything goes live. You get one link to share on WhatsApp, Instagram or a QR code in your shop. When a customer asks for a service without naming a business, PHONIEX AI shows a few matching options, says why each one is shown, and lets the customer choose. Any paid placement is always marked as an ad. It is coming soon. || هيه، قريب إن شاء الله. خبّر مساعد العنقاء عن محلك، وأرسل له صورة لوحة الأسعار أو المنيو، أو ملف PDF أو Word أو Excel، أو مسج صوتي. يرتب لك الخدمات والأسعار وأوقات الدوام، وأنت تشيّك عليها قبل لا تنزل. وتاخذ رابط واحد تشاركه في الواتساب أو الإنستغرام أو بكود QR في المحل. ولين زبون طلب خدمة بدون ما يسمي محل، مساعد العنقاء يعرض له كم خيار يناسبه، ويقول ليش طلع كل واحد، والزبون هو اللي يختار. وأي ظهور مدفوع ينكتب عليه "إعلان" دايماً. قريب إن شاء الله.
+Voice & dictionary || الصوت والقاموس
+Booking page builder || صانع صفحة الحجز
+Builder || الصانع
+Speak naturally. PHONIEX writes it clean, spells your words right and fills in your saved text. || تكلم على راحتك. PHONIEX يكتب كلامك مرتب، ويكتب كلماتك صح، ويحط النصوص اللي حافظنها لك.
+Smart clean-up || ترتيب ذكي للكلام
+Removes “um” and “uh”, repeated words and fixes punctuation. Say “scratch that” or “I mean” to correct yourself. You can always undo it. || يشيل "اممم" و"آآ" والكلام المكرر ويرتب الفواصل والنقاط. قول "لا لا" أو "قصدي" عشان تصحح كلامك. وتقدر ترجع لكلامك الأصلي متى ما تبا.
+My dictionary || قاموسي
+Names and words PHONIEX should always spell right: your business, services, clients. || أسماء وكلمات لازم PHONIEX يكتبها صح دايماً: اسم محلك، خدماتك، عملاءك.
+Snippets || نصوص جاهزة
+Say or type a short phrase and PHONIEX writes your full text. || قول أو اكتب كلمة قصيرة، و PHONIEX يكتب النص كامل.
+Add snippet || ضيف نص جاهز
+Share with my team || شارك مع فريقي
+Send your dictionary and snippets to a colleague as a file. With team accounts this will happen automatically. || أرسل قاموسك ونصوصك الجاهزة لزميلك كملف. ولين تيي حسابات الفريق بتصير المشاركة بروحها.
+Download file || نزّل الملف
+Import file || افتح ملف
+Write it as, e.g. PHONIEX || اكتبها كذا، مثلاً PHONIEX
+It hears, e.g. phoenix (optional) || يسمعها كذا، مثلاً فينكس (اختياري)
+When I say, e.g. booking link || لين أقول، مثلاً رابط الحجز
+Write this, e.g. Book your meeting here: phoniexintelligence.com || اكتب هذا، مثلاً احجز موعدك من هني: phoniexintelligence.com
+Voice language: English (tap to change) || لغة الصوت: إنجليزي (اضغط عشان تغيّرها)
+Cleaning up your words… || قاعد أرتب كلامك…
+Cleaned up ✓ || ترتب ✓
+Tidied up ✓ || ترتب ✓
+Undo || تراجع
+Back to your exact words. || رجعنا لكلامك مثل ما قلته.
+Snippet added. || انضاف النص الجاهز.
+No words yet. || ما في كلمات للحين.
+No snippets yet. || ما في نصوص جاهزة للحين.
+Meeting minutes from notes || محضر اجتماع من الملاحظات
+Speak or paste your meeting notes, then send… || تكلم أو الصق ملاحظات الاجتماع، وبعدين أرسل…
+Build my booking page || سوّ لي صفحة حجز
+Follow-up agent || وكيل المتابعة
+Follow-up agent · PHONIEX Intelligence || وكيل المتابعة · PHONIEX Intelligence
+When a client books, PHONIEX plans every reminder and follow-up on WhatsApp and email and writes each message for you. You check it and tap send. || لين يحجز عندك عميل، PHONIEX يرتب كل التذكيرات والمتابعات على الواتساب والإيميل ويكتب لك كل رسالة. إنت تشيّك عليها وتضغط إرسال.
+1 · Booking confirmed || ١ · تأكيد الحجز
+2 · Reminder the day before || ٢ · تذكير قبل بيوم
+3 · Reminder 1 hour before || ٣ · تذكير قبل بساعة
+4 · Thank you after || ٤ · شكر بعد الموعد
+5 · Follow-up later || ٥ · متابعة بعدين
+Today's brief || ملخص اليوم
+Meetings today || مواعيد اليوم
+To send now || ترسلها الحين
+Overdue || متأخرة
+Follow-ups this week || متابعات هالأسبوع
+Send to my WhatsApp || أرسله لواتسابي
+Email it to me || أرسله لإيميلي
+Messages to send || رسايل ترسلها
+Due now and overdue. Edit the text if you like, then send. Nothing goes out without you. || اللي وقتها الحين والمتأخرة. عدّل النص إذا تبا، وبعدين أرسل. ولا شي يطلع بدونك.
+Coming up || الياي
+The next messages the agent has planned. || الرسايل الياية اللي رتبها الوكيل.
+Add a booking || ضيف حجز
+Client name || اسم العميل
+WhatsApp number || رقم الواتساب
+Length (minutes) || المدة (بالدقايق)
+Place or meeting link || المكان أو رابط الاجتماع
+Add and plan messages || ضيف ورتب الرسايل
+Import from PHONIEX AI || جيب من مساعد العنقاء
+Agent settings || إعدادات الوكيل
+My WhatsApp (for the daily brief) || واتسابي (لملخص اليوم)
+My email (for the daily brief) || إيميلي (لملخص اليوم)
+Message language || لغة الرسايل
+Both || الثنتين
+Feedback link (optional) || رابط التقييم (اختياري)
+Booking link for follow-ups || رابط الحجز للمتابعات
+Follow up after (days) || تابع بعد (أيام)
+Messages to plan || الرسايل اللي ينرتب لها
+Booking confirmation || تأكيد الحجز
+Reminder the day before || تذكير قبل بيوم
+Reminder 1 hour before || تذكير قبل بساعة
+Thank you after || شكر بعد الموعد
+Thank you after the meeting || شكر بعد الموعد
+Follow-up later || متابعة بعدين
+Saved on this device. With PHONIEX accounts, bookings from your booking page will arrive here by themselves and the brief can be sent to you every morning. || محفوظ على هالجهاز. ولين تيي حسابات PHONIEX، الحجوزات من صفحة الحجز بتوصل هني بروحها، والملخص يوصلك كل صبح.
+e.g. Fatima Al Mansoori || مثلاً فاطمة المنصوري
+e.g. Consultation || مثلاً استشارة
+e.g. 0501234567 || مثلاً 0501234567
+e.g. Online, or Dubai Marina office || مثلاً أونلاين، أو مكتب دبي مارينا
+e.g. Al Noor Clinic || مثلاً عيادة النور
+e.g. a form link || مثلاً رابط استبيان
+Due now || وقتها الحين
+Example || مثال
+Mark sent || انرسلت
+Skip || تخطى
+No-show || ما حضر
+They came || حضر
+Skipped || متخطاة
+Remove booking || شيل الحجز
+Clear examples || شيل الأمثلة
+Add a phone or email to send. || ضيف رقم أو إيميل عشان ترسل.
+All caught up. New messages appear here when they are due. || كل شي تمام. الرسايل اليديدة بتطلع هني لين ييي وقتها.
+Nothing planned yet. || ما في شي مرتب للحين.
+No bookings yet. Add one above. || ما في حجوزات للحين. ضيف واحد فوق.
+Add your WhatsApp number in Agent settings to send the brief to yourself. || ضيف رقم واتسابك في إعدادات الوكيل عشان يوصلك الملخص.
+Marked as sent || تسجلت إنها انرسلت
+Booking removed || انشال الحجز
+Examples cleared || انشالت الأمثلة
+Booking added. Messages planned. || انضاف الحجز وترتبت الرسايل.
+Brief copied || انتسخ الملخص
+Check the date and time || شيّك على التاريخ والوقت
+PHONIEX Builder || صانع PHONIEX
+New page || صفحة يديدة
+Build || صمّم
+Preview || معاينة
+Build your booking page || صمّم صفحة الحجز مالتك
+Tell us about your business. Your page appears on the right, and clients book you on WhatsApp. || خبرنا عن محلك. صفحتك بتطلع على الصوب الثاني، والعملاء يحجزون عندك على الواتساب.
+Type of business || نوع المحل
+Salon || صالون
+Barber || حلاق
+Clinic || عيادة
+Dental clinic || عيادة أسنان
+Tutor || مدرّس خصوصي
+School || مدرسة
+Gym || نادي رياضي
+Spa || سبا
+Consultant || مستشار
+Car service || خدمة سيارات
+Photographer || مصوّر
+City || المدينة
+Al Ain || العين
+Services and prices (one per line) || الخدمات والأسعار (كل وحدة في سطر)
+Opening hours || أوقات الدوام
+About you (optional) || عنك (اختياري)
+Colour || اللون
+Build my page || سوّ صفحتي
+Your page is ready in a second. Then change anything by chatting below. || صفحتك بتكون جاهزة في ثانية. وبعدين غيّر أي شي بالكلام تحت.
+Your booking page || صفحة الحجز مالتك
+Ask for any change: colours, text, services, photos style, Arabic version… || اطلب أي تغيير: الألوان، الكلام، الخدمات، شكل الصور، نسخة عربية…
+Open full page || افتح الصفحة كاملة
+Edit details || عدّل البيانات
+Changes are made by PHONIEX AI (Claude). Saved on this device. || التغييرات يسويها مساعد العنقاء (Claude). محفوظة على هالجهاز.
+Live preview || معاينة مباشرة
+Desktop || كمبيوتر
+Your booking page will appear here. || صفحة الحجز مالتك بتطلع هني.
+e.g. Noor Beauty Salon || مثلاً صالون نور للتجميل
+e.g. Salon || مثلاً صالون
+e.g. Dubai || مثلاً دبي
+Sat–Thu 10:00–22:00 || السبت–الخميس ١٠:٠٠–٢٢:٠٠
+A short welcome for your clients || ترحيب قصير لعملائك
+Describe a change, e.g. make it gold and add an Arabic section || وصف التغيير، مثلاً خلها ذهبية وضيف قسم عربي
+Change request || طلب تغيير
+Booking page preview || معاينة صفحة الحجز
+Requests || الطلبات
+Who has my request now? || عند منو طلبي الحين؟
+What is the request? e.g. Leave request, building permit… || شو الطلب؟ مثلاً طلب إجازة، رخصة بناء…
+Ramadan timing || توقيت رمضان
+Normal time || الوقت العادي
+At Iftar || وقت الفطور
+30 min after Iftar || بعد الفطور بنص ساعة
+1½ hours after Iftar || بعد الفطور بساعة ونص
+After Taraweeh (about 2½ hours after Iftar) || بعد التراويح (تقريباً ساعتين ونص بعد الفطور)
+1½ hours before Suhoor ends || قبل الإمساك بساعة ونص
+45 min before Suhoor ends || قبل الإمساك بـ ٤٥ دقيقة
+1 week before || قبل بأسبوع
+30 days before || قبل بشهر
+90 days before || قبل بثلاث شهور
+What I missed || اللي فاتني
+A short private summary for people who arrive late || ملخص قصير وخاص للي يتأخر
+PHONIEX AI is catching you up… || مساعد العنقاء يلحقك باللي فاتك…
+Offer home visits (clients can add family members) || أقدّم زيارات بيت (العميل يقدر يضيف أهله)

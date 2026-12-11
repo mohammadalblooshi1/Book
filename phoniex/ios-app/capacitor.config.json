@@ -1,0 +1,11 @@
+{
+  "appId": "com.phoniexintelligence.ai",
+  "appName": "PHONIEX AI",
+  "webDir": "www",
+  "server": { "appStartPath": "/assistant.html" },
+  "ios": { "contentInset": "never", "backgroundColor": "#0B0806", "scheme": "PHONIEX AI" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#0B0806", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#FF8A2A" }
+  }
+}

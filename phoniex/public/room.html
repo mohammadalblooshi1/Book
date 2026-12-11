@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/i18n/ar-ae.js"></script><script src="/i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Conversation</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
@@ -55,6 +56,15 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .head .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .pane{flex:1;display:flex;flex-direction:column;min-height:0}
 .log{flex:1}
+.mwrap{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.mwrap>*{flex:none}
+.mrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.recdot{width:10px;height:10px;border-radius:50%;background:var(--bad);display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.doc{background:#FFFDF8;color:#1E1712;border-radius:14px;padding:20px}
+.doc h2{font:700 20px 'DM Sans','Noto Kufi Arabic',sans-serif;margin:0 0 4px}.doc h3{font:700 15px 'DM Sans','Noto Kufi Arabic',sans-serif;margin:16px 0 6px;color:#B4470E}
+.doc p,.doc li{font-size:14px}.doc .meta{color:#6B5A4E;font-size:13px;margin:0}
+.doc table{width:100%;border-collapse:collapse;font-size:14px}.doc td,.doc th{border:1px solid #E5D9CC;padding:6px 8px;text-align:start}
 </style>
 </head>
 <body>
@@ -66,13 +76,22 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 <div id="ok" class="pane" hidden>
 <div class="head"><h1 id="cname"></h1><p id="cwhen"></p><p id="cmembers"></p>
 <div class="row"><a class="btn sm" id="join" href="#" target="_blank" rel="noopener" hidden>Join video meeting</a><a class="btn sm ghost" id="app" href="#" hidden>Jitsi Meet app</a></div></div>
-<div class="tabs" role="tablist"><button class="on" data-p="chat">Chat</button><button data-p="files">Files</button></div>
+<div class="tabs" role="tablist"><button class="on" data-p="chat">Chat</button><button data-p="files">Files</button><button data-p="minutes">Record &amp; minutes</button></div>
 <div class="pane" id="p-chat">
 <div class="log" id="log" aria-live="polite"><p class="empty">No messages yet. Say hello!</p></div>
 <form class="compose" id="form"><input type="file" id="file" hidden><button type="button" class="icon" id="attach" aria-label="Attach a file">+</button><textarea id="text" rows="1" maxlength="4000" placeholder="Write a message" dir="auto" aria-label="Message"></textarea><button class="btn" id="send">Send</button></form>
 <p class="err" id="m" style="margin:0 12px 8px" aria-live="polite"></p>
 </div>
 <div class="pane" id="p-files" hidden><div class="list" id="files"></div></div>
+<div class="pane" id="p-minutes" hidden><div class="mwrap">
+ <p class="note" style="margin:0">Record the meeting and PHONIEX AI writes the minutes for you: summary, decisions, action items and follow-up reminders. Works in English, Arabic and Emirati. <b style="color:var(--or2)">Tell everyone before you start recording.</b></p>
+ <div class="mrow"><button class="btn sm" id="recBtn" type="button">● Start recording</button><button class="btn sm ghost" id="recLang" type="button" title="Language people speak">English</button><span id="recTime" class="note" aria-live="polite"></span></div>
+ <label for="trans" style="margin:0">What was said</label>
+ <textarea id="trans" rows="7" dir="auto" maxlength="40000" placeholder="The words appear here as people speak. You can also type or paste notes from the call."></textarea>
+ <div class="mrow"><button class="btn sm" id="mkMin" type="button" disabled>Make minutes</button><button class="btn sm ghost" id="missBtn" type="button" disabled title="A short private summary for people who arrive late">What I missed</button><button class="btn sm ghost" id="saveRec" type="button" hidden>Save recording to Files</button><span id="mMsg" class="note" aria-live="polite"></span></div>
+ <div id="missOut" hidden style="border:1px solid #5A3A28;border-radius:14px;padding:12px 14px;background:#1A1411"></div>
+ <div id="minOut"></div>
+</div></div>
 </div>
 </div>
 <script>
@@ -111,7 +130,71 @@ $('attach').onclick=()=>$('file').click();
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>MAX*1048576){$('m').textContent='Files up to '+MAX+' MB.';return}
  $('m').textContent='Uploading '+f.name+'…';const data=await new Promise(ok=>{const rd=new FileReader();rd.onload=()=>ok(String(rd.result).split(',')[1]);rd.readAsDataURL(f)});
  try{const r=await api({type:'upload',t:T,name:f.name,mime:f.type,data});$('m').textContent=r.ok?'':'Upload failed.';if(r.ok){await poll();const x=await api({type:'room',t:T});if(x.ok)files(x.files)}}catch(_){$('m').textContent='Upload failed.'}});
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));$('p-chat').hidden=b.dataset.p!=='chat';$('p-files').hidden=b.dataset.p!=='files'});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));['chat','files','minutes'].forEach(k=>$('p-'+k).hidden=b.dataset.p!==k)});
+
+/* ---------- record & minutes ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const LANGS=[['en-US','English'],['ar-AE','عربي / إماراتي']];let li=(window.PHX_LANG||'ar')==='ar'||(navigator.language||'').startsWith('ar')?1:0;
+$('recLang').textContent=LANGS[li][1];$('recLang').onclick=()=>{if(recOn)return;li=1-li;$('recLang').textContent=LANGS[li][1]};
+let recOn=false,mr=null,chunks=[],sr=null,stream=null,t0=0,tick=null,audio=null,minutes=null;
+const canMake=()=>{const n=$('trans').value.trim().length<20;$('mkMin').disabled=n;$('missBtn').disabled=n};
+/* What I missed (اللي فاتك): a short private summary for someone who arrives late. Only what was agreed, shown on this device only, never sent to others or saved. */
+$('missBtn').onclick=async()=>{const tr=$('trans').value.trim();if(tr.length<20)return;const box=$('missOut');box.hidden=false;box.textContent='PHONIEX AI is catching you up…';$('missBtn').disabled=true;
+ const ar=/[\u0600-\u06FF]/.test(tr);let d=null;
+ try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'minutes',transcript:tr,title:'What I missed'})});d=r.ok?await r.json():null}catch(_){}
+ const L2=x=>Array.isArray(x)?x.filter(Boolean):[];
+ let html='<b>'+(ar?'اللي فاتك':'What you missed')+'</b> <small style="color:var(--dim)">'+(ar?'· على تيلفونك بس، ما ينرسل لحد':'· only on your device, not shared')+'</small>';
+ if(d&&d.summary){html+='<p style="margin:8px 0">'+esc(d.summary)+'</p>';const dec=L2(d.decisions);if(dec.length)html+='<b style="font-size:14px">'+(ar?'اللي اتفقوا عليه:':'Agreed so far:')+'</b><ul style="margin:4px 0 0;padding-inline-start:20px">'+dec.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}
+ else{const last=tr.split('\n').map(x=>x.trim()).filter(Boolean).slice(-6);html+='<p style="margin:8px 0;color:var(--dim)">'+(ar?'الذكاء الاصطناعي مب متصل الحين. هذا آخر اللي انقال:':'The AI isn’t connected right now. Here is the latest that was said:')+'</p><ul style="margin:0;padding-inline-start:20px">'+last.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}
+ html+='<p style="margin:8px 0 0;font-size:13px;color:var(--dim)">'+(ar?'ما يشمل أي جزء وقّفوا فيه التسجيل.':'Parts where recording was paused are not included.')+'</p>';box.innerHTML=html;canMake()};
+$('trans').addEventListener('input',canMake);
+function clock(){const s=Math.floor((Date.now()-t0)/1000);$('recTime').innerHTML='<span class="recdot"></span> Recording '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function listen(){if(!SR||!recOn)return;try{sr=new SR()}catch(_){sr=null;return}sr.lang=LANGS[li][0];sr.continuous=true;sr.interimResults=true;
+ const base=$('trans').value.trim()?$('trans').value.trim()+'\n':'';let fin='';
+ sr.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t.trim()+'\n';else interim+=t}$('trans').value=base+fin+interim;$('trans').scrollTop=$('trans').scrollHeight;canMake()};
+ sr.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed')$('mMsg').textContent='Live words are blocked here. The audio still records; type the key points below.'};
+ sr.onend=()=>{if(recOn)setTimeout(listen,250)}; // keep listening through pauses
+ try{sr.start()}catch(_){}}
+$('recBtn').onclick=async()=>{
+ if(recOn){recOn=false;clearInterval(tick);try{sr&&sr.stop()}catch(_){}try{mr&&mr.state!=='inactive'&&mr.stop()}catch(_){}stream&&stream.getTracks().forEach(t=>t.stop());
+  $('recBtn').textContent='● Start recording';$('recTime').textContent='Stopped';$('recLang').disabled=false;canMake();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){$('mMsg').textContent='Recording isn’t supported in this browser. Open the room in Chrome or Safari.';return}
+ if(!confirm('Start recording? Please tell everyone in the meeting that it is being recorded.'))return;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(_){$('mMsg').textContent='Microphone is blocked. Allow it in your browser settings and try again.';return}
+ chunks=[];mr=new MediaRecorder(stream);mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ mr.onstop=()=>{audio=new Blob(chunks,{type:mr.mimeType||'audio/webm'});$('saveRec').hidden=!SCRIPT_URL||!me};
+ mr.start(1000);recOn=true;t0=Date.now();clock();tick=setInterval(clock,1000);$('recBtn').textContent='■ Stop';$('recLang').disabled=true;$('mMsg').textContent=SR?'':'Live words aren’t available in this browser; type the key points below while you talk.';listen()};
+$('saveRec').onclick=async()=>{if(!audio)return;if(audio.size>MAX*1048576){$('mMsg').textContent='The recording is over '+MAX+' MB, too big to upload here.';return}
+ $('mMsg').textContent='Saving recording…';const ext=/mp4/.test(audio.type)?'m4a':/ogg/.test(audio.type)?'ogg':'webm';
+ const data=await new Promise(ok=>{const rd=new FileReader();rd.onload=()=>ok(String(rd.result).split(',')[1]);rd.readAsDataURL(audio)});
+ try{const r=await api({type:'upload',t:T,kind:'recording',name:'Meeting recording '+new Date().toISOString().slice(0,16).replace('T',' ')+'.'+ext,mime:audio.type,data});$('mMsg').textContent=r.ok?'Recording saved to Files ✓':'Could not save the recording.';if(r.ok){$('saveRec').hidden=true;poll();const x=await api({type:'room',t:T});if(x.ok)files(x.files)}}catch(_){$('mMsg').textContent='Could not save the recording.'}};
+$('mkMin').onclick=async()=>{const tr=$('trans').value.trim();if(tr.length<20)return;$('mkMin').disabled=true;$('mMsg').textContent='PHONIEX AI is writing the minutes…';
+ try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'minutes',transcript:tr,title:$('cname').textContent||''})});
+  const d=r.ok?await r.json():null;if(!d||!d.summary){$('mMsg').textContent=r.status===429?'Please wait a minute and try again.':'The AI isn’t connected right now. Your transcript is still here; try again later.';return}
+  minutes=d;$('mMsg').textContent='';showMinutes()}catch(_){$('mMsg').textContent='Could not reach PHONIEX AI. Check your connection.'}finally{canMake()}};
+const L=a=>(Array.isArray(a)?a:[]).filter(x=>x&&(typeof x==='string'?x.trim():x.task||x.title));
+function docHtml(m){const ar=m.language==='ar'||/[؀-ۿ]/.test(m.summary||'');const T2=ar?{d:'التاريخ',w:'الحضور',s:'الملخص',p:'أهم النقاط',dc:'القرارات',a:'المهام',o:'المسؤول',due:'الموعد',r:'تذكيرات'}:{d:'Date',w:'Attendees',s:'Summary',p:'Main points',dc:'Decisions',a:'Action items',o:'Owner',due:'Due',r:'Follow-up reminders'};
+ const who=$('cmembers').textContent.replace(/^With:\s*/,'');
+ return `<div dir="${ar?'rtl':'ltr'}"><h2>${esc(m.title||'Meeting minutes')}</h2><p class="meta">${T2.d}: ${new Date().toLocaleDateString(ar?'ar-AE':'en-GB',{timeZone:'Asia/Dubai',day:'numeric',month:'long',year:'numeric'})}${who?' · '+T2.w+': '+esc(who):''}</p>
+ <h3>${T2.s}</h3><p>${esc(m.summary)}</p>
+ ${L(m.points).length?`<h3>${T2.p}</h3><ul>${L(m.points).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${L(m.decisions).length?`<h3>${T2.dc}</h3><ul>${L(m.decisions).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${L(m.actions).length?`<h3>${T2.a}</h3><table><tr><th>#</th><th>${T2.a}</th><th>${T2.o}</th><th>${T2.due}</th></tr>${L(m.actions).map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.task||x)}</td><td>${esc(x.owner||'')}</td><td>${esc(x.due||'')}</td></tr>`).join('')}</table>`:''}
+ ${L(m.reminders).length?`<h3>${T2.r}</h3><ul>${L(m.reminders).map(x=>`<li>${esc(x.title)} · ${esc(x.date||'')} ${esc(x.time||'')}</li>`).join('')}</ul>`:''}
+ <p class="meta" style="margin-top:16px">PHONIEX Intelligence · ${ar?'مساعد العنقاء':'PHONIEX AI'}</p></div>`}
+function showMinutes(){const m=minutes;$('minOut').innerHTML=`<div class="doc" id="docBody">${docHtml(m)}</div>
+ <div class="mrow" style="margin-top:10px"><button class="btn sm" id="dWord" type="button">Download Word</button><button class="btn sm ghost" id="dPdf" type="button">Print / PDF</button>${SCRIPT_URL&&me?'<button class="btn sm ghost" id="dShare" type="button">Share in chat</button>':''}${L(m.reminders).length?'<button class="btn sm ghost" id="dCal" type="button">Add reminders to calendar</button>':''}</div>`;
+ const name=(m.title||'Meeting minutes').replace(/[^\w\- ؀-ۿ]/g,'').slice(0,60)||'Meeting minutes';
+ const page=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(name)}</title><style>body{font-family:Calibri,Arial,'Noto Kufi Arabic',sans-serif;color:#1E1712;max-width:760px;margin:24px auto;padding:0 16px}h3{color:#B4470E}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px}.meta{color:#666}</style></head><body>${docHtml(m)}</body></html>`;
+ $('dWord').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+page],{type:'application/msword'}));a.download=name+'.doc';document.body.append(a);a.click();a.remove()};
+ $('dPdf').onclick=()=>{const w=window.open('','_blank');if(!w)return;w.document.write(page);w.document.close();w.focus();setTimeout(()=>w.print(),400)};
+ const sh=$('dShare');if(sh)sh.onclick=async()=>{const txt=[m.title||'Meeting minutes','',m.summary,...(L(m.decisions).length?['','Decisions:',...L(m.decisions).map(x=>'- '+x)]:[]),...(L(m.actions).length?['','Action items:',...L(m.actions).map(x=>'- '+(x.task||x)+(x.owner?' ('+x.owner+')':'')+(x.due?' · '+x.due:''))]:[])].join('\n').slice(0,3990);
+  try{const r=await api({type:'send',t:T,text:txt});$('mMsg').textContent=r.ok?'Shared in the chat ✓':'Could not share.';if(r.ok)poll()}catch(_){$('mMsg').textContent='Could not share.'}};
+ const dc=$('dCal');if(dc)dc.onclick=()=>{const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const cl=x=>String(x||'').replace(/[\n,;]/g,' ');
+  const ev=L(m.reminders).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')).map((x,i)=>{const s0=new Date(x.date+'T'+(/^\d{2}:\d{2}$/.test(x.time||'')?x.time:'09:00')+':00+04:00');return ['BEGIN:VEVENT','UID:'+Date.now()+'-'+i+'@phoniexintelligence.com','DTSTAMP:'+f(new Date()),'DTSTART:'+f(s0),'DTEND:'+f(new Date(s0.getTime()+9e5)),'SUMMARY:'+cl(x.title),'BEGIN:VALARM','TRIGGER:-PT60M','ACTION:DISPLAY','DESCRIPTION:'+cl(x.title),'END:VALARM','END:VEVENT'].join('\r\n')});
+  if(!ev.length){$('mMsg').textContent='These reminders have no dates yet.';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PHONIEX//AI//EN',...ev,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));a.download='meeting-reminders.ics';document.body.append(a);a.click();a.remove()}}
 load();
 }
 </script>

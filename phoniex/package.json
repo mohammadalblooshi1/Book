@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build-i18n.mjs && next build",
+    "translate": "node scripts/translate-site.mjs && node scripts/build-i18n.mjs",
     "start": "next start"
   },
   "dependencies": {

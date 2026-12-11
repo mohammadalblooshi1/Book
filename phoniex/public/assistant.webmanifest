@@ -1,0 +1,11 @@
+{
+  "name": "PHONIEX AI",
+  "short_name": "PHONIEX AI",
+  "description": "Bookings, appointments, reminders, notes and registrations, in English, Arabic and Emirati.",
+  "start_url": "/assistant.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B0806",
+  "theme_color": "#0B0806",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

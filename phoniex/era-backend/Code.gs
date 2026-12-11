@@ -117,7 +117,7 @@ function doPost(e) {
         members: members_(mc.c.id, false), messages: msgs_(mc.c.id, 0), files: files_(mc.c.id), now: Date.now() });
       if (t === 'msgs') return out_({ ok: true, messages: msgs_(mc.c.id, d.after), now: Date.now() });
       if (t === 'send') return send_(mc.c, mc.m.token, mc.m.name, d.text);
-      if (t === 'upload') return upload_(mc.c, mc.m.token, mc.m.name, d, 'file');
+      if (t === 'upload') return upload_(mc.c, mc.m.token, mc.m.name, d, d.kind === 'recording' ? 'recording' : 'file');
       if (t === 'sig') return sig_(mc.c, pid_(mc.m.token), mc.m.name, d);
     }
     // owner (private key)

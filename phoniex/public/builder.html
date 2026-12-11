@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/i18n/ar-ae.js"></script><script src="/i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PHONIEX Builder</title>
 <meta name="description" content="Build your own booking page with PHONIEX: describe your business, see it live, change it by chatting, then share it.">
@@ -101,6 +102,7 @@ summary{cursor:pointer;font-weight:600}
      <label for="bServices">Services and prices (one per line)</label><textarea class="inp" id="bServices" dir="auto" placeholder="Haircut - 80 AED&#10;Blow dry - 60 AED&#10;Hair colour - from 250 AED"></textarea>
      <div class="g2"><div><label for="bHours">Opening hours</label><input class="inp" id="bHours" placeholder="Sat–Thu 10:00–22:00" dir="auto"></div>
      <div><label for="bPhone">WhatsApp number</label><input class="inp" id="bPhone" type="tel" placeholder="+971 5x xxx xxxx"></div></div>
+     <label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px;cursor:pointer"><input type="checkbox" id="bHome" style="width:18px;height:18px;accent-color:var(--or)"> Offer home visits (clients can add family members)</label>
      <label for="bAbout">About you (optional)</label><textarea class="inp" id="bAbout" dir="auto" placeholder="A short welcome for your clients" style="min-height:60px"></textarea>
      <label>Colour</label><div class="colors" id="colors"></div>
      <div class="row"><button class="btn" id="buildBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.6L12 15.8 7.1 18.3l.9-5.6-4-3.9 5.6-.8z"/></svg>Build my page</button></div>
@@ -184,6 +186,10 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 40px}
 <div class="f"><label for="sv">Service</label><select id="sv" required>${sv.map(s=>`<option>${esc(s.name)}</option>`).join('')}</select></div>
 <div class="g2"><div class="f"><label for="dt">Date</label><input id="dt" type="date" required></div><div class="f"><label for="tm">Time</label><input id="tm" type="time" required value="10:00"></div></div>
 <div class="g2"><div class="f"><label for="nm">Your name</label><input id="nm" required dir="auto" autocomplete="name"></div><div class="f"><label for="ph">Phone</label><input id="ph" type="tel" required autocomplete="tel" placeholder="+971"></div></div>
+${d.home?`<div class="f"><label for="wh">Where</label><select id="wh"><option value="here">At our place</option><option value="home">Home visit</option></select></div>
+<div id="hv" hidden><div class="f"><label for="ar">Area</label><input id="ar" dir="auto" placeholder="e.g. Al Barsha"></div>
+<div class="f"><label for="fm">Family members joining (names only, optional)</label><textarea id="fm" rows="2" dir="auto" placeholder="One name per line"></textarea></div>
+<p style="margin:0 0 12px;color:var(--mut);font-size:14px">We only receive the number of people, never your guests' phone numbers. Share your exact address after we confirm.</p></div>`:''}
 <div class="f"><label for="nt">Notes (optional)</label><textarea id="nt" rows="3" dir="auto"></textarea></div>
 <button class="btn" type="submit" style="width:100%">Confirm booking${phone?' on WhatsApp':''}</button></form>
 <div class="ok" id="ok" role="status"><b>Thank you! Your request is ready.</b><span id="okText"></span><p style="margin:12px 0 0"><button class="btn" type="button" id="ics">Add to calendar</button></p></div></div></section>
@@ -194,9 +200,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 40px}
 const $=i=>document.getElementById(i);const PHONE='${phone}';
 $('dt').min=new Date().toISOString().slice(0,10);
 document.querySelectorAll('.svc').forEach(c=>{const go=()=>{$('sv').value=c.dataset.s;$('book').scrollIntoView({behavior:'smooth'})};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go()}});
-let last=null;
-$('f').onsubmit=e=>{e.preventDefault();last={s:$('sv').value,d:$('dt').value,t:$('tm').value,n:$('nm').value.trim(),p:$('ph').value.trim(),x:$('nt').value.trim()};
- const msg='New booking for ${name.replace(/'/g,"\\'")}\\nService: '+last.s+'\\nDate: '+last.d+' at '+last.t+'\\nName: '+last.n+'\\nPhone: '+last.p+(last.x?'\\nNotes: '+last.x:'');
+let last=null;const wh=$('wh');if(wh)wh.onchange=()=>{$('hv').hidden=wh.value!=='home'};
+$('f').onsubmit=e=>{e.preventDefault();last={s:$('sv').value,d:$('dt').value,t:$('tm').value,n:$('nm').value.trim(),p:$('ph').value.trim(),x:$('nt').value.trim()};const hv=wh&&wh.value==='home';const fam=hv?$('fm').value.split('\\n').map(x=>x.trim()).filter(Boolean):[];last.h=hv?'\\nHome visit'+($('ar').value.trim()?' · Area: '+$('ar').value.trim():'')+'\\nPeople: '+(1+fam.length)+(fam.length?' (you + '+fam.length+' family member'+(fam.length>1?'s':'')+')':''):'';
+ const msg='New booking for ${name.replace(/'/g,"\\'")}\\nService: '+last.s+'\\nDate: '+last.d+' at '+last.t+'\\nName: '+last.n+'\\nPhone: '+last.p+last.h+(last.x?'\\nNotes: '+last.x:'');
  $('okText').textContent=last.s+' on '+last.d+' at '+last.t+'. '+(PHONE?'WhatsApp opens to send your request.':'We will contact you to confirm.');$('ok').classList.add('show');
  if(PHONE)window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank')};
 $('ics').onclick=()=>{if(!last)return;const s=new Date(last.d+'T'+last.t+':00+04:00'),e=new Date(s.getTime()+3600e3),f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\\.\\d{3}/,'');
@@ -205,7 +211,7 @@ $('ics').onclick=()=>{if(!last)return;const s=new Date(last.d+'T'+last.t+':00+04
 <\/script></body></html>`}
 
 /* ---------- state + preview ---------- */
-function details(){return {name:$('bName').value.trim(),type:$('bType').value.trim(),city:$('bCity').value.trim(),services:services($('bServices').value),hours:$('bHours').value.trim(),phone:$('bPhone').value.trim(),about:$('bAbout').value.trim(),color}}
+function details(){return {name:$('bName').value.trim(),type:$('bType').value.trim(),city:$('bCity').value.trim(),services:services($('bServices').value),hours:$('bHours').value.trim(),phone:$('bPhone').value.trim(),about:$('bAbout').value.trim(),home:$('bHome').checked,color}}
 function show(){const has=!!(page&&page.html);$('start').hidden=has;$('chat').hidden=!has;$('compose').hidden=!has;$('emptyPrev').hidden=has;$('frame').hidden=!has;
  if(has){$('frame').srcdoc=page.html;$('pTitle').textContent=page.name||'Your booking page';$('url').textContent=(page.name||'booking').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html · live preview';drawLog()}}
 function drawLog(){$('log').innerHTML=(page.log||[]).map(m=>`<div class="m ${m.r}" dir="auto">${m.busy?'<span class="busy"><i></i><i></i><i></i></span> ':''}${esc(m.t)}</div>`).join('');
@@ -219,7 +225,7 @@ $('newBtn').onclick=()=>{if(page&&!confirm('Start a new page? Your current page 
 
 /* ---------- edit details (rebuild instantly) ---------- */
 $('editBtn').onclick=()=>{const d=page.d||{};
- ['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
+ $('bHome').checked=!!d.home;['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
  $('bServices').value=(d.services||[]).map(s=>s.name+(s.price?' - '+s.price:'')).join('\n');color=d.color||COLORS[0];markColor();
  $('start').hidden=false;$('chat').hidden=true;$('compose').hidden=true;$('scroll').scrollTop=0};
 

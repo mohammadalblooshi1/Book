@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>PHONIEX – Week 1 preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, warm and calm: an Emirati welcome, then a working product
+   IDEA walking into an Emirati house: Sadu-bordered doorway, majlis, coffee, rooms as sections
+   PICTURE night desert scene: dunes, wind-tower skyline, ghaf tree, dalla, under a mashrabiya sky
+   COLOUR near-black ground, ember orange leads, gold supports, Sadu red and cream as accents
+   TYPE Reem Kufi (Kufic signage) for headings + IBM Plex Sans Arabic for text
+   LAYOUT phone: text, picture band, live card; laptop: text beside the live card over the scene */
+:root{color-scheme:dark;--bg:#0B0806;--bg2:#120D0A;--card:#1A1411;--card2:#221A15;--line:#33281F;--ink:#F6EDE4;--mut:#C2AF9F;--dim:#9A8778;--or:#F26B1D;--or2:#FF9F43;--gold:#E2A64B;--cream:#EBD9BF;--sadu:#9B3A1F;--ok:#5FC28F;--pv:#7FC4D8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:600;line-height:1.2;margin:0}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:auto}
+[dir=ltr] h1,[dir=ltr] h2,[dir=ltr] h3{letter-spacing:-.01em}
+
+/* preview chrome */
+.pbar{position:relative;z-index:50;background:#06100F;border-bottom:1px solid #1E3A3E;color:#D7EEF3;font-size:13px}
+.pbar .in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:8px}
+.pbar b{font-weight:600}
+.pbar .tag{background:var(--pv);color:#06100F;border-radius:6px;padding:1px 8px;font-weight:700}
+.pbar nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.pbar nav a,.pbar button{background:none;border:1px solid #2A4D52;border-radius:99px;padding:4px 11px;text-decoration:none;font-size:13px;min-height:32px;display:inline-flex;align-items:center}
+.pbar button[aria-pressed=true]{background:#1E3A3E}
+.pin{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--pv);color:var(--pv);border-radius:99px;padding:2px 10px;font-size:13px;text-decoration:none;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:500;line-height:1.6}
+.pin.new{border-style:solid;background:rgba(127,196,216,.12)}
+.nopins .pin{display:none}
+.pintro{background:#06100F;color:#D7EEF3;padding-block:22px 26px;border-bottom:1px solid #1E3A3E}
+.pintro h1{font-size:clamp(24px,4vw,34px)}
+.pintro p{margin:8px 0 0;max-width:70ch;color:#A9CBD2}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+/* ---------- proposed home page ---------- */
+.home{font-size:16px;background:var(--bg);transition:font-size .2s}
+.home.big{font-size:19px}
+.sadu{height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='18'%3E%3Crect width='48' height='18' fill='%239B3A1F'/%3E%3Crect y='0' width='48' height='3' fill='%230B0806'/%3E%3Crect y='15' width='48' height='3' fill='%230B0806'/%3E%3Cpath d='M0 15 L12 3 L24 15Z' fill='%23EBD9BF'/%3E%3Cpath d='M24 3 L36 15 L48 3Z' fill='%230B0806'/%3E%3Cpath d='M12 7 L15 9 L12 11 L9 9Z' fill='%239B3A1F'/%3E%3Cpath d='M36 7 L39 9 L36 11 L33 9Z' fill='%23E2A64B'/%3E%3C/svg%3E") repeat-x}
+.sadu.thin{height:10px;background-size:27px 10px}
+.hd{position:relative;z-index:40;background:rgba(11,8,6,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .in{display:flex;align-items:center;gap:10px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.logo svg{width:24px;height:30px}
+.logo b{font:700 1.25em 'Reem Kufi',sans-serif;line-height:1}
+.logo small{display:block;font-size:.62em;color:var(--dim);letter-spacing:.08em;font-family:'IBM Plex Sans Arabic',sans-serif}
+.rooms{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto}
+.rooms::-webkit-scrollbar{display:none}
+.rooms a{flex:none;white-space:nowrap;text-decoration:none;padding:6px 10px;border-radius:10px;color:var(--mut);font-size:.9em}
+.rooms a:hover{background:var(--card);color:var(--ink)}
+.rooms a span{color:var(--dim);font-size:.85em}
+.tools{display:flex;gap:6px;flex:none}
+.tbtn{background:var(--card);border:1px solid var(--line);border-radius:10px;min-width:40px;height:40px;padding:0 10px;font-weight:600;font-size:.9em}
+.tbtn[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+@media(min-width:861px){.hd{position:sticky;top:env(safe-area-inset-top,0px)}}
+@media(max-width:860px){.hd .in{flex-wrap:wrap}.rooms{order:3;width:100%;margin:0}.tools{margin-inline-start:auto}}
+
+.hero{position:relative;background:linear-gradient(180deg,#140A06,#1D0D06 60%,#2A1207);overflow:hidden}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px) 0}
+.hello{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:600;font-size:1.05em}
+.hello svg{width:22px;height:22px}
+.hero h1{font-size:clamp(2.1em,5.6vw,3.6em);margin-top:12px;line-height:1.15}
+.hero p.lead{color:var(--mut);font-size:1.1em;margin:14px 0 0;max-width:34em}
+.hero .ai{display:inline-block;background:rgba(226,166,75,.12);border:1px solid rgba(226,166,75,.45);color:var(--cream);border-radius:8px;padding:0 8px;font-weight:600}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(100deg,#D9480F,var(--or) 55%,var(--or2));color:#fff;border:0;border-radius:14px;padding:13px 22px;font-weight:600;font-size:1.05em;text-decoration:none}
+.ghost{display:inline-flex;align-items:center;background:none;border:1px solid #5A3A28;border-radius:14px;padding:12px 18px;color:var(--ink);text-decoration:none;font-size:1em}
+.scene{position:relative;height:clamp(200px,34vw,330px);margin-top:-10px;margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px))}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.ask{background:rgba(20,13,9,.92);border:1px solid #4A3326;border-radius:22px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.ask .who{display:flex;align-items:center;gap:8px;font-weight:600}
+.ask .who svg{width:18px;height:24px}
+.ask .who em{font-style:normal;margin-inline-start:auto;font-size:.75em;color:var(--gold);border:1px solid rgba(226,166,75,.5);border-radius:99px;padding:0 8px}
+.bub{background:var(--card2);border-radius:16px;padding:10px 13px;margin-top:10px;font-size:.95em;max-width:92%}
+.bub.me{background:#5A2A10;color:#FFE8D6;margin-inline-start:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{background:#24180F;border:1px solid #4A3326;border-radius:99px;padding:6px 12px;font-size:.9em;min-height:36px}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--or);color:#fff;background:#3A1E0E}
+.small{font-size:.8em;color:var(--dim);margin:10px 0 0}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.hero .askwrap{order:3}}
+@media(min-width:861px){.hero .askwrap{margin-bottom:24px}}
+
+.sec{padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(1.6em,3.6vw,2.4em)}
+.sec .lead{color:var(--mut);margin:10px 0 0;max-width:38em;font-size:1.05em}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.room{color:var(--gold);font-weight:600;font-size:.9em;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.room svg{width:18px;height:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:26px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+
+/* booking flow */
+.braid{position:relative;height:16px;border-radius:8px;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16'%3E%3Cpath d='M0 4 C8 4 8 12 16 12 S24 4 32 4' fill='none' stroke='%2333281F' stroke-width='3'/%3E%3Cpath d='M0 12 C8 12 8 4 16 4 S24 12 32 12' fill='none' stroke='%2333281F' stroke-width='3'/%3E%3C/svg%3E") repeat-x}
+.braid i{position:absolute;inset-block:0;inset-inline-start:0;width:25%;transition:width .5s ease;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16'%3E%3Cpath d='M0 4 C8 4 8 12 16 12 S24 4 32 4' fill='none' stroke='%23E2A64B' stroke-width='3'/%3E%3Cpath d='M0 12 C8 12 8 4 16 4 S24 12 32 12' fill='none' stroke='%23F26B1D' stroke-width='3'/%3E%3C/svg%3E") repeat-x}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0 14px;font-size:.78em;color:var(--dim);text-align:center}
+.steps .on{color:var(--gold);font-weight:600}
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.o{background:#16100C;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:start;min-height:64px}
+.o b{display:block;font-size:1em}
+.o span{color:var(--dim);font-size:.85em}
+.o[aria-pressed=true]{border-color:var(--or);background:#2A160B}
+.q{font-weight:600;margin:0 0 10px;font-size:1.05em}
+.nav2{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.nav2 button{border-radius:12px;padding:10px 18px;min-height:44px}
+.nav2 .nx{background:var(--or);border:0;color:#fff;font-weight:600}
+.nav2 .bk{background:none;border:1px solid var(--line)}
+.nav2 button:disabled{opacity:.4;cursor:default}
+.sum{display:grid;gap:6px;font-size:.95em}
+.sum div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.sum span{color:var(--dim)}
+.policy{background:#1F1A10;border:1px solid #4A3E22;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.88em;color:#E9DDBF}
+.done{color:var(--ok);font-weight:600;margin-top:10px}
+.feats{display:grid;gap:14px}
+.feat{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.feat .ic{width:40px;height:40px;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
+.feat .ic svg{width:22px;height:22px}
+.feat h3{font-size:1.1em}
+.feat p{margin:4px 0 0;color:var(--mut);font-size:.95em}
+
+/* snap */
+.snap{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:8px;align-items:center}
+.invite{aspect-ratio:3/4;border-radius:14px;background:#EFE3CF;color:#3A2412;padding:12px;position:relative;transform:rotate(-3deg);box-shadow:0 10px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:.78em;line-height:1.5;overflow:hidden}
+.invite::before{content:"";position:absolute;inset:6px;border:2px solid #9B3A1F;border-radius:10px}
+.invite b{font-family:'Reem Kufi',sans-serif;font-size:1.25em;color:#7A2A12}
+.arrow{color:var(--gold);text-align:center;font-size:1.4em}
+[dir=ltr] .arrow{transform:scaleX(-1)}
+.fields{display:grid;gap:6px;font-size:.88em}
+.fields div{background:#16100C;border:1px solid var(--line);border-radius:10px;padding:6px 9px}
+.fields span{display:block;color:var(--dim);font-size:.85em}
+
+/* majlis */
+.consent{border:1px solid #4A3326;border-radius:16px;padding:14px;background:#140E0A}
+.consent .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.yes{background:var(--ok);color:#06140C;border:0;border-radius:10px;padding:8px 14px;font-weight:600}
+.no{background:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.mine{margin-top:12px;display:grid;gap:8px}
+.mine div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#16100C;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.92em}
+.mine i{width:18px;height:18px;border:2px solid var(--gold);border-radius:6px}
+.mine span{color:var(--dim);font-size:.85em;white-space:nowrap}
+
+/* renewals */
+.ren{display:grid;gap:10px}
+.rn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.rn b{font-size:1.02em}
+.rn .left{color:var(--gold);font-weight:600;white-space:nowrap}
+.rn .left.soon{color:var(--or2)}
+.rn .who{color:var(--dim);font-size:.85em}
+.dots{display:flex;gap:5px;align-items:center;font-size:.78em;color:var(--dim)}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--gold)}
+.dots i.f{background:var(--gold)}
+.rn .go{grid-column:1/-1;justify-self:start;background:none;border:1px solid #5A3A28;border-radius:10px;padding:6px 12px;font-size:.88em}
+
+/* handoff */
+.hand{background:#140E0A;border:1px solid #4A3326;border-radius:18px;padding:14px}
+.hand .tt{display:flex;align-items:center;gap:8px;font-weight:600}
+.hand .tt em{font-style:normal;margin-inline-start:auto;background:#3A1E0E;color:var(--or2);border-radius:8px;padding:0 8px;font-size:.8em}
+.hand dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:10px 0 0;font-size:.92em}
+.hand dt{color:var(--dim)}
+.hand dd{margin:0}
+.chain{display:flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap;font-size:.85em}
+.chain span{border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.chain span.on{border-color:var(--ok);color:var(--ok)}
+.chain b{color:var(--dim);font-weight:400;display:inline-block}
+[dir=ltr] .chain b{transform:scaleX(-1)}
+.two .prom{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* promises */
+.prom{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:12px;margin-top:24px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:6px;align-content:start}
+.plist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.plist li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--mut)}
+.plist li b{color:var(--ink)}
+.pr h3{font-size:1.08em}
+.pr p{margin:0;color:var(--mut);font-size:.93em}
+.cant{margin-top:16px;border:1px solid #4A3E22;background:#16130B;border-radius:18px;padding:16px}
+.cant ul{margin:8px 0 0;padding-inline-start:1.2em;color:var(--cream);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:4px 20px}
+.sos{margin-top:10px;color:#FFD2C2;font-weight:600}
+
+/* ease */
+.ease{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-top:20px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:start;width:100%}
+.sw .k{width:44px;height:26px;border-radius:99px;background:#3A2C22;position:relative;flex:none}
+.sw .k::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#8C7A6E;transition:.2s}
+.sw[aria-pressed=true] .k{background:var(--or)}
+.sw[aria-pressed=true] .k::after{inset-inline-start:21px;background:#fff}
+.sw small{display:block;color:var(--dim);font-size:.82em}
+
+.final{background:radial-gradient(90% 120% at 50% 100%,#4A1E0A,var(--bg) 70%);text-align:center}
+.final h2{font-size:clamp(1.7em,4vw,2.6em)}
+.final .ctas{justify-content:center}
+.foot{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);font-size:.92em}
+.foot .in{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:20px}
+.foot h4{margin:0 0 8px;color:var(--ink);font-size:1em}
+.foot a{display:block;text-decoration:none;padding:3px 0}
+.foot a:hover{color:var(--ink)}
+@media(max-width:640px){.foot .in{grid-template-columns:1fr 1fr}.foot .in>div:first-child{grid-column:1/-1}}
+
+/* ---------- mock screens ---------- */
+.part{padding-block:clamp(40px,6vw,72px);border-top:4px solid #1E3A3E;background:#08100F}
+.part h2{font-size:clamp(24px,3.6vw,34px);color:#E4F3F6}
+.part .lead{color:#A9CBD2;max-width:62ch;margin:8px 0 0}
+.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 2px 10px}
+.pcol{flex:0 0 min(300px,84%);scroll-snap-align:start;display:grid;gap:10px;align-content:start}
+.pcol h3{font-size:18px;color:#E4F3F6}
+.pcol p{margin:0;color:#A9CBD2;font-size:14px}
+.phone{border-radius:34px;border:1px solid #3A2C22;background:var(--bg);padding:10px 12px 16px;min-height:520px;font-size:14px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.sbar{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);padding:2px 10px 8px;direction:ltr}
+.ph{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:4px 4px 10px;font-weight:600}
+.ph svg{width:16px;height:20px}
+.ph small{color:var(--dim);font-weight:400;margin-inline-start:auto;font-size:11px}
+.phone .bub{font-size:14px}
+.ctl{display:flex;gap:6px;margin-top:10px}
+.pbtn{background:var(--or);border:0;border-radius:10px;color:#fff;padding:7px 12px;font-size:13px;font-weight:600}
+.pbtn.g2{background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.log{display:grid;gap:8px;margin-top:10px}
+.log div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.log time{color:var(--dim);font-size:12px;white-space:nowrap}
+.log small{display:block;color:var(--dim);font-size:12px}
+.log .u{background:none;border:1px solid #5A3A28;border-radius:8px;padding:2px 8px;font-size:12px}
+.log .hm{color:var(--pv)}
+.bizhead{background:linear-gradient(180deg,#3A1A0A,#1A0E08);border-radius:18px;padding:14px;margin-top:10px}
+.bizhead b{font-family:'Reem Kufi',sans-serif;font-size:18px}
+.loc{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.loc.lock{border-style:dashed;color:var(--mut)}
+
+/* ---------- why ---------- */
+.why{background:#08100F;padding-block:clamp(40px,6vw,72px);color:#DCEBEE}
+.why h2{font-size:clamp(24px,3.6vw,34px);color:#E4F3F6}
+.why .lead{color:#A9CBD2;max-width:62ch;margin:8px 0 0}
+.wl{display:grid;gap:12px;margin-top:20px}
+.w{background:#0D1A1B;border:1px solid #1E3A3E;border-radius:16px;padding:16px}
+.w h3{font-size:18px;color:#fff;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.w .st{font:500 12px 'IBM Plex Sans Arabic',sans-serif;border-radius:99px;padding:1px 9px;border:1px solid #2A4D52;color:#A9CBD2}
+.w .st.n{background:var(--pv);color:#06100F;border-color:var(--pv);font-weight:700}
+.w dl{display:grid;grid-template-columns:minmax(7.5em,auto) minmax(0,1fr);gap:6px 14px;margin:10px 0 0;font-size:14.5px}
+.w dt{color:#8FB5BC}
+.w dd{margin:0}
+.w a{color:#BFE6F0;overflow-wrap:anywhere}
+@media(max-width:560px){.w dl{grid-template-columns:1fr}.w dd{margin-bottom:6px}}
+.not{background:#0D1A1B;border:1px solid #1E3A3E;border-radius:16px;padding:16px;margin-top:20px}
+.not ul{margin:8px 0 0;padding-inline-start:1.2em;display:grid;gap:4px}
+.top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:12px;margin-top:20px}
+.top3 div{border:1px solid var(--pv);border-radius:16px;padding:14px}
+.top3 b{display:block;color:#fff;margin-bottom:4px}
+.pfoot{background:#06100F;color:#7FA3AA;font-size:13px;padding-block:18px}
+
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
+.ember{animation:rise 6s linear infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient>
+<linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient>
+<g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M118 262 L96 270 M134 230 L110 236 M150 200 L128 202 M168 170 L148 170 M186 140 L168 138 M150 236 L170 244 M168 206 L190 212 M186 176 L206 180" stroke="#8A4E00" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/></g>
+<g id="dalla"><path d="M-6 -56 Q0 -72 6 -56Z"/><path d="M0 -70 V-80" stroke="currentColor" stroke-width="2"/><circle cy="-82" r="3"/><path d="M-16 0 C-21 -18 -12 -30 -6 -34 L-5 -44 C-10 -48 -10 -54 -4 -56 L4 -56 C10 -54 10 -48 5 -44 L6 -34 C12 -30 21 -18 16 0Z"/><path d="M12 -22 C26 -26 30 -48 42 -62 L45 -59 C34 -44 31 -20 15 -12Z"/><path d="M-14 -8 C-32 -14 -30 -40 -6 -46" fill="none" stroke="currentColor" stroke-width="3"/><ellipse rx="17" ry="4"/></g>
+</defs></svg>
+
+<!-- preview chrome -->
+<div class="pbar g"><div class="in">
+  <span class="tag" data-en="Preview">معاينة</span>
+  <b data-en="Week 1 · not on the website">الأسبوع 1 · مب على الموقع</b>
+  <nav>
+    <a href="#home" data-en="Home page">الصفحة الرئيسية</a>
+    <a href="#screens" data-en="Assistant screens">شاشات المساعد</a>
+    <a href="#why" data-en="Why these changes">ليش هالتغييرات</a>
+    <button id="pins" aria-pressed="true" data-en="Notes on">الملاحظات ظاهرة</button>
+    <button id="lang" aria-label="Switch to English" data-en="عربي">EN</button>
+  </nav>
+</div></div>
+<div class="pintro g"><div class="in">
+  <h1 data-en="PHONIEX · Week 1 preview">العنقاء · معاينة الأسبوع الأول</h1>
+  <p data-en="A proposed new home page and four assistant screens, built from this week's research (30 Nov to 6 Dec, about 170 sites). Nothing here is on phoniexintelligence.com. It goes live only if Mohammad approves it.">صفحة رئيسية جديدة مقترحة وأربع شاشات للمساعد، مبنية على بحث هالأسبوع (من 30 نوفمبر إلى 6 ديسمبر، حوالي 170 موقع). ولا شي من هني على phoniexintelligence.com، وما ينزل إلا إذا وافق محمد.</p>
+  <div class="legend"><span class="pin" data-en="Already on the site">موجود في الموقع</span><span class="pin new" data-en="New proposal">مقترح جديد</span><span style="color:#A9CBD2;font-size:13px" data-en="Each section's note links to its reasons below. Business names and dates are samples.">كل ملاحظة توديك لأسبابها تحت. أسماء المحلات والتواريخ أمثلة.</span></div>
+</div></div>
+
+<!-- ================= PROPOSED HOME ================= -->
+<div class="home" id="home">
+<div class="sadu"></div>
+<header class="hd g"><div class="in">
+  <a class="logo" href="#home" aria-label="PHONIEX"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg><span><b data-en="PHONIEX">العنقاء</b><small>PHONIEX</small></span></a>
+  <nav class="rooms" aria-label="sections">
+    <a href="#h-diwan" data-en="Bookings <span>· the Diwan</span>">الديوان <span>· الحجوزات</span></a>
+    <a href="#h-majlis" data-en="Meetings <span>· the Majlis</span>">المجلس <span>· الاجتماعات</span></a>
+    <a href="#h-dalla" data-en="Reminders <span>· Dalla corner</span>">ركن الدلّة <span>· التذكيرات</span></a>
+  </nav>
+  <div class="tools">
+    <button class="tbtn" id="bigA" aria-pressed="false" title="خط أكبر" data-en="Aa">أ+</button>
+    <button class="tbtn" id="lang2" data-en="عربي">EN</button>
+  </div>
+</div></header>
+
+<section class="hero g" id="h-door">
+  <div class="in">
+    <div>
+      <a class="pin" href="#w-hero" data-en="Note: welcome · why?">ملاحظة: الترحيب · ليش؟</a>
+      <div class="hello" style="margin-top:10px"><svg viewBox="-24 -88 72 96" fill="currentColor" color="#E2A64B"><use href="#dalla"/></svg><span data-en="Welcome, come on in">حيّاك الله، تفضّل</span></div>
+      <h1 data-en="Your bookings and appointments, sorted in your own words">مواعيدك وحجوزاتك، مرتّبة بلهجتك</h1>
+      <p class="lead" data-en="I'm the PHONIEX assistant. <span class='ai'>I'm an AI, not a person</span>, and I'll always say so. I book, remind you on time, keep your notes and meeting minutes, and when you need a person, I take you to one.">أنا مساعد العنقاء. <span class="ai">مساعد ذكي، مب إنسان</span>، وأقولها لك من أول كلمة. أحجز لك، أذكّرك على الوقت، أكتب ملاحظاتك ومحاضر اجتماعاتك، ويوم تبا شخص أوصلك له.</p>
+      <div class="ctas"><a class="cta" href="#h-diwan" data-en="Book something now">احجز الحين</a></div>
+    </div>
+    <div class="askwrap">
+      <div class="ask" aria-live="polite">
+        <div class="who"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg><span data-en="PHONIEX assistant">مساعد العنقاء</span><em data-en="AI">ذكاء اصطناعي</em></div>
+        <div class="bub" data-en="Hello! What shall we arrange today? Pick an occasion, or write it your way.">هلا والله! شو نرتّب اليوم؟ اختر مناسبة، أو اكتبها على كيفك.</div>
+        <div class="bub me" id="askMe" hidden></div>
+        <div class="bub" id="askAi" hidden></div>
+        <div class="chips" id="askChips">
+          <button class="chip" data-k="fuala" data-en="Afternoon fuala">فوالة العصر</button>
+          <button class="chip" data-k="ghada" data-en="Family lunch">غدا العيلة</button>
+          <button class="chip" data-k="majlis" data-en="Majlis visit">زيارة مجلس</button>
+          <button class="chip" data-k="clinic" data-en="Clinic appointment">موعد عيادة</button>
+        </div>
+        <p class="small" data-en="Sample conversation. Max 3 reminders for anything I book.">محادثة مثال. ما أرسل أكثر من 3 تذكيرات لأي موعد.</p>
+      </div>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <pattern id="lat" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M18 3 L33 18 L18 33 L3 18Z M8 8 H28 V28 H8Z" fill="none" stroke="#E2A64B" stroke-width="1"/></pattern>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFC56B"/><stop offset=".55" stop-color="#F26B1D" stop-opacity=".55"/><stop offset="1" stop-color="#F26B1D" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+        <mask id="lm"><rect width="800" height="300" fill="url(#fade)"/></mask>
+      </defs>
+      <rect width="800" height="230" fill="url(#lat)" opacity=".10" mask="url(#lm)"/>
+      <circle cx="540" cy="215" r="120" fill="url(#sun)"/>
+      <circle cx="540" cy="215" r="44" fill="#FFB347" opacity=".85"/>
+      <path d="M0 230 C120 196 230 222 330 210 C440 196 530 226 650 206 C720 196 770 206 800 202 V300 H0Z" fill="#3A1A0B"/>
+      <g fill="#1C0D06">
+        <rect x="70" y="214" width="120" height="40"/><rect x="104" y="160" width="30" height="70"/><rect x="100" y="156" width="38" height="8"/>
+        <rect x="210" y="222" width="150" height="34"/><rect x="250" y="176" width="26" height="58"/><rect x="246" y="172" width="34" height="7"/>
+        <rect x="300" y="190" width="22" height="40"/><rect x="297" y="186" width="28" height="6"/>
+        <rect x="420" y="226" width="90" height="30"/><rect x="446" y="182" width="26" height="56"/><rect x="442" y="178" width="34" height="7"/>
+        <path d="M70 214 h8 v-5 h8 v5 h8 v-5 h8 v5 h8 v-5 h8 v5 h8 v-5 h8 v5 h8 v-5 h8 v5 h8 v-5 h8 v5 h8 v-5 h8 v5Z"/>
+        <path d="M210 222 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5Z"/>
+      </g>
+      <g fill="#4A220D"><rect x="110" y="168" width="4" height="22"/><rect x="118" y="168" width="4" height="22"/><rect x="126" y="168" width="4" height="22"/><rect x="255" y="184" width="4" height="18"/><rect x="262" y="184" width="4" height="18"/><rect x="269" y="184" width="4" height="18"/><rect x="451" y="190" width="4" height="18"/><rect x="458" y="190" width="4" height="18"/><rect x="465" y="190" width="4" height="18"/></g>
+      <g fill="#140904"><path d="M676 268 C678 240 672 222 662 206 L668 204 C676 216 682 230 684 246 C690 228 700 216 712 208 L716 212 C702 224 692 242 690 268Z"/><ellipse cx="640" cy="204" rx="44" ry="14"/><ellipse cx="690" cy="194" rx="56" ry="18"/><ellipse cx="736" cy="206" rx="40" ry="13"/><ellipse cx="700" cy="210" rx="50" ry="10"/></g>
+      <path d="M0 268 C150 240 300 286 450 262 C560 246 680 276 800 258 V300 H0Z" fill="#0E0705"/>
+      <path d="M0 268 C150 240 300 286 450 262 C560 246 680 276 800 258" fill="none" stroke="#F26B1D" stroke-width="2" opacity=".55"/>
+      <g transform="translate(190 268) scale(.75)" fill="#E2A64B" color="#E2A64B"><use href="#dalla"/></g>
+      <path d="M232 268 l-7 -11 h14z" fill="#E2A64B"/>
+      <g fill="#FFB347"><circle class="ember" cx="560" cy="250" r="1.6"/><circle class="ember" cx="600" cy="262" r="1.2" style="animation-delay:2s"/><circle class="ember" cx="520" cy="258" r="1.4" style="animation-delay:4s"/><circle class="ember" cx="210" cy="200" r="1.2" style="animation-delay:1s"/></g>
+    </svg>
+  </div>
+</section>
+<div class="sadu thin"></div>
+
+<!-- Diwan: booking by occasion -->
+<section class="sec g" id="h-diwan"><div class="in">
+  <div class="shead"><div>
+    <div class="room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg><span data-en="The Diwan · bookings">الديوان · الحجوزات</span></div>
+    <h2 data-en="Book by the occasion, not just the clock">احجز بالمناسبة، مب بس بالساعة</h2>
+    <p class="lead" data-en="Fuala, lunch, a majlis visit: pick the occasion and I'll suggest the usual time. Four clear steps, and the braid fills as you go.">فوالة، غدا، زيارة مجلس: اختر المناسبة وأنا أقترح الوقت المعتاد لها. أربع خطوات واضحة، والضفيرة تكمل ويّاك خطوة خطوة.</p>
+  </div><a class="pin new" href="#w-book" data-en="New: braid, companion, policy line · why?">جديد: الضفيرة، المرافق، سطر السياسة · ليش؟</a></div>
+  <div class="two">
+    <div class="card" id="flow">
+      <div class="braid" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="progress"><i id="braidFill"></i></div>
+      <div class="steps" id="stepNames"><span data-en="Occasion">المناسبة</span><span data-en="Day">اليوم</span><span data-en="Who">لمن</span><span data-en="Confirm">التأكيد</span></div>
+      <div id="flowBody"></div>
+      <div class="nav2"><button class="bk" id="fBack" data-en="Back">رجوع</button><button class="nx" id="fNext" data-en="Next">التالي</button></div>
+    </div>
+    <div class="feats">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg></div><div><h3 data-en="Snap it, book it">صوّرها واحجزها</h3><p data-en="Send a photo of a wedding card or clinic slip. I read the date, time and place; you check and save. The photo isn't kept.">صوّر بطاقة العرس أو ورقة العيادة، وأنا أقرا التاريخ والوقت والمكان، وانت تتأكد وتحفظ. الصورة ما تنحفظ.</p></div></div>
+      <div class="snap" aria-hidden="true">
+        <div class="invite"><span data-en="You are invited to the wedding of">يسعدنا حضوركم حفل زفاف</span><b data-en="Saeed &amp; Mariam">سعيد ومريم</b><span data-en="Thu 17 Dec · after Isha<br>Al Qasba hall, Sharjah">الخميس 17 ديسمبر · بعد العشا<br>قاعة القصباء، الشارقة</span></div>
+        <div class="arrow">←</div>
+        <div class="fields"><div><span data-en="Date">التاريخ</span><span style="color:var(--ink)" data-en="Thu 17 Dec">الخميس 17 ديسمبر</span></div><div><span data-en="Time">الوقت</span><span style="color:var(--ink)" data-en="After Isha · 8:30 pm">بعد العشا · 8:30 م</span></div><div><span data-en="Place">المكان</span><span style="color:var(--ink)" data-en="Al Qasba hall">قاعة القصباء</span></div></div>
+      </div>
+      <a class="pin" href="#w-snap" data-en="Already on the site · why?">موجود في الموقع · ليش؟</a>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M14 20c0-2.5 1.5-4 3-4s3 1.5 3 4"/></svg></div><div><h3 data-en="Booking for your father or mother">تحجز لأبوك أو أمك</h3><p data-en="I ask once if someone is going with them, and add the companion's place. With the family helper, the parent agrees from their own phone first.">أسأل مرة وحدة إذا في مرافق، وأضيف مكانه. ومع وكيل العيلة، الوالد يوافق من تيلفونه أول.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Majlis: minutes -->
+<section class="sec g" id="h-majlis"><div class="in">
+  <div class="shead"><div>
+    <div class="room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h18M4 18v-5h16v5M6 13V9h12v4"/></svg><span data-en="The Majlis · meetings">المجلس · الاجتماعات</span></div>
+    <h2 data-en="I ask before I record, and the audio isn't kept">أستأذن قبل ما أسجّل، والصوت ما ينحفظ</h2>
+    <p class="lead" data-en="In the meeting room I write the minutes. Everyone gets only their own part, and before the next meeting, only what is still open.">في غرفة الاجتماعات أكتب المحضر. وكل واحد يوصله نصيبه بس، وقبل الاجتماع الياي يوصله اللي باقي عليه.</p>
+  </div><a class="pin" href="#w-majlis" data-en="Already on the site · why?">موجود في الموقع · ليش؟</a></div>
+  <div class="two">
+    <div class="consent">
+      <div class="bub" style="max-width:100%;margin:0" data-en="Good morning everyone. I'm the PHONIEX assistant, an AI. May I take the minutes of this meeting? I'll delete the audio once the text is written.">صباح الخير يا الربع. أنا مساعد العنقاء، ذكاء اصطناعي. تسمحون أكتب محضر هالاجتماع؟ الصوت أمسحه أول ما يتكتب النص.</div>
+      <div class="row"><button class="yes" id="cYes" data-en="Yes, go ahead">إي، تفضّل</button><button class="no" data-en="Not this time">مب هالمرة</button></div>
+      <p class="small" id="cMsg" hidden data-en="Recording started with everyone's consent · audio deleted after writing">بدأ التسجيل بموافقة الكل · الصوت ينمسح بعد الكتابة</p>
+    </div>
+    <div>
+      <b data-en="Your part, Khalid:">نصيبك يا خالد:</b>
+      <div class="mine">
+        <div><i></i><span style="color:var(--ink);white-space:normal" data-en="Send the hall quote to the committee">ترسل عرض سعر القاعة للجنة</span><span data-en="Wed">الأربعاء</span></div>
+        <div><i></i><span style="color:var(--ink);white-space:normal" data-en="Confirm the guest list with Hessa">تأكد قائمة الضيوف ويّا حصة</span><span data-en="Sun">الأحد</span></div>
+      </div>
+      <p class="small" data-en="Open from last time: 1 item. Sent once before the next meeting.">باقي من آخر جلسة: بند واحد. يوصلك مرة وحدة قبل الاجتماع الياي.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- Dalla corner: renewals -->
+<section class="sec g" id="h-dalla"><div class="in">
+  <div class="shead"><div>
+    <div class="room"><svg viewBox="-24 -88 72 96" fill="currentColor"><use href="#dalla"/></svg><span data-en="Dalla corner · reminders">ركن الدلّة · التذكيرات</span></div>
+    <h2 data-en="Your renewals, before they expire">تجديداتك، قبل لا تنتهي</h2>
+    <p class="lead" data-en="Tell me when your Emirates ID, Mulkiya, Ejari or a child's passport expires, or send a photo. I keep only the date and type, never the number. At most 3 reminders, and each one offers the next step.">قول لي متى تنتهي هويتك أو ملكية السيارة أو الإيجار أو جواز ولدك، أو صوّرها. أحفظ التاريخ والنوع بس، والرقم أبداً. 3 تذكيرات بالكثير، وكل تذكير يعطيك الخطوة اللي بعدها.</p>
+  </div><a class="pin new" href="#w-renew" data-en="New proposal · why?">مقترح جديد · ليش؟</a></div>
+  <div class="two">
+    <div class="ren">
+      <div class="rn"><b data-en="Emirates ID">الهوية الإماراتية</b><span class="left soon" data-en="28 days left">باقي 28 يوم</span><span class="dots"><i class="f"></i><i class="f"></i><i></i><span data-en="2 of 3 reminders sent">وصلك 2 من 3</span></span><span class="who" data-en="Me">أنا</span><button class="go" data-en="Book the biometrics visit?">أحجز لك موعد البصمة؟</button></div>
+      <div class="rn"><b data-en="Car registration (Mulkiya)">ملكية السيارة</b><span class="left" data-en="64 days left">باقي 64 يوم</span><span class="dots"><i class="f"></i><i></i><i></i><span data-en="1 of 3">وصلك 1 من 3</span></span><span class="who" data-en="Me">أنا</span><button class="go" data-en="Book the vehicle test?">أحجز لك الفحص؟</button></div>
+      <div class="rn"><b data-en="Passport · Hamdan">جواز سفر · حمدان</b><span class="left" data-en="5 months left">باقي 5 شهور</span><span class="dots"><i></i><i></i><i></i><span data-en="first reminder at 90 days">أول تذكير قبل 90 يوم</span></span><span class="who" data-en="My son">ولدي</span></div>
+    </div>
+    <div class="feats">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3 data-en="90, 30 and 7 days before">قبل 90 و30 و7 أيام</h3><p data-en="Three reminders, never more. Or one evening message for tomorrow, if you prefer.">ثلاث تذكيرات، ولا وحدة زيادة. أو رسالة وحدة في الليل عن باچر، إذا تبا.</p></div></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg></div><div><h3 data-en="The next step, ready">الخطوة الياية جاهزة</h3><p data-en="Medical test, typing centre, biometrics: I check what you need first, then book.">فحص طبي، طباعة، بصمة: أشوف شو تحتاج أول، بعدين أحجز.</p></div></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><h3 data-en="No ID numbers stored">ما أحفظ أرقام الهويات</h3><p data-en="Only the expiry date and the document type.">تاريخ الانتهاء ونوع الوثيقة بس.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Ease -->
+<section class="sec g" id="h-ease"><div class="in">
+  <div class="shead"><div>
+    <div class="room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M8 10h8M10 21l2-7 2 7"/></svg><span data-en="At your pace">على راحتك</span></div>
+    <h2 data-en="Slower and simpler, whenever you want">أهدى وأسهل، متى ما تبا</h2>
+    <p class="lead" data-en="For our elders and People of Determination, or anyone who wants it: one switch. Try the first one, it works on this page.">لكبار المواطنين وأصحاب الهمم، أو لأي حد يباها: مفتاح واحد. جرّب الأول، يشتغل على هالصفحة.</p>
+  </div><a class="pin new" href="#w-ease" data-en="New proposal · why?">مقترح جديد · ليش؟</a></div>
+  <div class="ease">
+    <button class="sw" id="swBig" aria-pressed="false"><span><span data-en="Larger text">خط أكبر</span><small data-en="Works on this page">يشتغل الحين</small></span><span class="k"></span></button>
+    <button class="sw" aria-pressed="false"><span><span data-en="Read replies aloud">أقرا لك الرد</span><small data-en="Preview only">للعرض بس</small></span><span class="k"></span></button>
+    <button class="sw" aria-pressed="false"><span><span data-en="One question at a time">سؤال واحد كل مرة</span><small data-en="Preview only">للعرض بس</small></span><span class="k"></span></button>
+    <button class="sw" aria-pressed="false"><span><span data-en="Offer a person sooner">أعرض عليك شخص أسرع</span><small data-en="Preview only">للعرض بس</small></span><span class="k"></span></button>
+  </div>
+</div></section>
+
+<section class="sec final g"><div class="in">
+  <h2 data-en="Tell me what to arrange, and leave the rest to me">قول لي شو نرتّب، والباقي عليّ</h2>
+  <p class="lead" style="margin-inline:auto" data-en="In Emirati Arabic or English. No app to download.">بالإماراتي أو بالإنجليزي. بدون تطبيق تنزّله.</p>
+  <div class="ctas"><a class="cta" href="#h-door" data-en="Talk to the assistant">كلّم المساعد</a></div>
+</div></section>
+<div class="sadu thin"></div>
+<footer class="foot g"><div class="in">
+  <div><a class="logo" href="#home"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg><span><b data-en="PHONIEX">العنقاء</b><small>PHONIEX Intelligence</small></span></a><p style="margin:10px 0 0" data-en="Bookings, reminders, notes, registrations and minutes, from the UAE.">حجوزات، تذكيرات، ملاحظات، تسجيلات ومحاضر، من الإمارات.</p></div>
+  <div><h4 data-en="The house">البيت</h4><a href="#h-diwan" data-en="Bookings">الحجوزات</a><a href="#h-majlis" data-en="Meetings">الاجتماعات</a><a href="#h-dalla" data-en="Reminders">التذكيرات</a></div>
+  <div><h4 data-en="Pages">صفحات</h4><a href="#h-door" data-en="The assistant">المساعد</a></div>
+</div></footer>
+</div>
+
+<!-- ================= MOCK SCREENS ================= -->
+<section class="part g" id="screens"><div class="in">
+  <h2 data-en="Assistant screens (proposals)">شاشات المساعد (مقترحات)</h2>
+  <p class="lead" data-en="Four screens for inside the assistant. Swipe sideways on a phone.">أربع شاشات داخل المساعد. اسحب يمين ويسار على التيلفون.</p>
+  <div class="phones" id="phones" tabindex="0">
+    <div class="pcol">
+      <h3 data-en="1 · Renewal from a photo">1 · تجديد من صورة</h3>
+      <p data-en="Keeps the date, drops the number, offers the next step.">يحفظ التاريخ، ويترك الرقم، ويعرض الخطوة الياية.</p>
+      <div class="phone"><div class="sbar"><span>9:41</span><span>●●●</span></div>
+        <div class="ph"><svg viewBox="0 0 300 380"><use href="#bot"/></svg><span data-en="PHONIEX assistant">مساعد العنقاء</span><small data-en="AI">ذكاء اصطناعي</small></div>
+        <div class="bub me" data-en="📷 Photo of Emirates ID">📷 صورة الهوية</div>
+        <div class="bub" data-en="Got it. Your ID expires on <b>3 Jan 2027</b>. I saved only the date and type, not the ID number, and the photo is deleted.">وصلت. هويتك تنتهي <b>3 يناير 2027</b>. حفظت التاريخ والنوع بس، رقم الهوية ما حفظته، والصورة انمسحت.</div>
+        <div class="bub" data-en="That's 28 days away. Before we start, you'll need: your current ID and a passport copy. Shall I book the biometrics visit?">باقي 28 يوم. قبل لا نبدأ، بتحتاج: الهوية الحالية ونسخة من الجواز. أحجز لك موعد البصمة؟</div>
+        <div class="ctl"><button class="pbtn" data-en="Yes, book it">إي، احجز</button><button class="pbtn g2" data-en="Remind me later">ذكّرني بعدين</button></div>
+      </div>
+    </div>
+    <div class="pcol">
+      <h3 data-en="2 · What I did for you">2 · سجل العنقاء</h3>
+      <p data-en="Every action, its reason, a ✋ where a person stepped in, and undo where possible.">كل شي سويته، وليش، و✋ وين تدخّل شخص، وتراجع إذا ممكن.</p>
+      <div class="phone"><div class="sbar"><span>9:41</span><span>●●●</span></div>
+        <div class="ph"><span data-en="What I did for you">اللي سويته لك</span><small data-en="This week">هالأسبوع</small></div>
+        <div class="log">
+          <div><time data-en="Sun">الأحد</time><span data-en="Booked fuala for 4, Monday 4:30 pm<small>You asked in chat</small>">حجزت فوالة لـ 4، الاثنين 4:30 م<small>طلبتها في الشات</small></span><button class="u" data-en="Undo">تراجع</button></div>
+          <div><time data-en="Sun">الأحد</time><span data-en="Reminder 2 of 3 for Emirates ID<small>28 days left</small>">تذكير 2 من 3 للهوية<small>باقي 28 يوم</small></span><span></span></div>
+          <div><time data-en="Sat">السبت</time><span data-en="Sent minutes to 5 attendees<small>Each got only their part</small>">أرسلت المحضر لـ 5<small>كل واحد نصيبه بس</small></span><span></span></div>
+          <div><time data-en="Fri">الجمعة</time><span class="hm" data-en="✋ Fatima handled your complaint<small>Refund approved by the venue</small>">✋ فاطمة تابعت شكواك<small>المكان وافق على الاسترجاع</small></span><span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pcol">
+      <h3 data-en="3 · A fee? A person decides">3 · غرامة؟ يقررها شخص</h3>
+      <p data-en="The assistant states the policy and passes the case on. It never charges.">المساعد يقول السياسة ويحوّل الطلب. ما يخصم أبداً.</p>
+      <div class="phone"><div class="sbar"><span>9:41</span><span>●●●</span></div>
+        <div class="ph"><svg viewBox="0 0 300 380"><use href="#bot"/></svg><span data-en="PHONIEX assistant">مساعد العنقاء</span><small data-en="AI">ذكاء اصطناعي</small></div>
+        <div class="bub me" data-en="Cancel tomorrow's appointment, something came up">ألغِ موعد باچر، طرا علي شي</div>
+        <div class="bub" data-en="Done, it's cancelled. The salon's policy says a fee may apply within 24 hours. <b>I don't decide that</b>: I've passed it to the owner, who will reply to you within 3 hours.">تم، انلغى. سياسة الصالون تقول ممكن رسوم إذا الإلغاء قبل أقل من 24 ساعة. <b>هالشي مب أنا أقرره</b>: حوّلته لصاحبة الصالون، وبترد عليك خلال 3 ساعات.</div>
+        <div class="hand" style="margin-top:10px;font-size:13px"><div class="tt"><span data-en="Owner's card">بطاقة المالك</span><em data-en="Decision needed">يحتاج قرار</em></div><div class="ctl"><button class="pbtn g2" data-en="Waive">إعفاء</button><button class="pbtn g2" data-en="Apply fee">تطبيق الرسوم</button></div></div>
+      </div>
+    </div>
+    <div class="pcol">
+      <h3 data-en="4 · Home business: address after confirming">4 · مشروع منزلي: العنوان بعد التأكيد</h3>
+      <p data-en="Public page shows only the area. The exact location goes to the confirmed guest the day before.">الصفحة العامة تبين المنطقة بس. الموقع بالضبط يوصل للضيف المؤكد قبلها بيوم.</p>
+      <div class="phone"><div class="sbar"><span>9:41</span><span>●●●</span></div>
+        <div class="bizhead"><b data-en="Umm Saif's kitchen (sample)">مطبخ أم سيف (مثال)</b><p style="margin:4px 0 0;color:var(--mut)" data-en="Home-made machboos and luqaimat · Al Rahmaniya, Sharjah">مچبوس ولقيمات بيتية · الرحمانية، الشارقة</p></div>
+        <div class="loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2A64B" stroke-width="2" aria-hidden="true"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg><span data-en="Al Rahmaniya, Sharjah (area only)">الرحمانية، الشارقة (المنطقة بس)</span></div>
+        <div class="loc lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E2A64B" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-en="Exact location: sent to you the day before your confirmed visit, hidden again after.">الموقع بالضبط: يوصلك قبل زيارتك المؤكدة بيوم، وينخفى بعدها.</span></div>
+        <div class="bub" style="margin-top:12px" data-en="Thursday pickup at 7:00 pm is confirmed. I'll send the location tomorrow evening.">استلام الخميس 7:00 م مؤكد. الموقع أرسله لك باچر المسا.</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= WHY ================= -->
+<section class="why g" id="why"><div class="in">
+  <h2 data-en="Why these changes">ليش هالتغييرات</h2>
+  <p class="lead" data-en="Each section merges the strongest part of a different kind of site. Only things competitors don't offer made it in. All links are from the research log.">كل قسم ياخذ أقوى شي من نوع مختلف من المواقع. ما دخل إلا اللي المنافسين ما يقدمونه. كل الروابط من سجل البحث.</p>
+
+  <div class="top3">
+    <div><b data-en="Top find 1 · Renewals that lead somewhere">أهم اكتشاف 1 · تجديدات توصلك لمكان</b><span data-en="UAE renewal reminders exist, but in English only, with 5 alerts, and none books the next step. No one connects expiry to booking in Arabic.">تذكيرات التجديد موجودة، بس بالإنجليزي، و5 تنبيهات، وولا وحدة تحجز الخطوة الياية. محد يربط الانتهاء بالحجز بالعربي.</span></div>
+    
+    <div><b data-en="Top find 2 · A site laid out like a house">أهم اكتشاف 2 · موقع مرتّب مثل البيت</b><span data-en="Every booking site uses Product, Solutions, Enterprise. Sections named Diwan, Majlis and Dalla corner are an identity no one else has.">كل مواقع الحجز تستخدم Product وSolutions وEnterprise. أقسام باسم الديوان والمجلس وركن الدلّة هوية محد عنده.</span></div>
+  </div>
+
+  <div class="wl">
+    <article class="w" id="w-hero"><h3><span data-en="Welcome and hero">الترحيب والواجهة</span><span class="st n" data-en="New">جديد</span></h3><dl>
+      <dt data-en="Merges from">ماخوذ من</dt><dd data-en="Hospitality welcome of Visit Ajman (hand-on-heart, coffee and dates) and the Coffee Museum gahwa welcome; wind-tower skyline from Dubai Culture Al Fahidi; palm-and-coffee warmth of Daan Coffee.">ترحيب Visit Ajman (اليد على القلب، القهوة والتمر) وترحيب متحف القهوة؛ خط البراجيل من دبي للثقافة، الفهيدي؛ دفا مقهى دان.</dd>
+      <dt data-en="Links">الروابط</dt><dd><a href="https://visit-ajman.ae/en/destinations/">visit-ajman.ae</a> · <a href="https://www.thenationalnews.com/lifestyle/things-to-do/2026/01/09/museums-of-the-uae-dubai-coffee-museum">thenationalnews.com</a> · <a href="https://dubaiculture.gov.ae/en/attractions/heritage-sites/al-fahidi-historical-neighbourhood/">dubaiculture.gov.ae</a> · <a href="https://www.khaleejtimes.com/lifestyle/food/abu-dhabi-daan-coffee-emirati-cafe">khaleejtimes.com</a></dd>
+      <dt data-en="Competitors miss">المنافسين ناقصهم</dt><dd data-en="AI booking sites open with an English slogan; UAE bots blur who you are talking to (DEWA's second bot name, Mall of the Emirates' unnamed agents).">مواقع الحجز الذكية تبدا بشعار إنجليزي؛ وبوتات الإمارات ما توضح مع منو تتكلم (اسم ثاني لبوت ديوا، ووكلاء مول الإمارات بدون توضيح).</dd>
+      <dt data-en="Only PHONIEX">ليش العنقاء بس</dt><dd data-en="The first sentence is a welcome in dialect that also says plainly: I'm an AI. It replaces 'Meet PHONIEX Intelligence, your AI teammate'.">أول جملة ترحيب باللهجة وتقول بوضوح: أنا ذكاء اصطناعي. تحل محل "Meet PHONIEX Intelligence, your AI teammate".</dd>
+    </dl></article>
+
+    <article class="w" id="w-rooms"><h3><span data-en="Menu named after the rooms of a house">قائمة بأسماء غرف البيت</span><span class="st n" data-en="New">جديد</span></h3><dl>
+      <dt data-en="Merges from">ماخوذ من</dt><dd data-en="Al Bait Sharjah (live in the heritage house, don't just look at it), plus Sadu borders and colours (Gulf News).">بيت الشارقة (تعيش في البيت التراثي، مب بس تتفرج عليه)، وألوان وحواشي السدو (Gulf News).</dd>
+      <dt data-en="Links">الروابط</dt><dd><a href="https://www.dezeen.com/2020/01/23/shurooq-al-faya-lodge-al-bait-hotel-sharjah">dezeen.com</a> · <a href="https://gulfnews.com/uae/people/from-sofa-fabric-to-haute-couture-bedouin-sadu-comes-a-long-way-in-the-uae-1.103588870">gulfnews.com</a></dd>
+      <dt data-en="Competitors miss">المنافسين ناقصهم</dt><dd data-en="Every booking tool, including today's home page, uses Product / Solutions / Integrations / Enterprise.">كل أدوات الحجز، حتى الصفحة الحالية، تستخدم Product / Solutions / Integrations / Enterprise.</dd>
+      <dt data-en="Only PHONIEX">ليش العنقاء بس</dt><dd data-en="Diwan (bookings), Majlis (meetings), Dalla corner (reminders), each with a plain label, so it stays clear.">الديوان (الحجوزات)، المجلس (الاجتماعات)، ركن الدلّة (التذكيرات)، وكل واحد معاه اسم واضح عسب ما يضيع أحد.</dd>
+    </dl></article>
+
+    <article class="w" id="w-book"><h3><span data-en="Booking by occasion, with braid, companion and policy line">الحجز بالمناسبة، ويّا الضفيرة والمرافق وسطر السياسة</span><span class="st" data-en="Occasion: on the site">المناسبة: موجودة</span><span class="st n" data-en="Additions: new">الإضافات: جديدة</span></h3><dl>
+      <dt data-en="Merges from">ماخوذ من</dt><dd data-en="Occasion slots (fuala) from SMCCU cultural meals; the clear 4-step flow of Louvre Abu Dhabi tickets; Talli braid craft as the progress line; the free companion for seniors (Sharjah Museums) and companion visa (American Hospital Dubai); 'policy stated before booking' from GlossGenius.">مواعيد المناسبات (الفوالة) من مركز الشيخ محمد بن راشد للتواصل الحضاري؛ خطوات اللوفر أبوظبي الأربع الواضحة؛ التلي كخط التقدم؛ المرافق المجاني لكبار السن (متاحف الشارقة) وتأشيرة المرافق (المستشفى الأمريكي دبي)؛ ذكر السياسة قبل الحجز من GlossGenius.</dd>
+      <dt data-en="Links">الروابط</dt><dd><a href="https://cultures.ae/program/cultural-meals">cultures.ae</a> · <a href="https://www.louvreabudhabi.ae/en/buy-ticket/admission">louvreabudhabi.ae</a> · <a href="https://www.mediaoffice.ae/en/news/2023/february/26-02/talli-threads-bring-together">mediaoffice.ae</a> · <a href="https://gulftoday.ae/news/2024/04/06/sharjah-museums-authority-launches-online-ticketing-ahead-of-eid-al-fitr-celebrations">gulftoday.ae</a> · <a href="https://ahdubai.com/international">ahdubai.com</a> · <a href="https://glossgenius.com/reception">glossgenius.com</a></dd>
+      <dt data-en="Competitors miss">المنافسين ناقصهم</dt><dd data-en="Clock-only slots everywhere; nobody asks who comes with an elder; listings contradict their own cancellation terms (Al Shindagha on Headout).">كلهم بالساعة بس؛ محد يسأل منو بيكون ويّا الكبير؛ وإعلانات تناقض شروط الإلغاء حقها (الشندغة على Headout).</dd>
+      <dt data-en="Only PHONIEX">ليش العنقاء بس</dt><dd data-en="Emirati occasions first, a UNESCO-listed Emirati craft as the progress bar, one companion question, one clear policy line.">المناسبات الإماراتية أول، حرفة إماراتية مسجلة في اليونسكو كخط تقدم، سؤال واحد عن المرافق، وسطر سياسة واحد واضح.</dd>
+    </dl></article>
+
+    <article class="w" id="w-snap"><h3><span data-en="Snap it, book it">صوّرها واحجزها</span><span class="st" data-en="On the site">موجود</span></h3><dl>
+      <dt data-en="Merges from">ماخوذ من</dt><dd data-en="Mall of the Emirates Digital Concierge (requests by photo on WhatsApp).">الكونسيرج الرقمي في مول الإمارات (طلبات بالصورة على الواتساب).</dd>
+      <dt data-en="Links">الروابط</dt><dd><a href="https://malloftheemirates.com/en/Digital-Concierge">malloftheemirates.com</a></dd>
+      <dt data-en="Why on the home page">ليش في الرئيسية</dt><dd data-en="Already built; it was buried in the FAQ. A wedding-card example makes it instantly clear.">موجود أصلاً بس كان مدفون في الأسئلة. مثال بطاقة العرس يوضحه على طول.</dd>
+    </dl></article>
+
+    <article class="w" id="w-majlis"><h3><span data-en="Majlis: consent-first minutes, your part only">المجلس: المحضر بالاستئذان، ونصيبك بس</span><span class="st" data-en="On the site">موجود</span></h3><dl>
+      <dt data-en="Merges from">ماخوذ من</dt><dd data-en="Granola (no bot, audio discarded, ask consent) and Fellow (open items carried into the next meeting).">Granola (بدون بوت، الصوت ينمسح، استئذان) وFellow (البنود المفتوحة تنتقل للاجتماع الياي).</dd>
+      <dt data-en="Links">الروابط</dt><dd><a href="https://www.granola.ai/blog/why-granola-doesnt-use-a-bot">granola.ai</a> · <a href="https://fellow.ai/features/action-items">fellow.ai</a></dd>
+      <dt data-en="Competitors miss">المنافسين ناقصهم</dt><dd data-en="Krisp sells recording with no notice; Fathom joins calls at random.">Krisp يبيع التسجيل بدون إشعار؛ وFathom يدخل الاجتماعات عشوائي.</dd>
+    </dl></article>
+
+    <article class="w" id="w-renew"><h3><span data-en="Renewals (Dalla corner)">تجديداتك (ركن الدلّة)</span><span class="st n" data-en="New">جديد</span></h3><dl>
+      <dt data-en="Merges from">ماخوذ من</dt><dd data-en="Dubai Reminder (tracks visa, Emirates ID, Mulkiya, Ejari, family); Doctolib (starts 3 months ahead, book from the reminder); UAEICP app alerts.">Dubai Reminder (يتابع الإقامة والهوية والملكية والإيجار والعيلة)؛ Doctolib (يبدا قبل 3 شهور، وتحجز من التذكير)؛ تنبيهات تطبيق الهوية والجنسية.</dd>
+      <dt data-en="Links">الروابط</dt><dd><a href="https://apps.apple.com/us/app/-/id6756177345">apps.apple.com</a> · <a href="https://www.connexionfrance.com/practical/how-to-receive-personalised-healthcare-reminders-in-france/721316">connexionfrance.com</a> · <a href="https://gulfnews.com/living-in-uae/visa-immigration/avoid-getting-visa-emirates-id-fines-by-enabling-notifications-on-your-phone-1.1686057196101">gulfnews.com</a></dd>
+      <dt data-en="Competitors miss">المنافسين ناقصهم</dt><dd data-en="English only, 5 alerts, no link to the next step; the government app doesn't say when it alerts.">إنجليزي بس، 5 تنبيهات، وبدون ربط بالخطوة الياية؛ وتطبيق الحكومة ما يقول متى ينبه.</dd>
+      <dt data-en="Only PHONIEX">ليش العنقاء بس</dt><dd data-en="Arabic, 3 alerts max, no ID number stored, each alert leads to a booking and the ready-check, family included.">بالعربي، 3 تنبيهات بالكثير، بدون حفظ رقم الهوية، وكل تنبيه يوصلك لحجز وللتجهيز، والعيلة معاك.</dd>
+    </dl></article>
+
+            <article class="w" id="w-ease"><h3><span data-en="At your pace (seniors and People of Determination)">على راحتك (كبار المواطنين وأصحاب الهمم)</span><span class="st n" data-en="New">جديد</span></h3><dl>
+      <dt data-en="Merges from">ماخوذ من</dt><dd data-en="ICP services for People of Determination and seniors (read-aloud, night mode, fewer steps for 70+); Fujairah Tourism accessibility panel.">خدمات الهوية والجنسية لأصحاب الهمم وكبار السن (قراءة بصوت، وضع ليلي، خطوات أقل لـ 70+)؛ لوحة سهولة الوصول في سياحة الفجيرة.</dd>
+      <dt data-en="Links">الروابط</dt><dd><a href="https://icp.gov.ae/en/services/services-for-people-of-determination-and-the-elderly/">icp.gov.ae</a> · <a href="https://tourism.fujairah.ae/">tourism.fujairah.ae</a></dd>
+      <dt data-en="Competitors miss">المنافسين ناقصهم</dt><dd data-en="No booking assistant offers a slower path; Planity users complain of small grey text; Dubai Opera needs an emailed form for wheelchair seats.">ولا مساعد حجز عنده مسار أهدى؛ مستخدمين Planity يشتكون من الخط الرمادي الصغير؛ ودار الأوبرا تطلب نموذج بالإيميل لكراسي العجلات.</dd>
+      <dt data-en="Only PHONIEX">ليش العنقاء بس</dt><dd data-en="A government-grade accessibility idea inside a warm personal assistant, including 'offer a person sooner'.">فكرة سهولة وصول بمستوى حكومي داخل مساعد شخصي دافي، ومعاها "أعرض عليك شخص أسرع".</dd>
+    </dl></article>
+
+    <article class="w" id="w-screens"><h3><span data-en="Assistant screens: log and home-business address">شاشات المساعد: السجل وعنوان المشروع المنزلي</span><span class="st n" data-en="New">جديد</span></h3><dl>
+      <dt data-en="Merges from">ماخوذ من</dt><dd data-en="Unifonic and Lucidya (what the AI did, why, where a human stepped in, rollback) turned into a consumer view; byFood's Emirati Majles (villa number sent only after confirmation).">Unifonic وLucidya (شو سوى الذكاء الاصطناعي، وليش، ووين تدخل شخص، والتراجع) بس للمستخدم نفسه؛ ومجلس byFood الإماراتي (رقم الفيلا يوصل بعد التأكيد بس).</dd>
+      <dt data-en="Links">الروابط</dt><dd><a href="https://www.unifonic.com/en/agentic/customer-care">unifonic.com</a> · <a href="https://www.khaleejtimes.com/kt-network/lucidya-introduces-enterprise-ai-agent-designed-for-arabic-first-businesses">khaleejtimes.com</a> · <a href="https://www.byfood.com/experiences/authentic-emirati-majles-cultural-and-hospitality-experience-2776">byfood.com</a></dd>
+      <dt data-en="Competitors miss">المنافسين ناقصهم</dt><dd data-en="Action logs exist only for companies; no booking tool protects a home host's address.">سجلات الأفعال للشركات بس؛ ولا أداة حجز تحمي عنوان صاحبة المشروع المنزلي.</dd>
+    </dl></article>
+  </div>
+
+  <div class="not">
+    <b data-en="What was deliberately NOT done">شو ما سويناه عن قصد</b>
+    <ul>
+      <li data-en="No flags and no falcons anywhere, including Sadu motifs that contain falcons. The language switch is the word 'EN', not a flag.">لا أعلام ولا صقور في أي مكان، حتى نقوش السدو اللي فيها صقور. وزر اللغة كلمة "EN" مب علم.</li>
+      <li data-en="Removed the copied SaaS parts: Product/Solutions/Enterprise menus, 'Trusted By Teams Everywhere', social icons and footer links to pages that don't exist. No invented testimonials or client logos.">شلنا أجزاء القالب المنسوخ: قوائم Product/Solutions/Enterprise، "Trusted By Teams Everywhere"، أيقونات التواصل وروابط الفوتر لصفحات مب موجودة. ولا شهادات أو شعارات عملاء مخترعة.</li>
+      <li data-en="No app-store buttons (no mobile app for now), no pricing tiers, no upsells.">لا أزرار متاجر التطبيقات (ما في تطبيق الحين)، لا باقات أسعار، ولا بيع زيادة.</li>
+      <li data-en="The 7 shortlisted ideas are not proposed again; occasion booking, snap it, minutes and the family helper appear only as existing features.">الأفكار السبع اللي في القائمة المختصرة ما انقترحت مرة ثانية؛ الحجز بالمناسبة وصوّرها والمحضر ووكيل العيلة ظاهرين كأشياء موجودة بس.</li>
+      <li data-en="Left out: the 5 Dec ideas (morning brief, call-back window, closure alert, 'move it instead?') and the 'always a person' setting, as Mohammad asked.">ما دخلت: أفكار 5 ديسمبر (ملخص الصبح، وقت الاتصال، تنبيه الإغلاق، "نأجله بدل ما نلغيه؟") وخيار "دايماً شخص"، مثل ما طلب محمد.</li>
+      <li data-en="Not on the home page yet: condolence mode (too sensitive to advertise), the assistant calling businesses for you and group-chat scheduling (good, but not week-1 priorities), and dialect-count claims.">مب في الرئيسية الحين: وضع العزاء (حساس وما يصير يتسوّق)، المساعد يتصل عنك، والتنسيق في القروبات (زينة بس مب أولوية الأسبوع الأول)، وادعاءات عدد اللهجات.</li>
+    </ul>
+  </div>
+</div></section>
+<div class="pfoot g"><div class="in" data-en="Preview only · prepared 6 Dec 2026 from research/phoniex-research-log.md · nothing changes on phoniexintelligence.com until Mohammad approves.">معاينة بس · تجهزت 6 ديسمبر 2026 من research/phoniex-research-log.md · ولا شي يتغير في phoniexintelligence.com إلا بموافقة محمد.</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+let en=false;
+const all=()=>document.querySelectorAll('[data-en]');
+function setLang(e){
+  en=e;
+  all().forEach(el=>{if(el.dataset.ar===undefined)el.dataset.ar=el.innerHTML;el.innerHTML=en?el.dataset.en:el.dataset.ar;});
+  document.documentElement.lang=en?'en':'ar';
+  document.documentElement.dir=en?'ltr':'rtl';
+  $('#lang').setAttribute('aria-label',en?'التحويل للعربي':'Switch to English');
+  renderFlow();renderAsk();
+}
+$('#lang').addEventListener('click',()=>setLang(!en));
+$('#lang2').addEventListener('click',()=>setLang(!en));
+const t=(ar,e)=>en?e:ar;
+
+/* preview notes */
+$('#pins').addEventListener('click',e=>{const on=document.body.classList.toggle('nopins');e.currentTarget.setAttribute('aria-pressed',String(!on));e.currentTarget.dataset.ar=on?'الملاحظات مخفية':'الملاحظات ظاهرة';e.currentTarget.dataset.en=on?'Notes off':'Notes on';e.currentTarget.textContent=en?e.currentTarget.dataset.en:e.currentTarget.dataset.ar;});
+
+/* big text */
+function setBig(v){$('.home').classList.toggle('big',v);$('#bigA').setAttribute('aria-pressed',String(v));$('#swBig').setAttribute('aria-pressed',String(v));}
+$('#bigA').addEventListener('click',()=>setBig(!$('.home').classList.contains('big')));
+document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{if(b.id==='swBig')setBig(b.getAttribute('aria-pressed')!=='true');else b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));}));
+
+/* hero ask demo */
+const ASK={
+ fuala:[['فوالة العصر','Afternoon fuala'],['حاضر. الفوالة عادةً 4:30 العصر. لكم شخص؟ وأي يوم يناسبكم؟','Sure. Fuala is usually at 4:30 pm. For how many, and which day?']],
+ ghada:[['غدا العيلة','Family lunch'],['أكيد. الغدا عادةً 1:30 الظهر. كم واحد بيحضر؟','Of course. Lunch is usually at 1:30 pm. How many people?']],
+ majlis:[['زيارة مجلس','Majlis visit'],['زين. زيارات المجلس عادةً بعد المغرب. مجلس منو، وأي يوم؟','Great. Majlis visits are usually after Maghrib. Whose majlis, and which day?']],
+ clinic:[['موعد عيادة','Clinic appointment'],['تمام. أي عيادة؟ وإذا عندك ورقة الموعد، صوّرها وأنا أقرا التفاصيل.','Okay. Which clinic? If you have the appointment slip, send a photo and I will read it.']]
+};
+let askK=null;
+function renderAsk(){const me=$('#askMe'),ai=$('#askAi');if(!askK){me.hidden=ai.hidden=true;return;}const a=ASK[askK];me.textContent=t(a[0][0],a[0][1]);ai.textContent=t(a[1][0],a[1][1]);me.hidden=ai.hidden=false;document.querySelectorAll('#askChips .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===askK)));}
+document.querySelectorAll('#askChips .chip').forEach(c=>c.addEventListener('click',()=>{askK=c.dataset.k;renderAsk();}));
+
+/* booking flow */
+const OCC=[{k:'fuala',ar:'فوالة العصر',en:'Afternoon fuala',tar:'4:30 م',ten:'4:30 pm'},{k:'ghada',ar:'غدا',en:'Lunch',tar:'1:30 م',ten:'1:30 pm'},{k:'asha',ar:'عشا',en:'Dinner',tar:'8:30 م',ten:'8:30 pm'},{k:'majlis',ar:'زيارة مجلس',en:'Majlis visit',tar:'بعد المغرب · 6:00 م',ten:'after Maghrib · 6:00 pm'}];
+const DAY=[{ar:'باچر',en:'Tomorrow',sar:'الاثنين 7 ديسمبر',sen:'Mon 7 Dec'},{ar:'الأربعاء',en:'Wednesday',sar:'9 ديسمبر',sen:'9 Dec'},{ar:'الخميس',en:'Thursday',sar:'10 ديسمبر',sen:'10 Dec'},{ar:'الجمعة',en:'Friday',sar:'11 ديسمبر',sen:'11 Dec'}];
+const WHO=[{k:'me',ar:'لي ولربعي',en:'Me and friends',sar:'4 أشخاص',sen:'4 people'},{k:'dad',ar:'لوالدي',en:'For my father',sar:'وكيل العيلة',sen:'family helper'},{k:'mum',ar:'لوالدتي',en:'For my mother',sar:'وكيل العيلة',sen:'family helper'},{k:'fam',ar:'للعيلة',en:'The family',sar:'8 أشخاص',sen:'8 people'}];
+const S={step:0,occ:0,day:0,who:0,comp:null,done:false};
+function optBtns(list,sel,key){return '<div class="opt">'+list.map((o,i)=>'<button class="o" data-key="'+key+'" data-i="'+i+'" aria-pressed="'+(i===sel)+'"><b>'+(en?o.en:o.ar)+'</b><span>'+(key==='occ'?(en?o.ten:o.tar):(en?o.sen:o.sar))+'</span></button>').join('')+'</div>';}
+function renderFlow(){
+  const b=$('#flowBody');let h='';
+  const w=WHO[S.who],parent=w.k==='dad'||w.k==='mum';
+  if(S.step===0)h='<p class="q">'+t('شو المناسبة؟','What is the occasion?')+'</p>'+optBtns(OCC,S.occ,'occ')+'<p class="small">'+t('المكان: بيت السدرة للضيافة، الشارقة (مثال)','Venue: Bait Al Sidra hospitality, Sharjah (sample)')+'</p>';
+  if(S.step===1)h='<p class="q">'+t('أي يوم؟','Which day?')+'</p>'+optBtns(DAY,S.day,'day');
+  if(S.step===2){h='<p class="q">'+t('الحجز لمن؟','Who is it for?')+'</p>'+optBtns(WHO,S.who,'who');
+    if(parent)h+='<div class="policy" style="margin-top:12px">'+t(w.k==='dad'?'بيكون معاه مرافق؟':'بيكون معاها مرافق؟','Will someone go with '+(w.k==='dad'?'him':'her')+'?')+'<div class="chips"><button class="chip" data-comp="1" aria-pressed="'+(S.comp===true)+'">'+t('إي، مرافق واحد','Yes, one companion')+'</button><button class="chip" data-comp="0" aria-pressed="'+(S.comp===false)+'">'+t('لا','No')+'</button></div><p class="small" style="color:#C9BC9A">'+t('مكان المرافق مجاني في هالمكان.','The companion place is free at this venue.')+'</p></div>';}
+  if(S.step===3){const o=OCC[S.occ],d=DAY[S.day];
+    const ppl=parent?(S.comp?t('2 (مع المرافق)','2 (with companion)'):'1'):(en?w.sen:w.sar);
+    h='<p class="q">'+t('تأكد قبل الحجز','Check before booking')+'</p><div class="sum"><div><span>'+t('المناسبة','Occasion')+'</span><b>'+(en?o.en:o.ar)+'</b></div><div><span>'+t('الموعد','When')+'</span><b>'+(en?d.en+' '+d.sen:d.ar+' '+d.sar)+' · '+(en?o.ten:o.tar)+'</b></div><div><span>'+t('لمن','For')+'</span><b>'+(en?w.en:w.ar)+' · '+ppl+'</b></div><div><span>'+t('التذكيرات','Reminders')+'</span><b>'+t('ليلة قبل، وساعة قبل','Night before, 1 hour before')+'</b></div></div>'+
+      '<div class="policy">'+t('سياسة المكان: الإلغاء مجاني قبل 24 ساعة. إذا في رسوم بعدها، صاحب المكان يقرر، مب أنا.','Venue policy: free cancellation up to 24 hours before. After that, any fee is decided by the owner, not by me.')+'</div>'+
+      (S.done?'<p class="done">✓ '+t('انحجز. وصلك التأكيد، وأول تذكير ليلة الموعد.','Booked. Confirmation sent; first reminder the night before.')+'</p>':'');}
+  b.innerHTML=h;
+  $('#braidFill').style.width=((S.step+1)*25)+'%';
+  document.querySelector('.braid').setAttribute('aria-valuenow',S.step+1);
+  document.querySelectorAll('#stepNames span').forEach((s,i)=>s.classList.toggle('on',i<=S.step));
+  $('#fBack').disabled=S.step===0;
+  const nx=$('#fNext');nx.textContent=S.step===3?(S.done?t('حجز جديد','New booking'):t('احجز','Book')):t('التالي','Next');
+  nx.disabled=S.step===2&&parent&&S.comp===null;
+}
+$('#flowBody').addEventListener('click',e=>{const o=e.target.closest('.o');if(o){S[o.dataset.key]=+o.dataset.i;if(o.dataset.key==='who')S.comp=null;renderFlow();return;}const c=e.target.closest('[data-comp]');if(c){S.comp=c.dataset.comp==='1';renderFlow();}});
+$('#fNext').addEventListener('click',()=>{if(S.step<3){S.step++;}else if(!S.done){S.done=true;}else{Object.assign(S,{step:0,occ:0,day:0,who:0,comp:null,done:false});}renderFlow();});
+$('#fBack').addEventListener('click',()=>{if(S.step>0){S.step--;S.done=false;}renderFlow();});
+
+/* consent */
+$('#cYes').addEventListener('click',()=>{$('#cMsg').hidden=false;});
+
+/* phones: arrow keys */
+$('#phones').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const p=$('#phones'),w=p.querySelector('.pcol').offsetWidth+18;p.scrollBy({left:e.key==='ArrowRight'?w:-w,behavior:'smooth'});});
+
+document.documentElement.lang='ar';document.documentElement.dir='rtl';
+renderFlow();
+}
+</script>
+</body>
+</html>
