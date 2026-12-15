@@ -848,3 +848,13 @@ Mohammad approved the week-1 preview and asked for the liked ideas to be added. 
 - Liked ideas (2026-12-10), now built: اللي فاتك (meeting room, "What I missed"), عند منو الحين؟ (request tracker in the assistant), Ramadan timing that follows Iftar and Suhoor with no alerts around Iftar (appointment and reminder cards), and home visits with family members in the booking page builder (head count only, no guests' numbers).
 - Also live: the Follow-up agent (reminders and follow-ups after each booking, plus a daily brief), voice clean-up, dictionary and snippets, and the booking page builder.
 Do not suggest these again.
+
+## Applied from week 2 (2026-12-15)
+
+Mohammad approved the whole week-2 preview. Applied to `main`:
+- Agreed ideas now working in the assistant: renewals (no document numbers), ready-check (قبل لا نبدأ), one evening message (باچر عندك), family helper with a parent approval link, each person's part of the minutes and open items (assistant and meeting room), read aloud / one question at a time / larger text, activity log (سجل العنقاء) with undo, owner decides any fee (follow-up agent and Builder). Automatic sending is explained as "coming with accounts".
+- New ideas: "request sent" vs "confirmed", شو أعرف عنك (memory off by default), parked registrations, Friday hours (assistant and Builder), hand a task to someone (one WhatsApp that says it is an AI).
+- Fixes: friendly "opens soon" on unconnected pages, workforce unlinked and noindex, follow-up fully Arabic, no phone numbers on examples, homepage promises made true, demo reads shadda and Arabic digits, DEMO tag only when the AI is off, privacy page rewritten with a language switch, share preview image and tags, robots.txt and sitemap, security headers, screen-reader labels, Arabic not-found page, Builder wording. Rate limits: note only, for later.
+- Missing items added: how it works, a section for businesses ("free during the preview", owner to confirm), trust lines, a contact block (waiting for his number and email).
+- Duplicates removed: 38 repeated translation lines, repeated footer links, two text-size controls merged into one setting, repeated sentences, the privacy text shown twice, a duplicate "Book now" button on Builder pages.
+- Daily research stopped on 2026-12-15 at his request.

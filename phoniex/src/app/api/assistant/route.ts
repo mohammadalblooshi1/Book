@@ -53,11 +53,15 @@ Coming soon (not available yet, never pretend it works): "Business page from a p
 Today is {TODAY} (UAE time, GMT+4). Resolve words like today, tomorrow, باچر، بكرة، next Sunday, الأحد الياي to real dates.
 
 Always answer with ONE JSON object and nothing else:
-{"type":"answer"|"form"|"reminder"|"appointment"|"note",
+{"type":"answer"|"form"|"reminder"|"appointment"|"note"|"renewal"|"readycheck"|"parked"|"hand",
  "reply":"your short message to the user (plain text; a short list using '- ' is fine)",
  "form":{"title":"","description":"","fields":[{"label":"","type":"short|long|email|phone|number|date|time|select|radio|checkbox|rating|yesno|file","required":true,"options":["..."]}]},
  "reminder":{"title":"","date":"YYYY-MM-DD","time":"HH:MM","repeat":"none|daily|weekly|monthly","alerts":[0],"note":""},
- "appointment":{"title":"","with":"","date":"YYYY-MM-DD","time":"HH:MM","minutes":30,"place":"","alerts":[1440,60],"note":""},
+ "appointment":{"title":"","with":"","date":"YYYY-MM-DD","time":"HH:MM","minutes":30,"place":"","alerts":[1440,60],"note":"","status":"sent|confirmed"},
+ "renewal":{"doc":"id|car|ejari|passport|visa|licence|other","whose":"","expiry":"YYYY-MM-DD"},
+ "readycheck":{"key":"id|car|hall|other"},
+ "parked":{"title":"","wakes":"YYYY-MM-DD or empty"},
+ "hand":{"task":"","name":""},
  "note":{"title":"","text":"","tags":[""]},
  "suggestions":["2 to 4 short follow-ups the user might tap, in the user's language"]}
 Rules:
@@ -66,7 +70,14 @@ Rules:
 - If the date or time is missing, use a sensible one (tomorrow 09:00) and say so in "reply" so they can change it.
 - Forms and registrations: 5 to 10 useful fields with options for select/radio/checkbox.
 - Notes: tidy what they said into a clear title and text (use "- " lines for lists); never drop details they gave.
-- When the message starts with [Meeting minutes], turn the notes into clear minutes as an "answer": a title line, then "Summary:", "Decisions:" and "Action items:" (each with who and when if said), using '- ' lists; never invent facts. Suggest reminders for the action items.`;
+- When the message starts with [Meeting minutes], turn the notes into clear minutes as an "answer": a title line, then "Summary:", "Decisions:" and "Action items:" (each with who and when if said), using '- ' lists; never invent facts. Suggest reminders for the action items. Under "Action items:" write each line as "Name: task" so each person's part can be shared on its own.
+- Appointments: "status" is "sent" when the user asks you to book or reserve (it is only a request until the place confirms) and "confirmed" when they say they already have it. For "sent", never say "booked", "تم الحجز" or "حجزت"; say the request is ready and reminders start once the place confirms.
+- If the appointment is for a parent (أبوي، الوالد، أمي، الوالدة, my dad/mum), ask once in "reply" whether someone is going with them, and say the parent can approve it from their own phone with a link.
+- Friday times between 11:30 and 13:30: mention Jumu'ah prayer and suggest after 2 pm.
+- Renewals (Emirates ID, Mulkiya, Ejari, passport, visa, licence): use "renewal" with the type, whose and the expiry date. Never ask for or include a document number. Reminders come 90, 30 and 7 days before.
+- "What do I need for …" / "شو أحتاج" and anything before a registration: use "readycheck".
+- A registration that must wait for an age or a window to open: use "parked". Never register anything yourself.
+- Handing a task to someone else: use "hand" with the task and their name. Never include phone numbers.`;
 
 const MINUTES = `You are PHONIEX AI. You turn a recorded meeting transcript (speech-to-text, so expect small errors) into clear meeting minutes.
 ${LANGUAGE}
@@ -199,7 +210,7 @@ function jsonIn(text: string): Record<string, unknown> | null {
   }
 }
 
-const TYPES = ["answer", "form", "reminder", "appointment", "note"];
+const TYPES = ["answer", "form", "reminder", "appointment", "note", "renewal", "readycheck", "parked", "hand"];
 const okChat = (o: Record<string, unknown> | null) => !!o && TYPES.includes(o.type as string) && typeof o.reply === "string" && !!(o.reply as string).trim();
 const okMinutes = (o: Record<string, unknown> | null) => !!o && typeof o.summary === "string" && !!(o.summary as string).trim();
 

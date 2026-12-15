@@ -185,10 +185,13 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
   <button data-view="note"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/></svg>Notes<span class="count" id="cNote"></span></button>
   <button data-view="request"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h4v4H4zM10 8h4M16 6h4v4h-4zM4 16h4v4H4zM6 10v6"/></svg>Requests<span class="count" id="cRequest"></span></button>
   <button data-view="appointment"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Scheduled<span class="count" id="cAppointment"></span></button>
+  <button data-view="renewal"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h4M14 13h3"/></svg>Renewals<span class="count" id="cRenewal"></span></button>
+  <button data-view="log"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.7"/><path d="M4 4v4.7h4.7M12 8v4l3 2"/></svg>Activity log</button>
+  <button data-view="know"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>What I know</button>
+  <button data-view="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</button>
   <button data-voice><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice &amp; dictionary</button>
   <a href="followup.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Follow-up agent</a>
   <a href="builder.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2"/></svg>Booking page builder</a>
-  <a href="workforce.html"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.6 1.6-4.6 4-5"/></svg>AI Workforce</a>
  </nav>
  <button class="sec" id="pinT" aria-expanded="true">Pinned<svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 15 6-6 6 6"/></svg></button>
  <div class="list" id="pinned" style="flex:none;max-height:30vh"></div>
@@ -198,7 +201,7 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
 </aside>
 <div class="shade" id="shade"></div>
 <main class="main">
- <div class="top"><button class="round menu" id="openSide" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg></button><b id="title">PHONIEX AI</b><span class="demo" title="Public demo. Sign-in accounts are coming.">DEMO</span><button class="round" id="pinBtn" aria-label="Pin this chat" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg></button><a class="round" href="index.html" aria-label="Book a meeting"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a></div>
+ <div class="top"><button class="round menu" id="openSide" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg></button><b id="title">PHONIEX AI</b><span class="demo" id="demoTag" title="Public demo. Sign-in accounts are coming." hidden>DEMO</span><button class="round" id="pinBtn" aria-label="Pin this chat" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg></button><a class="round" href="index.html" aria-label="Book a meeting"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a></div>
  <div class="chat" id="chat"><div class="inner" id="inner"></div></div>
  <div class="compose">
   <div class="box" id="box">
@@ -322,35 +325,40 @@ function pickTpl(t,cat){t=t.toLowerCase();
  const m=[[/assign|واجب/,'assignment'],[/test|exam|quiz|اختبار|امتحان/,'test'],[/project|مشروع/,'project'],[/attend|حضور/,'attendance'],[/intake|patient|مريض/,'intake'],[/follow/,'followup'],[/clinic|hospital|doctor|dental|عيادة|مستشفى/,'clinicreq'],[/feedback|survey|rate|تقييم/,'feedback'],[/job|cv|career|وظيف/,'job'],[/rsvp|wedding|زفاف/,'rsvp'],[/event|workshop|register|تسجيل/,'event'],[/salon|hair|beauty|صالون/,'salonpref'],[/cater|restaurant|مطعم/,'catering'],[/client|customer|lead|عميل/,'client']];
  for(const [re,k] of m)if(re.test(t))return k;
  return {education:'assignment',hospital:'intake',business:'client',events:'event',salon:'salonpref',restaurant:'catering'}[cat]||'general'}
-function whenFrom(t){const d=uaeNow();let day=null,time=null;const s=t.toLowerCase();
- if(/today|اليوم/.test(s))day=ymd(d);else if(/tomorrow|بكرة|غدا|غداً/.test(s))day=tomorrow();
- const inD=s.match(/in (\d+) days?/);if(inD)day=ymd(new Date(d.getTime()+inD[1]*864e5));
+/* Arabic: drop tashkeel, shadda and tatweel; Arabic-Indic digits to 0-9 */
+function normAr(t){return String(t??'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,c=>c.charCodeAt(0)-0x6F0)}
+function whenFrom(t){const d=uaeNow();let day=null,time=null;let s=normAr(t).toLowerCase();const iso=s.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);if(iso&&!isNaN(Date.parse(iso[0]))){day=iso[0];s=s.replace(iso[0],' ')}
+ if(day){}else if(/today|اليوم/.test(s))day=ymd(d);else if(/tomorrow|بكرة|بكره|باچر|باكر|باجر|غدا|غداً/.test(s))day=tomorrow();
+ const arD=['الاحد|الأحد','الاثنين|الإثنين|الاثنين','الثلاثاء|الثلاثا','الاربعاء|الأربعاء|الاربعا|الأربعا','الخميس','الجمعة|الجمعه','السبت'];arD.forEach((n,i)=>{if(!day&&new RegExp('(?:^|\\s|يوم\\s*)('+n+')').test(s)){const diff=((i-d.getUTCDay())+7)%7||7;day=ymd(new Date(d.getTime()+diff*864e5))}});
+ const inD=s.match(/in (\d+) days?/);if(inD&&!iso)day=ymd(new Date(d.getTime()+inD[1]*864e5));
  const days=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];days.forEach((n,i)=>{if(!day&&s.includes(n)){const diff=((i-d.getUTCDay())+7)%7||7;day=ymd(new Date(d.getTime()+diff*864e5))}});
- const tm=s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|ص|م)?/);if(tm&&+tm[1]<=24){let h=+tm[1];const ap=tm[3];if((ap==='pm'||ap==='م')&&h<12)h+=12;if((ap==='am'||ap==='ص')&&h===12)h=0;time=pad(h)+':'+pad(+(tm[2]||0))}
+ const tm=s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|ص(?![\u0600-\u06FF])|م(?![\u0600-\u06FF]))?/);if(tm&&+tm[1]<=24){let h=+tm[1];const ap=tm[3];if((ap==='pm'||ap==='م')&&h<12)h+=12;if((ap==='am'||ap==='ص')&&h===12)h=0;if(!ap&&h<12&&/العصر|عصر|المغرب|المسا|مساء|مسا|الليل|بالليل|الظهر|ظهر/.test(s)&&!(h>=11&&/الظهر|ظهر/.test(s)))h+=12;time=pad(h)+':'+pad(+(tm[2]||0))}
  return {date:day||tomorrow(),time:time||'09:00',repeat:/every day|daily|يومي/.test(s)?'daily':/every week|weekly|every (sun|mon|tue|wed|thu|fri|sat)/.test(s)?'weekly':/every month|monthly|شهري/.test(s)?'monthly':'none'}}
-function localAnswer(text,kind,cat){const t=text.toLowerCase();
+function localAnswer(text,kind,cat){text=normAr(text);const t=text.toLowerCase();const A=window.PHX_LANG!=='en';const L=(en,ar)=>A?ar:en;
  if(kind==='minutes'){const pts=text.split(/(?<=[.!?؟])\s+|\n+/).map(x=>x.trim()).filter(Boolean);const acts=pts.filter(x=>/\b(will|need to|must|should|todo|to do|follow up|send|call|by (sun|mon|tue|wed|thu|fri|sat)\w*|tomorrow|next week)\b|سوف|لازم|يجب/i.test(x));
-  return {type:'answer',reply:'Meeting minutes ('+new Date().toLocaleDateString()+')\n\nNotes:\n'+pts.map(x=>'- '+x).join('\n')+(acts.length?'\n\nAction items:\n'+acts.map(x=>'- '+x).join('\n'):''),suggestions:['Set a reminder for the action items','Make it shorter','Share it on WhatsApp']}}
+  return {type:'answer',reply:L('Meeting minutes','محضر الاجتماع')+' ('+new Date().toLocaleDateString(A?'ar-AE-u-nu-latn':'en-GB')+')\n\n'+L('Notes:','الملاحظات:')+'\n'+pts.map(x=>'- '+x).join('\n')+(acts.length?'\n\n'+L('Action items:','المهام:')+'\n'+acts.map(x=>'- '+x).join('\n'):''),suggestions:A?['ذكرني بالمهام','خله أقصر','شاركه على الواتساب']:['Set a reminder for the action items','Make it shorter','Share it on WhatsApp']}}
  if(/(are|r) (you|u) (an? )?(ai|bot|robot|agent|human|real)|who are you|what are you|what can you do|introduce yourself|من انت|من أنت|هل انت|ماذا تستطيع/.test(t))
-  return {type:'answer',reply:"I'm PHONIEX AI from PHONIEX Intelligence. I make sure you never miss anything: bookings, appointments, reminders, notes and registrations, in English, Arabic or Emirati, and I notify you on time. What should I keep track of?",suggestions:['Remind me to call a client tomorrow at 10 am','Note: shopping list','Create a registration form']};
- if(/^(hi|hello|hey|salam|السلام|مرحبا|اهلا|أهلا)\b/.test(t))return {type:'answer',reply:"Hello! I'm PHONIEX AI. Ask me anything, or tell me what you'd like to organise today.",suggestions:['What can you do?','Create a booking form','Remind me to call a client tomorrow at 10 am']};
- if(kind==='note'||/^(note|take a note|write down|save this|keep this)\b|ملاحظة|ملاحظه|دوّن|دون |سجل عندك|اكتب لي/i.test(text)){const body=text.replace(/^(note|take a note|write down|save this|keep this)\s*:?\s*/i,'').trim();
+  return {type:'answer',reply:L("I'm PHONIEX AI from PHONIEX Intelligence. I make sure you never miss anything: bookings, appointments, reminders, notes and registrations, in English, Arabic or Emirati, and I notify you on time. What should I keep track of?","أنا مساعد العنقاء من PHONIEX، مساعد ذكي (مب إنسان). أرتب لك الحجوزات والمواعيد والتذكيرات والملاحظات والتسجيلات، بالعربي أو الإنجليزي أو الإماراتي، وأنبهك على الوقت. شو تبا أتابع لك؟"),suggestions:A?['ذكرني أتصل بالعميل باچر الساعة 10 الصبح','ملاحظة: أغراض البيت','سو لي نموذج تسجيل']:['Remind me to call a client tomorrow at 10 am','Note: shopping list','Create a registration form']};
+ if(/^(hi|hello|hey|salam|السلام|مرحبا|اهلا|أهلا|هلا)(\s|$|!|،|,)/.test(t))return {type:'answer',reply:L("Hello! I'm PHONIEX AI. Ask me anything, or tell me what you'd like to organise today.","هلا والله! أنا مساعد العنقاء. اسألني أي شي، أو قول لي شو تبا ترتب اليوم."),suggestions:A?['شو تقدر تسوي؟','سو لي نموذج حجز','ذكرني أتصل بالعميل باچر الساعة 10 الصبح']:['What can you do?','Create a booking form','Remind me to call a client tomorrow at 10 am']};
+ if(kind==='note'||/^(note|take a note|write down|save this|keep this)\b|ملاحظة|ملاحظه|دوّن|دون |سجل عندك|اكتب لي/i.test(text)){const body=text.replace(/^(note|take a note|write down|save this|keep this|ملاحظة|ملاحظه)\s*:?\s*/i,'').trim();
   return {type:'note',reply:AR.test(text)?'سجلتها لك. عدّل اللي تبا واضغط حفظ.':'Here is your note. Edit anything, then tap Save.',note:{title:(body.split('\n')[0]||'Note').slice(0,60),text:body,tags:[]},suggestions:[AR.test(text)?'ذكرني فيها باچر':'Remind me about this tomorrow','Make it a checklist']}}
- if(!kind&&!/form|survey|register|registration|sign.?up|application|apply|intake|feedback|rsvp|questionnaire|remind|reminder|book|booking|appointment|meeting|schedule|reserve|نموذج|استبيان|تسجيل|تذكير|ذكرني|موعد|حجز|اجتماع/i.test(t)){
-  return {type:'answer',reply:"I can help with that. Tell me a bit more, or ask me to turn it into something useful: a form to collect details, a reminder so you don't forget, or an appointment for your calendar.",suggestions:['Make a form for this','Remind me about this tomorrow at 9 am','Book an appointment for this']}}
- const k=kind||(/^(book|احجز)|appointment|موعد/.test(t)?'appointment':/remind|reminder|ذكر|تذكير/.test(t)?'reminder':/book |booking|reserve|meeting|حجز/.test(t)?'appointment':'form');
- const title=text.replace(/^(please\s+)?(create|make|build|add|book|set|remind me( to| about)?|remind)\s+(a|an|the|me)?\s*/i,'').replace(/\b(today|tomorrow|at \d.*|on \w+day.*|every .*|in \d+ days?.*)$/i,'').trim();
+ if(!kind&&!/form|survey|register|registration|sign.?up|application|apply|intake|feedback|rsvp|questionnaire|remind|reminder|book|booking|appointment|meeting|schedule|reserve|نموذج|استبيان|تسجيل|تذكير|ذكرني|ذكريني|فكرني|نبهني|موعد|حجز|احجز|اجتماع/i.test(t)){
+  return {type:'answer',reply:L("I can help with that. Tell me a bit more, or ask me to turn it into something useful: a form to collect details, a reminder so you don't forget, or an appointment for your calendar.","أقدر أساعدك. قول لي أكثر، أو خلني أحوله لشي ينفعك: نموذج تجمع فيه البيانات، أو تذكير عشان ما تنسى، أو موعد في تقويمك."),suggestions:A?['سو نموذج لهذا','ذكرني فيه باچر الساعة 9 الصبح','احجز موعد لهذا']:['Make a form for this','Remind me about this tomorrow at 9 am','Book an appointment for this']}}
+ const k=kind||(/^(book|احجز)|appointment|موعد/.test(t)?'appointment':/remind|reminder|ذكر|فكرني|نبهني|تذكير/.test(t)?'reminder':/book |booking|reserve|meeting|حجز/.test(t)?'appointment':'form');
+ let title=text.replace(/^(please\s+)?(create|make|build|add|book|set|remind me( to| about)?|remind)\s+((a|an|the|me)\s+)?/i,'').replace(/\b(today|tomorrow|at \d.*|on \w+day.*|every .*|in \d+ days?.*)$/i,'').trim();
+ if(!AR.test(title))title=title.replace(/\s*(on\s+)?\d{4}-\d{2}-\d{2}.*$/i,'').trim();
+ if(AR.test(title))title=title.split(/[.!؟،,\n]/)[0].replace(/(يوم\s+)?\d{4}-\d{2}-\d{2}/g,' ').replace(/^(لو سمحت\s+)?(ذكرني|ذكريني|فكرني|نبهني|احجز لي|احجزلي|احجز|سجل لي|عندي)\s*(ب|بـ|ان|إن|أن)?\s*/,'').replace(/(باچر|باكر|باجر|بكرة|بكره|اليوم|غدا|(يوم\s+)?(الاحد|الأحد|الاثنين|الإثنين|الثلاثاء|الاربعاء|الأربعاء|الخميس|الجمعة|السبت)|الساعة\s*\d{1,2}(:\d{2})?|\d{1,2}(:\d{2})?(\s*(ص|م)(?![\u0600-\u06FF]))?|الصبح|الصباح|العصر|الظهر|المغرب|المسا|مساء|بالليل|الليل)/g,' ').replace(/\s{2,}/g,' ').trim();
  const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
- if(k==='reminder'){const w=whenFrom(text);return {type:'reminder',reply:'Here is your reminder. Check the date and time, then add it to your calendar.',reminder:{title:cap(title)||'Reminder',...w,note:''},suggestions:['Make it repeat every week','Also remind me 1 hour before','Create a form for this']}}
- if(k==='appointment'){const w=whenFrom(text);return {type:'appointment',reply:'Here is the appointment. Adjust anything, then add it to your calendar or share it.',appointment:{title:cap(title)||'Appointment',with:'',date:w.date,time:w.time,minutes:30,place:'',note:''},suggestions:['Add a reminder the day before','Create a booking form for this','Make it 60 minutes']}}
+ if(k==='reminder'){const w=whenFrom(text);return {type:'reminder',reply:L('Here is your reminder. Check the date and time, then add it to your calendar.','هذا تذكيرك. شيّك على اليوم والساعة، وبعدين احفظه أو ضيفه للتقويم.'),reminder:{title:cap(title)||L('Reminder','تذكير'),...w,note:''},suggestions:A?['خله يتكرر كل أسبوع','ذكرني بعد قبل بساعة','سو نموذج لهذا']:['Make it repeat every week','Also remind me 1 hour before','Create a form for this']}}
+ if(k==='appointment'){const w=whenFrom(text);return {type:'appointment',reply:L('Here is the appointment. Adjust anything, then add it to your calendar or share it.','هذا الموعد. عدّل اللي تبا، وبعدين ضيفه للتقويم أو شاركه.'),appointment:{title:cap(title)||L('Appointment','موعد'),with:'',date:w.date,time:w.time,minutes:30,place:'',note:''},suggestions:A?['ذكرني قبله بيوم','سو نموذج حجز لهذا','خله 60 دقيقة']:['Add a reminder the day before','Create a booking form for this','Make it 60 minutes']}}
  const f=JSON.parse(JSON.stringify(TPL[pickTpl(text,cat)]));if(/arabic|عربي/.test(t))f.description+=' (Arabic and English)';
- return {type:'form',reply:'Here is a form to start with. Tap any field to see options, or add more fields below.',form:f,suggestions:['Add a rating question','Make it shorter','Add a file upload','Create a reminder for the deadline']}}
+ return {type:'form',reply:L('Here is a form to start with. Tap any field to see options, or add more fields below.','هذا نموذج تبدا فيه. اضغط أي خانة تشوف الخيارات، أو ضيف خانات تحت.'),form:f,suggestions:A?['ضيف سؤال تقييم','خله أقصر','ضيف رفع ملف','ذكرني بالموعد النهائي']:['Add a rating question','Make it shorter','Add a file upload','Create a reminder for the deadline']}}
 
 /* your own fields (areas) */
 function C(k){if(CATS[k])return CATS[k];if(k&&k.startsWith('my:')){const n=k.slice(3);return {name:n,ex:[['form',`${n} booking form`,'Name, phone and preferred time',`Create a booking form for ${n}`],['form',`${n} registration`,'Collect details from new people',`Create a registration form for ${n}`],['appointment',`${n} appointment`,'Add a meeting to your calendar',`Book a ${n} appointment tomorrow at 10 am`],['reminder',`${n} reminder`,'Never miss a task',`Remind me about ${n} tomorrow at 9 am`],['form',`${n} feedback`,'Ask people how it went',`Create a feedback form for ${n}`]],sugg:[`Booking form for ${n}`,`Registration form for ${n}`,`Feedback form for ${n}`,`Request form for ${n}`,`Reminder for ${n} every week`]}}return null}
 /* ---------- state ---------- */
 let myCats=LS.get('phx_mycats',[]),cat=LS.get('phx_cat',''),kind='',chats=LS.get('phx_chats',[]),items=LS.get('phx_items',[]),pins=LS.get('phx_pins',[]),cur=null,busy=false;
-const save=()=>{LS.set('phx_chats',chats.slice(0,40));LS.set('phx_items',items.slice(0,200));LS.set('phx_pins',pins);renderSide();try{window.PHX_onItems&&window.PHX_onItems(upcoming())}catch(_){}};
+const save=()=>{LS.set('phx_chats',chats.slice(0,40));LS.set('phx_items',items.slice(0,200));LS.set('phx_pins',pins);renderSide();try{window.PHX_onItems&&window.PHX_onItems(upcoming())}catch(_){}try{window.PHX_onSave&&window.PHX_onSave()}catch(_){}};
 function newChat(){cur={id:Date.now().toString(36),title:'New chat',msgs:[]};render();closeSide();$('q').focus()}
 function openChat(id){const c=chats.find(x=>x.id===id);if(c){cur=c;render();closeSide()}}
 
@@ -396,6 +404,7 @@ function msgEl(m){const d=document.createElement('div');d.className='msg '+(m.ro
  if(r.type==='appointment'&&r.appointment)body.append(timeCard('appointment',r.appointment,m));
  if(r.type==='note'&&r.note)body.append(noteCard(r.note,m));
  if(r.type==='request'&&r.request)body.append(requestCard(r.request,m));
+ try{window.PHX_msg&&window.PHX_msg(body,m)}catch(_){}
  if(r.suggestions&&r.suggestions.length){const s=document.createElement('div');s.className='sugg';s.innerHTML=r.suggestions.slice(0,5).map(x=>`<span class="chip" data-ask="${esc(x)}">${esc(x)}</span>`).join('');s.onclick=e=>{const c=e.target.closest('[data-ask]');if(c)ask(c.dataset.ask)};body.append(s)}
  return d}
 const TYPES={short:'Short answer',long:'Paragraph',email:'Email',phone:'Phone',number:'Number',date:'Date',time:'Time',select:'Dropdown',radio:'Multiple choice',checkbox:'Checkboxes',rating:'Rating 1–5',yesno:'Yes / No',file:'File upload'};
@@ -470,7 +479,7 @@ function timeCard(k,o,m){const el=document.createElement('div');el.className='ca
  ${o.ram?`<p class="d" dir="auto" style="margin-top:6px">${esc(ramNote(o))}</p>`:''}
  ${o.note?`<p class="d" dir="auto" style="margin-top:8px">${esc(o.note)}</p>`:''}
  <small class="lbl">Notify me</small><div class="opts">${ALERTS.map(([v,l])=>`<span class="chip${o.alerts.includes(v)?' on':''}" data-al="${v}">${l}</span>`).join('')}</div>
- <div class="row"><button class="btn" data-act="save">${o._saved?'Saved · I’ll notify you ✓':'Save &amp; notify me'}</button><button class="btn ghost" data-act="cal">Add to calendar</button><button class="btn ghost" data-act="wa">Share on WhatsApp</button>${isA?'<a class="btn ghost" href="index.html">Book with PHONIEX</a>':''}</div>`};
+ <div class="row"><button class="btn" data-act="save">${o._saved?'Saved · I’ll notify you ✓':'Save &amp; notify me'}</button><button class="btn ghost" data-act="cal">Add to calendar</button><button class="btn ghost" data-act="wa">Share on WhatsApp</button>${isA?'<a class="btn ghost" href="index.html">Book with PHONIEX</a>':''}</div>`;try{window.PHX_cardx&&window.PHX_cardx(el,k,o,()=>sync2(),draw)}catch(_){}};
  draw();
  const sync2=()=>{if(o._saved)saveItem(k,o.title,o,o._saved);else persist(m)};
  el.addEventListener('input',e=>{const t=e.target;if(t.dataset.k)o[t.dataset.k]=t.value;if(t.tagName==='H3')o.title=t.textContent.trim();sync2()});
@@ -480,7 +489,7 @@ function timeCard(k,o,m){const el=document.createElement('div');el.className='ca
   const when=startOf(o);const txt=`${o.title}\n${whenTxt(when)} (UAE)${o.with?'\nWith: '+o.with:''}${o.place?'\n'+o.place:''}`;
   if(a.dataset.act==='cal')ics(o,isA,when);
   if(a.dataset.act==='save'){o._saved=o._saved||Date.now().toString(36);saveItem(k,o.title,o,o._saved);draw();persist(m);const p=await askNotify();
-   toast(p==='granted'?'Notifications on ✓':'Saved ✓',p==='granted'?`I'll remind you ${o.alerts.map(x=>(ALERTS.find(y=>y[0]===x)||[0,''])[1].toLowerCase()).join(', ')}.`:'Notifications are off in this browser, so tap “Add to calendar” and your phone will remind you.');checkDue()}
+   toast(p==='granted'?'Notifications on ✓':'Saved ✓',(o.status==='sent'&&p==='granted')?((window.PHX_LANG||'ar')==='ar'?'الطلب محفوظ. التذكيرات تبدا لين يأكدون الموعد.':'Request saved. Reminders start once the place confirms.'):p==='granted'?`I'll remind you ${o.alerts.map(x=>(ALERTS.find(y=>y[0]===x)||[0,''])[1].toLowerCase()).join(', ')}.`:'Notifications are off in this browser, so tap “Add to calendar” and your phone will remind you.');checkDue()}
   if(a.dataset.act==='wa')window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')});
  return el}
 /* ---------- who has your request now (عند منو الحين؟) ---------- */
@@ -528,11 +537,12 @@ function ics(o,isA,start){const end=new Date(start.getTime()+(isA?(+o.minutes||3
 function saveItem(type,title,data,id){id=id||Date.now().toString(36);const old=items.find(x=>x.id===id);items=items.filter(x=>x.id!==id);
  items.unshift({id,type,title,data:JSON.parse(JSON.stringify(data)),at:old?old.at:Date.now()});save()}
 function persist(){save()}
-function showSaved(type){if(type==='upcoming')return showUpcoming();view=type;const list=items.filter(i=>i.type===type);const name={form:'Forms & registrations',reminder:'Reminders',appointment:'Scheduled',note:'Notes',request:'Requests'}[type];
+function showSaved(type){if(type==='upcoming')return showUpcoming();try{if(window.PHX_view&&window.PHX_view(type))return}catch(_){}view=type;const list=items.filter(i=>i.type===type);const name={form:'Forms & registrations',reminder:'Reminders',appointment:'Scheduled',note:'Notes',request:'Requests'}[type];
  cur=null;$('title').textContent=name;$('pinBtn').hidden=true;const inner=$('inner');
  inner.innerHTML=`<h2 style="font:600 24px 'DM Sans',sans-serif;margin:8px 0 14px">${name}</h2>`+(list.length?'':`<p style="color:var(--mut)">Nothing saved yet. Ask PHONIEX AI to create one, then tap Save.</p>`);
  list.forEach(it=>{const wrap=document.createElement('div');const fake={data:{}};it.data._saved=it.id;wrap.append(type==='form'?formCard(it.data,fake):type==='note'?noteCard(it.data,fake):type==='request'?requestCard(it.data,fake):timeCard(type,it.data,fake));
-  const del=document.createElement('button');del.className='btn ghost';del.textContent='Delete';del.style.marginTop='-4px';del.onclick=()=>{items=items.filter(x=>x.id!==it.id);save();showSaved(type)};wrap.append(del);inner.append(wrap)})}
+  const del=document.createElement('button');del.className='btn ghost';del.textContent='Delete';del.style.marginTop='-4px';del.onclick=()=>{items=items.filter(x=>x.id!==it.id);save();showSaved(type)};wrap.append(del);inner.append(wrap)});
+ try{window.PHX_viewAfter&&window.PHX_viewAfter(type,inner)}catch(_){}}
 
 /* ---------- notifications: nothing gets missed ---------- */
 let view='',swReg=null;
@@ -549,12 +559,14 @@ async function askNotify(){if(!('Notification' in window))return 'none';if(Notif
 function fire(it,s,a){const o=it.data,ar=AR.test(o.title||'');
  const lead=a===0?(ar?'الحين':'Now'):(ar?'باقي '+(LEAD[a]||[a+' min',a+' دقيقة'])[1]:'In '+(LEAD[a]||[a+' min'])[0]);
  const title=(it.type==='appointment'?'📅 ':'⏰ ')+(o.title||'PHONIEX');const body=lead+' · '+whenTxt(s)+(o.with?' · '+o.with:'')+(o.place?' · '+o.place:'');
+ try{window.PHX_onFire&&window.PHX_onFire(it,s,a)}catch(_){}
  toast(title,body,()=>showUpcoming());try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}
  if(!('Notification' in window)||Notification.permission!=='granted')return;
  const opt={body,tag:it.id+'-'+a,icon:'/icon.svg',badge:'/icon.svg',renotify:true,data:{url:'/assistant.html'}};
  if(swReg)swReg.showNotification(title,opt).catch(()=>{});else{try{new Notification(title,opt)}catch(_){}}}
+const alertsFor=(it,s)=>{const a=it.data.alerts&&it.data.alerts.length?it.data.alerts:[0];try{return window.PHX_alerts?window.PHX_alerts(it,s,a):a}catch(_){return a}};
 function checkDue(){const now=Date.now(),fired=LS.get('phx_fired',{});let changed=false;
- upcoming().forEach(({it,s})=>{(it.data.alerts&&it.data.alerts.length?it.data.alerts:[0]).forEach(a=>{const at=s.getTime()-a*60000,key=it.id+'|'+s.getTime()+'|'+a;
+ upcoming().forEach(({it,s})=>{alertsFor(it,s).forEach(a=>{const at=s.getTime()-a*60000,key=it.id+'|'+s.getTime()+'|'+a;
   if(now>=at&&now-at<6*36e5&&at>=(it.at||0)-6e4&&!fired[key]){fired[key]=now;changed=true;fire(it,s,a)}})});
  if(changed){Object.keys(fired).forEach(k=>{if(fired[k]<now-40*864e5)delete fired[k]});LS.set('phx_fired',fired);renderSide()}}
 function rel(ms){const m=Math.round((ms-Date.now())/6e4);if(m<=0)return 'now';if(m<60)return 'in '+m+' min';const h=Math.round(m/60);if(h<24)return 'in '+h+' h';const dd=Math.round(h/24);return 'in '+dd+(dd===1?' day':' days')}
@@ -583,10 +595,14 @@ async function ask(text){text=text.trim();if(!text||busy)return;
  $('q').value='';grow();hideDrop();dropOff=false;busy=true;sync();
  const hist=cur.msgs.filter(m=>!m.loading).slice(-7,-1).map(m=>({role:m.role==='user'?'user':'assistant',content:m.role==='user'?m.text:(m.data&&m.data.reply)||''}));
  let data=null;
- if(kind==='request'||/who has my request|track (my|a) request|عند منو (الطلب|طلبي)|وين وصل طلبي|تتبع طلب/i.test(text))data=makeRequest(text);
+ try{if(window.PHX_pre)data=window.PHX_pre(text,kind)||null}catch(_){}
+ if(!data&&(kind==='request'||/who has my request|track (my|a) request|عند منو (الطلب|طلبي)|وين وصل طلبي|تتبع طلب/i.test(text)))data=makeRequest(text);
  if(!data)try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:(kind==='minutes'?'[Meeting minutes] ':kind?`[Create a ${kind}] `:'')+text,category:C(cat)?.name||'',history:hist})});if(r.ok)data=await r.json()}catch(_){}
  if(!data||!data.type){data=localAnswer(text,kind,cat);data.offline=true}
- delete wait.loading;wait.data=data;busy=false;kind='';setKind();render();save();sync()}
+ try{if(window.PHX_post)data=window.PHX_post(text,data)||data}catch(_){}
+ if(data.offline)$('demoTag').hidden=false;
+ delete wait.loading;wait.data=data;busy=false;kind='';setKind();render();save();sync();
+ try{window.PHX_after&&window.PHX_after(data,text)}catch(_){}}
 function scrollEnd(){const c=$('chat');c.scrollTop=c.scrollHeight}
 
 /* ---------- snap it, book it: a photo of a card or slip becomes an appointment or reminder ---------- */
@@ -612,6 +628,7 @@ async function askPhoto(file){if(busy)return;
  q.value='';grow();hideDrop();busy=true;sync();say(T('Your photo is only used to read the details. PHONIEX doesn’t keep it.'));
  let data=null;
  try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'photo',image:big,message:note,category:C(cat)?.name||''})});if(r.ok)data=await r.json()}catch(_){}
+ if(!data||!data.type)$('demoTag').hidden=false;
  if(!data||!data.type)data={type:'answer',offline:true,reply:T('I couldn’t read the photo right now. Type the date, time and place, and I’ll set it up.'),suggestions:[T('Book a meeting on Sunday at 11 am'),T('Remind me to call the client tomorrow at 10 am')]};
  delete wait.loading;wait.data=data;busy=false;kind='';setKind();render();save();sync()}
 
@@ -648,7 +665,7 @@ function showDrop(force){const v=q.value.trim();const low=v.toLowerCase();
 function hideDrop(){$('drop').classList.remove('show')}
 $('drop').addEventListener('mousedown',e=>{e.preventDefault();if(e.target.closest('[data-close]')){dropOff=true;hideDrop();q.focus();return}const b=e.target.closest('[data-s]');if(b){q.value=b.dataset.s+' ';dropOff=true;hideDrop();grow();sync();q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
 function popHtml(){const k=[['note','Write a note','M5 3h10l4 4v14H5zM9 12h6M9 16h6'],['form','Create a form or registration','M4 3h16v18H4zM8 8h8M8 12h8M8 16h5'],['reminder','Set a reminder','M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0'],['appointment','Book an appointment','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4'],['minutes','Meeting minutes from notes','M5 3h14v18H5zM9 8h6M9 12h6M9 16h3'],['request','Who has my request now?','M4 6h4v4H4zM10 8h4M16 6h4v4h-4zM4 16h4v4H4zM6 10v6']];
- return k.map(([v,l,d])=>`<button role="menuitem" data-pk="${v}" class="${kind===v?'on':''}"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>${l}</button>`).join('')
+ return k.map(([v,l,d])=>`<button role="menuitem" data-pk="${v}" class="${kind===v?'on':''}"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>${l}</button>`).join('')+(window.PHX_popExtra?window.PHX_popExtra():'')
  +`<button role="menuitem" data-psnap><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Snap a card or slip</button>`
  +`<button role="menuitem" data-pbuild><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Build my booking page</button>`+`<button role="menuitem" data-voice><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice &amp; dictionary</button>`
  +`<hr><div class="pg">Your field (helps the suggestions)</div>`+Object.entries(CATS).map(([v,c])=>`<button role="menuitem" data-pc="${v}" class="${cat===v?'on':''}">${c.name}</button>`).join('')
@@ -758,10 +775,17 @@ $('vImp').onchange=async()=>{const f=$('vImp').files[0];$('vImp').value='';if(!f
 chats.forEach(c=>c.msgs=c.msgs.filter(m=>!m.loading));
 renderSide();render();sync();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').then(r=>{swReg=r}).catch(()=>{});
-checkDue();setInterval(checkDue,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkDue();if(view==='upcoming'&&!cur)showUpcoming()}});
-if(location.hash==='#upcoming')showUpcoming();
-try{const pq=new URLSearchParams(location.search).get('q');if(pq){history.replaceState(null,'',location.pathname);cur=null;ask(pq.slice(0,1000))}}catch(_){}
+/* hooks for assistant-tools.js (renewals, ready-check, activity log, settings…) */
+window.PHX_A={get items(){return items},set items(v){items=v},get cur(){return cur},get swReg(){return swReg},save,saveItem,toast,ask,render,showSaved,showUpcoming,closeSide,localAnswer,whenFrom,normAr,startOf,whenTxt,askNotify,upcoming,esc,LS,uaeNow,ymd,pad,
+ page(title,v){view=v||'tools';cur=null;$('title').textContent=title;$('pinBtn').hidden=true;closeSide();const inner=$('inner');inner.innerHTML='';$('chat').scrollTop=0;const d=document.createElement('div');inner.append(d);return d},
+ pushAI(data,userText){if(!cur)cur={id:Date.now().toString(36),title:'New chat',msgs:[]};if(!chats.includes(cur))chats.unshift(cur);if(!cur.msgs.length)cur.title=(userText||data.reply||'PHONIEX').slice(0,48);if(userText)cur.msgs.push({role:'user',text:userText});cur.msgs.push({role:'ai',data});render();save()}};
+function boot(){
+ checkDue();setInterval(checkDue,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkDue();if(view==='upcoming'&&!cur)showUpcoming()}});
+ if(location.hash==='#upcoming')showUpcoming();
+ try{const pq=new URLSearchParams(location.search).get('q');if(pq){history.replaceState(null,'',location.pathname);cur=null;ask(pq.slice(0,1000))}}catch(_){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 }
 </script>
+<script src="/assistant-tools.js"></script>
 </body>
 </html>

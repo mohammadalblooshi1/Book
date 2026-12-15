@@ -5,7 +5,12 @@
 <script src="/i18n/ar-ae.js"></script><script src="/i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Book a meeting</title>
-<meta name="description" content="Tell us about your business and book a meeting.">
+<meta name="description" content="خبرنا عن محلك واحجز اجتماع ويّا PHONIEX. · Tell us about your business and book a meeting with PHONIEX.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PHONIEX: book a meeting">
+<meta property="og:description" content="خبرنا عن محلك واحجز اجتماع. · Tell us about your business and book a meeting.">
+<meta property="og:image" content="https://phoniexintelligence.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0B0806;--bg2:#141010;--card:#1A1411;--line:#2E241E;--ink:#fff;--mut:#BCA99B;--dim:#8C7A6E;--or:#F26B1D;--or2:#FF9F43;--gold:#FFD45E;--ok:#4CC38A;--bad:#FF8A73}
@@ -73,6 +78,12 @@ footer{color:var(--dim);font-size:13px;text-align:center;padding:10px 0 40px}
 
 <p class="msg" id="setupMsg" hidden>This page isn't connected yet. Paste your Apps Script web app link into SCRIPT_URL (see SETUP.md).</p>
 
+<section class="card" id="soon" hidden>
+<h2>Online booking opens soon</h2>
+<p style="color:var(--mut);margin:6px 0 18px">Until then, the assistant can keep your appointment and remind you.</p>
+<a class="btn" href="/assistant.html" style="text-decoration:none">Talk to the assistant</a>
+</section>
+
 <!-- STEP 1 -->
 <form class="card" id="f1" novalidate>
 <div class="g2">
@@ -130,7 +141,10 @@ const OFF='+04:00';
 const ERR={missing:'Please add your name and business.',email:'Please enter a valid email.',phone:'Please enter a valid phone number.',taken:'Sorry, that time was just taken. Please pick another.',past:'That time has passed. Please pick another.',closed:'That time is outside meeting hours.',too_far:'That date is too far ahead.',slow_down:'Please wait a few seconds and try again.',bad_request:'Something went wrong. Please try again.'};
 let cfg={open:'08:00',close:'22:00',days:[0,1,2,3,4,5,6],slot:30,len:30,ahead:730};
 let form={},pick={day:null,time:null},busy={},month;
-if(!SCRIPT_URL)$('setupMsg').hidden=false;
+if(!SCRIPT_URL){/* customers see a friendly state; the setup note shows only with ?setup=1 */
+ $('setupMsg').hidden=new URLSearchParams(location.search).get('setup')!=='1';
+ ['f1','f2','f3'].forEach(id=>$(id).hidden=true);document.querySelector('.steps').hidden=true;$('soon').hidden=false;
+ document.querySelector('.lead').hidden=true}
 const dubaiToday=()=>new Date(Date.now()+4*3600e3).toISOString().slice(0,10);
 const firstMonth=()=>{const t=dubaiToday();return new Date(+t.slice(0,4),+t.slice(5,7)-1,1)};
 month=firstMonth();

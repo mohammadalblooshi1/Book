@@ -97,6 +97,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <div class="top"><a class="logo" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a><span class="note" style="flex:1">Forms</span>
 <a class="btn sm ghost" id="toInbox" href="inbox.html" hidden>Inbox</a><span class="note" id="who"></span><button class="btn sm ghost" id="out" hidden>Sign out</button></div>
 <p class="err" id="setup" hidden style="padding:12px 16px;margin:0">This page isn't connected yet. Paste your Apps Script link into SCRIPT_URL.</p>
+<div id="soon" hidden style="max-width:520px;width:calc(100% - 32px);margin:40px auto;padding:24px 20px;text-align:center;border:1px solid var(--line);border-radius:18px;background:var(--card)"><b style="font-size:20px">Opens soon</b><p class="note" style="margin:8px 0 0;font-size:15px">Forms open once your PHONIEX account is connected.</p></div>
 
 <form class="login" id="login" hidden>
 <h1 style="font:600 26px 'DM Sans',sans-serif">Sign in to Forms</h1>
@@ -187,7 +188,7 @@ const TPL=[
 ];
 
 /* ---------- sign in ---------- */
-async function start(){if(!SCRIPT_URL)$('setup').hidden=false;
+async function start(){if(!SCRIPT_URL){$('setup').hidden=new URLSearchParams(location.search).get('setup')!=='1';$('soon').hidden=false;$('login').hidden=true;$('app').hidden=true;$('out').hidden=true;return}
  if(!KEY){$('login').hidden=false;$('app').hidden=true;$('out').hidden=true;return}
  try{const r=await api({type:'me'});if(!r.ok){KEY='';ls.set('px-key',null);$('login').hidden=false;$('app').hidden=true;$('lm').textContent='That key is not right, or the account is turned off.';return}
   ME=r.me;SITE=r.siteUrl||'';$('login').hidden=true;$('app').hidden=false;$('out').hidden=false;$('who').textContent=ME.owner?'':ME.name;$('teamTab').hidden=!ME.owner;$('toInbox').hidden=!ME.owner;loadForms()}

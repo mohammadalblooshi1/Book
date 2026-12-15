@@ -83,6 +83,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M118 262 L96 270 M134 230 L110 236 M150 200 L128 202 M168 170 L148 170 M186 140 L168 138 M150 236 L170 244 M168 206 L190 212 M186 176 L206 180 M202 146 L220 148" stroke="#8A4E00" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
 <div class="top"><a class="logo" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a><span class="note" style="flex:1">Inbox</span><a class="btn sm ghost" href="forms.html">Forms</a><button class="btn sm ghost" id="out" hidden>Sign out</button></div>
 <p class="err" id="setup" hidden style="padding:12px 16px;margin:0">This page isn't connected yet. Paste your Apps Script link into SCRIPT_URL.</p>
+<div id="soon" hidden style="max-width:520px;width:calc(100% - 32px);margin:40px auto;padding:24px 20px;text-align:center;border:1px solid var(--line);border-radius:18px;background:var(--card)"><b style="font-size:20px">Opens soon</b><p class="note" style="margin:8px 0 0;font-size:15px">Your inbox opens once your PHONIEX account is connected.</p></div>
 
 <form class="login" id="login" hidden>
 <h1 style="font:600 26px 'DM Sans',sans-serif">Owner sign-in</h1>
@@ -151,7 +152,7 @@ const link=(u,txt)=>{const a=el('a',null,txt);if(/^https:\/\//.test(u||'')){a.hr
 function msg(e){$('m').textContent=e;if(e)setTimeout(()=>{if($('m').textContent===e)$('m').textContent=''},4000)}
 
 /* sign in */
-async function start(){if(!SCRIPT_URL){$('setup').hidden=false}
+async function start(){if(!SCRIPT_URL){$('setup').hidden=new URLSearchParams(location.search).get('setup')!=='1';$('soon').hidden=false;$('login').hidden=true;$('app').hidden=true;$('out').hidden=true;return}
  if(!KEY){$('login').hidden=false;$('app').hidden=true;$('out').hidden=true;return}
  try{const r=await api({type:'inbox'});if(!r.ok){KEY='';ls.set('px-key',null);$('login').hidden=false;$('lm').textContent='That key is not right.';return}
   $('login').hidden=true;$('app').hidden=false;$('out').hidden=false;site=r.siteUrl||'';convos=r.convos;renderList()}catch(_){$('login').hidden=false;$('lm').textContent='Could not connect.'}}

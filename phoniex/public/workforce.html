@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script src="/i18n/ar-ae.js"></script><script src="/i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>AI Workforce</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -156,7 +157,7 @@ function card(a){
  return `<details class="agent" id="a-${a.id}" data-s="${a.status}" data-d="${esc(a.dept)}"><summary><div class="ic"><svg viewBox="0 0 300 380" width="22" height="28" aria-hidden="true"><use href="#bot"/></svg></div><div class="st"><b>${esc(a.name)}</b> <span class="pill ${a.status}">${a.status}</span><p>${esc(a.dept)} · ${esc(a.job)}</p></div><span class="chev" aria-hidden="true">⌄</span></summary>
  <div class="body">
  <table class="cardtbl">${a.card.map(([k,v])=>`<tr class="${k==='Never'?'never':''}"><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>
- <div class="bar">${a.file?`<button class="btn" data-dl="${esc(a.file)}">⬇ n8n workflow</button>`:`<span class="pill TRAINING">Build after the LIVE agents pass their tests</span>`}<button class="btn ghost" data-copy="${a.id}">Copy instructions</button><span class="msg" id="m-${a.id}" aria-live="polite"></span></div>
+ <div class="bar">${a.file?`<button class="btn" type="button" data-dl="${esc(a.file)}" aria-label="Download the n8n workflow: ${esc(a.name)}">⬇ n8n workflow</button>`:`<span class="pill TRAINING">Build after the LIVE agents pass their tests</span>`}<button class="btn ghost" type="button" data-copy="${a.id}" aria-label="Copy instructions: ${esc(a.name)}">Copy instructions</button><span class="msg" id="m-${a.id}" aria-live="polite"></span></div>
  <h4>Instructions (system prompt)</h4><pre id="p-${a.id}">${esc(a.prompt)}</pre>
  <h4>Tests before you trust it <span style="color:var(--dim);font-weight:400" id="c-${a.id}"></span></h4><div class="tests">${t}</div>
  </div></details>`;

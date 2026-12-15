@@ -6,6 +6,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PHONIEX Builder</title>
 <meta name="description" content="Build your own booking page with PHONIEX: describe your business, see it live, change it by chatting, then share it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PHONIEX Builder: your booking page in a minute">
+<meta property="og:description" content="Describe your business, see your booking page live, change it by chatting, then share it.">
+<meta property="og:image" content="https://phoniexintelligence.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0B0806;--side:#120D0A;--card:#1A1411;--card2:#221A15;--line:#2E241E;--mut:#BCA99B;--dim:#8C7A6E;--or:#F26B1D;--or2:#FF9F43;--ok:#4CC38A;--bad:#FF8A73}
@@ -23,6 +28,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .brand svg{width:20px;height:26px}
 .tag{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--or2);border:1px solid #5A3A28;border-radius:99px;padding:3px 8px}
 .sp{flex:1}
+html[dir=rtl] .tag{letter-spacing:0}
+.hint{color:var(--dim);font-size:12px;margin:4px 0 0}
 .round{height:38px;border-radius:99px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;gap:6px;padding:0 12px;color:#fff;font-size:14px;white-space:nowrap}
 .tabs{display:none;gap:6px;padding:8px 14px;border-bottom:1px solid var(--line)}
 .tabs button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px;font-weight:600}
@@ -84,10 +91,10 @@ summary{cursor:pointer;font-weight:600}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/></g></defs></svg>
 <div class="app">
  <div class="top">
-  <a class="brand" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX</a><span class="tag">BUILDER</span>
+  <a class="brand" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX</a><span class="tag">Builder</span>
   <span class="sp"></span>
-  <a class="round" href="assistant.html"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="lbl">PHONIEX AI</span></a>
-  <button class="round" id="newBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">New page</span></button>
+  <a class="round" href="assistant.html" aria-label="Assistant"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="lbl">PHONIEX AI</span></a>
+  <button class="round" id="newBtn" type="button" aria-label="New page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">New page</span></button>
  </div>
  <div class="tabs" role="tablist"><button id="tEdit" class="on">Build</button><button id="tPrev">Preview</button></div>
  <div class="body show-edit" id="body">
@@ -102,6 +109,11 @@ summary{cursor:pointer;font-weight:600}
      <label for="bServices">Services and prices (one per line)</label><textarea class="inp" id="bServices" dir="auto" placeholder="Haircut - 80 AED&#10;Blow dry - 60 AED&#10;Hair colour - from 250 AED"></textarea>
      <div class="g2"><div><label for="bHours">Opening hours</label><input class="inp" id="bHours" placeholder="Sat–Thu 10:00–22:00" dir="auto"></div>
      <div><label for="bPhone">WhatsApp number</label><input class="inp" id="bPhone" type="tel" placeholder="+971 5x xxx xxxx"></div></div>
+     <label for="bFriFrom">Friday hours (optional)</label><div class="g2"><input class="inp" id="bFriFrom" type="time" aria-label="Friday opens at"><input class="inp" id="bFriTo" type="time" aria-label="Friday closes at"></div>
+     <p class="hint">Many places open later on Friday. Leave empty if Friday is like other days.</p>
+     <label for="bClosed">Closed day</label><select class="inp" id="bClosed"><option value="">None</option><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select>
+     <label for="bPolicy">Cancellation policy (optional)</label><input class="inp" id="bPolicy" maxlength="200" dir="auto" placeholder="e.g. Free cancellation up to 24 hours before">
+     <p class="hint">Your page shows it with the line: "If there is a fee, the owner decides it, not the assistant."</p>
      <label style="display:flex;gap:8px;align-items:center;margin:4px 0 10px;cursor:pointer"><input type="checkbox" id="bHome" style="width:18px;height:18px;accent-color:var(--or)"> Offer home visits (clients can add family members)</label>
      <label for="bAbout">About you (optional)</label><textarea class="inp" id="bAbout" dir="auto" placeholder="A short welcome for your clients" style="min-height:60px"></textarea>
      <label>Colour</label><div class="colors" id="colors"></div>
@@ -123,7 +135,7 @@ summary{cursor:pointer;font-weight:600}
    </div>
   </section>
   <section class="right" aria-label="Live preview">
-   <div class="bar"><span class="url" id="url">Live preview</span><div class="devs"><button id="dDesk" class="on">Desktop</button> <button id="dPhone">Phone</button></div></div>
+   <div class="bar"><span class="url" id="url">Live preview</span><div class="devs" role="group" aria-label="Preview size"><button id="dDesk" class="on" type="button" aria-pressed="true">Computer</button> <button id="dPhone" type="button" aria-pressed="false">Phone</button></div></div>
    <div class="stage" id="stage"><div class="empty" id="emptyPrev"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg><p>Your booking page will appear here.</p></div><iframe id="frame" title="Booking page preview" sandbox="allow-scripts allow-forms allow-popups allow-downloads allow-modals" hidden></iframe></div>
   </section>
  </div>
@@ -134,9 +146,13 @@ const $=i=>document.getElementById(i);
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COLORS=['#F26B1D','#C9A227','#0F766E','#2563EB','#7C3AED','#DB2777','#16A34A','#111827'];
+const AR=window.PHX_LANG!=='en';
+const CNAMES=AR?['برتقالي','ذهبي','تركوازي','أزرق','بنفسجي','وردي','أخضر','أسود']:['Orange','Gold','Teal','Blue','Purple','Pink','Green','Black'];
+$('dPhone').textContent=AR?'تيلفون':'Phone'; /* not the 'Phone' key, which means a phone number */
+if(AR)$('bServices').placeholder='قص شعر - 80 درهم\nسشوار - 60 درهم\nصبغة - من 250 درهم';
 let color=COLORS[0],page=LS.get('phx_builder',null),busy=false;
-$('colors').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('');
-const markColor=()=>document.querySelectorAll('#colors button').forEach(b=>b.classList.toggle('on',b.dataset.c===color));markColor();
+$('colors').innerHTML=COLORS.map((c,i)=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="${CNAMES[i]}" aria-pressed="false"></button>`).join('');
+const markColor=()=>document.querySelectorAll('#colors button').forEach(b=>{b.classList.toggle('on',b.dataset.c===color);b.setAttribute('aria-pressed',b.dataset.c===color)});markColor();
 $('colors').onclick=e=>{const b=e.target.closest('[data-c]');if(b){color=b.dataset.c;markColor()}};
 
 /* ---------- instant template (works without AI) ---------- */
@@ -145,6 +161,11 @@ function makePage(d){
  const sv=d.services.length?d.services:[{name:'Consultation',price:'Price on request'},{name:'Standard appointment',price:'Price on request'}];
  const phone=(d.phone||'').replace(/[^\d]/g,'');
  const name=esc(d.name||'Your business'),type=esc(d.type||'Business'),city=esc(d.city||'UAE');
+ const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ const tOk=t=>/^\d{2}:\d{2}$/.test(t||'');
+ const closed=/^[0-6]$/.test(String(d.closed??''))?+d.closed:-1;
+ const fri=closed!==5&&tOk(d.friFrom)&&tOk(d.friTo)?[d.friFrom,d.friTo]:null;
+ const policy=esc(d.policy||'');
  return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${name} · Book online</title>
@@ -173,18 +194,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--c);border-color:
 .f{margin-bottom:12px}
 .ok{display:none;background:#F0FBF4;border:1px solid #BDE5CB;border-radius:16px;padding:18px;margin-top:14px}
 .ok.show{display:block}.ok b{display:block;font-size:18px;margin-bottom:4px}
+.warn{background:#FFF6E5;border:1px solid #F1D29A;border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.pol{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px;color:var(--mut)}
+.pol b{color:var(--ink)}
 .info{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 40px}
 @media(max-width:600px){.g2{grid-template-columns:1fr}}
 </style></head><body>
 <div class="wrap">
-<header><div class="logo">${name.split(' ').slice(0,-1).join(' ')||name} <span>${name.split(' ').length>1?name.split(' ').slice(-1)[0]:''}</span></div><a class="btn" href="#book">Book now</a></header>
+<header><div class="logo">${name.split(' ').slice(0,-1).join(' ')||name} <span>${name.split(' ').length>1?name.split(' ').slice(-1)[0]:''}</span></div></header>
 <div class="hero"><small>${type} · ${city}</small><h1>${name}</h1><p>${esc(d.about||'Book your appointment online in under a minute. Pick a service and a time, and we confirm on WhatsApp.')}</p><a class="btn" href="#book">Book an appointment</a>
 <div class="pills">${d.hours?`<span>🕘 ${esc(d.hours)}</span>`:''}<span>📍 ${city}</span>${phone?`<span>💬 WhatsApp</span>`:''}</div></div>
 <section id="services"><h2>Services</h2><div class="grid">${sv.map(s=>`<div class="svc" data-s="${esc(s.name)}" tabindex="0" role="button" aria-label="Book ${esc(s.name)}"><b dir="auto">${esc(s.name)}</b><span dir="auto">${esc(s.price||'Price on request')}</span></div>`).join('')}</div></section>
 <section id="book"><h2>Book an appointment</h2><div class="card"><form id="f">
 <div class="f"><label for="sv">Service</label><select id="sv" required>${sv.map(s=>`<option>${esc(s.name)}</option>`).join('')}</select></div>
 <div class="g2"><div class="f"><label for="dt">Date</label><input id="dt" type="date" required></div><div class="f"><label for="tm">Time</label><input id="tm" type="time" required value="10:00"></div></div>
+${fri||closed>=0?`<p class="note" style="margin:-4px 0 12px;color:var(--mut);font-size:14px">${fri?`Friday hours: ${fri[0]}–${fri[1]}. `:''}${closed>=0?`Closed on ${DAYS[closed]}.`:''}</p>`:''}
+<p class="warn" id="dayWarn" role="alert" hidden></p>
 <div class="g2"><div class="f"><label for="nm">Your name</label><input id="nm" required dir="auto" autocomplete="name"></div><div class="f"><label for="ph">Phone</label><input id="ph" type="tel" required autocomplete="tel" placeholder="+971"></div></div>
 ${d.home?`<div class="f"><label for="wh">Where</label><select id="wh"><option value="here">At our place</option><option value="home">Home visit</option></select></div>
 <div id="hv" hidden><div class="f"><label for="ar">Area</label><input id="ar" dir="auto" placeholder="e.g. Al Barsha"></div>
@@ -192,16 +218,24 @@ ${d.home?`<div class="f"><label for="wh">Where</label><select id="wh"><option va
 <p style="margin:0 0 12px;color:var(--mut);font-size:14px">We only receive the number of people, never your guests' phone numbers. Share your exact address after we confirm.</p></div>`:''}
 <div class="f"><label for="nt">Notes (optional)</label><textarea id="nt" rows="3" dir="auto"></textarea></div>
 <button class="btn" type="submit" style="width:100%">Confirm booking${phone?' on WhatsApp':''}</button></form>
+${policy?`<div class="pol"><b>Cancellation policy</b><p style="margin:4px 0" dir="auto">${policy}</p><small>If there is a fee, the owner decides it, not the assistant.</small></div>`:''}
 <div class="ok" id="ok" role="status"><b>Thank you! Your request is ready.</b><span id="okText"></span><p style="margin:12px 0 0"><button class="btn" type="button" id="ics">Add to calendar</button></p></div></div></section>
-<section><h2>Visit us</h2><div class="info">${d.hours?`<div class="card"><b>Opening hours</b><p style="margin:6px 0 0;color:var(--mut)">${esc(d.hours)}</p></div>`:''}<div class="card"><b>Location</b><p style="margin:6px 0 0;color:var(--mut)">${city}</p></div>${phone?`<div class="card"><b>WhatsApp</b><p style="margin:6px 0 0"><a href="https://wa.me/${phone}" style="color:var(--c)">+${phone}</a></p></div>`:''}</div></section>
+<section><h2>Visit us</h2><div class="info">${d.hours||fri||closed>=0?`<div class="card"><b>Opening hours</b>${d.hours?`<p style="margin:6px 0 0;color:var(--mut)">${esc(d.hours)}</p>`:''}${fri?`<p style="margin:6px 0 0;color:var(--mut)">Friday: ${fri[0]}–${fri[1]}</p>`:''}${closed>=0?`<p style="margin:6px 0 0;color:var(--mut)">Closed on ${DAYS[closed]}</p>`:''}</div>`:''}<div class="card"><b>Location</b><p style="margin:6px 0 0;color:var(--mut)">${city}</p></div>${phone?`<div class="card"><b>WhatsApp</b><p style="margin:6px 0 0"><a href="https://wa.me/${phone}" style="color:var(--c)">+${phone}</a></p></div>`:''}</div></section>
 <footer>© ${new Date().getFullYear()} ${name} · Booking page made with PHONIEX Intelligence</footer>
 </div>
 <script>
 const $=i=>document.getElementById(i);const PHONE='${phone}';
+const FRI=${JSON.stringify(fri)},CLOSED=${closed},DAYS=${JSON.stringify(DAYS)};
+function dayCheck(){const w=$('dayWarn'),v=$('dt').value,t=$('tm').value;let m='',block=false;
+ if(v){const g=new Date(v+'T00:00').getDay();
+  if(g===CLOSED){m='We are closed on '+DAYS[g]+'. Please pick another day.';block=true}
+  else if(g===5&&FRI&&t&&(t<FRI[0]||t>=FRI[1]))m='On Friday we are open '+FRI[0]+'–'+FRI[1]+'. This time is outside Friday hours, so please pick another time.'}
+ w.textContent=m;w.hidden=!m;$('dt').setCustomValidity(block?m:'');return !block}
+$('dt').addEventListener('change',dayCheck);$('tm').addEventListener('change',dayCheck);
 $('dt').min=new Date().toISOString().slice(0,10);
 document.querySelectorAll('.svc').forEach(c=>{const go=()=>{$('sv').value=c.dataset.s;$('book').scrollIntoView({behavior:'smooth'})};c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go()}});
 let last=null;const wh=$('wh');if(wh)wh.onchange=()=>{$('hv').hidden=wh.value!=='home'};
-$('f').onsubmit=e=>{e.preventDefault();last={s:$('sv').value,d:$('dt').value,t:$('tm').value,n:$('nm').value.trim(),p:$('ph').value.trim(),x:$('nt').value.trim()};const hv=wh&&wh.value==='home';const fam=hv?$('fm').value.split('\\n').map(x=>x.trim()).filter(Boolean):[];last.h=hv?'\\nHome visit'+($('ar').value.trim()?' · Area: '+$('ar').value.trim():'')+'\\nPeople: '+(1+fam.length)+(fam.length?' (you + '+fam.length+' family member'+(fam.length>1?'s':'')+')':''):'';
+$('f').onsubmit=e=>{e.preventDefault();if(!dayCheck()){$('dt').focus();return}last={s:$('sv').value,d:$('dt').value,t:$('tm').value,n:$('nm').value.trim(),p:$('ph').value.trim(),x:$('nt').value.trim()};const hv=wh&&wh.value==='home';const fam=hv?$('fm').value.split('\\n').map(x=>x.trim()).filter(Boolean):[];last.h=hv?'\\nHome visit'+($('ar').value.trim()?' · Area: '+$('ar').value.trim():'')+'\\nPeople: '+(1+fam.length)+(fam.length?' (you + '+fam.length+' family member'+(fam.length>1?'s':'')+')':''):'';
  const msg='New booking for ${name.replace(/'/g,"\\'")}\\nService: '+last.s+'\\nDate: '+last.d+' at '+last.t+'\\nName: '+last.n+'\\nPhone: '+last.p+last.h+(last.x?'\\nNotes: '+last.x:'');
  $('okText').textContent=last.s+' on '+last.d+' at '+last.t+'. '+(PHONE?'WhatsApp opens to send your request.':'We will contact you to confirm.');$('ok').classList.add('show');
  if(PHONE)window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank')};
@@ -211,7 +245,7 @@ $('ics').onclick=()=>{if(!last)return;const s=new Date(last.d+'T'+last.t+':00+04
 <\/script></body></html>`}
 
 /* ---------- state + preview ---------- */
-function details(){return {name:$('bName').value.trim(),type:$('bType').value.trim(),city:$('bCity').value.trim(),services:services($('bServices').value),hours:$('bHours').value.trim(),phone:$('bPhone').value.trim(),about:$('bAbout').value.trim(),home:$('bHome').checked,color}}
+function details(){return {name:$('bName').value.trim(),type:$('bType').value.trim(),city:$('bCity').value.trim(),services:services($('bServices').value),hours:$('bHours').value.trim(),phone:$('bPhone').value.trim(),about:$('bAbout').value.trim(),home:$('bHome').checked,friFrom:$('bFriFrom').value,friTo:$('bFriTo').value,closed:$('bClosed').value,policy:$('bPolicy').value.trim(),color}}
 function show(){const has=!!(page&&page.html);$('start').hidden=has;$('chat').hidden=!has;$('compose').hidden=!has;$('emptyPrev').hidden=has;$('frame').hidden=!has;
  if(has){$('frame').srcdoc=page.html;$('pTitle').textContent=page.name||'Your booking page';$('url').textContent=(page.name||'booking').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html · live preview';drawLog()}}
 function drawLog(){$('log').innerHTML=(page.log||[]).map(m=>`<div class="m ${m.r}" dir="auto">${m.busy?'<span class="busy"><i></i><i></i><i></i></span> ':''}${esc(m.t)}</div>`).join('');
@@ -225,7 +259,7 @@ $('newBtn').onclick=()=>{if(page&&!confirm('Start a new page? Your current page 
 
 /* ---------- edit details (rebuild instantly) ---------- */
 $('editBtn').onclick=()=>{const d=page.d||{};
- $('bHome').checked=!!d.home;['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
+ $('bHome').checked=!!d.home;$('bFriFrom').value=d.friFrom||'';$('bFriTo').value=d.friTo||'';$('bClosed').value=d.closed??'';$('bPolicy').value=d.policy||'';['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
  $('bServices').value=(d.services||[]).map(s=>s.name+(s.price?' - '+s.price:'')).join('\n');color=d.color||COLORS[0];markColor();
  $('start').hidden=false;$('chat').hidden=true;$('compose').hidden=true;$('scroll').scrollTop=0};
 
@@ -258,8 +292,8 @@ $('share').onclick=async()=>{const f=new File([page.html],(page.name||'booking')
 /* ---------- layout ---------- */
 function tab(t){$('body').className='body '+(t==='prev'?'show-preview':'show-edit');$('tEdit').classList.toggle('on',t!=='prev');$('tPrev').classList.toggle('on',t==='prev')}
 $('tEdit').onclick=()=>tab('edit');$('tPrev').onclick=()=>tab('prev');
-$('dDesk').onclick=()=>{$('stage').classList.remove('phone');$('dDesk').classList.add('on');$('dPhone').classList.remove('on')};
-$('dPhone').onclick=()=>{$('stage').classList.add('phone');$('dPhone').classList.add('on');$('dDesk').classList.remove('on')};
+const dev=ph=>{$('stage').classList.toggle('phone',ph);$('dPhone').classList.toggle('on',ph);$('dDesk').classList.toggle('on',!ph);$('dPhone').setAttribute('aria-pressed',ph);$('dDesk').setAttribute('aria-pressed',!ph)};
+$('dDesk').onclick=()=>dev(false);$('dPhone').onclick=()=>dev(true);
 show();
 }
 </script>

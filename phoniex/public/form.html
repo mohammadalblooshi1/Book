@@ -81,6 +81,7 @@ body{background:radial-gradient(900px 500px at 50% -10%,#2A1408,transparent 70%)
 <div class="wrap">
 <a class="logo" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a>
 <p class="err" id="setup" hidden>This page isn't connected yet. Paste your Apps Script link into SCRIPT_URL.</p>
+<div id="soon" class="empty" hidden><b style="font-size:20px;color:#fff">This page opens soon</b><p class="note" style="font-size:15px;margin:8px 0 16px">Until then, the assistant can help you.</p><a class="btn" href="/assistant.html">Talk to the assistant</a></div>
 <div id="state" class="empty">Loading…</div>
 <form id="f" hidden novalidate>
 <div class="head"><h1 id="t" dir="auto"></h1><p id="d" dir="auto"></p></div>
@@ -137,7 +138,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();if(!check(cur))ret
   else $('m').textContent=r.error==='required'||r.error==='invalid'?'Please check: '+(r.field||'a question')+'.':r.error==='slow_down'?'Please wait a few seconds and try again.':r.error==='too_big'?'Your files are too large.':r.error==='closed'?'This form is no longer accepting answers.':'Could not send. Please try again.'}
  catch(_){$('m').textContent='Could not send. Check your connection and try again.'}$('next').disabled=false});
 $('f').addEventListener('input',e=>{const b=e.target.closest('.qq.bad');if(b){b.classList.remove('bad');const m=b.querySelector('.msg');if(m)m.remove()}});
-async function load(){if(!SCRIPT_URL){$('setup').hidden=false;$('state').hidden=true;return}
+async function load(){if(!SCRIPT_URL){$('setup').hidden=new URLSearchParams(location.search).get('setup')!=='1';$('soon').hidden=false;$('state').hidden=true;return}
  if(!/^[a-f0-9]{16}$/.test(F)){$('state').textContent='This form link is not valid.';return}
  try{const r=await api({type:'form',f:F});if(!r.ok){$('state').textContent=r.error==='closed'?'This form is closed and no longer accepting answers.':'Form not found.';return}
   FORM=r.form;MAX=r.maxMb||10;document.title=FORM.title+'';$('t').textContent=FORM.title;$('d').textContent=FORM.desc||'';
