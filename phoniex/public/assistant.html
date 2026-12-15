@@ -489,7 +489,7 @@ function timeCard(k,o,m){const el=document.createElement('div');el.className='ca
   const when=startOf(o);const txt=`${o.title}\n${whenTxt(when)} (UAE)${o.with?'\nWith: '+o.with:''}${o.place?'\n'+o.place:''}`;
   if(a.dataset.act==='cal')ics(o,isA,when);
   if(a.dataset.act==='save'){o._saved=o._saved||Date.now().toString(36);saveItem(k,o.title,o,o._saved);draw();persist(m);const p=await askNotify();
-   toast(p==='granted'?'Notifications on ✓':'Saved ✓',(o.status==='sent'&&p==='granted')?((window.PHX_LANG||'ar')==='ar'?'الطلب محفوظ. التذكيرات تبدا لين يأكدون الموعد.':'Request saved. Reminders start once the place confirms.'):p==='granted'?`I'll remind you ${o.alerts.map(x=>(ALERTS.find(y=>y[0]===x)||[0,''])[1].toLowerCase()).join(', ')}.`:'Notifications are off in this browser, so tap “Add to calendar” and your phone will remind you.');checkDue()}
+   toast(p==='granted'?'Notifications on ✓':'Saved ✓',(o.status==='sent'&&p==='granted')?((window.PHX_LANG||'en')==='ar'?'الطلب محفوظ. التذكيرات تبدا لين يأكدون الموعد.':'Request saved. Reminders start once the place confirms.'):p==='granted'?`I'll remind you ${o.alerts.map(x=>(ALERTS.find(y=>y[0]===x)||[0,''])[1].toLowerCase()).join(', ')}.`:'Notifications are off in this browser, so tap “Add to calendar” and your phone will remind you.');checkDue()}
   if(a.dataset.act==='wa')window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')});
  return el}
 /* ---------- who has your request now (عند منو الحين؟) ---------- */
@@ -689,7 +689,7 @@ function setKind(){q.placeholder=kind?{note:'What should I note down?',form:'Des
 /* ---------- voice: languages, smart clean-up, dictionary, snippets ---------- */
 const LANGS=[['en-US','English','EN'],['ar-AE','العربية (Arabic)','ع'],['hi-IN','हिन्दी (Hindi)','HI'],['ur-PK','اردو (Urdu)','UR'],['ml-IN','മലയാളം (Malayalam)','ML'],['tl-PH','Filipino (Tagalog)','TL'],['bn-BD','বাংলা (Bengali)','BN'],['fa-IR','فارسی (Persian)','FA'],['fr-FR','Français (French)','FR'],['ru-RU','Русский (Russian)','RU'],['zh-CN','中文 (Chinese)','中'],['es-ES','Español (Spanish)','ES'],['de-DE','Deutsch (German)','DE'],['tr-TR','Türkçe (Turkish)','TR']];
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,heard=false;
-let vlang=LS.get('phx_vlang',(window.PHX_LANG||'ar')==='ar'||(navigator.language||'').startsWith('ar')?'ar-AE':'en-US');
+let vlang=LS.get('phx_vlang',(window.PHX_LANG||'en')==='ar'||(navigator.language||'').startsWith('ar')?'ar-AE':'en-US');
 if(!LANGS.some(l=>l[0]===vlang))vlang='en-US';
 const setLang=()=>{const l=LANGS.find(x=>x[0]===vlang);$('lang').textContent=l[2];$('lang').title='Voice language: '+l[1]+' (tap to change)'};setLang();
 $('lang').onclick=()=>openVoice();

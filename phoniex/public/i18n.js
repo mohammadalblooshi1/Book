@@ -1,9 +1,10 @@
-/* PHONIEX language layer: the site opens in Emirati Arabic (right-to-left) and English is the
+/* PHONIEX language layer: the site opens in English, and Emirati Arabic (right-to-left) is the
    second language, one tap away. Only the site's own text is translated (from /i18n/ar-ae.js);
    customer data and AI replies are never changed or sent anywhere. */
 (function () {
-  var KEY = "phx_lang", lang = "ar";
-  try { lang = localStorage.getItem(KEY) || "ar"; } catch (_) {}
+  var KEY = "phx_lang", lang = "en";
+  // Since 2026-12-15 English is the first language: older saved choices reset once to English.
+  try { if (localStorage.getItem("phx_lang_v") !== "2") { localStorage.setItem(KEY, "en"); localStorage.setItem("phx_lang_v", "2"); } lang = localStorage.getItem(KEY) || "en"; } catch (_) {}
   var AR = window.PHX_AR || {}, html = document.documentElement, on = lang === "ar";
   window.PHX_LANG = lang;
   var norm = function (s) { return String(s).replace(/\s+/g, " ").trim(); };

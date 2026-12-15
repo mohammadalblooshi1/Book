@@ -150,7 +150,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 /* ---------- record & minutes ---------- */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const LANGS=[['en-US','English'],['ar-AE','عربي / إماراتي']];let li=(window.PHX_LANG||'ar')==='ar'||(navigator.language||'').startsWith('ar')?1:0;
+const LANGS=[['en-US','English'],['ar-AE','عربي / إماراتي']];let li=(window.PHX_LANG||'en')==='ar'||(navigator.language||'').startsWith('ar')?1:0;
 $('recLang').textContent=LANGS[li][1];$('recLang').onclick=()=>{if(recOn)return;li=1-li;$('recLang').textContent=LANGS[li][1]};
 let recOn=false,mr=null,chunks=[],sr=null,stream=null,t0=0,tick=null,audio=null,minutes=null;
 const canMake=()=>{const n=$('trans').value.trim().length<20;$('mkMin').disabled=n;$('missBtn').disabled=n};
@@ -199,7 +199,7 @@ function docHtml(m){const ar=m.language==='ar'||/[؀-ۿ]/.test(m.summary||'');co
  ${L(m.reminders).length?`<h3>${T2.r}</h3><ul>${L(m.reminders).map(x=>`<li>${esc(x.title)} · ${esc(x.date||'')} ${esc(x.time||'')}</li>`).join('')}</ul>`:''}
  <p class="meta" style="margin-top:16px">PHONIEX Intelligence · ${ar?'مساعد العنقاء':'PHONIEX AI'}</p></div>`}
 /* Each person's part, and what is still open before the next meeting. Ticks are kept on this device only. */
-const AR=(window.PHX_LANG||'ar')!=='en',LX=(en,ar)=>AR?ar:en;
+const AR=(window.PHX_LANG||'en')!=='en',LX=(en,ar)=>AR?ar:en;
 let partWho=null;
 const doneKey=()=>'phx_min_done_'+(T||R||'local')+'_'+String((minutes&&minutes.title)||'').slice(0,40);
 const getDone=()=>{try{return JSON.parse(localStorage.getItem(doneKey()))||{}}catch(_){return {}}};
