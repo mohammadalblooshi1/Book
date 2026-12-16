@@ -55,10 +55,6 @@ css.textContent = `
 .xrow>label .xin{margin-top:4px;display:block}
 .who{font-weight:600;color:var(--or2);margin-top:12px}
 .toast span{white-space:pre-line}
-.apv{position:fixed;inset:0;z-index:95;background:var(--bg);overflow-y:auto;padding:28px 16px calc(28px + env(safe-area-inset-bottom))}
-.apv .in{max-width:520px;margin:0 auto;font-size:19px}
-.apv h1{font:600 26px/1.3 'DM Sans','Noto Kufi Arabic',sans-serif;margin:14px 0 8px}
-.apv .card{font-size:19px}.apv .btn{min-height:58px;font-size:19px;flex:1 1 140px;justify-content:center}
 body.big{font-size:18px}
 body.big .msg.ai p,body.big .card .d,body.big .tl,body.big .up .m span,body.big .msg.user .bub{font-size:19px}
 body.big .box textarea{font-size:19px}body.big .btn{font-size:17px;min-height:46px}
@@ -380,13 +376,6 @@ function handCard(o, m) {
 const PARENT = [[/\bmy (dad|father)\b|\bdad'?s\b|\bfather'?s\b|ابوي|أبوي|الوالد(?!ة|ه)|والدي|لابوي|لأبوي|للوالد(?!ة|ه)/i, 'dad'], [/\bmy (mum|mom|mother)\b|\b(mum|mom|mother)'?s\b|امي|أمي|الوالدة|الوالده|والدتي|لامي|لأمي|للوالدة/i, 'mum']];
 const parentOf = t => { t = norm(t); for (const [re, w] of PARENT) if (re.test(t)) return w; return ''; };
 const PW = { dad: ['Dad', 'الوالد'], mum: ['Mum', 'الوالدة'] };
-const b64e = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const b64d = s => { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); };
-function approveLink(o) {
-  const f = o.family || {};
-  const p = { v: 1, t: clip(o.title, 120), d: o.date || '', tm: o.time || '', p: clip(o.place, 120), w: clip(o.with, 80), c: f.companion === 'me' ? '@me' : clip(f.companion, 40), by: userName(), who: f.who };
-  return location.origin + '/assistant.html?approve=' + b64e(JSON.stringify(p));
-}
 function apptExtras(el, k, o, sync, draw) {
   if (k !== 'appointment') return;
   const box = document.createElement('div'); box.className = 'xbox';
@@ -412,11 +401,6 @@ function apptExtras(el, k, o, sync, draw) {
       <div class="xrow"><input class="xin" data-xcname maxlength="40" dir="auto" style="flex:1 1 160px" placeholder="${L('Or someone else: name', 'أو أحد ثاني: الاسم')}" aria-label="${L('Companion name', 'اسم المرافق')}"><button type="button" class="btn ghost sm" data-xcadd>${L('Add', 'ضيف')}</button></div>`;
     else {
       h += `<p class="xmut">${L('Companion: ', 'المرافق: ') + (f.companion === 'me' ? L('you', 'أنت') : f.companion ? esc(f.companion) : L('none', 'محد'))}</p>`;
-      if (!f.approval) h += `<div class="xrow"><button type="button" class="btn sm" data-xapp>${L('Ask ', 'اطلب موافقة ') + nm + L(' to approve (WhatsApp)', ' (واتساب)')}</button></div>`;
-      else if (f.approval === 'waiting') h += `<div class="xrow"><span class="pill2 wait">${L('Waiting for ' + nm + '’s approval', 'ننتظر موافقة ' + nm)}</span></div>
-        <div class="xrow"><button type="button" class="btn sm" data-xa="approved">${L(nm + ' approved', nm + ' وافق')}</button><button type="button" class="btn ghost sm" data-xa="declined">${L(nm + ' declined', nm + ' ما وافق')}</button><button type="button" class="btn ghost sm" data-xapp>${L('Send the link again', 'أرسل الرابط مرة ثانية')}</button></div>`;
-      else h += `<div class="xrow"><span class="pill2 ${f.approval === 'approved' ? 'ok' : 'bad'}">${f.approval === 'approved' ? L(nm + ' approved', nm + ' وافق') : L(nm + ' declined. Nothing was booked.', nm + ' ما وافق. ما حجزت شي.')}</span></div>`;
-      h += `<p class="xmut">${L('The link opens a simple Approve or Decline screen on their phone. Tell me here when they answer. Automatic approval between two phones comes with accounts.', 'الرابط يفتح عنده شاشة بسيطة: أوافق أو لا. قول لي هني لين يرد. الموافقة التلقائية بين تيلفونين بتيي ويا الحسابات.')}</p>`;
     }
   }
   box.innerHTML = h;
@@ -426,54 +410,16 @@ function apptExtras(el, k, o, sync, draw) {
     if (e.target.closest('[data-xfri]')) { o.time = '14:00'; sync(); draw(); return; }
     const c = e.target.closest('[data-xc]'); if (c) { f.asked = true; f.companion = c.dataset.xc; sync(); draw(); return; }
     if (e.target.closest('[data-xcadd]')) { const v = clip(box.querySelector('[data-xcname]').value, 40); if (!v) return; f.asked = true; f.companion = v; sync(); draw(); return; }
-    if (e.target.closest('[data-xapp]')) {
-      const nm = L(PW[f.who][0], PW[f.who][1]);
-      const msg = AR_ON ? `السلام عليكم يا ${nm}. أبا أحجز لك: ${o.title}، ${fmtD(o.date)} الساعة ${fmtT(o.time)}. وافق أو لا من هالرابط: ${approveLink(o)}`
-        : `Hi ${nm}. I'd like to book this for you: ${o.title}, ${fmtD(o.date)} at ${fmtT(o.time)}. Approve or decline here: ${approveLink(o)}`;
-      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener'); f.approval = 'waiting'; sync(); draw(); return;
-    }
-    const a = e.target.closest('[data-xa]'); if (a) { f.approval = a.dataset.xa; sync(); draw(); }
   });
   box.addEventListener('change', e => { if (e.target.dataset.xk === 'noReplyBy') { o.noReplyBy = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(e.target.value) ? e.target.value : ''; o.noReplyDone = false; sync(); } });
 }
 window.PHX_cardx = apptExtras;
-
-/* the parent's screen: ?approve=… */
-function approveScreen(raw) {
-  let p = null;
-  try { const j = JSON.parse(b64d(raw)); if (j && typeof j === 'object') p = j; } catch (_) {}
-  const ov = document.createElement('div'); ov.className = 'apv'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-  const close = () => { ov.remove(); };
-  if (!p) { ov.innerHTML = `<div class="in"><h1>${L('This link doesn’t work', 'هالرابط ما يشتغل')}</h1><div class="row"><button class="btn" data-x>${L('Open the assistant', 'افتح المساعد')}</button></div></div>`; ov.querySelector('[data-x]').onclick = close; document.body.append(ov); return; }
-  const o = { title: clip(p.t, 120) || L('Appointment', 'موعد'), date: isYmd(p.d) ? p.d : '', time: /^\d{2}:\d{2}$/.test(p.tm || '') ? p.tm : '', place: clip(p.p, 120), with: clip(p.w, 80), minutes: 30, alerts: [1440, 60], note: '', status: 'sent' };
-  const comp = p.c === '@me' ? clip(p.by, 40) || L('the person who sent it', 'اللي أرسل الرابط') : clip(p.c, 40);
-  if (comp) o.note = L('Going with you: ', 'بيروح وياك: ') + comp;
-  const by = clip(p.by, 40);
-  const draw = (state) => {
-    ov.innerHTML = `<div class="in"><a class="brand" href="/" style="font:700 20px 'DM Sans',sans-serif">PHONIEX</a>
-    <h1>${by ? esc(by) + L(' wants to book this for you', ' يبا يحجز لك هذا') : L('Someone in your family wants to book this for you', 'أحد من أهلك يبا يحجز لك هذا')}</h1>
-    <div class="card"><h3 dir="auto">${esc(o.title)}</h3><p class="d" style="font-size:18px">${esc(fmtD(o.date))}${o.time ? ' · ' + esc(fmtT(o.time)) : ''}</p>${o.place ? `<p class="d" dir="auto">${esc(o.place)}</p>` : ''}${o.with ? `<p class="d" dir="auto">${L('With: ', 'ويا: ') + esc(o.with)}</p>` : ''}${comp ? `<p class="d" dir="auto">${L('Going with you: ', 'بيروح وياك: ') + esc(comp)}</p>` : ''}</div>
-    ${!state ? `<div class="row"><button class="btn" data-ok>${L('Approve', 'أوافق')}</button><button class="btn ghost" data-no>${L('Decline', 'لا، مب الحين')}</button></div>
-      <p class="xmut">${L('This message was prepared by an AI assistant. Nothing is booked until you approve and the place confirms.', 'هالرسالة جهزها مساعد ذكي. ما ينحجز شي إلا لين توافق والمكان يأكد.')}</p>`
-      : `<p class="d" style="font-size:19px;color:#fff">${state === 'ok' ? L('You approved. It is saved on this phone. Tell them, so they send the request.', 'وافقت، وانحفظ على هالتيلفون. خبرهم عشان يرسلون الطلب.') : L('You declined. Nothing was booked.', 'ما وافقت. ما انحجز شي.')}</p>
-      <div class="row"><button class="btn" data-tell>${L('Tell them on WhatsApp', 'خبرهم على الواتساب')}</button><button class="btn ghost" data-x>${L('Open the assistant', 'افتح المساعد')}</button></div>`}</div>`;
-  };
-  draw('');
-  ov.addEventListener('click', e => {
-    if (e.target.closest('[data-ok]')) { const id = uid(); o._saved = id; A.saveItem('appointment', o.title, o, id); draw('ok'); ov.dataset.st = 'ok'; return; }
-    if (e.target.closest('[data-no]')) { draw('no'); ov.dataset.st = 'no'; return; }
-    if (e.target.closest('[data-tell]')) { const ok = ov.dataset.st === 'ok'; const t = ok ? L('I approve: ', 'أوافق على: ') : L('Not now, thank you: ', 'مب الحين، مشكور: '); window.open('https://wa.me/?text=' + encodeURIComponent(t + o.title + ', ' + fmtD(o.date) + ' ' + fmtT(o.time)), '_blank', 'noopener'); return; }
-    if (e.target.closest('[data-x]')) close();
-  });
-  document.body.append(ov);
-}
 
 /* ---------- alerts: requests wait for confirmation; evening message replaces the night-before alerts ---------- */
 const eveAt = d => Date.parse(d + 'T' + S.evening.time + ':00+04:00');
 window.PHX_alerts = function (it, s, alerts) {
   const o = it.data || {};
   if (it.type === 'appointment' && o.status === 'sent') return [];
-  if (o.family && (o.family.approval === 'waiting' || o.family.approval === 'declined')) return [];
   if (!S.evening.on) return alerts;
   const day = uaeYmdOf(s.getTime()), prev = addDays(day, -1);
   if (eveAt(prev) < (it.at || 0)) return alerts;
@@ -483,7 +429,7 @@ window.PHX_alerts = function (it, s, alerts) {
 };
 function tomorrowList() {
   const tm = addDays(today(), 1);
-  return A.upcoming().filter(x => uaeYmdOf(x.s.getTime()) === tm && !(x.it.data.family && x.it.data.family.approval === 'declined'))
+  return A.upcoming().filter(x => uaeYmdOf(x.s.getTime()) === tm)
     .map(x => '• ' + fmtT(new Date(x.s.getTime() + 4 * 36e5).toISOString().slice(11, 16)) + ' ' + (x.it.data.title || '') + (x.it.type === 'appointment' && x.it.data.status === 'sent' ? L(' (request sent)', ' (طلب مرسل)') : ''));
 }
 const eveBody = lines => lines.join('\n') + '\n' + L('Good night.', 'تصبح على خير.');
@@ -758,7 +704,7 @@ window.PHX_post = function (text, data) {
       if (/\bbooked\b|i('ve| have) booked|is booked|تم الحجز|حجزت لك|حجزتلك|انحجز|حجزته/i.test(data.reply || '')) data.reply = L('I prepared the booking request. It is not booked yet.', 'جهزت طلب الحجز. للحين مب محجوز.');
       data.reply = (data.reply || '') + '\n' + L('It shows “Request sent” until the place confirms. Reminders start after that.', 'بيبين «طلب مرسل» لين المكان يأكد، والتذكيرات تبدا بعدها.');
     }
-    const p = parentOf(src); if (p && !o.family) { o.family = { who: p, asked: false, companion: '', approval: '' };
+    const p = parentOf(src); if (p && !o.family) { o.family = { who: p, asked: false, companion: '' };
       if (/with (one|a) companion|with me\b|ومعاه مرافق|ومعاها مرافق|وياه مرافق|وياها مرافق|مرافق واحد/i.test(norm(src))) { o.family.asked = true; o.family.companion = /with me\b/i.test(src) ? 'me' : L('one companion', 'مرافق واحد'); } }
     if (!/\d/.test(src)) { const ft = /fuala|فوالة|فواله/i.test(src) ? fact('fuala_time') : /clinic|dental|عيادة|عياده|اسنان|أسنان|دكتور/i.test(src) ? fact('clinic_pref') : null; if (ft && ft.val) { o.time = ft.val; data.reply += '\n' + L('I used your usual time (from “What I know”).', 'حطيت وقتك المعتاد (من «شو أعرف عنك»).'); } }
     const mc = memCandidates(src, o); if (mc.length) data._mem = mc;
@@ -833,10 +779,6 @@ setInterval(tick, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 const startUp = () => {
   tick();
-  try {
-    const qs = new URLSearchParams(location.search), ap = qs.get('approve');
-    if (ap) { history.replaceState(null, '', location.pathname); approveScreen(ap.slice(0, 4000)); }
-  } catch (_) {}
   const h = location.hash;
   if (h === '#renewals') renewalsView();
   else if (h === '#log') logView();

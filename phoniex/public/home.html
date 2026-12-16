@@ -402,7 +402,7 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
         <div class="arrow">←</div>
         <div class="fields"><div><span data-en="Date">التاريخ</span><span style="color:var(--ink)" data-en="Thu 17 Dec">الخميس 17 ديسمبر</span></div><div><span data-en="Time">الوقت</span><span style="color:var(--ink)" data-en="After Isha · 8:30 pm">بعد العشا · 8:30 م</span></div><div><span data-en="Place">المكان</span><span style="color:var(--ink)" data-en="Al Qasba hall">قاعة القصباء</span></div></div>
       </div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M14 20c0-2.5 1.5-4 3-4s3 1.5 3 4"/></svg></div><div><h3 data-en="Booking on behalf of a parent">تحجز لأبوك أو أمك</h3><p data-en="PHONIEX asks once whether a companion will attend. With the family helper, your parent approves the booking from their own phone.">أسأل مرة وحدة إذا في مرافق، وأضيف مكانه. ومع وكيل العيلة، الوالد يوافق من تيلفونه أول.</p></div></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M14 20c0-2.5 1.5-4 3-4s3 1.5 3 4"/></svg></div><div><h3 data-en="Booking on behalf of a parent">تحجز لأبوك أو أمك</h3><p data-en="PHONIEX asks once whether a companion will attend, and adds their place to the booking.">أسأل مرة وحدة إذا في مرافق، وأضيف مكانه في الحجز.</p></div></div>
     </div>
   </div>
 </div></section>
@@ -537,7 +537,7 @@ const OCC=[{k:'fuala',ar:'فوالة العصر',en:'Afternoon fuala',tar:'4:30 
 const DAY=(()=>{const out=[],arD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],enD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
  for(let i=1;i<=4;i++){const d=new Date();d.setDate(d.getDate()+i);const ar=d.toLocaleDateString('ar-AE',{day:'numeric',month:'long'}),e2=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
   out.push({ar:i===1?'باچر':arD[d.getDay()],en:i===1?'Tomorrow':enD[d.getDay()],sar:(i===1?arD[d.getDay()]+' ':'')+ar,sen:(i===1?enD[d.getDay()].slice(0,3)+' ':'')+e2,iso:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})}return out})();
-const WHO=[{k:'me',ar:'لي ولربعي',en:'Me and friends',sar:'4 أشخاص',sen:'4 people'},{k:'dad',ar:'لوالدي',en:'For my father',sar:'وكيل العيلة',sen:'family helper'},{k:'mum',ar:'لوالدتي',en:'For my mother',sar:'وكيل العيلة',sen:'family helper'},{k:'fam',ar:'للعيلة',en:'The family',sar:'8 أشخاص',sen:'8 people'}];
+const WHO=[{k:'me',ar:'لي ولربعي',en:'Me and friends',sar:'4 أشخاص',sen:'4 people'},{k:'dad',ar:'لوالدي',en:'For my father',sar:'ويا مرافق',sen:'with a companion'},{k:'mum',ar:'لوالدتي',en:'For my mother',sar:'ويا مرافق',sen:'with a companion'},{k:'fam',ar:'للعيلة',en:'The family',sar:'8 أشخاص',sen:'8 people'}];
 const S={step:0,occ:0,day:0,who:0,comp:null};
 function optBtns(list,sel,key){return '<div class="opt">'+list.map((o,i)=>'<button class="o" data-key="'+key+'" data-i="'+i+'" aria-pressed="'+(i===sel)+'"><b>'+(en?o.en:o.ar)+'</b><span>'+(key==='occ'?(en?o.ten:o.tar):(en?o.sen:o.sar))+'</span></button>').join('')+'</div>';}
 function renderFlow(){

@@ -1217,3 +1217,5 @@ Activity log || سجل العنقاء
 What I know || شو أعرف عنك
 Settings || الإعدادات
 Sat–Thu 10:00–22:00 || السبت–الخميس 10:00–22:00
+Event planner || منظم حفلات ومناسبات
+Wedding planner || منظم أعراس
