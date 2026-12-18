@@ -3,7 +3,7 @@
    Everything is drawn on one canvas, so it can be downloaded as a video file.
    Needs phx-anim.js. Usage: const v = PHX_video(canvas, {lang:'en'|'ar', name:'', onstate(fn)}); v.play(); */
 (function () {
-  var FONT_H = "'Reem Kufi','IBM Plex Sans Arabic',sans-serif", FONT_B = "Inter,'IBM Plex Sans Arabic',sans-serif";
+  var FONT_H = "'Readex Pro','IBM Plex Sans Arabic',sans-serif", FONT_B = "Inter,'IBM Plex Sans Arabic',sans-serif";
   function greet(ar) { var h = +new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', hour12: false }); return ar ? (h < 12 ? 'صباح الخير' : 'مساء الخير') : (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'); }
   function script(ar, name) {
     var n = (name || '').trim().slice(0, 32);

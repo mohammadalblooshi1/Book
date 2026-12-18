@@ -200,3 +200,8 @@ html body #phxLang{background:#fff!important;color:var(--or2)!important;border-c
 [data-pg=index] h1 span{background:linear-gradient(180deg,#C25A0E,#9D420E);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* hero: second button is a quiet outline, so there is one clear first step */
 html body .hero .ctas .cta+.cta{background:#fff!important;color:var(--or2)!important;border:1px solid var(--line2)!important;box-shadow:none!important}
+/* Arabic headline: Arabic letters read larger, so the hero title is a size smaller and gets more line space */
+html[lang=ar] body .hero h1{font-size:clamp(1.9em,4.2vw,2.8em);line-height:1.4}
+html[lang=ar] body .hero h1 .h1alt{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-size:.42em;line-height:1.5}
+/* phone: the live-sky label sits under the hero instead of over the text */
+@media (max-width:600px){html body .skytag{position:static;display:flex;width:max-content;max-width:calc(100% - 32px);margin:14px auto 0}}
