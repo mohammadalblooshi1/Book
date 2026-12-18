@@ -1219,3 +1219,91 @@ Settings || الإعدادات
 Sat–Thu 10:00–22:00 || السبت–الخميس 10:00–22:00
 Event planner || منظم حفلات ومناسبات
 Wedding planner || منظم أعراس
+All tools || كل الأدوات
+Everything PHONIEX does || كل شي يسويه العنقاء
+Inside PHONIEX AI || داخل مساعد العنقاء
+Back to chat || رجوع للمحادثة
+Or just type it, for example: || أو اكتبها على كيفك، مثلاً:
+For you || لك
+Work and family || الشغل والعيلة
+For businesses || للمحلات والشركات
+Yours || حقك
+Book by occasion || احجز بالمناسبة
+Fuala, lunch, majlis visit || فوالة، غدا، زيارة مجلس
+Book an appointment || احجز موعد
+Clinic, salon or any place || عيادة، صالون أو أي مكان
+Set a reminder || ذكرني
+At most three, never more || ثلاث بالكثير، ولا وحدة زيادة
+Emirates ID, Mulkiya, passport || الهوية، الملكية، الجواز
+What do I need? || شو أحتاج؟
+Check before any registration || تأكد قبل أي تسجيل
+Snap a card or slip || صوّر بطاقة أو ورقة
+I read the date, time and place || أقرا التاريخ والوقت والمكان
+Write a note || اكتب ملاحظة
+Lists and things to remember || قوايم وأشياء تتذكرها
+Form or registration || نموذج أو تسجيل
+Events, classes, sign-ups || فعاليات، دروس، تسجيلات
+Meeting minutes || محضر اجتماع
+From your notes, each person’s part || من ملاحظاتك، ونصيب كل واحد
+Who has my request? || عند منو طلبي؟
+See whose turn it is || شوف دور منو الحين
+Private meeting room || غرفة اجتماع خاصة
+Booking page || صفحة حجز
+Salons, clinics, event and wedding planners || صالونات، عيادات، منظمين حفلات وأعراس
+Customer reminders you approve || تذكيرات زباينك، وانت توافق عليها
+Everything coming next || كل شي ياي
+Every step I took || كل خطوة سويتها
+Memory you control || ذاكرة تتحكم فيها
+At your pace || على راحتك
+Larger text, read aloud, evening message || خط أكبر، قراءة بصوت، رسالة الليل
+Languages and your own words || اللغات وكلماتك الخاصة
+Book afternoon fuala on Thursday for 6 people || احجز فوالة العصر يوم الخميس لستة أشخاص
+What do I need to renew my Emirates ID? || شو أحتاج لتجديد الهوية؟
+PHONIEX tool || أداة العنقاء
+Social posts || البوستات والسوشال ميديا
+Social || سوشال
+Plan, write and schedule posts, with AI ideas || خطط واكتب وجدول بوستاتك، مع أفكار من الذكاء الاصطناعي
+Social posts · PHONIEX Intelligence || البوستات · العنقاء للذكاء
+Your social posts, planned in one place || بوستاتك كلها، مخططة في مكان واحد
+Write once for all your channels, in English or Emirati Arabic. Plan the week, get ideas and better wording from the AI helper, and see which posts work best. || اكتب مرة وحدة لكل قنواتك، بالإنجليزي أو بالإماراتي. خطط الأسبوع، وخذ أفكار وصياغة أحسن من المساعد الذكي، وشوف أي بوستات تنجح أكثر.
+Social sections || أقسام السوشال
+Write a post || اكتب بوست
+Plan the week || خطط الأسبوع
+Queue || الجدول
+Results || النتايج
+My channels || قنواتي
+Post to || انشر في
+Your post || بوستك
+What do you want to share? For example: our new winter menu starts Thursday. || شو تبا تنشر؟ مثلاً: منيو الشتا الجديد يبدا يوم الخميس.
+Add a photo || ضيف صورة
+Remove photo || شيل الصورة
+When || متى
+Add to queue || ضيف للجدول
+Save as draft || احفظ كمسودة
+Clear || امسح
+During the preview, PHONIEX reminds you at the planned time and opens the app with your post ready. Automatic posting comes with accounts. || في النسخة التجريبية، العنقاء يذكرك في الوقت المحدد ويفتح لك التطبيق والبوست جاهز. النشر التلقائي ييي ويا الحسابات.
+AI helper || المساعد الذكي
+Ideas and better wording. It never invents prices, offers or reviews. || أفكار وصياغة أحسن. ما يألف أسعار ولا عروض ولا تقييمات.
+Your business || محلك
+e.g. A café in Al Barsha || مثلاً: كوفي في البرشاء
+Topic (optional) || الموضوع (اختياري)
+e.g. Winter menu, weekend offer, new branch || مثلاً: منيو الشتا، عرض الويكند، فرع يديد
+English || إنجليزي
+Emirati Arabic || إماراتي
+Give me ideas || عطني أفكار
+Write it for me || اكتبه عني
+Improve my post || حسّن بوستي
+Make it better || خله أحسن
+Shorter || أقصر
+Friendlier || أودّ
+Emirati Arabic version || نسخة بالإماراتي
+Hashtags || هاشتاقات
+Previous week || الأسبوع اللي طاف
+Next week || الأسبوع الياي
+This week || هالأسبوع
+Gold boxes are UAE occasions to plan for. Islamic dates are expected and depend on the moon sighting. || المربعات الذهبية مناسبات في الإمارات تخطط لها. التواريخ الهجرية متوقعة وتعتمد على رؤية الهلال.
+Posted || انشرت
+Type the numbers from each app’s insights. Automatic numbers come with accounts. || اكتب الأرقام من إحصائيات كل تطبيق. الأرقام التلقائية تيي ويا الحسابات.
+What works best || شو اللي ينجح أكثر
+Choose the channels you use. Connecting them for automatic posting and numbers comes with accounts. || اختار القنوات اللي تستخدمها. ربطها للنشر والأرقام التلقائية ييي ويا الحسابات.
+From today || من اليوم

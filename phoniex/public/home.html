@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="Your bookings, renewals, reminders and meeting minutes, in Emirati Arabic or English. An AI assistant from the UAE.">
 <meta name="twitter:image" content="https://phoniexintelligence.com/og-image.png">
 <link rel="icon" href="/icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, warm and calm: an Emirati welcome, then a working product
@@ -115,7 +115,7 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
 .q{font-weight:600;margin:0 0 10px;font-size:1.05em}
 .nav2{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 .nav2 button{border-radius:12px;padding:10px 18px;min-height:44px}
-.nav2 .nx{background:var(--or);border:0;color:#fff;font-weight:600}
+.nav2 .nx{background:#C2410C;border:0;color:#fff;font-weight:600}
 .nav2 .bk{background:none;border:1px solid var(--line)}
 .nav2 button:disabled{opacity:.4;cursor:default}
 .sum{display:grid;gap:6px;font-size:.95em}
@@ -203,7 +203,7 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
 .final .ctas{justify-content:center}
 .foot{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);font-size:.92em}
 .foot .in{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:20px}
-.foot h4{margin:0 0 8px;color:var(--ink);font-size:1em}
+.foot h3{font-family:inherit;font-weight:600;margin:0 0 8px;color:var(--ink);font-size:1em}
 .foot a{display:block;text-decoration:none;padding:3px 0}
 .foot a:hover{color:var(--ink)}
 @media(max-width:640px){.foot .in{grid-template-columns:1fr 1fr}.foot .in>div:first-child{grid-column:1/-1}}
@@ -282,6 +282,70 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
 .trust p{margin:2px 0}
 .trust b{color:var(--ink)}
 .foot p.small{font-size:.85em}
+
+/* ---------- award pass: living sky, phoenix, story, voice ---------- */
+.hero{--k1:#140A06;--k2:#1D0D06;--k3:#2A1207;background:linear-gradient(180deg,var(--bg) 0%,var(--k1) 38%,var(--k2) 70%,var(--k3) 100%);transition:background 1.2s}
+.skytag{position:absolute;z-index:3;inset-inline-end:max(5vw,16px);top:12px;display:inline-flex;gap:8px;align-items:center;background:rgba(11,8,6,.55);border:1px solid rgba(226,166,75,.35);border-radius:99px;padding:4px 12px;font-size:.8em;color:var(--cream);backdrop-filter:blur(4px)}
+.skytag i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(95,194,143,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(95,194,143,0)}100%{box-shadow:0 0 0 0 rgba(95,194,143,0)}}
+.scene .stars circle{fill:#FFF3D6}
+.scene .win{transition:opacity 1.5s}
+@keyframes twinkle{50%{opacity:.25}}
+.scene .stars circle:nth-child(3n){animation:twinkle 3.5s infinite}
+.scene .stars circle:nth-child(4n+1){animation:twinkle 5s infinite 1s}
+.h1alt{display:block;font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:.52em;font-weight:500;margin-top:10px;line-height:1.4;opacity:.92}
+@keyframes phx{0%{transform:translateY(14px) scale(.86);opacity:0;filter:drop-shadow(0 0 0 rgba(255,159,67,0))}55%{opacity:1;filter:drop-shadow(0 0 14px rgba(255,159,67,.9))}100%{transform:none;opacity:1;filter:drop-shadow(0 0 3px rgba(255,159,67,.35))}}
+.hd .logo svg{animation:phx 1.6s cubic-bezier(.2,.8,.2,1) both}
+.listen{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:none;border:1px solid rgba(226,166,75,.5);color:var(--gold);border-radius:99px;padding:5px 12px;font-size:.85em;min-height:36px}
+.listen svg{width:16px;height:16px}
+.listen[aria-pressed=true]{background:rgba(226,166,75,.15)}
+.alt{background:var(--bg2)}
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,5vw,64px);margin-top:28px;align-items:start}
+.sts{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:st}
+.st{counter-increment:st;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px 18px 18px 64px;position:relative;transition:border-color .4s,background .4s,transform .4s}
+[dir=rtl] .st{padding:18px 64px 18px 18px}
+.st::before{content:counter(st);position:absolute;inset-inline-start:16px;top:16px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#2A1A10;color:var(--dim);font-weight:700;transition:.4s}
+.st h3{font-size:1.15em}.st p{margin:6px 0 0;color:var(--mut)}
+.st.on{border-color:var(--or);background:#21140C}
+.st.on::before{background:var(--or);color:#fff}
+.st .tag{display:inline-block;margin-top:8px;font-size:.8em;border-radius:99px;padding:2px 10px;border:1px solid var(--line);color:var(--dim)}
+.stage{position:sticky;top:90px}
+.mph{border-radius:38px;border:2px solid #3A2C22;background:#0B0806;padding:14px 14px 22px;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 6px #140E0A;min-height:470px}
+.mph .sbar{padding:2px 12px 10px}
+.mph .ph{margin-bottom:6px}
+.scr{display:grid;gap:10px;transition:opacity .35s}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.78em;font-weight:600}
+.pill.s{background:#3A2A12;color:var(--gold)}.pill.c{background:#123A26;color:var(--ok)}
+.notif{background:#221A15;border:1px solid #3A2C22;border-radius:16px;padding:10px 12px;font-size:.9em}
+.notif small{display:block;color:var(--dim);font-size:.8em;margin-bottom:2px}
+.quiet{color:var(--dim);font-size:.85em;text-align:center;margin-top:8px}
+@media(max-width:860px){.story{grid-template-columns:1fr}.stage{position:static;order:-1;max-width:360px;width:100%;margin:auto}.mph{min-height:0}}
+/* ease preview */
+.ease2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:24px;align-items:start}
+.prev{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.prev .bub{max-width:100%;font-size:1em}
+@media(max-width:820px){.ease2{grid-template-columns:1fr}}
+/* business mock */
+.biz2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(24px,5vw,64px);align-items:center}
+.evp{background:#FBF8F4;color:#16120F;border-radius:30px;border:8px solid #1A1411;box-shadow:0 30px 60px rgba(0,0,0,.5);padding:18px;font-family:Inter,'IBM Plex Sans Arabic',sans-serif;font-size:14px;transform:rotate(2deg)}
+[dir=rtl] .evp{transform:rotate(-2deg)}
+.evp small{color:#C2410C;font-weight:700;letter-spacing:.06em;font-size:11px}
+.evp b.t{display:block;font:700 26px/1.1 'Reem Kufi',sans-serif;margin:6px 0 10px}
+.evp .f{border:1px solid #ECE4DB;border-radius:10px;padding:8px 10px;margin-top:6px;display:flex;justify-content:space-between;gap:8px;background:#fff}
+.evp .f span{color:#6B5F57}
+.evp .k{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.evp .k i{font-style:normal;border:1px solid #ECE4DB;border-radius:99px;padding:3px 9px;font-size:12px;background:#fff}
+.evp .k i.on{border-color:#F26B1D;background:#FFF1E8}
+.evp .bt{margin-top:10px;background:#C2410C;color:#fff;border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.types span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--mut);font-size:.9em}
+@media(max-width:860px){.biz2{grid-template-columns:1fr}.evp{max-width:340px;margin:10px auto 0}}
+/* final */
+.final{position:relative;overflow:hidden;padding-block:clamp(70px,10vw,130px)}
+.final .big{display:block;width:clamp(90px,12vw,140px);height:auto;margin:0 auto 18px;filter:drop-shadow(0 0 24px rgba(255,159,67,.55))}
+.final h2{font-size:clamp(2em,5vw,3.4em)}
+@media(prefers-reduced-motion:reduce){.st{transition:none}}
 </style>
 </head>
 <body>
@@ -313,8 +377,8 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
   <div class="in">
     <div>
       <div class="hello" style="margin-top:10px"><svg viewBox="-24 -88 72 96" fill="currentColor" color="#E2A64B"><use href="#dalla"/></svg><span data-en="AI assistant · built in the UAE">حيّاك الله، تفضّل</span></div>
-      <h1 data-en="Bookings, renewals and meetings, handled for you">مواعيدك وحجوزاتك، مرتّبة بلهجتك</h1>
-      <p class="lead" data-en="PHONIEX prepares your bookings and renewals, reminds you on time, and turns meetings into clear minutes, in English or Emirati Arabic. <span class='ai'>It is an AI, not a person</span>, and it always says so.">أنا مساعد العنقاء. <span class="ai">مساعد ذكي، مب إنسان</span>، وأقولها لك من أول كلمة. أرتّب حجوزاتك وتجديداتك، أذكّرك على الوقت، أكتب ملاحظاتك ومحاضر اجتماعاتك، وأساعد أهلك يحجزون لك بموافقتك.</p>
+      <h1><span data-en="Bookings, renewals and meetings, handled for you">مواعيدك وحجوزاتك، مرتّبة بلهجتك</span><span class="h1alt" lang="ar" dir="rtl" data-en="مواعيدك وحجوزاتك، مرتّبة بلهجتك" data-alt="1">Bookings, renewals and meetings, handled for you</span></h1>
+      <p class="lead" data-en="PHONIEX prepares your bookings and renewals, reminds you on time, and turns meetings into clear minutes, in English or Emirati Arabic. <span class='ai'>It is an AI, not a person</span>, and it always says so.">أنا مساعد العنقاء. <span class="ai">مساعد ذكي، مب إنسان</span>، وأقولها لك من أول كلمة. أرتّب حجوزاتك وتجديداتك، أذكّرك على الوقت، وأكتب ملاحظاتك ومحاضر اجتماعاتك، بالإماراتي أو بالإنجليزي.</p>
       <div class="ctas"><a class="cta" href="/assistant.html" data-en="Try the assistant">كلّم المساعد</a><a class="cta" href="#h-diwan" style="background:none;border:1px solid var(--line);color:var(--ink)" data-en="Book by occasion">احجز بالمناسبة</a></div>
     </div>
     <div class="askwrap">
@@ -330,10 +394,12 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
           <button class="chip" data-k="clinic" data-en="Clinic appointment">موعد عيادة</button>
         </div>
         <a class="go2" id="askGo" href="/assistant.html" data-en="Continue in the assistant →">كمّل ويّا المساعد ←</a>
-        <p class="small" data-en="Sample conversation">محادثة مثال.</p>
+        <button type="button" class="listen" id="listen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span data-en="Listen">اسمع</span></button>
+        <p class="small" data-en="Sample conversation. The voice is your device’s.">محادثة مثال. الصوت من جهازك.</p>
       </div>
     </div>
   </div>
+  <div class="skytag" id="skytag" role="status"><i></i><span id="skytxt">Dubai sky</span></div>
   <div class="scene" aria-hidden="true">
     <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
       <defs>
@@ -341,10 +407,12 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
         <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFC56B"/><stop offset=".55" stop-color="#F26B1D" stop-opacity=".55"/><stop offset="1" stop-color="#F26B1D" stop-opacity="0"/></radialGradient>
         <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
         <mask id="lm"><rect width="800" height="300" fill="url(#fade)"/></mask>
+        <radialGradient id="moonG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6DC" stop-opacity=".45"/><stop offset="1" stop-color="#FFF6DC" stop-opacity="0"/></radialGradient>
       </defs>
       <rect width="800" height="230" fill="url(#lat)" opacity=".10" mask="url(#lm)"/>
-      <circle cx="540" cy="215" r="120" fill="url(#sun)"/>
-      <circle cx="540" cy="215" r="44" fill="#FFB347" opacity=".85"/>
+      <g class="stars" id="stars" opacity="0"></g>
+      <g id="moon" opacity="0"><circle cx="0" cy="0" r="60" fill="url(#moonG)"/><path d="M0 -22 A22 22 0 1 0 0 22 A17 17 0 1 1 0 -22Z" fill="#FFF1CF"/></g>
+      <g id="sunG"><circle cx="0" cy="0" r="120" fill="url(#sun)"/><circle id="sunCore" cx="0" cy="0" r="44" fill="#FFB347" opacity=".85"/></g>
       <path d="M0 230 C120 196 230 222 330 210 C440 196 530 226 650 206 C720 196 770 206 800 202 V300 H0Z" fill="#3A1A0B"/>
       <g fill="#1C0D06">
         <rect x="70" y="214" width="120" height="40"/><rect x="104" y="160" width="30" height="70"/><rect x="100" y="156" width="38" height="8"/>
@@ -354,6 +422,8 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
         <path d="M70 214 h8 v-5 h8 v5 h8 v-5 h8 v5 h8 v-5 h8 v5 h8 v-5 h8 v5 h8 v-5 h8 v5 h8 v-5 h8 v5 h8 v-5 h8 v5Z"/>
         <path d="M210 222 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5Z"/>
       </g>
+      <g fill="#1C0D06"><path d="M560 256 V214 a26 26 0 0 1 52 0 V256Z"/><rect x="618" y="170" width="9" height="86"/><path d="M616 172 h13 l-6.5 -14z"/><rect x="584" y="180" width="4" height="12"/><path d="M586 178 l-3 -6 h6z"/></g>
+      <g class="win" id="wins" fill="#FFC56B" opacity="0"><rect x="90" y="228" width="6" height="8"/><rect x="150" y="230" width="6" height="8"/><rect x="230" y="234" width="6" height="8"/><rect x="330" y="236" width="6" height="8"/><rect x="440" y="238" width="6" height="8"/><rect x="580" y="236" width="6" height="9" rx="3"/><rect x="595" y="236" width="6" height="9" rx="3"/></g>
       <g fill="#4A220D"><rect x="110" y="168" width="4" height="22"/><rect x="118" y="168" width="4" height="22"/><rect x="126" y="168" width="4" height="22"/><rect x="255" y="184" width="4" height="18"/><rect x="262" y="184" width="4" height="18"/><rect x="269" y="184" width="4" height="18"/><rect x="451" y="190" width="4" height="18"/><rect x="458" y="190" width="4" height="18"/><rect x="465" y="190" width="4" height="18"/></g>
       <g fill="#140904"><path d="M676 268 C678 240 672 222 662 206 L668 204 C676 216 682 230 684 246 C690 228 700 216 712 208 L716 212 C702 224 692 242 690 268Z"/><ellipse cx="640" cy="204" rx="44" ry="14"/><ellipse cx="690" cy="194" rx="56" ry="18"/><ellipse cx="736" cy="206" rx="40" ry="13"/><ellipse cx="700" cy="210" rx="50" ry="10"/></g>
       <path d="M0 268 C150 240 300 286 450 262 C560 246 680 276 800 258 V300 H0Z" fill="#0E0705"/>
@@ -378,6 +448,28 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
     <p data-en="A request is never shown as a booking: it reads &quot;Request sent&quot; until the venue confirms.">الطلب مب حجز مؤكد. تشوف «انرسل الطلب» لين يأكّد المكان، وبعدها «مؤكد».</p>
     <p data-en="During the preview, you approve and send every message yourself. Automatic sending arrives with accounts.">حالياً أجهّز الرسالة وانت تضغط إرسال. الإرسال التلقائي ييي ويّا الحسابات.</p>
     <p data-en="Every action is recorded in your activity log, and memory stays off unless you turn it on.">كل خطوة تلقاها في سجل العنقاء. وما أتذكر شي عنك إلا إذا شغّلت الذاكرة.</p>
+  </div>
+</div></section>
+
+
+<!-- One booking, start to finish -->
+<section class="sec g alt" id="h-story"><div class="in">
+  <div class="room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span data-en="One booking, start to finish">حجز واحد، من البداية للنهاية</span></div>
+  <h2 data-en="Thursday fuala, from one message to one reminder">فوالة الخميس، من رسالة وحدة لتذكير واحد</h2>
+  <p class="lead" data-en="Follow a single booking. Scroll, and the phone shows what you would see at each step.">تابع حجز واحد. انزل تحت، والتيلفون يوريك شو بتشوف في كل خطوة.</p>
+  <div class="story">
+    <ol class="sts" id="sts">
+      <li class="st on" data-s="0"><h3 data-en="You ask, in your own words">تطلب بكلامك</h3><p data-en="&quot;Fuala for six at Al Fanar on Thursday.&quot; No forms, no menus.">«فوالة لستة في الفنار يوم الخميس.» بدون نماذج وبدون قوايم.</p></li>
+      <li class="st" data-s="1"><h3 data-en="PHONIEX prepares the request">العنقاء يجهّز الطلب</h3><p data-en="It suggests 4:30 pm, the customary fuala time, and sends the request. It says &quot;Request sent&quot;, never &quot;booked&quot;.">يقترح 4:30 العصر، وقت الفوالة المعتاد، ويرسل الطلب. يكتب «انرسل الطلب»، مب «انحجز».</p><span class="tag" data-en="Honest status">حالة صادقة</span></li>
+      <li class="st" data-s="2"><h3 data-en="The place confirms">المكان يأكّد</h3><p data-en="Only now does it become a booking, and only now do reminders start.">الحين بس يصير حجز، والحين بس تبدا التذكيرات.</p></li>
+      <li class="st" data-s="3"><h3 data-en="One evening message">رسالة وحدة في الليل</h3><p data-en="Wednesday night, one short message about tomorrow, instead of many alerts.">ليلة الأربعاء، رسالة قصيرة وحدة عن باچر، بدال تنبيهات واجد.</p></li>
+      <li class="st" data-s="4"><h3 data-en="One reminder, then quiet">تذكير واحد، وبعدها هدوء</h3><p data-en="An hour before, with where to go. After that, nothing more about it. Three reminders at most, ever.">قبل بساعة، ويّا وين تروح. وبعدها ولا شي. ثلاث تذكيرات بالكثير، دوم.</p></li>
+    </ol>
+    <div class="stage" aria-hidden="true"><div class="mph">
+      <div class="sbar"><span id="pTime">16:02</span><span>●●● 5G</span></div>
+      <div class="ph"><svg viewBox="0 0 300 380"><use href="#bot"/></svg><span data-en="PHONIEX assistant">مساعد العنقاء</span><small data-en="AI">ذكاء اصطناعي</small></div>
+      <div class="scr" id="scr"></div>
+    </div></div>
   </div>
 </div></section>
 
@@ -408,7 +500,7 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
 </div></section>
 
 <!-- Majlis: minutes -->
-<section class="sec g" id="h-majlis"><div class="in">
+<section class="sec g alt" id="h-majlis"><div class="in">
   <div class="shead"><div>
     <div class="room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h18M4 18v-5h16v5M6 13V9h12v4"/></svg><span data-en="Meetings">المجلس · الاجتماعات</span></div>
     <h2 data-en="Meeting minutes, with consent first">أستأذن قبل ما أسجّل، والصوت ما ينحفظ</h2>
@@ -455,28 +547,48 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
 </div></section>
 
 <!-- Ease -->
-<section class="sec g" id="h-ease"><div class="in">
+<section class="sec g alt" id="h-ease"><div class="in">
   <div class="shead"><div>
     <div class="room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M8 10h8M10 21l2-7 2 7"/></svg><span data-en="Accessibility">على راحتك</span></div>
     <h2 data-en="Designed for every pace">أهدى وأسهل، متى ما تبا</h2>
     <p class="lead" data-en="For senior citizens, People of Determination, or anyone who prefers it: larger text with one switch.">لكبار المواطنين وأصحاب الهمم، أو لأي حد يباها: مفتاح واحد.</p>
   </div></div>
-  <div class="ease">
-    <button class="sw" id="swBig" aria-pressed="false"><span><span data-en="Larger text">خط أكبر</span><small data-en="On every visit">يتذكرها كل مرة</small></span><span class="k"></span></button>
-    <p class="small" style="align-self:center" data-en="The assistant can also read replies aloud and ask one question at a time.">نفس زر أ+ فوق. وفي المساعد: أقرا لك الرد، سؤال واحد كل مرة، وخط أكبر.</p>
+  <div class="ease2">
+    <div style="display:grid;gap:10px">
+      <button class="sw" id="swBig" aria-pressed="false"><span><span data-en="Larger text">خط أكبر</span><small data-en="On every visit">يتذكرها كل مرة</small></span><span class="k"></span></button>
+      <button class="sw" id="swRead" aria-pressed="false"><span><span data-en="Read it aloud">اقرا لي الرد</span><small data-en="Try it on the reply here">جرّبها على الرد اللي هني</small></span><span class="k"></span></button>
+      <p class="small" data-en="In the assistant: replies read aloud, one question at a time, and larger text.">في المساعد: أقرا لك الرد، سؤال واحد كل مرة، وخط أكبر.</p>
+    </div>
+    <div class="prev" aria-live="polite">
+      <div class="who" style="display:flex;gap:8px;align-items:center;font-weight:600"><svg viewBox="0 0 300 380" style="width:18px;height:24px" aria-hidden="true"><use href="#bot"/></svg><span data-en="PHONIEX assistant">مساعد العنقاء</span></div>
+      <div class="bub" id="easeQ" data-en="One question at a time: which day suits you for the clinic, Sunday or Monday?">سؤال واحد كل مرة: أي يوم يناسبك للعيادة، الأحد ولا الاثنين؟</div>
+      <div class="chips"><span class="chip" data-en="Sunday">الأحد</span><span class="chip" data-en="Monday">الاثنين</span></div>
+    </div>
   </div>
 </div></section>
 
 <!-- For business -->
-<section class="sec g biz" id="h-biz"><div class="in">
+<section class="sec g biz" id="h-biz"><div class="in biz2">
+  <div>
   <h2 data-en="For businesses">عندك محل أو شركة؟</h2>
   <p class="lead" data-en="Create a booking page by describing your business, and let the follow-up agent prepare customer reminders for your approval.">سوّ صفحة الحجز لمحلك بالسوالف. ووكيل المتابعة يكتب لك تذكيرات زباينك، وانت ترسلها.</p>
   <!-- PLACEHOLDER: price line. The owner confirms this wording before launch. -->
   <span class="price" data-en="Free during the preview">مجاني خلال الفترة التجريبية</span>
+  <div class="types"><span data-en="Salons">الصالونات</span><span data-en="Clinics">العيادات</span><span data-en="Event and wedding planners">منظمين الحفلات والأعراس</span><span data-en="Tutors">المدرسين</span><span data-en="Restaurants">المطاعم</span></div>
   <div class="ctas"><a class="cta" href="/builder.html" data-en="Build your booking page">سوّ صفحة الحجز</a><a class="ghost" href="/followup.html" data-en="Follow-up agent">وكيل المتابعة</a></div>
+  </div>
+  <div class="evp" aria-label="Example booking page for an event planner" role="img">
+    <small>EVENT PLANNER · DUBAI</small><b class="t">Layali Events</b>
+    <div class="f"><span>Occasion</span><b>Wedding</b></div>
+    <div class="f"><span>Guests</span><b>150</b></div>
+    <div class="f"><span>Seating</span><b>Men’s and women’s sections</b></div>
+    <div class="k"><i class="on">Kosha</i><i>Catering</i><i class="on">Female photographer</i><i>Henna</i><i>Folk band</i></div>
+    <div class="bt">Send my event request on WhatsApp</div>
+  </div>
 </div></section>
 
 <section class="sec final g"><div class="in">
+  <svg class="big" viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>
   <h2 data-en="Tell PHONIEX what you need. It handles the rest.">قول لي شو نرتّب، والباقي عليّ</h2>
   <p class="lead" style="margin-inline:auto" data-en="Available in English and Emirati Arabic. No app required.">بالإماراتي أو بالإنجليزي. بدون تطبيق تنزّله.</p>
   <div class="ctas"><a class="cta" href="/assistant.html" data-en="Try the assistant">كلّم المساعد</a></div>
@@ -489,10 +601,10 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
 <div class="sadu thin"></div>
 <footer class="foot g"><div class="in">
   <div><a class="logo" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg><span><b data-en="PHONIEX">العنقاء</b><small>PHONIEX Intelligence</small></span></a><p style="margin:10px 0 0" data-en="Bookings, renewals, reminders, notes and minutes.">حجوزات، تجديدات، تذكيرات، ملاحظات ومحاضر.</p></div>
-  <div id="h-contact"><h4 data-en="Contact us">تواصل ويانا</h4><a href="/assistant.html" data-en="Try the assistant">كلّم المساعد</a><p class="small" data-en="Replies come from an AI assistant.">ذكاء اصطناعي، ويقولها لك.</p>
+  <div id="h-contact"><h3 data-en="Contact us">تواصل ويانا</h3><a href="/assistant.html" data-en="Try the assistant">كلّم المساعد</a><p class="small" data-en="Replies come from an AI assistant.">ذكاء اصطناعي، ويقولها لك.</p>
     <!-- Owner to add: WhatsApp number, email and reply hours go here (e.g. "We reply Sun–Thu, 9 am to 6 pm"). Do not publish until given. -->
   </div>
-  <div><h4 data-en="Pages">صفحات</h4><a href="/forms.html" data-en="Forms">النماذج</a><a href="/privacy.html" data-en="Privacy">الخصوصية</a></div>
+  <div><h3 data-en="Pages">صفحات</h3><a href="/forms.html" data-en="Forms">النماذج</a><a href="/privacy.html" data-en="Privacy">الخصوصية</a></div>
 </div></footer>
 </div>
 
@@ -506,10 +618,11 @@ function setLang(e){
   all().forEach(el=>{if(el.dataset.ar===undefined)el.dataset.ar=el.innerHTML;el.innerHTML=en?el.dataset.en:el.dataset.ar;});
   document.documentElement.lang=en?'en':'ar';
   document.documentElement.dir=en?'ltr':'rtl';
+  document.querySelectorAll('[data-alt]').forEach(el=>{el.lang=en?'ar':'en';el.dir=en?'rtl':'ltr'});
   document.querySelectorAll('[data-aria-en]').forEach(el=>{if(el.dataset.ariaAr===undefined)el.dataset.ariaAr=el.getAttribute('aria-label');const v=en?el.dataset.ariaEn:el.dataset.ariaAr;el.setAttribute('aria-label',v);if(el.hasAttribute('title'))el.title=v;});
   document.querySelectorAll('[data-qar]').forEach(a=>{a.href='/assistant.html?q='+encodeURIComponent(en?a.dataset.qen:a.dataset.qar)});
   $('#lang2').setAttribute('aria-label',en?'التحويل للعربي':'Switch to English');try{localStorage.setItem('phx_lang',en?'en':'ar')}catch(_){}
-  renderFlow();renderAsk();
+  renderFlow();renderAsk();if(window.__rs)window.__rs();
 }
 
 $('#lang2').addEventListener('click',()=>setLang(!en));
@@ -569,11 +682,75 @@ $('#fNext').addEventListener('click',()=>{if(S.step<3){S.step++;renderFlow();ret
  location.href='/assistant.html?q='+encodeURIComponent(msg)});
 $('#fBack').addEventListener('click',()=>{if(S.step>0)S.step--;renderFlow();});
 
+
+/* ---------- living Dubai sky ---------- */
+const lerp=(a,b,f)=>a+(b-a)*f;
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,f)=>{const A=hx(a),B=hx(b);return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],f)).toString(16).padStart(2,'0')).join('')};
+const PH=[ // [name ar, name en, k1,k2,k3]
+ ['الليل','Night','#070A16','#0C1126','#1B1631'],
+ ['الفجر','Dawn','#141634','#4E2B4C','#C96A47'],
+ ['النهار','Day','#10273F','#2F5878','#C9A57A'],
+ ['العصر','Afternoon','#1A2436','#6A4A33','#D88A3E'],
+ ['المغرب','Maghrib','#1E1026','#5A1E1A','#F26B1D']];
+function dubai(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const g=k=>+p.find(x=>x.type===k).value;
+ const d=new Date(Date.UTC(g('year'),g('month')-1,g('day')));const doy=Math.round((d-Date.UTC(g('year'),0,0))/864e5);return {m:g('hour')*60+g('minute'),doy,h:g('hour'),mi:g('minute')}}
+function sunTimes(doy){const lat=25.2*Math.PI/180,dec=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+doy)/365);
+ const B=2*Math.PI*(doy-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
+ const H=Math.acos((Math.sin(-0.833*Math.PI/180)-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)*Math.cos(dec)))*180/Math.PI;
+ const noon=720+(60-55.3)*4-eot;return {rise:noon-H*4,set:noon+H*4}}
+(function stars(){let h='';for(let i=0;i<46;i++){const x=(i*173)%800,y=(i*97)%170+8,r=((i*7)%3)*.4+.6;h+=`<circle cx="${x}" cy="${y}" r="${r}"/>`}$('#stars').innerHTML=h})();
+function sky(){const n=dubai(),st=sunTimes(n.doy),m=n.m;
+ let a,b,f,label;
+ const R=st.rise,S=st.set;
+ if(m<R-70||m>S+75){a=b=PH[0];f=0;label=0}
+ else if(m<R+40){a=PH[1];b=PH[2];f=Math.max(0,(m-(R-70))/110)*.35;label=1}
+ else if(m<S-150){a=PH[2];b=PH[2];f=0;label=2}
+ else if(m<S-25){a=PH[2];b=PH[3];f=(m-(S-150))/125;label=3}
+ else {a=PH[3];b=PH[4];f=Math.min(1,(m-(S-25))/40);label=4;if(m>S+30){a=PH[4];b=PH[0];f=(m-(S+30))/45}}
+ const hero=$('.hero');['--k1','--k2','--k3'].forEach((v,i)=>hero.style.setProperty(v,mix(a[i+2],b[i+2],Math.max(0,Math.min(1,f)))));
+ const day=m>R-20&&m<S+20,frac=Math.max(0,Math.min(1,(m-R)/(S-R)));
+ const sx=lerp(110,690,frac),sy=255-Math.sin(Math.PI*frac)*115;
+ $('#sunG').setAttribute('transform',`translate(${sx} ${sy})`);$('#sunG').style.opacity=day?1:0;
+ $('#sunCore').setAttribute('fill',frac<.12||frac>.85?'#FF8A3D':'#FFC56B');
+ const night=!day;let nf=m>S?(m-S)/(1440-S+R):(m+1440-S)/(1440-S+R);if(m<R)nf=(m+1440-S)/(1440-S+R);
+ $('#moon').setAttribute('transform',`translate(${lerp(120,680,nf)} ${175-Math.sin(Math.PI*nf)*95})`);$('#moon').style.opacity=night?1:0;
+ $('#stars').style.opacity=label===0?1:(label===4&&m>S+20?.6:0);
+ $('#wins').style.opacity=label===0||m>S-10?.9:0;
+ const tt=new Date(0,0,0,n.h,n.mi).toLocaleTimeString(en?'en-US':'ar-AE',{hour:'numeric',minute:'2-digit'});
+ $('#skytxt').textContent=t('سما دبي الحين · ','Dubai sky, live · ')+tt+' · '+(en?PH[label][1]:PH[label][0]);
+}
+sky();setInterval(sky,60000);
+
+/* ---------- listen ---------- */
+const canSpeak='speechSynthesis' in window;
+if(canSpeak)$('#listen').hidden=false;
+function speak(text,btn){if(!canSpeak)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=en?'en-GB':'ar-AE';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(en?'en':'ar'));if(v)u.voice=v;u.rate=.95;
+ if(btn){btn.setAttribute('aria-pressed','true');u.onend=u.onerror=()=>btn.setAttribute('aria-pressed','false')}speechSynthesis.speak(u)}
+$('#listen').addEventListener('click',e=>{const b=e.currentTarget;if(b.getAttribute('aria-pressed')==='true'){speechSynthesis.cancel();b.setAttribute('aria-pressed','false');return}
+ const txt=[...document.querySelectorAll('.ask .bub')].filter(x=>!x.hidden).map(x=>x.textContent).join('. ');speak(txt,b)});
+$('#swRead').addEventListener('click',e=>{const b=e.currentTarget;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));if(on)speak($('#easeQ').textContent);else if(canSpeak)speechSynthesis.cancel()});
+if(!canSpeak)$('#swRead').hidden=true;
+
+/* ---------- story ---------- */
+const SCR=[
+ ()=>`<div class="bub me" style="margin-inline-start:auto">${t('فوالة لستة في الفنار يوم الخميس','Fuala for six at Al Fanar on Thursday')}</div>`,
+ ()=>`<div class="bub me" style="margin-inline-start:auto">${t('فوالة لستة في الفنار يوم الخميس','Fuala for six at Al Fanar on Thursday')}</div><div class="bub">${t('جهزت الطلب: الخميس 4:30 العصر، 6 أشخاص. للحين مب محجوز.','Request ready: Thursday 4:30 pm, 6 people. Not booked yet.')}</div><div class="notif"><small>${t('فوالة · الفنار','Fuala · Al Fanar')}</small><span class="pill s">${t('انرسل الطلب','Request sent')}</span></div>`,
+ ()=>`<div class="notif"><small>${t('فوالة · الفنار','Fuala · Al Fanar')}</small><span class="pill c">${t('مؤكد','Confirmed')}</span><div style="margin-top:6px">${t('الخميس 4:30 العصر · 6 أشخاص','Thursday 4:30 pm · 6 people')}</div></div><div class="bub">${t('أكدوا الموعد. بذكرك ليلة قبل، وقبل بساعة.','They confirmed. I will remind you the night before and an hour before.')}</div>`,
+ ()=>`<div class="notif"><small>${t('الأربعاء 8:00 م · العنقاء','Wed 8:00 pm · PHONIEX')}</small><b>${t('باچر عندك:','Tomorrow:')}</b><br>• 4:30 ${t('العصر فوالة في الفنار (6)','pm Fuala at Al Fanar (6)')}<br>${t('تصبح على خير.','Good night.')}</div>`,
+ ()=>`<div class="notif"><small>${t('الخميس 3:30 العصر · العنقاء','Thu 3:30 pm · PHONIEX')}</small><b>${t('بعد ساعة: فوالة في الفنار','In 1 hour: fuala at Al Fanar')}</b><br>${t('وقف في الباركن جنب البوابة 2.','Park near Gate 2.')}</div><p class="quiet">${t('وبعدها ولا شي. هدوء.','After that, nothing. Quiet.')}</p>`];
+const TIMES=['16:02','16:03','18:40','20:00','15:30'];
+let cur=0;
+function showStep(i){cur=i;const s=$('#scr');s.style.opacity=0;setTimeout(()=>{s.innerHTML=SCR[i]();$('#pTime').textContent=TIMES[i];s.style.opacity=1},180);document.querySelectorAll('.st').forEach(el=>el.classList.toggle('on',+el.dataset.s===i))}
+const stObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)showStep(+e.target.dataset.s)})},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.st').forEach(el=>{stObs.observe(el);el.addEventListener('click',()=>showStep(+el.dataset.s))});
+
 /* consent */
 $('#cYes').addEventListener('click',()=>{$('#cMsg').hidden=false;});
 
 
 let saved='en';try{if(localStorage.getItem('phx_lang_v')!=='2'){localStorage.setItem('phx_lang','en');localStorage.setItem('phx_lang_v','2')}saved=localStorage.getItem('phx_lang')||'en';if(localStorage.getItem('phx_big'))setBig(true)}catch(_){}
+window.__rs=()=>{showStep(cur);sky()};
 setLang(saved==='en');
 document.documentElement.classList.remove('phx-pre');
 }
