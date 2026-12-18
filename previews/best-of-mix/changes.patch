@@ -52,18 +52,19 @@ index e473492..95621dc 100644
 +Talk to PHONIEX || كلّم العنقاء
 +Hands-free: speak, it answers out loud || بدون ما تكتب: تكلّم ويرد عليك بصوت
 diff --git a/public/assistant.html b/public/assistant.html
-index 818df90..fe4af52 100644
+index 818df90..74c78f6 100644
 --- a/public/assistant.html
 +++ b/public/assistant.html
-@@ -3,6 +3,7 @@
+@@ -3,6 +3,8 @@
  <head>
  <meta charset="utf-8">
  <script src="/i18n/ar-ae.js"></script><script src="/i18n.js"></script>
++<script src="/phx-anim.js"></script>
 +<script src="/phx-talk.js"></script>
  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <link rel="manifest" href="/assistant.webmanifest"><meta name="theme-color" content="#0B0806"><meta name="apple-mobile-web-app-capable" content="yes">
  <title>PHONIEX AI</title>
-@@ -237,6 +238,7 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
+@@ -237,6 +239,7 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
      <button class="kind-btn" id="lang" aria-label="Voice language">EN</button>
      <input type="file" id="photoIn" accept="image/*" hidden>
      <button class="ib" id="snap" aria-label="Snap it, book it" title="Photo of a card or appointment slip"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>
@@ -71,7 +72,7 @@ index 818df90..fe4af52 100644
      <button class="ib" id="mic" aria-label="Speak"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
      <button class="ib send" id="send" aria-label="Send" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
     </div>
-@@ -416,11 +418,11 @@ function render(){view='';$('title').textContent=cur&&cur.msgs.length?cur.title:
+@@ -416,11 +419,11 @@ function render(){view='';$('title').textContent=cur&&cur.msgs.length?cur.title:
   cur.msgs.forEach(m=>inner.append(msgEl(m)));scrollEnd()}
  function welcome(){const h=uaeNow().getUTCHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   const ex=['Remind me to call the client tomorrow at 10 am','ذكرني باچر الساعة 8 الصبح أودي السيارة الكراج','Book a meeting with Ahmed on Sunday at 11 am','Note: things to bring for the camping trip','Create an event registration form','عندي موعد أسنان يوم الخميس الساعة 4 العصر'];
@@ -85,7 +86,7 @@ index 818df90..fe4af52 100644
   if(m.loading){body.innerHTML='<p class="dots"><span></span><span></span><span></span></p>';return d}
   body.innerHTML=`<p dir="auto">${esc(m.data.reply||'')}</p>`+(m.data.offline?'<p class="mode" style="text-align:left">Simple demo answer: the full AI is not connected right now.</p>':'');
   const r=m.data;if(r.type==='form'&&r.form)body.append(formCard(r.form,m));
-@@ -613,9 +615,10 @@ function showUpcoming(){view='upcoming';cur=null;$('title').textContent='Upcomin
+@@ -613,9 +616,10 @@ function showUpcoming(){view='upcoming';cur=null;$('title').textContent='Upcomin
  /* ---------- asking ---------- */
  
  /* ---------- everything in one chat: tools chooser + in-chat panels ---------- */
@@ -97,7 +98,7 @@ index 818df90..fe4af52 100644
   ['occ','cup','Book by occasion','Fuala, lunch, majlis visit',{fill:'Book afternoon fuala on Thursday for 6 people'}],
   ['appt','cal','Book an appointment','Clinic, salon or any place',{kind:'appointment'}],
   ['rem','bell','Set a reminder','At most three, never more',{kind:'reminder'}],
-@@ -650,6 +653,7 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet();el
+@@ -650,6 +654,7 @@ $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet();el
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('sheet').hidden)closeSheet();else if(!$('panel').hidden)closePanel()}});
  function tileClick(e){const b=e.target.closest('[data-tool]');if(!b)return;const a=TOOLS.find(x=>x[0]===b.dataset.tool)[4];closeSheet();
   if(a.panel)return openPanel(a.panel,a.t);
@@ -105,7 +106,7 @@ index 818df90..fe4af52 100644
   $('panel').hidden=true;
   if(a.view)return showSaved(a.view);
   if(a.upcoming)return showUpcoming();
-@@ -676,7 +680,9 @@ async function ask(text){text=text.trim();if(!text||busy)return;
+@@ -676,7 +681,9 @@ async function ask(text){text=text.trim();if(!text||busy)return;
   try{if(window.PHX_post)data=window.PHX_post(text,data)||data}catch(_){}
   if(data.offline)$('demoTag').hidden=false;
   delete wait.loading;wait.data=data;busy=false;kind='';setKind();render();save();sync();
@@ -116,7 +117,7 @@ index 818df90..fe4af52 100644
  function scrollEnd(){const c=$('chat');c.scrollTop=c.scrollHeight}
  
  /* ---------- snap it, book it: a photo of a card or slip becomes an appointment or reminder ---------- */
-@@ -861,5 +867,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
+@@ -861,5 +868,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  </script>
  <script src="/assistant-tools.js"></script>
@@ -181,6 +182,218 @@ index 84433d0..7eca68d 100644
   const msg='${EV?'New event request for ':'New booking for '}${name.replace(/'/g,"\\'")}\\n${EV?'Occasion':'Service'}: '+last.s+'\\nDate: '+last.d+' at '+last.t+'\\nName: '+last.n+'\\nPhone: '+last.p+last.e+last.h+(last.x?'\\nNotes: '+last.x:'');
   $('okText').textContent=last.s+' on '+last.d+' at '+last.t+'. '+(PHONE?'WhatsApp opens to send your request.':'We will contact you to confirm.');$('ok').classList.add('show');
   if(PHONE)window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank')};
+diff --git a/public/home.html b/public/home.html
+index fd357f6..263856d 100644
+--- a/public/home.html
++++ b/public/home.html
+@@ -3,7 +3,98 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+-<style>html.phx-pre body{visibility:hidden}</style>
++<style>html.phx-pre body{visibility:hidden}
++/* Meet your PHONIEX */
++#h-meet .mhead{max-width:46em}
++.vwrap{display:grid;gap:18px;margin-top:22px}
++.vwrap[data-layout=cinema]{grid-template-columns:1fr}
++.vwrap[data-layout=side]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
++.vwrap[data-layout=stage]{grid-template-columns:1fr;justify-items:center}
++.vstage{position:relative;width:100%}
++.vwrap[data-layout=stage] .vstage{max-width:440px;padding:34px 0}
++.vbox{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(242,107,29,.35);background:#0E0A1F}
++.vbox canvas{display:block;width:100%;height:auto}
++.vplay{position:absolute;inset:auto auto 50% 50%;transform:translate(-50%,50%);display:inline-flex;align-items:center;gap:10px;background:rgba(11,8,6,.72);backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,179,71,.6);border-radius:99px;padding:12px 22px 12px 16px;font:inherit;font-weight:600;cursor:pointer;min-height:48px}
++.vplay svg{width:22px;height:22px;fill:#FFB347}
++.vplay[hidden]{display:none}
++.orbit{display:none}
++.vwrap[data-layout=stage] .orbit{display:block;position:absolute;inset:0;pointer-events:none;z-index:2}
++.orbit span{position:absolute;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:8px 14px;font-size:.88em;white-space:nowrap;box-shadow:0 10px 30px -12px rgba(242,107,29,.45);animation:bob 5s ease-in-out infinite}
++.orbit span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--or2);margin-inline-end:8px;vertical-align:middle}
++.orbit span:nth-child(-n+3){inset-inline-end:calc(100% + 18px)}.orbit span:nth-child(n+4){inset-inline-start:calc(100% + 18px)}
++.orbit span:nth-child(1),.orbit span:nth-child(4){top:22%}.orbit span:nth-child(2),.orbit span:nth-child(5){top:47%;animation-delay:-1.6s}.orbit span:nth-child(3),.orbit span:nth-child(6){top:72%;animation-delay:-3.2s}
++.orbit span.on{border-color:var(--or);color:#fff;background:#3A1E0E;box-shadow:0 0 0 4px rgba(242,107,29,.18),0 10px 30px -10px rgba(242,107,29,.7)}
++.orbit span{transition:border-color .3s,background .3s,box-shadow .3s}
++@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
++.vside{display:grid;gap:14px}
++.vwrap[data-layout=cinema] .vside{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}
++.vwrap[data-layout=stage] .vside{max-width:640px;width:100%}
++.vme label{display:block;color:var(--mut);font-size:.9em;margin-bottom:6px}
++.vrow{display:flex;gap:8px}
++.vrow input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:11px 12px;font:inherit;font-size:16px}
++.vrow .cta{padding:11px 16px;font-size:.95em;white-space:nowrap}
++.vch{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
++.vch button{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:6px 12px;font:inherit;font-size:.88em;cursor:pointer;min-height:36px;position:relative;overflow:hidden}
++.vch button[aria-current=true]{color:#fff;border-color:var(--or);background:#3A1E0E}
++.vctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;grid-column:1/-1}
++.vb{background:none;border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:40px;padding:6px 12px;font:inherit;font-size:.9em;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
++.vb svg{width:18px;height:18px;fill:currentColor}
++.vnote{color:var(--gold);font-size:.88em}
++.vfine{color:var(--dim);font-size:.82em;margin:0;grid-column:1/-1}
++.vopts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:18px;color:var(--dim);font-size:.88em;border-top:1px dashed var(--line);padding-top:12px}
++.vopts button{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:5px 12px;font:inherit;cursor:pointer;min-height:34px}
++.vopts button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
++@media(max-width:900px){.vwrap[data-layout=stage] .orbit{display:none}}
++@media(max-width:760px){.vwrap[data-layout=side]{grid-template-columns:1fr}.vwrap[data-layout=cinema] .vside{grid-template-columns:1fr}}
++@media(prefers-reduced-motion:reduce){.orbit,.orbit span{animation:none!important}}
++
++/* bento: live tiles guided by the phoenix */
++.bento{position:relative;display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto);gap:14px;margin-top:24px}
++.bt{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;color:var(--ink);text-decoration:none;overflow:hidden;transition:border-color .25s,transform .25s}
++.bt:hover,.bt:focus-visible{border-color:rgba(242,107,29,.7);transform:translateY(-2px)}
++.bt small{color:var(--gold);font-size:.78em;letter-spacing:.04em;font-weight:600}
++.bt h3{margin:0;font-size:1.2em}
++.bt .go{margin-top:auto;color:var(--or2);font-weight:600;font-size:.92em}
++.b-talk{grid-column:span 2;grid-row:span 2;background:radial-gradient(120% 90% at 80% 20%,#3A1A08,var(--card) 60%)}
++.b-soc{grid-column:span 2}.b-bk{grid-row:span 2}
++.wave{display:flex;align-items:center;gap:5px;height:110px;margin:10px 0}
++.wave i{flex:1;max-width:12px;border-radius:6px;background:linear-gradient(var(--or2),var(--or));height:20%;animation:wv 1.2s ease-in-out infinite}
++.wave i:nth-child(3n){animation-delay:-.3s}.wave i:nth-child(3n+1){animation-delay:-.7s}.wave i:nth-child(4n){animation-delay:-.5s}
++@keyframes wv{0%,100%{height:18%}50%{height:92%}}
++.b-talk .q{margin:0;color:var(--mut);font-size:1.05em}
++.sg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
++.sg i{aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.06);animation:fillp 6s ease-in-out infinite}
++.sg i:nth-child(1){animation-delay:0s}.sg i:nth-child(2){animation-delay:.4s}.sg i:nth-child(3){animation-delay:.8s}.sg i:nth-child(4){animation-delay:1.2s}.sg i:nth-child(5){animation-delay:1.6s}.sg i:nth-child(6){animation-delay:2s}
++@keyframes fillp{0%,10%{background:rgba(255,255,255,.06)}20%,85%{background:linear-gradient(135deg,var(--or),var(--gold))}100%{background:rgba(255,255,255,.06)}}
++.st3{list-style:none;margin:8px 0;padding:0;display:grid;gap:10px}
++.st3 li{border-top:4px solid rgba(255,255,255,.12);padding-top:6px;color:var(--dim);font-size:.92em;animation:stp 6s infinite}
++.st3 li:nth-child(2){animation-delay:1.2s}.st3 li:nth-child(3){animation-delay:2.4s}
++@keyframes stp{0%,15%{border-color:rgba(255,255,255,.12);color:var(--dim)}25%,90%{border-color:var(--or);color:var(--ink)}100%{border-color:rgba(255,255,255,.12)}}
++.b-rem .big{font:600 1.6em 'Reem Kufi',sans-serif;margin:4px 0;color:var(--or2)}
++.dots3{display:flex;gap:6px}.dots3 i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.15)}.dots3 i.f{background:var(--or)}
++.snap{display:flex;align-items:center;gap:10px;margin-top:6px}
++.cardp{width:54px;height:38px;border-radius:6px;background:linear-gradient(135deg,#EBD9BF,#C2AF9F);transform:rotate(-6deg)}
++.calp{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#163A2A;color:var(--ok);font-weight:700;animation:pop 3s infinite}
++.snap .sarrow{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}[dir=rtl] .snap .sarrow{transform:scaleX(-1)}
++.tphx{position:absolute;inset-inline-end:-6%;bottom:-4%;width:58%;pointer-events:none;filter:drop-shadow(0 10px 30px rgba(242,107,29,.35));animation:gfl 5s ease-in-out infinite}
++[dir=rtl] .tphx{transform:scaleX(-1);animation:none}
++.b-talk .wave{max-width:52%}.b-talk .q,.b-talk h3,.b-talk .go{position:relative;z-index:1;max-width:54%}
++@media(max-width:560px){.tphx{width:52%;bottom:auto;top:10%}.b-talk .q{max-width:100%;padding-top:34%}}
++.bar2{height:10px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}.bar2 i{display:block;height:100%;width:70%;background:linear-gradient(90deg,var(--or),var(--gold));animation:grow 5s ease-in-out infinite}
++@keyframes grow{0%{width:10%}80%,100%{width:72%}}
++.cnt{margin:4px 0 0;color:var(--mut);font-size:.9em}
++@keyframes pop{0%,40%{transform:scale(.6);opacity:.3}55%,100%{transform:scale(1);opacity:1}}
++.msgp{margin:4px 0;background:#123524;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:.9em;color:#E6F5EC}
++.okb{align-self:flex-start;background:var(--or);color:#fff;border-radius:10px;padding:5px 12px;font-size:.85em;font-weight:600}
++.bguide{position:absolute;z-index:3;top:0;left:0;display:flex;align-items:flex-start;gap:8px;pointer-events:none;opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s;max-width:300px}
++.bguide.show{opacity:1}
++.bguide img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,176,72,.6),0 6px 20px rgba(242,107,29,.4);flex:none;animation:gfl 3s ease-in-out infinite}
++.bguide span{background:#FFF3E3;color:#2A140A;border-radius:14px;padding:8px 12px;font-size:.86em;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.4)}
++@keyframes gfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
++@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b-bk{grid-row:span 1}}
++@media(max-width:560px){.bento{grid-template-columns:1fr}.b-talk,.b-soc{grid-column:auto}.b-talk{grid-row:auto}.bguide{display:none}}
++@media(prefers-reduced-motion:reduce){.tphx,.bar2 i,.wave i,.sg i,.st3 li,.calp,.bguide img{animation:none!important}.bguide{transition:none}}
++</style>
+ <script>(function(){var h=document.documentElement;h.classList.add("phx-pre");setTimeout(function(){h.classList.remove("phx-pre")},1500)})()</script>
+ <title>PHONIEX Intelligence · AI assistant for bookings, renewals and meetings</title>
+ <meta name="description" content="PHONIEX is an AI assistant built in the UAE. It prepares your bookings and renewals, sends timely reminders and writes meeting minutes, in English or Emirati Arabic. مساعد العنقاء: مواعيدك وحجوزاتك وتجديداتك، بلهجتك.">
+@@ -437,6 +528,71 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
+ <div class="sadu thin"></div>
+ 
+ <!-- How it works -->
++<!-- Meet your PHONIEX: a personal film -->
++<section class="sec g" id="h-meet"><div class="in">
++  <div class="mhead">
++    <h2 data-en="Meet your PHONIEX">تعرّف على العنقاء</h2>
++    <p class="lead" data-en="A short film made for you. Type your name or business, and the phoenix explains what it does, in your language and for your time of day.">فيلم قصير مسوّى لك. اكتب اسمك أو اسم محلك، والعنقاء يشرح لك شو يسوي، بلغتك وعلى حسب وقتك.</p>
++  </div>
++  <div class="vwrap" id="vWrap" data-layout="cinema">
++    <div class="vstage">
++      <div class="orbit" aria-hidden="true"><span data-c="1" data-en="Bookings">حجوزات</span><span data-c="2" data-en="Reminders">تذكير</span><span data-c="3" data-en="Social posts">بوستات</span><span data-c="3" data-en="Booking page">صفحة حجز</span><span data-c="4" data-en="Voice">صوت</span><span data-c="5" data-en="Your control">انت المتحكم</span></div>
++      <div class="vbox"><canvas id="pv" width="1280" height="720" role="img" aria-label="PHONIEX film" data-aria-en="PHONIEX film"></canvas>
++        <button class="vplay" id="vPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="vPlayT" data-en="Play my film">شغّل فيلمي</span></button></div>
++    </div>
++    <div class="vside">
++      <form class="vme" id="vMe"><label for="vName" data-en="Your name or business (optional)">اسمك أو اسم محلك (اختياري)</label><div class="vrow"><input id="vName" maxlength="32" dir="auto" autocomplete="off" placeholder="Noor Salon"><button class="cta" type="submit" data-en="Make my film">سوّ فيلمي</button></div></form>
++      <ol class="vch" id="vCh" aria-label="Chapters" data-aria-en="Chapters"></ol>
++      <div class="vctl">
++        <button type="button" class="vb" id="vPause" aria-label="Pause" data-aria-en="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
++        <button type="button" class="vb" id="vVoice" aria-pressed="true" data-en="Voice on">الصوت شغّال</button>
++        <button type="button" class="vb" id="vDl" data-en="Download my film">نزّل فيلمي</button>
++        <span class="vnote" id="vNote" aria-live="polite"></span>
++      </div>
++      <p class="vfine" data-en="The voice is your device’s. Your name stays on this page and is never sent anywhere.">الصوت من جهازك. واسمك يظل في هالصفحة وما ينرسل لأي مكان.</p>
++    </div>
++  </div>
++  <div class="vopts" role="group" aria-label="Layout options (preview)" data-aria-en="Layout options (preview)"><span data-en="Layout options for your review:">خيارات التصميم للمراجعة:</span>
++    <button type="button" data-lay="cinema" aria-pressed="true" data-en="A · Cinema">أ · سينما</button><button type="button" data-lay="side" aria-pressed="false" data-en="B · Side by side">ب · جنب بجنب</button><button type="button" data-lay="stage" aria-pressed="false" data-en="C · Phoenix stage">ج · مسرح العنقاء</button></div>
++</div></section>
++
++
++<!-- Everything PHONIEX does: live tiles, guided by the phoenix -->
++<section class="sec g alt" id="h-all"><div class="in">
++  <h2 data-en="Everything PHONIEX does">كل شي يسويه العنقاء</h2>
++  <p class="lead" data-en="Every tile is a small working demo. Point at one and the phoenix tells you about it.">كل مربع تجربة صغيرة شغّالة. أشّر على واحد والعنقاء يخبرك عنه.</p>
++  <div class="bento" id="bento">
++    <div class="bguide" id="bGuide" aria-hidden="true"><img src="/phoenix-avatar-sm.webp" alt="" width="44" height="44"><span id="bSay"></span></div>
++    <a class="bt b-talk" href="/assistant.html#talk" data-say-en="Just talk. I answer out loud, in English or Emirati." data-say-ar="تكلّم بس. أرد عليك بصوت، بالإنجليزي أو بالإماراتي.">
++      <small data-en="Voice">صوت</small><h3 data-en="Talk to PHONIEX">كلّم العنقاء</h3>
++      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
++      <p class="q" dir="auto" data-en="“Remind me to renew the Mulkiya next month”">«ذكرني أجدد الملكية الشهر الياي»</p>
++      <span class="go" data-en="Try it →">جرّبه ←</span><img class="tphx" src="/phoenix-cut.webp" alt="" width="430" height="325" loading="lazy" decoding="async"></a>
++    <a class="bt b-soc" href="/social.html" data-say-en="I write a week of posts from your real services. You approve before anything goes out." data-say-ar="أكتب بوستات أسبوع كامل من خدماتك الحقيقية. وانت توافق قبل لا ينشر شي.">
++      <small data-en="For businesses">للأعمال</small><h3 data-en="Social posts, planned">بوستاتك، مخططة</h3>
++      <div class="sg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
++      <span class="go" data-en="Plan my week →">خطط أسبوعي ←</span></a>
++    <a class="bt b-bk" href="/builder.html" data-say-en="Your own booking page in three steps: service, time, details. Bookings come to your WhatsApp." data-say-ar="صفحة حجز خاصة فيك بثلاث خطوات: الخدمة، الوقت، البيانات. والحجوزات توصلك على الواتساب.">
++      <small data-en="For businesses">للأعمال</small><h3 data-en="Booking page">صفحة الحجز</h3>
++      <ol class="st3" aria-hidden="true"><li data-en="Service">الخدمة</li><li data-en="Time">الوقت</li><li data-en="Details">البيانات</li></ol>
++      <span class="go" data-en="Build mine →">سوّ صفحتي ←</span></a>
++    <a class="bt b-rem" href="/assistant.html" data-say-en="I remind you on time, three times at most. Never more." data-say-ar="أذكرك في وقتك، ثلاث مرات بالكثير. ولا مرة زيادة.">
++      <small data-en="Reminders">التذكير</small><h3 data-en="Emirates ID">الهوية</h3>
++      <p class="big" data-en="28 days left">باقي 28 يوم</p><span class="dots3" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span></a>
++    <a class="bt b-snap" href="/assistant.html" data-say-en="Snap an invitation card or appointment slip, and I turn it into a booking." data-say-ar="صوّر بطاقة دعوة أو ورقة موعد، وأحولها لحجز.">
++      <small data-en="Snap it, book it">صوّر واحجز</small><h3 data-en="Card to calendar">من البطاقة للتقويم</h3>
++      <div class="snap" aria-hidden="true"><span class="cardp"></span><svg class="sarrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="calp">✓</span></div></a>
++    <a class="bt b-fol" href="/followup.html" data-say-en="Friendly follow-ups to your customers, and you approve each one." data-say-ar="متابعة ودّية لزباينك، وانت توافق على كل وحدة.">
++      <small data-en="For businesses">للأعمال</small><h3 data-en="Follow-ups you approve">متابعات توافق عليها</h3>
++      <p class="msgp" dir="auto" data-en="Hi Sara, see you tomorrow at 10:00. Reply 1 to confirm.">هلا سارة، نشوفج باچر الساعة 10. ردي 1 للتأكيد.</p>
++      <span class="okb" data-en="✓ Approve">✓ وافق</span></a>
++    <a class="bt b-form" href="/forms.html" data-say-en="Registration forms for events and classes. I count the sign-ups for you." data-say-ar="فورمات تسجيل للفعاليات والدورات. وأنا أعد المسجلين عنك.">
++      <small data-en="Forms">الفورمات</small><h3 data-en="Family day registration">تسجيل يوم العائلة</h3>
++      <div class="bar2" aria-hidden="true"><i></i></div><p class="cnt" data-en="Sign-ups open">التسجيل مفتوح</p></a>
++  </div>
++</div></section>
++
++
+ <section class="sec g" id="h-how"><div class="in">
+   <h2 data-en="How it works">شلون يشتغل</h2>
+   <ol class="how">
+@@ -755,5 +911,35 @@ setLang(saved==='en');
+ document.documentElement.classList.remove('phx-pre');
+ }
+ </script>
++<script src="/phx-anim.js"></script><script src="/phx-video.js"></script>
++<script>
++{const $=i=>document.getElementById(i),W=$('vWrap'),cv=$('pv');let V=null,state={},name='';
++ const isAr=()=>document.documentElement.lang==='ar',T=(e,a)=>isAr()?a:e;
++ function dims(){const lay=W.dataset.layout,port=lay!=='cinema'||innerWidth<760;cv.width=port?1080:1280;cv.height=port?1350:720}
++ function chapters(){const ch=V.chapters();$('vCh').innerHTML=ch.map((c,i)=>`<li><button type="button" data-ch="${i}" aria-current="${state.idx===i}">${c}</button></li>`).join('')}
++ function make(){if(V)V.stop();dims();V=PHX_video(cv,{lang:isAr()?'ar':'en',name,src:'/phoenix-cut.webp',voice:$('vVoice').getAttribute('aria-pressed')==='true',onstate:s=>{state=s;chapters();document.querySelectorAll('.orbit [data-c]').forEach(x=>x.classList.toggle('on',s.playing&&+x.dataset.c===s.idx));$('vPlay').hidden=s.playing;$('vPlayT').textContent=s.ended?T('Watch again','شغّله مرة ثانية'):T('Play my film','شغّل فيلمي')+' · '+fmt(V.lengthSec())}});state={idx:0};chapters();$('vPlayT').textContent=T('Play my film','شغّل فيلمي')+' · '+fmt(V.lengthSec())}
++ const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
++ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!V)make();if(!e.isIntersecting&&V&&state.playing)V.pause()}),{rootMargin:'200px'});io.observe(W);
++ $('vPlay').onclick=()=>{if(!V)make();V.play()};
++ $('vPause').onclick=()=>{if(!V)return;state.playing?V.pause():V.play()};
++ $('vCh').onclick=e=>{const b=e.target.closest('[data-ch]');if(b&&V)V.seek(+b.dataset.ch)};
++ $('vVoice').onclick=()=>{const on=$('vVoice').getAttribute('aria-pressed')!=='true';$('vVoice').setAttribute('aria-pressed',on);$('vVoice').textContent=on?T('Voice on','الصوت شغّال'):T('Voice off','الصوت مسكّر');if(V)V.voice(on)};
++ $('vMe').onsubmit=e=>{e.preventDefault();name=$('vName').value.trim();make();V.play();W.scrollIntoView({behavior:'smooth',block:'start'})};
++ $('vDl').onclick=()=>{if(!V)make();$('vNote').textContent=T('Recording your film… keep this tab open.','أسجل فيلمك… خل الصفحة مفتوحة.');$('vDl').disabled=true;
++  const r=V.record(b=>{$('vDl').disabled=false;if(!b){$('vNote').textContent=T('This browser can’t save the film. Try Chrome.','هالمتصفح ما يقدر يحفظ الفيلم. جرّب كروم.');return}
++   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='phoniex-film'+(name?'-'+name.replace(/[^\p{L}\p{N}]+/gu,'-'):'')+(b.type.includes('mp4')?'.mp4':'.webm');a.click();$('vNote').textContent=T('Saved. Share it anywhere.','انحفظ. شاركه وين ما تبا.')});if(!r){$('vDl').disabled=false}};
++ document.querySelectorAll('[data-lay]').forEach(b=>b.onclick=()=>{W.dataset.layout=b.dataset.lay;document.querySelectorAll('[data-lay]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(V){const p=state.playing;make();if(p)V.play()}});
++ new MutationObserver(()=>{if(V)make()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
++ let rw=innerWidth<760;addEventListener('resize',()=>{const n=innerWidth<760;if(n!==rw&&V){rw=n;make()}});
++}
++</script>
++<script>
++{const g=document.getElementById('bGuide'),say=document.getElementById('bSay'),box=document.getElementById('bento');
++ function go(t){if(innerWidth<=560)return;const r=t.getBoundingClientRect(),b=box.getBoundingClientRect(),ar=document.documentElement.lang==='ar';
++  say.textContent=ar?t.dataset.sayAr:t.dataset.sayEn;g.style.flexDirection=ar?'row-reverse':'row';
++  const gw=Math.min(300,r.width+40),x=ar?r.left-b.left-20:r.right-b.left-gw+20,y=r.top-b.top-26;g.style.width=gw+'px';g.style.transform=`translate(${Math.max(-10,x)}px,${y}px)`;g.classList.add('show')}
++ box.querySelectorAll('.bt').forEach(t=>{t.addEventListener('pointerenter',()=>go(t));t.addEventListener('focus',()=>go(t))});
++ box.addEventListener('pointerleave',()=>g.classList.remove('show'));box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget))g.classList.remove('show')});}
++</script>
+ </body>
+ </html>
 diff --git a/public/i18n/ar-ae.js b/public/i18n/ar-ae.js
 index a718681..96cb4b5 100644
 --- a/public/i18n/ar-ae.js

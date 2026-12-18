@@ -30,6 +30,8 @@
 #talk .tb{border:1px solid #4A3326;background:rgba(26,20,17,.7);color:#F6EFE8;border-radius:99px;min-height:40px;padding:6px 14px;font:inherit;cursor:pointer}
 #talk .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;min-height:0}
 #talk .pav{--s:min(46vw,200px)}
+#talk .pav.cv{--s:min(78vw,340px)}#talk .pav.cv img{display:none}#talk .pav.cv::before,#talk .pav.cv::after{display:none}
+#talk .pav.cv .tcv{width:100%;height:100%;display:block}
 #talk .sl{font-size:14px;color:#E2A64B;letter-spacing:.04em;min-height:20px}
 #talk .cap{max-width:640px;width:100%;min-height:96px;display:grid;gap:10px}
 #talk .you{color:#BCA99B;font-size:16px;min-height:22px}
@@ -54,6 +56,7 @@
   /* talk mode */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var canSpeak = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+  var anim = null, CUT = IMG.replace(/phoenix-avatar\.webp$/, 'phoenix-cut.webp');
   var box, av, sl, you, ai, saved, micB, rec = null, open = false, paused = false, waiting = false, lang = AR ? 'ar-AE' : 'en-US';
   var MIC = '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
   var MICOFF = '<svg viewBox="0 0 24 24"><path d="M3 3l18 18M9 9v2a3 3 0 0 0 5 2.2M15 10V6a3 3 0 0 0-5.7-1.3M5 11a7 7 0 0 0 11.5 5.3M19 11a7 7 0 0 1-.5 2.6M12 18v3"/></svg>';
@@ -64,7 +67,8 @@
       + '<div class="ctl"><button class="big" type="button" id="tMic"></button><button class="end" type="button" id="tEnd" aria-label="' + L('End', 'إنهاء') + '"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
       + '<p class="fine">' + L('Voice uses your device’s speech service. PHONIEX receives only the text.', 'الصوت يستخدم خدمة الكلام في جهازك. العنقاء يستلم النص بس.') + '</p>';
     document.body.appendChild(box);
-    av = box.querySelector('.pav'); sl = box.querySelector('#tSl'); you = box.querySelector('#tYou'); ai = box.querySelector('#tAi'); saved = box.querySelector('#tSaved'); micB = box.querySelector('#tMic');
+    av = box.querySelector('.pav');
+    if (window.PHX_anim) { var c = document.createElement('canvas'); c.className = 'tcv'; c.setAttribute('aria-hidden', 'true'); av.classList.add('cv'); av.appendChild(c); anim = window.PHX_anim(c, { src: (document.currentScript && document.currentScript.dataset.cut) || CUT, zoom: 0.86 }); } sl = box.querySelector('#tSl'); you = box.querySelector('#tYou'); ai = box.querySelector('#tAi'); saved = box.querySelector('#tSaved'); micB = box.querySelector('#tMic');
     box.querySelector('#tEnd').onclick = close; box.querySelector('#tType').onclick = function () { close(); var q = document.getElementById('q'); if (q) q.focus(); };
     micB.onclick = function () { if (paused || !rec) { paused = false; listen(); } else { paused = true; stopRec(); state('idle', L('Paused. Tap the mic to talk.', 'موقف. اضغط المايك عشان تتكلم.')); } drawMic(); };
     box.querySelector('#tLang').onclick = function () { lang = lang === 'ar-AE' ? 'en-US' : 'ar-AE'; drawLang(); if (rec) { stopRec(); listen(); } };
@@ -73,7 +77,7 @@
   }
   function drawLang() { box.querySelector('#tLang').textContent = lang === 'ar-AE' ? 'عربي' : 'English'; }
   function drawMic() { var off = paused || !rec; micB.className = 'big' + (off ? ' off' : ''); micB.innerHTML = off ? MICOFF : MIC; micB.setAttribute('aria-label', off ? L('Start listening', 'ابدا الاستماع') : L('Pause listening', 'وقف الاستماع')); }
-  function state(s, label) { av.setAttribute('data-st', s); sl.textContent = label || ''; }
+  function state(s, label) { av.setAttribute('data-st', s); if (anim) anim.set(s === 'idle' ? 'idle' : s); sl.textContent = label || ''; }
   function stopRec() { if (rec) { var r = rec; rec = null; try { r.onend = null; r.abort(); } catch (_) {} } drawMic(); }
   function listen() {
     if (!open || paused || waiting) return;
@@ -103,7 +107,7 @@
     var spans = [].slice.call(ai.querySelectorAll('span')), starts = [], pos = 0;
     words.forEach(function (w) { if (/\S/.test(w)) starts.push(pos); pos += w.length; });
     var k = 0, timer = null;
-    function mark(n) { for (; k < spans.length && k <= n; k++) { if (k) spans[k - 1].className = 'on'; spans[k].className = 'now'; } av.classList.add('beat'); setTimeout(function () { av.classList.remove('beat'); }, 120); }
+    function mark(n) { for (; k < spans.length && k <= n; k++) { if (k) spans[k - 1].className = 'on'; spans[k].className = 'now'; } if (anim) anim.beat(); av.classList.add('beat'); setTimeout(function () { av.classList.remove('beat'); }, 120); }
     function done() { clearInterval(timer); spans.forEach(function (s) { s.className = 'on'; }); if (open) { state('idle', ''); setTimeout(listen, 350); } }
     state('speak', L('Speaking', 'أتكلم'));
     if (!canSpeak) { mark(spans.length - 1); return done(); }

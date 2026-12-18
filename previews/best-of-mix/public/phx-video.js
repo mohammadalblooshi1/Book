@@ -15,7 +15,7 @@
       { ch: 'للأعمال', st: 'speak', say: (n ? 'وحق ' + n + '، ' : 'وللمحلات، ') + 'أسوي لك صفحة حجز بثلاث خطوات، وأخطط بوستات الأسبوع من خدماتك الحقيقية.', card: 'biz' },
       { ch: 'كلّمني', st: 'speak', say: 'تقدر تكلمني بصوتك، بالإماراتي أو الإنجليزي، وأرد عليك.', card: 'talk' },
       { ch: 'انت المتحكم', st: 'speak', say: 'وانت دايماً المتحكم: أسألك قبل أي رسالة، والذاكرة مسكّرة إلا إذا شغلتها.', card: 'trust' },
-      { ch: 'يلا', st: 'hello', say: 'يلا، كلّمني في العنقاء دوت كوم.', card: 'end' }
+      { ch: 'يلا', st: 'hello', say: 'يلا، كلّمني الحين من موقعنا.', card: 'end' }
     ] : [
       { ch: 'Hello', st: 'hello', say: g + (n ? ', ' + n : '') + '! I’m PHONIEX, your AI assistant from the UAE.', card: 'hello' },
       { ch: 'Bookings', st: 'speak', say: 'Tell me what you need in your own words. I prepare the booking and send the request, and I never call it confirmed until the place confirms.', card: 'book' },
@@ -124,7 +124,7 @@
         });
       } else if (k === 'biz') {
         var hw = iw * 0.48;
-        txt(L('Booking page', 'صفحة الحجز'), ix, iy + 3 * u, hw, 2.5 * u, '#E2A64B', 600);
+        txt(L('Booking page', 'صفحة الحجز'), ar ? ix + iw - hw : ix, iy + 3 * u, hw, 2.5 * u, '#E2A64B', 600);
         [L('1 · Service', '1 · الخدمة'), L('2 · Time', '2 · الوقت'), L('3 · Details', '3 · بياناتك')].forEach(function (s, i) { var on = sceneT > 1 + i * 1.2; ctx.fillStyle = on ? '#F26B1D' : 'rgba(255,255,255,.12)'; ctx.fillRect(ar ? ix + iw - hw : ix, iy + 6 * u + i * 6 * u, hw * (on ? 1 : 0.3), 0.6 * u); txt(s, ar ? ix + iw - hw : ix, iy + 10 * u + i * 6 * u, hw, 2.3 * u, on ? '#FFF3E3' : '#8C7A6E', 600); });
         var gx = ar ? ix : ix + iw - hw; txt(L('Week of posts', 'بوستات الأسبوع'), gx, iy + 3 * u, hw, 2.5 * u, '#E2A64B', 600);
         var cs = (hw - 2 * u) / 3; for (var i = 0; i < 6; i++) { var on2 = sceneT > 1.5 + i * 0.45; ctx.fillStyle = on2 ? ['#F26B1D', '#E2A64B', '#9B3A1F', '#FF9F43', '#C2410C', '#E2A64B'][i] : 'rgba(255,255,255,.07)'; rr(ctx, gx + (i % 3) * (cs + u), iy + 5.5 * u + Math.floor(i / 3) * (cs + u), cs, cs, u); ctx.fill(); }
