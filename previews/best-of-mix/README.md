@@ -1,0 +1,1 @@
+Preview work in progress (not live): Social posts auto-posting (connect, approve before posting), Instagram grid, week from booking page, 3-step booking, phoenix avatar image. Sample due Sunday 20 Dec 2026.

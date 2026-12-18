@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{if(self!==top)document.documentElement.classList.add("inpanel")}catch(_){}</script>
+<script src="/i18n/ar-ae.js"></script><script src="/i18n.js"></script>
+<title>Social posts · PHONIEX Intelligence</title>
+<meta name="description" content="Plan, write and schedule your social media posts in one place, in English or Emirati Arabic, with an AI helper for ideas and better writing, and see which posts work best.">
+<meta name="theme-color" content="#0B0806">
+<link rel="icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B0806;--bg2:#120D0A;--card:#1A1411;--card2:#221A15;--line:#2E241E;--ink:#F6EFE8;--mut:#BCA99B;--dim:#8C7A6E;--or:#F26B1D;--or2:#FF9F43;--gold:#E2A64B;--ok:#4CC38A;--bad:#FF8A73}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.inpanel .top,.inpanel #phxLang{display:none!important}
+[dir=rtl] #wPrev,[dir=rtl] #wNext{transform:scaleX(-1)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,'Noto Kufi Arabic',system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+h1,h2,h3{font-family:'DM Sans','Noto Kufi Arabic',sans-serif;margin:0;line-height:1.15}
+.g{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}
+.top{display:flex;align-items:center;gap:10px;padding-block:12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,8,6,.95);backdrop-filter:blur(8px);z-index:20}
+.top .in{display:flex;align-items:center;gap:10px;width:100%}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:700 18px 'DM Sans',sans-serif}
+.logo svg{width:20px;height:26px}
+.tag{border:1px solid rgba(226,166,75,.5);color:var(--gold);border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600}
+.sp{flex:1}
+.lnk{color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;min-height:40px;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--or);border-color:var(--or);color:#fff}
+.hero{padding-block:22px 8px}
+.hero h1{font-size:clamp(26px,4vw,38px)}
+.hero p{color:var(--mut);margin:8px 0 0;max-width:44em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font:700 26px 'DM Sans',sans-serif;color:var(--or2)}
+.stat span{color:var(--dim);font-size:13px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.view{padding-block:8px 60px}
+.view[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+label.l{display:block;color:var(--mut);font-size:13px;margin:12px 0 6px}
+.inp{width:100%;background:#120D0A;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px}
+textarea.inp{min-height:150px;resize:vertical;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#1F1611;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13.5px;min-height:36px}
+.chip[aria-pressed=true]{border-color:var(--or);background:#3A1E0E;color:#fff}
+.chip .d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--or);color:#fff;border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600}
+.btn.gh{background:none;border:1px solid #4A3326;color:var(--ink);font-weight:500}
+.btn.sm{min-height:34px;padding:5px 11px;font-size:13.5px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:12.5px}
+.counts span{border:1px solid var(--line);border-radius:8px;padding:2px 8px;color:var(--dim)}
+.counts span.over{border-color:var(--bad);color:var(--bad)}
+.note{color:var(--dim);font-size:13px;margin:8px 0 0}
+.warn{background:#2A1A0C;border:1px solid #5A3A1E;border-radius:12px;padding:9px 12px;font-size:13.5px;color:#F3D9B8;margin-top:10px}
+.ai{background:linear-gradient(180deg,#1E130C,#160F0B);border:1px solid #4A3326}
+.ai h3{display:flex;align-items:center;gap:8px;font-size:17px}
+.ai h3 svg{width:18px;height:22px}
+.ai .out{margin-top:10px;display:grid;gap:8px}
+.idea{display:flex;gap:8px;align-items:flex-start;background:#120D0A;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:14px}
+.idea span{flex:1}
+.prev{background:#120D0A;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px}
+.prev .ph{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.prev .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--gold))}
+.prev .tx{white-space:pre-wrap;margin-top:8px;font-size:14.5px}
+.prev img{display:block;width:100%;border-radius:12px;margin-top:8px;max-height:280px;object-fit:cover}
+/* calendar */
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.day.today{border-color:var(--or)}
+.day h4{margin:0;font-size:13px;color:var(--mut);font-weight:600;display:flex;justify-content:space-between}
+.day h4 b{color:var(--ink)}
+.day .occ{font-size:11.5px;color:var(--gold);border:1px dashed #5A4422;border-radius:8px;padding:3px 6px}
+.pc{background:#120D0A;border:1px solid var(--line);border-inline-start:3px solid var(--or);border-radius:10px;padding:6px 8px;font-size:12.5px;cursor:pointer;text-align:start;width:100%}
+.pc small{display:block;color:var(--dim)}
+.pc.done{border-inline-start-color:var(--ok);opacity:.8}
+.add{background:none;border:1px dashed var(--line);border-radius:10px;color:var(--dim);font-size:12.5px;padding:5px;margin-top:auto}
+@media(max-width:900px){.wk{grid-template-columns:1fr}.day{min-height:0}}
+/* queue + results */
+.q{display:grid;gap:10px}
+.qi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.qi .tx{white-space:pre-wrap;font-size:14px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.qi .meta{color:var(--dim);font-size:12.5px;margin-top:4px}
+.qi .act{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.qi img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11.5px;font-weight:600;margin-inline-end:4px}
+.pill.s{background:#3A2A12;color:var(--gold)}.pill.d{background:#2A2420;color:var(--mut)}.pill.p{background:#123A26;color:var(--ok)}
+.empty{text-align:center;color:var(--dim);padding:30px 10px;border:1px dashed var(--line);border-radius:18px}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px}
+.bar i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--or),var(--gold))}
+.bar span{color:var(--dim)}
+.res{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.res input{width:100%;background:#120D0A;border:1px solid var(--line);border-radius:8px;padding:6px;font-size:14px}
+.res label{font-size:11px;color:var(--dim)}
+@media(max-width:560px){.res{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2A1A0E;border:1px solid var(--or);border-radius:12px;padding:10px 16px;z-index:50;max-width:90vw}
+.toast[hidden]{display:none}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;margin-top:10px}
+.ch{display:flex;align-items:center;gap:10px;background:#120D0A;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:start}
+.ch[aria-pressed=true]{border-color:var(--or)}
+.ch i{width:12px;height:12px;border-radius:50%;flex:none}
+.ch small{display:block;color:var(--dim);font-size:12px}
+/* connect, approvals, grid */
+.chc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;background:#120D0A;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.chc.on{border-color:#2F6B4D}
+.chc i{width:12px;height:12px;border-radius:50%}
+.chc .st{color:var(--dim);font-size:12.5px}.chc.on .st{color:var(--ok)}
+.chc .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sw{display:flex;align-items:center;gap:10px;margin-top:14px;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--or)}
+.auto{display:grid;gap:4px;margin-top:10px;font-size:13px}
+.auto div{display:flex;gap:8px;align-items:center;color:var(--mut)}
+.auto b{font-weight:600;color:var(--ink)}
+.auto .ok{color:var(--ok)}
+.appr{display:grid;gap:8px;margin:10px 0 0}
+.ap{background:linear-gradient(90deg,#1E2A1F,#16120E);border:1px solid #2F6B4D;border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.ap p{margin:0;font-size:14px}
+.pill.a{background:#163A2A;color:var(--ok)}.pill.w{background:#3A2A12;color:#FFC979}
+dialog{background:var(--card);color:var(--ink);border:1px solid #4A3326;border-radius:22px;padding:0;width:min(440px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dlg{padding:20px}
+.dlg h3{font-size:19px}
+.dlg ul{margin:8px 0;padding-inline-start:20px;color:var(--mut);font-size:14px}
+.demo{background:#2A1A0C;border:1px dashed #8A5A2A;color:#F3D9B8;border-radius:12px;padding:8px 12px;font-size:13px;margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:520px;margin-top:12px;border-radius:14px;overflow:hidden}
+.gt{position:relative;aspect-ratio:1;border:0;padding:0;background:linear-gradient(135deg,#3A1E0E,#1A1411);overflow:hidden;cursor:pointer;color:var(--ink)}
+.gt img{width:100%;height:100%;object-fit:cover;display:block}
+.gt span{position:absolute;inset:0;padding:8px;font-size:11.5px;line-height:1.35;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.gt em{position:absolute;top:5px;inset-inline-start:5px;font-style:normal;font-size:10px;font-weight:700;background:rgba(11,8,6,.8);color:var(--gold);border-radius:6px;padding:1px 6px}
+.gprof{display:flex;align-items:center;gap:12px;max-width:520px}
+.gprof .av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--gold));flex:none}
+.wk5{display:grid;gap:8px;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient>
+<linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient>
+<g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/></g>
+</defs></svg>
+
+<header class="top g"><div class="in">
+ <a class="logo" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX</a><span class="tag">Social</span>
+ <span class="sp"></span>
+ <a class="lnk" href="/assistant.html">PHONIEX AI</a>
+</div></header>
+
+<main class="g"><div class="in">
+ <section class="hero">
+  <h1>Your social posts, planned in one place</h1>
+  <p>Write once for all your channels, in English or Emirati Arabic. Plan the week, get ideas and better wording from the AI helper, and see which posts work best.</p>
+  <div class="stats" id="stats"></div>
+ </section>
+
+ <div class="appr" id="appr" aria-live="polite"></div>
+ <nav class="tabs" role="tablist" aria-label="Social sections">
+  <button role="tab" data-tab="write" aria-selected="true">Write a post</button>
+  <button role="tab" data-tab="plan" aria-selected="false">Plan the week</button>
+  <button role="tab" data-tab="queue" aria-selected="false">Queue</button>
+  <button role="tab" data-tab="grid" aria-selected="false">Instagram grid</button>
+  <button role="tab" data-tab="results" aria-selected="false">Results</button>
+  <button role="tab" data-tab="channels" aria-selected="false">My channels</button>
+ </nav>
+
+ <!-- WRITE -->
+ <section class="view" id="v-write">
+  <div class="two">
+   <div class="card">
+    <label class="l">Post to</label>
+    <div class="chips" id="pickCh"></div>
+    <label class="l" for="txt">Your post</label>
+    <textarea class="inp" id="txt" dir="auto" placeholder="What do you want to share? For example: our new winter menu starts Thursday."></textarea>
+    <div class="counts" id="counts"></div>
+    <div class="auto" id="autoLine"></div>
+    <div class="row" style="margin-top:10px">
+     <input type="file" id="img" accept="image/*" hidden>
+     <button class="btn gh sm" id="imgBtn" type="button">Add a photo</button>
+     <button class="btn gh sm" id="imgX" type="button" hidden>Remove photo</button>
+    </div>
+    <label class="l">When</label>
+    <div class="row"><input class="inp" type="date" id="dt" style="flex:1 1 150px" aria-label="Date"><input class="inp" type="time" id="tm" style="flex:1 1 120px" aria-label="Time"></div>
+    <div class="chips" id="sugT" style="margin-top:8px"></div>
+    <div class="warn" id="timeWarn" hidden></div>
+    <div class="row" style="margin-top:14px">
+     <button class="btn" id="addQ" type="button">Add to queue</button>
+     <button class="btn gh" id="addD" type="button">Save as draft</button>
+     <button class="btn gh" id="clr" type="button">Clear</button>
+    </div>
+    
+    <div class="prev" id="prev" aria-label="Preview"></div>
+   </div>
+
+   <div class="card ai">
+    <h3><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>AI helper</h3>
+    <p class="note" style="margin-top:4px">Ideas and better wording. It never invents prices, offers or reviews.</p>
+    <label class="l" for="biz">Your business</label>
+    <input class="inp" id="biz" dir="auto" placeholder="e.g. A café in Al Barsha">
+    <label class="l" for="topic">Topic (optional)</label>
+    <input class="inp" id="topic" dir="auto" placeholder="e.g. Winter menu, weekend offer, new branch">
+    <label class="l">Language</label>
+    <div class="chips" id="lang"><button class="chip" data-l="en" aria-pressed="true">English</button><button class="chip" data-l="ar" aria-pressed="false">Emirati Arabic</button><button class="chip" data-l="both" aria-pressed="false">Both</button></div>
+    <div class="row" style="margin-top:12px">
+     <button class="btn sm" data-ai="ideas" type="button">Give me ideas</button>
+     <button class="btn sm" data-ai="write" type="button">Write it for me</button>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn gh sm" id="fromPage" type="button">Write my week from my booking page</button></div>
+    <label class="l">Improve my post</label>
+    <div class="row">
+     <button class="btn gh sm" data-ai="rewrite" type="button">Make it better</button>
+     <button class="btn gh sm" data-ai="shorter" type="button">Shorter</button>
+     <button class="btn gh sm" data-ai="friendlier" type="button">Friendlier</button>
+     <button class="btn gh sm" data-ai="arabic" type="button">Emirati Arabic version</button>
+     <button class="btn gh sm" data-ai="hashtags" type="button">Hashtags</button>
+    </div>
+    <div class="out" id="aiOut" aria-live="polite"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- PLAN -->
+ <section class="view" id="v-plan" hidden>
+  <div class="row"><button class="btn gh sm" id="wPrev" type="button" aria-label="Previous week">‹</button><b id="wTitle"></b><button class="btn gh sm" id="wNext" type="button" aria-label="Next week">›</button><span class="sp"></span><button class="btn gh sm" id="wToday" type="button">From today</button></div>
+  <div class="wk" id="wk"></div>
+  <p class="note">Gold boxes are UAE occasions to plan for. Islamic dates are expected and depend on the moon sighting.</p>
+ </section>
+
+ <!-- GRID -->
+ <section class="view" id="v-grid" hidden>
+  <div class="gprof"><span class="av"></span><div><b id="gName" dir="ltr"></b><div class="note" style="margin:2px 0 0">See how your Instagram will look before you post. Planned posts are marked.</div></div></div>
+  <div class="grid3" id="grid"></div>
+ </section>
+
+ <!-- QUEUE -->
+ <section class="view" id="v-queue" hidden><div class="q" id="queue"></div></section>
+
+ <!-- RESULTS -->
+ <section class="view" id="v-results" hidden>
+  <div class="two">
+   <div><h3 style="font-size:18px">Posted</h3><p class="note">Type the numbers from each app’s insights. Automatic numbers come with accounts.</p><div class="q" id="posted" style="margin-top:10px"></div></div>
+   <div class="card"><h3 style="font-size:18px">What works best</h3><div id="best"></div></div>
+  </div>
+ </section>
+
+ <!-- CHANNELS -->
+ <section class="view" id="v-channels" hidden>
+  <div class="card">
+   <h3 style="font-size:18px">My channels</h3>
+   <p class="note">Connect a channel once, and PHONIEX posts for you at the planned time. Channels you don’t connect get a reminder with the post ready to paste.</p>
+   <div class="chs" id="chs"></div>
+   <label class="sw"><input type="checkbox" id="askMe"><span><b>Ask me before each automatic post</b><br><small style="color:var(--dim)">You get a “Post it?” message at the planned time. Or approve a post early from the queue.</small></span></label>
+   <p class="demo">Preview: no real account is connected and nothing is posted. On the live site, Connect opens the app’s own sign-in (Instagram and Facebook through Meta).</p>
+  </div>
+ </section>
+</div></main>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="cn" aria-labelledby="cnT"><div class="dlg">
+ <h3 id="cnT"></h3>
+ <p class="note" id="cnSub"></p>
+ <p style="margin:12px 0 4px;font-weight:600">PHONIEX will be able to:</p>
+ <ul><li>Publish the posts you plan, at the time you choose</li><li>Read likes, comments, shares and reach for Results</li></ul>
+ <p style="margin:8px 0 4px;font-weight:600">PHONIEX will never:</p>
+ <ul><li>Read your private messages</li><li>Post anything you didn’t plan</li><li>Follow, like or comment for you</li></ul>
+ <label class="l" for="cnH">Account name</label><input class="inp" id="cnH" dir="ltr" placeholder="@yourbusiness" autocomplete="off">
+ <p class="demo">Preview: this is a sample sign-in. Nothing is connected.</p>
+ <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn gh" type="button" id="cnNo">Cancel</button><button class="btn" type="button" id="cnOk">Allow and connect</button></div>
+</div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const AR=window.PHX_LANG==='ar';
+const L=(en,ar)=>AR?ar:en;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){return false}}};
+const CH=[
+ {k:'ig',n:'Instagram',c:'#E1306C',max:2200,open:'https://www.instagram.com/'},
+ {k:'tt',n:'TikTok',c:'#25F4EE',max:2200,open:'https://www.tiktok.com/upload'},
+ {k:'x',n:'X',c:'#E7E9EA',max:280,open:t=>'https://x.com/intent/post?text='+encodeURIComponent(t)},
+ {k:'sc',n:'Snapchat',c:'#FFFC00',max:250,no:1,open:'https://www.snapchat.com/'},
+ {k:'li',n:'LinkedIn',c:'#0A66C2',max:3000,open:'https://www.linkedin.com/feed/'},
+ {k:'fb',n:'Facebook',c:'#1877F2',max:5000,open:'https://www.facebook.com/'},
+ {k:'yt',n:'YouTube',c:'#FF0000',max:5000,open:'https://studio.youtube.com/'},
+ {k:'wa',n:'WhatsApp Channel',c:'#25D366',max:5000,no:1,open:t=>'https://wa.me/?text='+encodeURIComponent(t)}];
+const chOf=k=>CH.find(c=>c.k===k);
+const isConn=k=>!!(S&&S.conn&&S.conn[k]);
+let S=Object.assign({mine:['ig','x','tt'],posts:[],biz:'',lang:'en',conn:{},ask:true},LS.get('phx_social',{}));
+const save=()=>{if(!LS.set('phx_social',S))toast(L('Storage is full. Remove some photos.','الذاكرة مليانة. شيل كم صورة.'))};
+let pick=new Set(S.mine.slice(0,3)),img='',editId=null,weekOff=0;
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fmtDT=(d,t)=>{const x=new Date(d+'T'+(t||'00:00'));return x.toLocaleDateString(AR?'ar-AE':'en-GB',{weekday:'short',day:'numeric',month:'short'})+(t?' · '+x.toLocaleTimeString(AR?'ar-AE':'en-US',{hour:'numeric',minute:'2-digit'}):'')};
+
+/* UAE occasions (Islamic dates expected) */
+const OCC=[['2026-12-31',"New Year's Eve",'ليلة رأس السنة'],['2027-01-01',"New Year's Day",'رأس السنة'],['2027-02-08','Ramadan expected to begin','بداية رمضان المتوقعة'],['2027-03-10','Eid al-Fitr (expected)','عيد الفطر (متوقع)'],['2027-03-21',"Mother's Day",'عيد الأم'],['2027-05-15','Arafat Day (expected)','يوم عرفة (متوقع)'],['2027-05-16','Eid al-Adha (expected)','عيد الأضحى (متوقع)'],['2027-06-06','Islamic New Year (expected)','رأس السنة الهجرية (متوقع)'],['2027-08-28','Emirati Women’s Day','يوم المرأة الإماراتية'],['2027-11-30','Commemoration Day','يوم الشهيد'],['2027-12-02','UAE National Day','اليوم الوطني']];
+
+/* tabs */
+function tab(t){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));['write','plan','queue','grid','results','channels'].forEach(v=>$('v-'+v).hidden=v!==t);
+ if(t==='plan')drawWeek();if(t==='queue')drawQueue();if(t==='results')drawResults();if(t==='channels')drawChannels();if(t==='grid')drawGrid();try{history.replaceState(null,'','#'+t)}catch(_){}}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+
+/* stats */
+function drawStats(){const q=S.posts.filter(p=>p.st==='q'),d=S.posts.filter(p=>p.st==='d'),p=S.posts.filter(x=>x.st==='p');
+ const now=new Date(),wk=new Date(now);wk.setDate(now.getDate()+7);const week=q.filter(x=>new Date(x.d+'T'+x.t)<=wk).length;
+ $('stats').innerHTML=[[q.length,L('Planned','مجدولة')],[week,L('This coming week','الأسبوع الياي')],[d.length,L('Drafts','مسودات')],[p.length,L('Posted','انشرت')]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}
+
+/* compose */
+function drawPick(){const list=S.mine.length?S.mine:CH.map(c=>c.k);$('pickCh').innerHTML=list.map(k=>{const c=chOf(k);return `<button type="button" class="chip" data-ch="${k}" aria-pressed="${pick.has(k)}"><span class="d" style="background:${c.c}"></span>${c.n}</button>`}).join('')}
+$('pickCh').onclick=e=>{const b=e.target.closest('[data-ch]');if(!b)return;pick.has(b.dataset.ch)?pick.delete(b.dataset.ch):pick.add(b.dataset.ch);drawPick();drawCounts()};
+function drawAuto(){const t=$('tm').value,d=$('dt').value;$('autoLine').innerHTML=[...pick].map(k=>{const c=chOf(k);return isConn(k)?`<div><span class="ok">●</span><b>${c.n}</b> ${L('posts automatically','ينشر تلقائياً')}${d&&t?' · '+fmtDT(d,t):''}${S.ask?' · '+L('after your OK','بعد موافقتك'):''}</div>`:`<div><span>○</span><b>${c.n}</b> ${c.no?L('reminder only (this app doesn’t allow outside posting)','تذكير بس (هالتطبيق ما يسمح بالنشر من برا)'):L('reminder to post · connect it in My channels','تذكير بالنشر · اربطه من قنواتي')}</div>`}).join('')}
+function drawCounts(){drawAuto();const n=[...$('txt').value].length;$('counts').innerHTML=[...pick].map(k=>{const c=chOf(k);return `<span class="${n>c.max?'over':''}">${c.n} ${n}/${c.max}</span>`}).join('');drawPrev()}
+function drawPrev(){const t=$('txt').value.trim();$('prev').innerHTML=`<div class="ph"><span class="av"></span><b style="color:var(--ink)">${esc(S.biz||L('Your business','محلك'))}</b>· ${L('Preview','معاينة')}</div><div class="tx" dir="auto">${t?esc(t):'<span style="color:var(--dim)">'+L('Your post will appear here.','بوستك بيطلع هني.')+'</span>'}</div>${img?`<img src="${img}" alt="">`:''}`}
+$('txt').oninput=drawCounts;
+$('imgBtn').onclick=()=>$('img').click();
+$('img').onchange=()=>{const f=$('img').files[0];$('img').value='';if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=720,s=Math.min(1,W/im.width),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);img=cv.toDataURL('image/jpeg',.72);$('imgX').hidden=false;drawPrev()};im.src=r.result};r.readAsDataURL(f)};
+$('imgX').onclick=()=>{img='';$('imgX').hidden=true;drawPrev()};
+
+/* suggested times (UAE) */
+const SUG=[['20:00',L('Evening 8 pm','8 بالليل')],['12:30',L('Lunch 12:30','الغدا 12:30')],['09:00',L('Morning 9 am','9 الصبح')],['21:30',L('Late 9:30 pm','9:30 بالليل')]];
+$('sugT').innerHTML=SUG.map(([t,l])=>`<button type="button" class="chip" data-t="${t}">${l}</button>`).join('');
+$('sugT').onclick=e=>{const b=e.target.closest('[data-t]');if(b){$('tm').value=b.dataset.t;timeCheck()}};
+function timeCheck(){const d=$('dt').value,t=$('tm').value;let m='';
+ if(d&&t){const g=new Date(d+'T12:00').getDay(),mins=+t.slice(0,2)*60+ +t.slice(3);
+  if(g===5&&mins>=690&&mins<=810)m=L('This is around Friday prayer. After 2 pm usually reaches more people.','هالوقت وقت صلاة الجمعة. بعد الساعة 2 عادةً يوصل لناس أكثر.');
+  if(new Date(d+'T'+t)<new Date())m=L('This time has already passed.','هالوقت راح.');
+  const rs='2027-02-08',re='2027-03-09';if(d>=rs&&d<=re)m=(m?m+' ':'')+L('During Ramadan, posts after Iftar and late at night usually do best.','في رمضان، البوستات بعد الفطور وآخر الليل عادةً أحسن.')}
+ $('timeWarn').textContent=m;$('timeWarn').hidden=!m}
+$('dt').onchange=()=>{timeCheck();drawAuto()};$('tm').onchange=()=>{timeCheck();drawAuto()};
+function resetForm(){$('txt').value='';img='';$('imgX').hidden=true;editId=null;const d=new Date();d.setDate(d.getDate()+1);$('dt').value=ymd(d);$('tm').value='20:00';$('addQ').textContent=L('Add to queue','ضيف للجدول');timeCheck();drawCounts()}
+function savePost(st){const t=$('txt').value.trim();if(!t){$('txt').focus();toast(L('Write your post first.','اكتب البوست أول.'));return}
+ if(!pick.size){toast(L('Choose at least one channel.','اختار قناة وحدة على الأقل.'));return}
+ if(st==='q'&&(!$('dt').value||!$('tm').value)){toast(L('Choose a date and time.','اختار التاريخ والوقت.'));return}
+ const p={id:editId||Date.now().toString(36),t:$('tm').value,d:$('dt').value,text:t,ch:[...pick],img,st,res:{}};
+ if(editId){const i=S.posts.findIndex(x=>x.id===editId);if(i>=0){p.res=S.posts[i].res||{};S.posts[i]=p}}else S.posts.push(p);
+ save();drawStats();toast(st==='q'?L('Added to your queue for ','انضاف للجدول: ')+fmtDT(p.d,p.t):L('Saved as a draft.','انحفظ كمسودة.'));resetForm()}
+$('addQ').onclick=()=>savePost('q');$('addD').onclick=()=>savePost('d');$('clr').onclick=resetForm;
+function edit(id){const p=S.posts.find(x=>x.id===id);if(!p)return;editId=id;$('txt').value=p.text;img=p.img||'';$('imgX').hidden=!img;$('dt').value=p.d||'';$('tm').value=p.t||'';pick=new Set(p.ch);$('addQ').textContent=L('Save changes','احفظ التعديل');drawPick();drawCounts();tab('write');$('txt').focus()}
+
+/* AI helper */
+document.querySelectorAll('#lang [data-l]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.l===S.lang));b.onclick=()=>{S.lang=b.dataset.l;save();document.querySelectorAll('#lang [data-l]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.l===S.lang)))}});
+$('biz').value=S.biz;$('biz').onchange=()=>{S.biz=$('biz').value.trim();save();drawPrev()};
+const OFF={ideas:b=>[L('Behind the scenes: show how your team prepares for the day.','ورا الكواليس: ورّهم شلون فريقك يتجهز لليوم.'),L('Answer the question customers ask you most.','جاوب أكثر سؤال يسألونه زباينك.'),L('A short tip your customers can use today.','نصيحة قصيرة يستفيدون منها اليوم.'),L('Introduce one team member and what they love about their work.','عرّفهم على واحد من الفريق وشو يحب في شغله.'),L('Before and after, or a quick how-to in three steps.','قبل وبعد، أو طريقة سريعة في ثلاث خطوات.'),L('Thank your customers for the week, and say what is coming next.','اشكر زباينك على الأسبوع، وقول شو الياي.')]};
+async function ai(task){const out=$('aiOut');const body={task,text:$('txt').value.trim(),topic:$('topic').value.trim(),business:$('biz').value.trim(),channels:[...pick].map(k=>chOf(k).n),lang:S.lang};
+ if(['rewrite','shorter','friendlier','arabic','hashtags'].includes(task)&&!body.text){toast(L('Write a post first, then I can improve it.','اكتب البوست أول، وبعدين أحسّنه.'));$('txt').focus();return}
+ if(['ideas','write'].includes(task)&&!body.topic&&!body.business){toast(L('Tell me your business or a topic first.','قول لي شو محلك أو الموضوع أول.'));$('biz').focus();return}
+ out.innerHTML='<p class="note">'+L('Thinking…','لحظة…')+'</p>';document.querySelectorAll('[data-ai]').forEach(b=>b.disabled=true);
+ let j=null,err='';try{const r=await fetch('/api/social',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(r.status===503)err='off';else if(r.status===429)err='slow';else if(!r.ok)err='fail';else j=await r.json()}catch(_){err='off'}
+ document.querySelectorAll('[data-ai]').forEach(b=>b.disabled=false);
+ if(err){if(task==='ideas'){showIdeas(OFF.ideas(),true);return}
+  out.innerHTML='<p class="note">'+({off:L('The AI helper is not connected yet. Ideas still work with ready examples.','المساعد الذكي مب متصل للحين. الأفكار تشتغل بأمثلة جاهزة.'),slow:L('Too many requests. Please wait a minute.','طلبات واجد. انطر دقيقة.')}[err]||L('Sorry, that didn’t work. Please try again.','السموحة، ما زبطت. جرّب مرة ثانية.'))+'</p>';return}
+ if(task==='ideas'&&j.ideas)return showIdeas(j.ideas,false);
+ if(task==='hashtags'&&j.hashtags){out.innerHTML=`<div class="idea"><span dir="auto">${esc(j.hashtags.join(' '))}</span><button class="btn gh sm" data-addh type="button">${L('Add','ضيف')}</button></div>`;out.querySelector('[data-addh]').onclick=()=>{$('txt').value=($('txt').value.trim()+'\n\n'+j.hashtags.join(' ')).trim();drawCounts()};return}
+ if(j.text){const old=$('txt').value;out.innerHTML=`<div class="idea"><span dir="auto" style="white-space:pre-wrap">${esc(j.text)}</span></div><div class="row"><button class="btn sm" data-use type="button">${L('Use this','استخدمه')}</button>${task==='arabic'?`<button class="btn gh sm" data-both type="button">${L('Add under my post','ضيفه تحت البوست')}</button>`:''}</div>`;
+  out.querySelector('[data-use]').onclick=()=>{$('txt').value=j.text;drawCounts();out.innerHTML=`<p class="note">${L('Done.','تم.')} <button class="btn gh sm" data-undo type="button">${L('Undo','تراجع')}</button></p>`;out.querySelector('[data-undo]').onclick=()=>{$('txt').value=old;drawCounts();out.innerHTML=''}};
+  const bb=out.querySelector('[data-both]');if(bb)bb.onclick=()=>{$('txt').value=(old.trim()+'\n\n'+j.text).trim();drawCounts();out.innerHTML=''};return}
+ out.innerHTML='<p class="note">'+L('Sorry, that didn’t work. Please try again.','السموحة، ما زبطت. جرّب مرة ثانية.')+'</p>'}
+function showIdeas(list,offline){$('aiOut').innerHTML=(offline?`<p class="note">${L('Ready examples (the AI helper is not connected yet):','أمثلة جاهزة (المساعد الذكي مب متصل للحين):')}</p>`:'')+list.map((x,i)=>`<div class="idea"><span dir="auto">${esc(x)}</span><button class="btn gh sm" data-i="${i}" type="button">${L('Use','استخدم')}</button></div>`).join('');
+ $('aiOut').onclick=e=>{const b=e.target.closest('[data-i]');if(b){$('topic').value=list[+b.dataset.i];if(!$('txt').value.trim()){$('txt').value=list[+b.dataset.i];drawCounts()}toast(L('Idea added. Tap “Write it for me” to turn it into a post.','انضافت الفكرة. اضغط «اكتبه عني» عشان يصير بوست.'))}}}
+document.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>ai(b.dataset.ai));
+
+/* week planner */
+function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+weekOff*7);return d} // the next 7 days, starting today
+function drawWeek(){const s=weekStart(),days=[...Array(7)].map((_,i)=>{const d=new Date(s);d.setDate(s.getDate()+i);return d});const today=ymd(new Date());
+ $('wTitle').textContent=days[0].toLocaleDateString(AR?'ar-AE':'en-GB',{day:'numeric',month:'short'})+' – '+days[6].toLocaleDateString(AR?'ar-AE':'en-GB',{day:'numeric',month:'short',year:'numeric'});
+ $('wk').innerHTML=days.map(d=>{const k=ymd(d),ps=S.posts.filter(p=>p.d===k&&p.st!=='d').sort((a,b)=>a.t.localeCompare(b.t)),oc=OCC.filter(o=>o[0]===k);
+  return `<div class="day${k===today?' today':''}"><h4><span>${d.toLocaleDateString(AR?'ar-AE':'en-GB',{weekday:'short'})}</span><b>${d.getDate()}</b></h4>${oc.map(o=>`<div class="occ">${esc(L(o[1],o[2]))}</div>`).join('')}${ps.map(p=>`<button type="button" class="pc${p.st==='p'?' done':''}" data-e="${p.id}"><small>${esc(p.t)} · ${p.ch.map(c=>chOf(c).n).join(', ')}</small><span dir="auto">${esc(p.text.slice(0,60))}${p.text.length>60?'…':''}</span></button>`).join('')}<button type="button" class="add" data-new="${k}">+ ${L('Post','بوست')}</button></div>`}).join('')}
+$('wk').onclick=e=>{const p=e.target.closest('[data-e]');if(p)return edit(p.dataset.e);const n=e.target.closest('[data-new]');if(n){resetForm();$('dt').value=n.dataset.new;timeCheck();tab('write');$('txt').focus()}};
+$('wPrev').onclick=()=>{weekOff--;drawWeek()};$('wNext').onclick=()=>{weekOff++;drawWeek()};$('wToday').onclick=()=>{weekOff=0;drawWeek()};
+
+/* queue */
+function postNow(id){const p=S.posts.find(x=>x.id===id);if(!p)return;try{navigator.clipboard&&navigator.clipboard.writeText(p.text)}catch(_){}
+ const c=chOf(p.ch[0]);const u=typeof c.open==='function'?c.open(p.text):c.open;window.open(u,'_blank','noopener');
+ toast(L('Your post is copied. Paste it in ','انتسخ البوست. الصقه في ')+c.n+L(', then mark it as posted.','، وبعدين علّمه إنه انشر.'))}
+function qItem(p){const ac=p.ch.filter(isConn),autoP=p.st==='q'&&ac.length?(p.wait?`<span class="pill w">${L('Waiting for your OK','ينطر موافقتك')}</span>`:`<span class="pill a">${L('Auto','تلقائي')}: ${ac.map(k=>chOf(k).n).join(', ')}${S.ask&&!p.ok?' · '+L('asks you first','يسألك أول'):''}</span>`):p.auto?`<span class="pill a">${L('Posted automatically','انشر تلقائياً')}</span>`:'';const pill0={q:`<span class="pill s">${L('Planned','مجدول')}</span>`,d:`<span class="pill d">${L('Draft','مسودة')}</span>`,p:`<span class="pill p">${L('Posted','انشر')}</span>`}[p.st];const pill=pill0+autoP;
+ return `<div class="qi"><div><div class="tx" dir="auto">${esc(p.text)}</div><div class="meta">${pill}${p.d?fmtDT(p.d,p.t):L('No date yet','بدون تاريخ')} · ${p.ch.map(c=>chOf(c).n).join(', ')}</div></div>${p.img?`<img src="${p.img}" alt="">`:'<span></span>'}
+ <div class="act">${p.st==='q'&&ac.length&&S.ask&&!p.ok?`<button class="btn sm" data-okp="${p.id}" type="button">${L('Approve now','وافق الحين')}</button>`:''}${p.st!=='p'?`<button class="btn ${ac.length?'gh ':''}sm" data-now="${p.id}" type="button">${L('Post now','انشره الحين')}</button><button class="btn gh sm" data-done="${p.id}" type="button">${L('Mark as posted','علّمه منشور')}</button>`:''}<button class="btn gh sm" data-ed="${p.id}" type="button">${L('Edit','عدّل')}</button><button class="btn gh sm" data-cp="${p.id}" type="button">${L('Copy','انسخ')}</button><button class="btn gh sm" data-del="${p.id}" type="button">${L('Delete','احذف')}</button></div></div>`}
+function drawQueue(){const list=S.posts.filter(p=>p.st!=='p').sort((a,b)=>(a.st===b.st?0:a.st==='q'?-1:1)||(a.d+a.t).localeCompare(b.d+b.t));
+ $('queue').innerHTML=list.length?list.map(qItem).join(''):`<div class="empty">${L('Nothing planned yet. Write a post and add it to your queue.','ما في شي مجدول للحين. اكتب بوست وضيفه للجدول.')}<br><br><button class="btn" type="button" data-go="write">${L('Write a post','اكتب بوست')}</button></div>`}
+let delArm=null;
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return tab(g.dataset.go);
+ const ap=e.target.closest('[data-apy],[data-apn],[data-okp]');if(ap){const p=S.posts.find(x=>x.id===(ap.dataset.apy||ap.dataset.apn||ap.dataset.okp));if(!p)return;if(ap.dataset.apy){p.wait=false;publish(p)}else if(ap.dataset.okp){p.ok=true;save();drawQueue();toast(L('Approved. It will post by itself at the planned time.','تمت الموافقة. بينشر بروحه في الوقت المحدد.'))}else{p.wait=false;p.told=true;save();remind(p)}drawAppr();return}
+ const b=e.target.closest('[data-now],[data-done],[data-ed],[data-cp],[data-del]');if(!b)return;const id=b.dataset.now||b.dataset.done||b.dataset.ed||b.dataset.cp||b.dataset.del;
+ if(b.dataset.now){const p=S.posts.find(x=>x.id===id);if(p&&p.ch.some(isConn))return publish(p);return postNow(id)}
+ if(b.dataset.ed)return edit(id);
+ if(b.dataset.cp){const p=S.posts.find(x=>x.id===id);try{navigator.clipboard.writeText(p.text);toast(L('Copied.','انتسخ.'))}catch(_){toast(L('Copy did not work here.','النسخ ما اشتغل هني.'))}return}
+ if(b.dataset.done){const p=S.posts.find(x=>x.id===id);p.st='p';p.postedAt=Date.now();save();drawStats();drawQueue();toast(L('Moved to Results. Add its numbers later.','انتقل للنتايج. ضيف أرقامه بعدين.'));return}
+ if(b.dataset.del){if(delArm!==id){delArm=id;b.textContent=L('Tap again to delete','اضغط مرة ثانية للحذف');setTimeout(()=>{if(delArm===id){delArm=null;b.textContent=L('Delete','احذف')}},3000);return}
+  S.posts=S.posts.filter(x=>x.id!==id);delArm=null;save();drawStats();drawQueue();drawResults()}});
+
+/* results */
+const MET=[['reach',L('Reach','وصل لـ')],['likes',L('Likes','لايكات')],['comments',L('Comments','تعليقات')],['shares',L('Shares','مشاركات')],['clicks',L('Clicks','نقرات')]];
+const eng=p=>{const r=p.res||{};return (+r.likes||0)+(+r.comments||0)*2+(+r.shares||0)*3+(+r.clicks||0)};
+function drawResults(){const ps=S.posts.filter(p=>p.st==='p').sort((a,b)=>(b.d+b.t).localeCompare(a.d+a.t));
+ $('posted').innerHTML=ps.length?ps.map(p=>`<div class="qi"><div><div class="tx" dir="auto">${esc(p.text)}</div><div class="meta">${fmtDT(p.d,p.t)} · ${p.ch.map(c=>chOf(c).n).join(', ')}</div><div class="res">${MET.map(([k,l])=>`<label>${l}<input inputmode="numeric" data-r="${p.id}" data-k="${k}" value="${esc(p.res&&p.res[k]||'')}" aria-label="${l}"></label>`).join('')}</div></div><span></span></div>`).join(''):`<div class="empty">${L('Posts you mark as posted appear here, so you can add their numbers.','البوستات اللي تعلّمها منشورة تطلع هني، عشان تضيف أرقامها.')}</div>`;
+ const withN=ps.filter(p=>eng(p)>0);
+ if(!withN.length){$('best').innerHTML=`<p class="note">${L('Add the numbers for a few posts and PHONIEX shows your best channel, best day and best time.','ضيف أرقام كم بوست، والعنقاء يوريك أحسن قناة وأحسن يوم وأحسن وقت.')}</p>`;return}
+ const group=f=>{const m={};withN.forEach(p=>{const k=f(p);(m[k]=m[k]||[]).push(eng(p))});return Object.entries(m).map(([k,v])=>[k,Math.round(v.reduce((a,b)=>a+b,0)/v.length)]).sort((a,b)=>b[1]-a[1])};
+ const bars=(title,rows)=>{const mx=Math.max(...rows.map(r=>r[1]),1);return `<h4 style="margin:14px 0 4px;color:var(--mut);font-size:13px">${title}</h4><div class="bars">${rows.slice(0,6).map(([k,v])=>`<div class="bar"><b>${esc(k)}</b><i style="width:${Math.max(4,v/mx*100)}%"></i><span>${v}</span></div>`).join('')}</div>`};
+ const top=withN.slice().sort((a,b)=>eng(b)-eng(a))[0];
+ $('best').innerHTML=`<p class="note">${L('Engagement score = likes + 2 × comments + 3 × shares + clicks, averaged.','درجة التفاعل = اللايكات + 2 × التعليقات + 3 × المشاركات + النقرات، بالمعدل.')}</p>`
+  +bars(L('By channel','حسب القناة'),group(p=>chOf(p.ch[0]).n))
+  +bars(L('By day','حسب اليوم'),group(p=>new Date(p.d+'T12:00').toLocaleDateString(AR?'ar-AE':'en-GB',{weekday:'long'})))
+  +bars(L('By time','حسب الوقت'),group(p=>{const h=+p.t.slice(0,2);return h<12?L('Morning','الصبح'):h<17?L('Afternoon','العصر'):h<21?L('Evening','المسا'):L('Late night','آخر الليل')}))
+  +`<h4 style="margin:14px 0 4px;color:var(--mut);font-size:13px">${L('Best post so far','أحسن بوست للحين')}</h4><div class="idea"><span dir="auto">${esc(top.text.slice(0,140))}</span></div>`}
+$('posted').addEventListener('change',e=>{const i=e.target.closest('[data-r]');if(!i)return;const p=S.posts.find(x=>x.id===i.dataset.r);if(!p)return;p.res=p.res||{};p.res[i.dataset.k]=String(i.value).replace(/[^\d]/g,'').slice(0,9);i.value=p.res[i.dataset.k];save();drawResults()});
+
+/* channels */
+function drawChannels(){$('askMe').checked=S.ask;$('chs').innerHTML=CH.map(c=>{const m=S.mine.includes(c.k),on=isConn(c.k);
+ return `<div class="chc${on?' on':''}"><i style="background:${c.c}"></i><div><b>${c.n}</b>${on?` <small style="color:var(--mut)">${esc(S.conn[c.k].h)}</small>`:''}<div class="st">${on?L('Connected · posts automatically','مربوط · ينشر تلقائياً'):c.no?L('Reminder only. This app doesn’t allow outside posting.','تذكير بس. هالتطبيق ما يسمح بالنشر من برا.'):m?L('In my channels · reminder to post','من قنواتي · تذكير بالنشر'):L('Not in my channels','مب من قنواتي')}</div></div>
+ <div class="act">${m&&!c.no&&!on?`<button class="btn sm" type="button" data-cn="${c.k}">${L('Connect','اربط')}</button>`:''}${on?`<button class="btn gh sm" type="button" data-dc="${c.k}">${L('Disconnect','افصل')}</button>`:''}<button class="btn gh sm" type="button" data-mc="${c.k}">${m?L('Remove from my channels','شيله من قنواتي'):L('Add to my channels','ضيفه لقنواتي')}</button></div></div>`}).join('')}
+$('askMe').onchange=()=>{S.ask=$('askMe').checked;save();drawAuto()};
+$('chs').onclick=e=>{const c=e.target.closest('[data-cn]');if(c)return openConnect(c.dataset.cn);const d=e.target.closest('[data-dc]');if(d){const k=d.dataset.dc;const g=(k==='ig'||k==='fb')?['ig','fb']:[k];g.forEach(x=>delete S.conn[x]);save();drawChannels();drawAuto();toast(L('Disconnected. PHONIEX no longer has access.','انفصل. العنقاء ما عنده وصول بعد.'));return}
+ const b=e.target.closest('[data-mc]');if(!b)return;const k=b.dataset.mc;if(S.mine.includes(k))delete S.conn[k];S.mine=S.mine.includes(k)?S.mine.filter(x=>x!==k):[...S.mine,k];pick=new Set([...pick].filter(x=>S.mine.includes(x)));if(!pick.size&&S.mine.length)pick.add(S.mine[0]);save();drawChannels();drawPick();drawCounts()};
+
+/* reminders at the planned time (while open) */
+function notify(msg){toast(msg);try{if('Notification'in window&&Notification.permission==='granted')new Notification('PHONIEX Social',{body:msg,icon:'/icon.svg'})}catch(_){}}
+function remind(p){const rest=p.ch.filter(k=>!isConn(k));if(rest.length)notify(L('Time to post on ','وقت النشر في ')+rest.map(k=>chOf(k).n).join(', ')+': '+p.text.slice(0,70))}
+function publish(p){const ac=p.ch.filter(isConn);if(!ac.length)return postNow(p.id);
+ p.auto=ac;p.wait=false;const rest=p.ch.filter(k=>!isConn(k));if(!rest.length){p.st='p';p.postedAt=Date.now()}else{p.ch=rest;p.told=true;S.posts.push({...p,id:p.id+'a',ch:ac,st:'p',postedAt:Date.now(),res:{}});delete p.auto}
+ save();drawStats();drawQueue();drawAppr();notify(L('Posted to ','انشر في ')+ac.map(k=>chOf(k).n).join(', ')+L(' (preview: nothing was sent)',' (معاينة: ما انرسل شي)'));if(rest.length)remind(p)}
+function due(){const now=Date.now();S.posts.filter(p=>p.st==='q'&&!p.told&&!p.wait&&new Date(p.d+'T'+p.t).getTime()<=now).forEach(p=>{
+ if(p.ch.some(isConn)){if(S.ask&&!p.ok){p.wait=true;save();drawAppr();drawQueue();notify(L('Ready to post. Tap “Post it” to send.','البوست جاهز. اضغط «انشره» عشان ينرسل.'))}else publish(p)}else{p.told=true;save();remind(p)}})}
+function drawAppr(){const w=S.posts.filter(p=>p.st==='q'&&p.wait);$('appr').innerHTML=w.map(p=>`<div class="ap"><p><b>${L('Post it?','تنشره؟')}</b> ${p.ch.filter(isConn).map(k=>chOf(k).n).join(', ')} · ${fmtDT(p.d,p.t)}</p><p dir="auto" style="color:var(--mut)">${esc(p.text.slice(0,140))}${p.text.length>140?'…':''}</p><div class="row"><button class="btn sm" type="button" data-apy="${p.id}">${L('Post it','انشره')}</button><button class="btn gh sm" type="button" data-ed="${p.id}">${L('Edit first','عدّل أول')}</button><button class="btn gh sm" type="button" data-apn="${p.id}">${L('Not now, remind me','مب الحين، ذكرني')}</button></div></div>`).join('')}
+/* connect (preview) */
+let cnK=null;function openConnect(k){cnK=k;const c=chOf(k),meta=k==='ig'||k==='fb';$('cnT').textContent=L('Connect ','اربط ')+(meta?'Instagram + Facebook':c.n);$('cnSub').textContent=meta?L('One sign-in with Meta connects both. Your Instagram must be a Business or Creator account.','دخول واحد عن طريق Meta يربط الثنتين. لازم حساب الانستقرام يكون حساب أعمال أو صانع محتوى.'):L('You sign in on ','تسجل دخول في ')+c.n+L('’s own page. PHONIEX never sees your password.',' نفسه. العنقاء ما يشوف كلمة السر.');$('cnH').value=S.biz?'@'+S.biz.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,20):'';const d=$('cn');if(d.showModal)d.showModal();else d.setAttribute('open','');$('cnH').focus()}
+$('cnNo').onclick=()=>$('cn').close();
+$('cnOk').onclick=()=>{const h=$('cnH').value.trim()||'@yourbusiness';const g=(cnK==='ig'||cnK==='fb')?['ig','fb']:[cnK];g.forEach(k=>{S.conn[k]={h:h.startsWith('@')?h:'@'+h,at:Date.now()};if(!S.mine.includes(k))S.mine.push(k)});save();$('cn').close();drawChannels();drawPick();drawCounts();toast(g.map(k=>chOf(k).n).join(' + ')+L(' connected (preview).',' انربط (معاينة).'))};
+/* Instagram grid */
+function drawGrid(){$('gName').textContent=(S.conn.ig&&S.conn.ig.h)||S.biz||L('Your business','محلك');const ps=S.posts.filter(p=>p.ch.includes('ig')&&p.st!=='d'||(p.auto||[]).includes('ig')).sort((a,b)=>(b.d+b.t).localeCompare(a.d+a.t));
+ $('grid').innerHTML=ps.length?ps.map(p=>`<button type="button" class="gt" data-e="${p.id}" aria-label="${esc(p.text.slice(0,60))}">${p.img?`<img src="${p.img}" alt="">`:`<span dir="auto">${esc(p.text.slice(0,90))}</span>`}${p.st==='q'?`<em>${L('Planned','مجدول')}</em>`:''}</button>`).join(''):`<div class="empty" style="grid-column:1/-1">${L('Plan a post for Instagram and it appears here.','خطط بوست للانستقرام ويطلع هني.')}</div>`}
+$('grid').onclick=e=>{const b=e.target.closest('[data-e]');if(b)edit(b.dataset.e)};
+/* a week of posts from my booking page */
+function bookingPage(){try{const p=JSON.parse(localStorage.getItem('phx_builder'));return p&&p.d&&p.d.name?p.d:null}catch(_){return null}}
+function weekSlots(){const out=[],T=['20:00','12:30','20:00','11:00','21:30'];let d=new Date();for(let i=1;out.length<5&&i<14;i++){const x=new Date();x.setDate(d.getDate()+i);out.push({d:ymd(x),t:T[out.length]})}return out}
+function localWeek(b){const sv=(b.services||[]).slice(0,3),nm=b.name,city=b.city||'';const A=S.lang==='ar';const s0=sv[0],s1=sv[1]||sv[0];
+ const line=s=>s?(s.name+(s.price?' · '+s.price:'')):'';
+ return A?[`${s0?'✨ '+line(s0)+'\n':''}احجز موعدك في ${nm}${city?' في '+city:''} من الرابط في البايو.`,`ورا الكواليس في ${nm}: هذا شلون نتجهز لكم كل يوم. احجز من الرابط في البايو.`,`نصيحة من ${nm}: ${s1?'قبل '+s1.name+'، ':''}خبرونا شو تبون وبنرتب لكم كل شي. احجز من الرابط في البايو.`,`سؤال لكم: شو أكثر شي تحبونه في ${nm}؟ ردوا علينا في التعليقات 👇`,`الويكند قريب! احجزوا مكانكم في ${nm} من الحين من الرابط في البايو.`]
+ :[`${s0?'✨ '+line(s0)+'\n':''}Book your visit at ${nm}${city?' in '+city:''} from the link in our bio.`,`Behind the scenes at ${nm}: this is how we get ready for you every day. Book from the link in our bio.`,`A tip from ${nm}: ${s1?'before your '+s1.name+', ':''}tell us what you’d like and we’ll prepare everything. Book from the link in our bio.`,`Question for you: what do you love most about ${nm}? Tell us in the comments 👇`,`The weekend is close! Save your spot at ${nm} now from the link in our bio.`]}
+$('fromPage').onclick=async()=>{const out=$('aiOut'),b=bookingPage();
+ if(!b){out.innerHTML=`<p class="note">${L('I can’t find your booking page on this device yet. Build it first, then come back.','ما لقيت صفحة الحجز على هالجهاز. سوّها أول وارجع.')}</p><a class="btn sm" href="builder.html">${L('Build my booking page','سو صفحة الحجز')}</a>`;return}
+ if(!S.biz){S.biz=b.name;$('biz').value=b.name;save()}
+ out.innerHTML='<p class="note">'+L('Writing your week from ','أكتب أسبوعك من ')+esc(b.name)+'…</p>';
+ let posts=null;try{const r=await fetch('/api/social',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'week',business:b.name+(b.type?' ('+b.type+')':''),topic:'Area: '+(b.city||'UAE')+'\nServices and prices exactly as listed: '+(b.services||[]).map(s=>s.name+(s.price?' - '+s.price:'')).join('; '),channels:[...pick].map(k=>chOf(k).n),lang:S.lang})});if(r.ok){const j=await r.json();if(Array.isArray(j.posts)&&j.posts.length)posts=j.posts}}catch(_){}
+ const ready=!!posts;posts=posts||localWeek(b);const sl=weekSlots();
+ out.innerHTML=(ready?'':`<p class="note">${L('Written from your booking page with ready templates (the AI helper is not connected yet).','انكتبت من صفحة الحجز بقوالب جاهزة (المساعد الذكي مب متصل للحين).')}</p>`)+`<div class="wk5">${posts.map((t,i)=>`<div class="idea"><span dir="auto" style="white-space:pre-wrap"><small style="color:var(--dim)">${fmtDT(sl[i%sl.length].d,sl[i%sl.length].t)}</small><br>${esc(t)}</span></div>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="wkQ">${L('Add all to my week','ضيفهم كلهم لأسبوعي')}</button><button class="btn gh sm" type="button" id="wkD">${L('Save as drafts','احفظهم مسودات')}</button></div>`;
+ const add=st=>{posts.forEach((t,i)=>S.posts.push({id:Date.now().toString(36)+i,d:sl[i%sl.length].d,t:sl[i%sl.length].t,text:t,ch:[...pick],img:'',st,res:{}}));save();drawStats();out.innerHTML='';toast(L('Added ','انضاف ')+posts.length+L(' posts. See them in Plan the week.',' بوستات. شوفهم في خطط الأسبوع.'));tab(st==='q'?'plan':'queue')};
+ $('wkQ').onclick=()=>add('q');$('wkD').onclick=()=>add('d')};
+setInterval(due,30000);
+
+resetForm();drawPick();drawCounts();drawStats();drawAppr();due();
+const h=location.hash.slice(1);if(['write','plan','queue','grid','results','channels'].includes(h))tab(h);
+}
+</script>
+</body>
+</html>
