@@ -1,1 +1,1 @@
-Preview work in progress (not live): Social posts auto-posting (connect, approve before posting), Instagram grid, week from booking page, 3-step booking, phoenix avatar image. Sample due Sunday 20 Dec 2026.
+Preview work for the Sunday 20 Dec 2026 sample (NOT live). Restore: git apply changes.patch in phoniexintelligence, then copy public/* new files (phx-anim.js, phx-talk.js, phx-video.js, phoenix-*.webp).

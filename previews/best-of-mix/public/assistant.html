@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/i18n/ar-ae.js"></script><script src="/i18n.js"></script>
+<script src="/phx-talk.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="/assistant.webmanifest"><meta name="theme-color" content="#0B0806"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>PHONIEX AI</title>
+<meta name="description" content="PHONIEX AI: create forms, reminders and appointments by typing or speaking.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0806;--side:#120D0A;--card:#1A1411;--card2:#221A15;--line:#2E241E;--mut:#BCA99B;--dim:#8C7A6E;--or:#F26B1D;--or2:#FF9F43;--gold:#FFD45E;--ok:#4CC38A;--bad:#FF8A73}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.55 Inter,'Noto Kufi Arabic',system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--or2);outline-offset:2px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app{display:flex;height:100vh;height:100dvh}
+/* sidebar (like the Claude app) */
+.side{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 12px 12px}
+.shead{display:flex;align-items:center;gap:8px;padding:6px 6px 14px}
+.brand{display:flex;align-items:center;gap:8px;font:700 22px 'DM Sans',sans-serif;flex:1;white-space:nowrap}
+.brand svg{width:22px;height:28px;flex:none}
+.round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:#fff}
+.nav a,.nav button{display:flex;align-items:center;gap:14px;width:100%;padding:11px 12px;border-radius:14px;border:0;background:none;color:#fff;font-size:16px;text-align:left}
+.nav a:hover,.nav button:hover,.nav .on{background:var(--card2)}
+.nav .count{margin-left:auto;font-size:12px;color:var(--dim)}
+.sec{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:14px;padding:16px 12px 6px;background:none;border:0;width:100%}
+.list{overflow-y:auto;flex:1;margin:0 -4px;padding:0 4px}
+.list button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:12px;background:none;color:#fff;text-align:left}
+.list button:hover{background:var(--card2)}
+.list button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list .empty{color:var(--dim);font-size:13px;padding:6px 12px}
+.sfoot{display:flex;align-items:center;gap:10px;padding-top:10px}
+.me{width:44px;height:44px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-weight:700}
+.newchat{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:99px;border:0;background:#F7F1EA;color:#1A1411;font-weight:600;font-size:16px}
+/* main */
+.main{flex:1;display:flex;flex-direction:column;position:relative}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.app.closed .side{display:none}
+.demo{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--or2);border:1px solid #5A3A28;border-radius:99px;padding:3px 8px;flex:none}
+.pop{position:absolute;left:8px;bottom:calc(100% + 8px);width:min(300px,86vw);background:var(--card);border:1px solid #3A2A20;border-radius:16px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:none;z-index:5;max-height:60vh;overflow-y:auto}
+.pop.show{display:block}
+.pop button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:9px 10px}
+.pop button:hover{background:var(--card2)}
+.pop button.on{color:var(--or2)}
+.pop hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.pop .pg{color:var(--dim);font-size:12px;padding:6px 10px 2px}
+.mode{font-size:12px;color:var(--dim);text-align:center;margin:4px 0 0}
+.top b{font:600 16px 'DM Sans',sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat{flex:1;overflow-y:auto;padding:24px 16px 8px}
+.inner{max-width:760px;margin:0 auto}
+.hello{text-align:center;padding:6vh 0 18px}
+.hello svg{width:44px;height:56px}
+.hello h1{font:600 clamp(26px,5vw,36px)/1.2 'DM Sans',sans-serif;margin:12px 0 6px}
+.hello p{color:var(--mut);margin:0}
+.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 14px}
+.cats button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 14px;font-weight:500}
+.cats button.on{border-color:var(--or);background:#2A160B}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ex button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.ex button:hover{border-color:#5A3A28}
+.ex b{font-weight:600}.ex span{color:var(--dim);font-size:13px}
+.ex .tag{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--or2);text-transform:uppercase}
+.msg{margin:18px 0}
+.msg.user{display:flex;justify-content:flex-end}
+.msg.user .bub img{display:block;max-width:160px;max-height:160px;border-radius:12px;margin:2px 0 6px}
+.snapchip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;border:1px dashed var(--or);background:#2A160B;color:#fff;border-radius:99px;padding:9px 16px;font-weight:500}
+.msg.user .bub{background:var(--card2);border:1px solid var(--line);border-radius:18px 18px 4px 18px;padding:10px 14px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.ai{display:flex;gap:12px}
+.msg.ai>svg{width:22px;height:28px;flex:none;margin-top:2px}
+.msg.ai .body{flex:1}
+.msg.ai p{margin:2px 0 10px;white-space:pre-wrap}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mut);margin-right:4px;animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:6px 0 10px}
+.card h3{font:600 18px 'DM Sans',sans-serif;margin:0 0 2px}
+.card .kind{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--or2);text-transform:uppercase}
+.card .d{color:var(--mut);font-size:14px;margin:2px 0 8px}
+.fld{border:1px solid var(--line);background:#120D0A;border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer}
+.fld.open{border-color:var(--or)}
+.fld .h{display:flex;align-items:center;gap:8px}
+.fld .h b{font-weight:600;flex:1}
+.fld .t{font-size:12px;color:var(--dim)}
+.fld .x{border:0;background:none;color:var(--dim);font-size:18px;line-height:1;padding:0 4px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opts span,.chip{font-size:13px;border:1px solid var(--line);background:var(--card2);border-radius:99px;padding:5px 10px}
+.chip{cursor:pointer;color:#fff}
+.chip:hover{border-color:var(--or)}
+.chip.add{border-style:dashed;color:var(--or2)}
+.sub{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.fld.open .sub{display:block}
+.sub small{color:var(--dim);display:block;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:9px 14px;font-weight:600;background:linear-gradient(100deg,#D9480F,var(--or) 50%,var(--or2));color:#fff;min-height:40px}
+.btn.ghost{background:transparent;border:1px solid #5A3A28}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 label{font-size:13px;color:var(--mut)}
+.grid2 input,.grid2 select{display:block;width:100%;margin-top:4px;background:#120D0A;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.inp{width:100%;background:#120D0A;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.addrow{display:flex;gap:8px;margin-top:8px}
+.btn.sm{min-height:38px;padding:7px 12px}
+/* composer */
+.compose{padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
+.box{max-width:760px;margin:0 auto;background:var(--card);border:1px solid #3A2A20;border-radius:24px;padding:10px 10px 8px 16px;position:relative}
+.box textarea{width:100%;border:0;background:none;resize:none;outline:none;max-height:180px;min-height:28px;padding:6px 0;font-size:16px}
+.tools{display:flex;align-items:center;gap:6px}
+.tools .sp{flex:1}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;color:#fff}
+.ib.rec{background:var(--bad);border-color:var(--bad);animation:p 1s infinite}
+@keyframes p{50%{opacity:.6}}
+.send{background:var(--or);border-color:var(--or)}
+.send:disabled{opacity:.35}
+.kind-btn{border:1px solid var(--line);background:var(--card2);border-radius:99px;padding:6px 10px;font-size:13px;color:var(--mut)}
+.kind-btn.on{color:#fff;border-color:var(--or)}
+.drop{position:absolute;left:0;right:0;bottom:calc(100% + 8px);background:var(--card);border:1px solid #3A2A20;border-radius:16px;padding:6px;display:none;max-height:260px;overflow-y:auto;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.drop.show{display:block}
+.drop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:9px 10px}
+.drop button:hover,.drop button.hl{background:var(--card2)}
+.drop small{display:block;color:var(--dim);font-size:12px;padding:4px 10px}
+.drop .dh{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 4px 10px;color:var(--dim);font-size:12px}
+.drop .dx{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;padding:0}
+.drop .grp{color:var(--or2);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:8px 10px 2px}
+.note{color:var(--dim);font-size:12px;text-align:center;margin-top:6px}
+.shade{display:none}
+[hidden]{display:none!important}
+/* voice & dictionary panel */
+dialog.vset{width:min(560px,94vw);max-height:88dvh;overflow-y:auto;background:var(--card);color:#fff;border:1px solid #3A2A20;border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+dialog.vset::backdrop{background:rgba(0,0,0,.6)}
+.vset .vh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.vset .vh b{font:600 20px 'DM Sans',sans-serif}
+.vset h4{font:600 16px 'DM Sans',sans-serif;margin:18px 0 2px}
+.vset small{color:var(--dim);display:block;font-size:13px}
+.vset .vrow{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:14px;color:var(--mut)}
+.vset select{background:#120D0A;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.vset .chk{flex-direction:row;align-items:flex-start;gap:10px;color:#fff;cursor:pointer}
+.vset .chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--or)}
+.vset .addrow{flex-wrap:wrap}.vset .addrow .inp{flex:1 1 160px}
+.vset textarea.inp{margin-top:8px;resize:vertical}
+.vlist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.vlist div{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#120D0A;border-radius:10px;padding:8px 10px;font-size:14px}
+.vlist div span{flex:1;overflow-wrap:anywhere}
+.vlist div em{color:var(--dim);font-style:normal}
+.vlist .x{border:0;background:none;color:var(--dim);font-size:18px;line-height:1;padding:0 4px}
+.dx{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;padding:0}
+.lnk{border:0;background:none;color:var(--or2);font-weight:600;padding:0 0 0 6px;text-decoration:underline}
+@media(max-width:860px){
+ .side{position:fixed;inset:0 auto 0 0;z-index:40;width:min(86vw,340px);transform:translateX(-100%);transition:transform .25s}
+ .side.open{transform:none}
+ .shade.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:39}
+ .top .menu{display:grid}
+ .grid2{grid-template-columns:1fr}
+}
+.chip.on{border-color:var(--or);background:#2A160B}
+.lbl{display:block;color:var(--dim);font-size:12px;margin-top:12px}
+.toasts{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;width:min(420px,92vw)}
+.toast{background:#1F1611;border:1px solid var(--or);border-radius:16px;padding:12px 14px;box-shadow:0 12px 40px #000a;cursor:pointer;animation:tin .25s ease-out}
+.toast b{display:block;font:600 15px 'DM Sans','Noto Kufi Arabic',sans-serif}.toast span{color:var(--mut);font-size:13px}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+.banner{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--mut);font-size:14px;margin:0 0 14px}
+.up{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px}
+.up .t{font:600 15px 'DM Sans',sans-serif;min-width:52px;color:var(--or2)}.up .m{flex:1;min-width:0}.up .m b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.up .m span{color:var(--mut);font-size:13px}
+.dayh{color:var(--dim);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px;margin:22px auto 0;max-width:760px;text-align:start}
+.tile{text-align:start;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;color:var(--ink);min-height:60px;cursor:pointer;font:inherit}
+.tile:hover,.tile:focus-visible{border-color:var(--or)}
+.tile .ti{width:36px;height:36px;border-radius:11px;background:#24180F;display:grid;place-items:center;color:var(--or2)}
+.tile .ti svg{width:20px;height:20px}
+.tile b{display:block;font-size:14.5px;font-weight:600}
+.tile small{display:block;color:var(--dim);font-size:12.5px;line-height:1.35}
+.tile .nb{font-style:normal;margin-inline-start:6px;background:var(--or);color:#fff;border-radius:6px;padding:0 6px;font-size:11px}
+.tgrp{grid-column:1/-1;color:var(--gold);font-size:13px;font-weight:600;margin:10px 2px 0}
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet .in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:min(820px,100%);max-height:86vh;overflow:auto;padding:16px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom))}
+.sheet .sh{display:flex;align-items:center;gap:10px}.sheet .sh b{font:600 20px 'DM Sans',sans-serif}.sheet .sh button{margin-inline-start:auto}
+.sheet .tiles{margin-top:10px}
+.panel{position:absolute;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
+.panel[hidden]{display:none}
+.panel .pb{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.panel .pb b{font-weight:600}
+.panel .pb small{color:var(--dim);margin-inline-start:auto;font-size:12px}
+.panel iframe{flex:1;border:0;width:100%;background:var(--bg)}
+.main{position:relative}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
+<div class="app">
+<aside class="side" id="side" aria-label="PHONIEX menu">
+ <div class="shead">
+  <a class="brand" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX</a>
+  <button class="round" id="searchBtn" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+ </div>
+ <input id="search" placeholder="Search your chats and items" hidden style="margin:0 6px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px">
+ <nav class="nav">
+  <button data-view="upcoming"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Upcoming<span class="count" id="cUpcoming"></span></button>
+  <a href="index.html" data-panel="index.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Bookings</a>
+  <button data-view="form"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Forms &amp; registrations<span class="count" id="cForm"></span></button>
+  <button data-view="reminder"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Reminders<span class="count" id="cReminder"></span></button>
+  <button data-view="note"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/></svg>Notes<span class="count" id="cNote"></span></button>
+  <button data-view="request"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h4v4H4zM10 8h4M16 6h4v4h-4zM4 16h4v4H4zM6 10v6"/></svg>Requests<span class="count" id="cRequest"></span></button>
+  <button data-view="appointment"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Scheduled<span class="count" id="cAppointment"></span></button>
+  <button data-view="renewal"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h4M14 13h3"/></svg>Renewals<span class="count" id="cRenewal"></span></button>
+  <button data-view="log"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.7"/><path d="M4 4v4.7h4.7M12 8v4l3 2"/></svg>Activity log</button>
+  <button data-view="know"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>What I know</button>
+  <button data-view="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</button>
+  <button data-voice><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice &amp; dictionary</button>
+  <a href="followup.html" data-panel="followup.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Follow-up agent</a>
+  <a href="builder.html" data-panel="builder.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2"/></svg>Booking page builder</a>
+  <a href="social.html" data-panel="social.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/></svg>Social posts</a>
+ </nav>
+ <button class="sec" id="pinT" aria-expanded="true">Pinned<svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 15 6-6 6 6"/></svg></button>
+ <div class="list" id="pinned" style="flex:none;max-height:30vh"></div>
+ <div class="sec" style="cursor:default" id="recT">Recents</div>
+ <div class="list" id="recents"></div>
+ <div class="sfoot"><div class="me" id="meIni" title="You">P</div><button class="newchat" id="newChat"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New chat</button></div>
+</aside>
+<div class="shade" id="shade"></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="All tools"><div class="in"><div class="sh"><b>Everything PHONIEX does</b><button class="round" id="sheetX" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="tiles" id="sheetTiles"></div></div></div>
+<main class="main">
+ <div class="top"><button class="round menu" id="openSide" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg></button><b id="title">PHONIEX AI</b><span class="demo" id="demoTag" title="Public demo. Sign-in accounts are coming." hidden>DEMO</span><button class="round" id="toolsBtn" aria-label="All tools" title="All tools"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button><button class="round" id="pinBtn" aria-label="Pin this chat" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg></button><a class="round" href="index.html" aria-label="Book a meeting"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a></div>
+ <div class="panel" id="panel" hidden><div class="pb"><button class="round" id="panelBack" aria-label="Back to chat"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b id="panelT"></b><small>Inside PHONIEX AI</small></div><iframe id="panelF" title="PHONIEX tool"></iframe></div>
+ <div class="chat" id="chat"><div class="inner" id="inner"></div></div>
+ <div class="compose">
+  <div class="box" id="box">
+   <div class="drop" id="drop" role="listbox" aria-label="Suggestions"></div>
+   <textarea id="q" rows="1" placeholder="Book, remind, note or register… English · عربي · إماراتي" dir="auto" aria-label="Message"></textarea>
+   <div class="tools">
+    <div class="pop" id="pop" role="menu" aria-label="More options"></div><button class="ib" id="ideas" aria-label="More options" aria-haspopup="menu" title="More"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <span class="sp" id="voiceMsg" aria-live="polite" style="font-size:13px;color:var(--mut);padding:0 6px"></span>
+    <button class="kind-btn" id="lang" aria-label="Voice language">EN</button>
+    <input type="file" id="photoIn" accept="image/*" hidden>
+    <button class="ib" id="snap" aria-label="Snap it, book it" title="Photo of a card or appointment slip"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>
+    <button class="ib" id="talkBtn" aria-label="Talk to PHONIEX" title="Talk to PHONIEX"><svg class="i" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></button>
+    <button class="ib" id="mic" aria-label="Speak"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="ib send" id="send" aria-label="Send" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+   </div>
+  </div>
+  <p class="note">PHONIEX AI can make mistakes. Check dates and details before you share.</p>
+ </div>
+</main>
+</div>
+<dialog class="vset" id="vset" aria-labelledby="vsetT">
+ <div class="vh"><b id="vsetT">Voice &amp; dictionary</b><button type="button" class="dx" data-vclose aria-label="Close">✕</button></div>
+ <small>Speak naturally. PHONIEX writes it clean, spells your words right and fills in your saved text.</small>
+ <label class="vrow">Voice language<select id="vLang"></select></label>
+ <label class="vrow chk"><input type="checkbox" id="vClean"><span><b>Smart clean-up</b><small>Removes “um” and “uh”, repeated words and fixes punctuation. Say “scratch that” or “I mean” to correct yourself. You can always undo it.</small></span></label>
+ <h4>My dictionary</h4><small>Names and words PHONIEX should always spell right: your business, services, clients.</small>
+ <div class="addrow"><input class="inp" id="dWrite" placeholder="Write it as, e.g. PHONIEX" maxlength="60"><input class="inp" id="dSay" placeholder="It hears, e.g. phoenix (optional)" maxlength="60"><button type="button" class="btn sm" id="dAdd">Add</button></div>
+ <div class="vlist" id="dList"></div>
+ <h4>Snippets</h4><small>Say or type a short phrase and PHONIEX writes your full text.</small>
+ <div class="addrow"><input class="inp" id="sSay" placeholder="When I say, e.g. booking link" maxlength="40"></div>
+ <textarea class="inp" id="sText" rows="2" maxlength="2000" placeholder="Write this, e.g. Book your meeting here: phoniexintelligence.com"></textarea>
+ <div class="row" style="margin-top:8px"><button type="button" class="btn sm" id="sAdd">Add snippet</button></div>
+ <div class="vlist" id="sList"></div>
+ <h4>Share with my team</h4><small>Send your dictionary and snippets to a colleague as a file. With team accounts this will happen automatically.</small>
+ <div class="row"><button type="button" class="btn ghost sm" id="vExp">Download file</button><label class="btn ghost sm" style="cursor:pointer">Import file<input type="file" id="vImp" accept=".json,application/json" hidden></label></div>
+</dialog>
+<div class="toasts" id="toasts" aria-live="assertive"></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+const FEATHER='<svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>';
+const pad=n=>String(n).padStart(2,'0');
+const uaeNow=()=>new Date(Date.now()+4*3600e3);
+const ymd=d=>d.toISOString().slice(0,10);
+const tomorrow=()=>ymd(new Date(uaeNow().getTime()+864e5));
+
+/* ---------- fields, examples and suggestions by area ---------- */
+const CATS={
+ education:{name:'Education',ex:[
+  ['form','Assignment submission','Students hand in assignments with a file','Create an assignment submission form'],
+  ['form','Test registration','Register students for a test','Create a test registration form'],
+  ['form','Project proposal','Teams propose their project','Create a project proposal form'],
+  ['reminder','Homework reminder','Remind students before the deadline','Remind my class about the homework tomorrow at 7 pm'],
+  ['appointment','Parent meeting','Book a parent–teacher meeting','Book a parent–teacher meeting next Monday at 10 am']],
+  sugg:['Assignment submission form for grade 8 science','Test registration form with subject and date','Project proposal form for team projects','Class attendance form','Course feedback form','Exam reminder for Thursday at 8 am']},
+ hospital:{name:'Hospital & clinic',ex:[
+  ['appointment','Patient appointment','Book a visit with a doctor','Book a dental appointment tomorrow at 4 pm'],
+  ['reminder','Follow-up reminder','Remind a patient about a follow-up','Remind me about the patient follow-up call in 3 days at 10 am'],
+  ['form','Patient intake','New patient details and history','Create a patient intake form'],
+  ['form','Appointment request','Patients request a time and department','Create a clinic appointment request form'],
+  ['reminder','Medication reminder','Daily medicine reminder','Remind me to take my medicine every day at 9 pm']],
+  sugg:['Patient intake form with insurance','Appointment request form for a clinic','Follow-up visit form after treatment','Patient satisfaction survey','Medication reminder every day at 9 pm','Lab results follow-up reminder']},
+ business:{name:'Business',ex:[
+  ['form','Client intake','New client details and needs','Create a client intake form'],
+  ['form','Service feedback','Rate the service after a visit','Create a service feedback form'],
+  ['appointment','Client meeting','Book a meeting with a client','Book a meeting with a new client on Wednesday at 11 am'],
+  ['reminder','Follow-up call','Remind me to call a lead','Remind me to follow up with the lead tomorrow at 10 am']],
+  sugg:['Client intake form','Service feedback form with rating','Job application form','Quote request form','Invoice payment reminder on the 1st of every month','Weekly team meeting every Sunday at 9 am']},
+ events:{name:'Events',ex:[
+  ['form','Event registration','Names, tickets and preferences','Create an event registration form'],
+  ['form','RSVP','Will you attend?','Create a wedding RSVP form'],
+  ['reminder','Event reminder','Remind guests the day before','Remind guests about the event on Friday at 6 pm']],
+  sugg:['Event registration form','Wedding RSVP form','Workshop sign-up form','Volunteer sign-up form','Event reminder the day before at 6 pm']},
+ salon:{name:'Salon & beauty',ex:[
+  ['appointment','Haircut booking','Book a stylist','Book a haircut on Saturday at 5 pm'],
+  ['form','Client preferences','Skin, hair and allergies','Create a salon client preferences form'],
+  ['reminder','Booking reminder','Remind clients a day before','Remind my client about her appointment tomorrow at 2 pm']],
+  sugg:['Salon booking form','Client preferences form','Treatment consent form','Appointment reminder the day before']},
+ restaurant:{name:'Restaurant',ex:[
+  ['appointment','Table booking','Reserve a table','Book a table for 4 on Friday at 8 pm'],
+  ['form','Catering request','Event catering details','Create a catering request form'],
+  ['form','Customer feedback','Rate food and service','Create a restaurant feedback form']],
+  sugg:['Table reservation form','Catering request form','Customer feedback form','Supplier order reminder every Monday at 8 am']}
+};
+/* options that appear when you tap a field */
+const OPTS=[
+ [/subject|مادة/i,['Math','Science','English','Arabic','Islamic Studies','Social Studies','Computer Science','Physics','Chemistry','Biology']],
+ [/grade|class|year|صف/i,['Grade 1','Grade 2','Grade 3','Grade 4','Grade 5','Grade 6','Grade 7','Grade 8','Grade 9','Grade 10','Grade 11','Grade 12','University']],
+ [/department|clinic|specialt|قسم/i,['General Medicine','Pediatrics','Dental','Cardiology','Dermatology','Orthopedics','ENT','Eye clinic','Gynecology','Physiotherapy']],
+ [/insurance|تأمين/i,['Daman','Thiqa','AXA','Oman Insurance','MetLife','Cash / no insurance']],
+ [/emirate|city|location|إمارة/i,['Dubai','Abu Dhabi','Sharjah','Ajman','Ras Al Khaimah','Fujairah','Umm Al Quwain']],
+ [/time slot|preferred time|session/i,['Morning','Afternoon','Evening']],
+ [/service|treatment|خدمة/i,['Consultation','Haircut','Facial','Massage','Manicure','Check-up','Cleaning']],
+ [/type|category|نوع/i,['Option A','Option B','Option C','Other']],
+ [/symptom|أعراض/i,['Fever','Cough','Headache','Pain','Allergy','Other']],
+ [/attend|rsvp|coming|حضور/i,['Yes, I will attend','No, I can\'t attend','Maybe']]
+];
+const EXTRA={education:['Student ID','Teacher name','Due date','Upload file','Parent phone','Comments'],hospital:['Emirates ID','Date of birth','Allergies','Current medication','Emergency contact','Insurance'],business:['Company name','Budget','Preferred contact time','How did you hear about us?','Upload file'],events:['Number of guests','Dietary needs','Phone','T-shirt size'],salon:['Preferred stylist','Allergies','Preferred time slot','Phone'],restaurant:['Number of guests','Dietary needs','Occasion','Phone'],'':['Phone','Email','Date','Comments','Upload file','Rating']};
+
+/* ---------- built-in templates (work without AI) ---------- */
+const F=(label,type='short',required=true,options)=>({label,type,required,...(options?{options}:{})});
+const TPL={
+ assignment:{title:'Assignment submission',description:'Hand in your assignment before the deadline.',fields:[F('Student name'),F('Student ID'),F('Grade / class','select',true,OPTS[1][1]),F('Subject','select',true,OPTS[0][1]),F('Assignment title'),F('Upload your work','file'),F('Notes for the teacher','long',false)]},
+ test:{title:'Test registration',description:'Register for the upcoming test.',fields:[F('Student name'),F('Grade / class','select',true,OPTS[1][1]),F('Subject','select',true,OPTS[0][1]),F('Test date','date'),F('Need extra time or support?','yesno',false),F('Parent phone','phone')]},
+ project:{title:'Project proposal',description:'Tell us about your project idea.',fields:[F('Team members','long'),F('Project title'),F('Subject','select',true,OPTS[0][1]),F('What will you build or research?','long'),F('Deadline','date'),F('Upload a sketch or plan','file',false)]},
+ attendance:{title:'Class attendance',description:'',fields:[F('Student name'),F('Grade / class','select',true,OPTS[1][1]),F('Date','date'),F('Present?','radio',true,['Present','Absent','Late'])]},
+ intake:{title:'Patient intake',description:'Please complete before your visit.',fields:[F('Full name'),F('Date of birth','date'),F('Emirates ID'),F('Phone','phone'),F('Insurance','select',true,OPTS[3][1]),F('Allergies','long',false),F('Current medication','long',false),F('Reason for visit','long')]},
+ clinicreq:{title:'Appointment request',description:'Choose a department and a time that suits you.',fields:[F('Full name'),F('Phone','phone'),F('Department','select',true,OPTS[2][1]),F('Preferred date','date'),F('Preferred time slot','radio',true,OPTS[5][1]),F('Insurance','select',false,OPTS[3][1]),F('Reason for visit','long',false)]},
+ followup:{title:'Follow-up after your visit',description:'',fields:[F('Patient name'),F('Visit date','date'),F('How do you feel now?','rating'),F('Are you taking your medication?','yesno'),F('Any symptoms?','checkbox',false,OPTS[8][1]),F('Anything else?','long',false)]},
+ client:{title:'Client intake',description:'Tell us about you and what you need.',fields:[F('Full name'),F('Company name',undefined,false),F('Email','email'),F('Phone','phone'),F('Emirate','select',false,OPTS[4][1]),F('What do you need?','long'),F('Budget','select',false,['Under AED 5,000','AED 5,000–20,000','AED 20,000–100,000','Over AED 100,000'])]},
+ feedback:{title:'Service feedback',description:'Thank you for visiting us.',fields:[F('Your name',undefined,false),F('How was your experience?','rating'),F('What did you like?','long',false),F('What can we improve?','long',false),F('Would you recommend us?','yesno')]},
+ job:{title:'Job application',description:'',fields:[F('Full name'),F('Email','email'),F('Phone','phone'),F('Position','short'),F('Years of experience','number'),F('Upload your CV','file')]},
+ event:{title:'Event registration',description:'',fields:[F('Full name'),F('Email','email'),F('Phone','phone'),F('Number of guests','number'),F('Dietary needs','checkbox',false,['None','Vegetarian','Vegan','Gluten-free','Nut allergy'])]},
+ rsvp:{title:'RSVP',description:'Please let us know if you can come.',fields:[F('Full name'),F('Will you attend?','radio',true,OPTS[9][1]),F('Number of guests','number',false),F('Message','long',false)]},
+ salonpref:{title:'Client preferences',description:'',fields:[F('Full name'),F('Phone','phone'),F('Service','select',true,OPTS[6][1]),F('Preferred stylist',undefined,false),F('Allergies or sensitivities','long',false)]},
+ catering:{title:'Catering request',description:'',fields:[F('Full name'),F('Phone','phone'),F('Event date','date'),F('Number of guests','number'),F('Cuisine','checkbox',false,['Emirati','Arabic','Indian','Italian','Asian']),F('Details','long',false)]},
+ general:{title:'Request form',description:'',fields:[F('Full name'),F('Email','email'),F('Phone','phone'),F('Details','long')]}
+};
+function pickTpl(t,cat){t=t.toLowerCase();
+ const m=[[/assign|واجب/,'assignment'],[/test|exam|quiz|اختبار|امتحان/,'test'],[/project|مشروع/,'project'],[/attend|حضور/,'attendance'],[/intake|patient|مريض/,'intake'],[/follow/,'followup'],[/clinic|hospital|doctor|dental|عيادة|مستشفى/,'clinicreq'],[/feedback|survey|rate|تقييم/,'feedback'],[/job|cv|career|وظيف/,'job'],[/rsvp|wedding|زفاف/,'rsvp'],[/event|workshop|register|تسجيل/,'event'],[/salon|hair|beauty|صالون/,'salonpref'],[/cater|restaurant|مطعم/,'catering'],[/client|customer|lead|عميل/,'client']];
+ for(const [re,k] of m)if(re.test(t))return k;
+ return {education:'assignment',hospital:'intake',business:'client',events:'event',salon:'salonpref',restaurant:'catering'}[cat]||'general'}
+/* Arabic: drop tashkeel, shadda and tatweel; Arabic-Indic digits to 0-9 */
+function normAr(t){return String(t??'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,c=>c.charCodeAt(0)-0x6F0)}
+function whenFrom(t){const d=uaeNow();let day=null,time=null;let s=normAr(t).toLowerCase();const iso=s.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);if(iso&&!isNaN(Date.parse(iso[0]))){day=iso[0];s=s.replace(iso[0],' ')}
+ if(day){}else if(/today|اليوم/.test(s))day=ymd(d);else if(/tomorrow|بكرة|بكره|باچر|باكر|باجر|غدا|غداً/.test(s))day=tomorrow();
+ const arD=['الاحد|الأحد','الاثنين|الإثنين|الاثنين','الثلاثاء|الثلاثا','الاربعاء|الأربعاء|الاربعا|الأربعا','الخميس','الجمعة|الجمعه','السبت'];arD.forEach((n,i)=>{if(!day&&new RegExp('(?:^|\\s|يوم\\s*)('+n+')').test(s)){const diff=((i-d.getUTCDay())+7)%7||7;day=ymd(new Date(d.getTime()+diff*864e5))}});
+ const inD=s.match(/in (\d+) days?/);if(inD&&!iso)day=ymd(new Date(d.getTime()+inD[1]*864e5));
+ const days=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];days.forEach((n,i)=>{if(!day&&s.includes(n)){const diff=((i-d.getUTCDay())+7)%7||7;day=ymd(new Date(d.getTime()+diff*864e5))}});
+ const tm=s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|ص(?![\u0600-\u06FF])|م(?![\u0600-\u06FF]))?/);if(tm&&+tm[1]<=24){let h=+tm[1];const ap=tm[3];if((ap==='pm'||ap==='م')&&h<12)h+=12;if((ap==='am'||ap==='ص')&&h===12)h=0;if(!ap&&h<12&&/العصر|عصر|المغرب|المسا|مساء|مسا|الليل|بالليل|الظهر|ظهر/.test(s)&&!(h>=11&&/الظهر|ظهر/.test(s)))h+=12;time=pad(h)+':'+pad(+(tm[2]||0))}
+ return {date:day||tomorrow(),time:time||'09:00',repeat:/every day|daily|يومي/.test(s)?'daily':/every week|weekly|every (sun|mon|tue|wed|thu|fri|sat)/.test(s)?'weekly':/every month|monthly|شهري/.test(s)?'monthly':'none'}}
+function localAnswer(text,kind,cat){text=normAr(text);const t=text.toLowerCase();const A=window.PHX_LANG!=='en';const L=(en,ar)=>A?ar:en;
+ if(kind==='minutes'){const pts=text.split(/(?<=[.!?؟])\s+|\n+/).map(x=>x.trim()).filter(Boolean);const acts=pts.filter(x=>/\b(will|need to|must|should|todo|to do|follow up|send|call|by (sun|mon|tue|wed|thu|fri|sat)\w*|tomorrow|next week)\b|سوف|لازم|يجب/i.test(x));
+  return {type:'answer',reply:L('Meeting minutes','محضر الاجتماع')+' ('+new Date().toLocaleDateString(A?'ar-AE-u-nu-latn':'en-GB')+')\n\n'+L('Notes:','الملاحظات:')+'\n'+pts.map(x=>'- '+x).join('\n')+(acts.length?'\n\n'+L('Action items:','المهام:')+'\n'+acts.map(x=>'- '+x).join('\n'):''),suggestions:A?['ذكرني بالمهام','خله أقصر','شاركه على الواتساب']:['Set a reminder for the action items','Make it shorter','Share it on WhatsApp']}}
+ if(/(are|r) (you|u) (an? )?(ai|bot|robot|agent|human|real)|who are you|what are you|what can you do|introduce yourself|من انت|من أنت|هل انت|ماذا تستطيع/.test(t))
+  return {type:'answer',reply:L("I'm PHONIEX AI from PHONIEX Intelligence. I make sure you never miss anything: bookings, appointments, reminders, notes and registrations, in English, Arabic or Emirati, and I notify you on time. What should I keep track of?","أنا مساعد العنقاء من PHONIEX، مساعد ذكي (مب إنسان). أرتب لك الحجوزات والمواعيد والتذكيرات والملاحظات والتسجيلات، بالعربي أو الإنجليزي أو الإماراتي، وأنبهك على الوقت. شو تبا أتابع لك؟"),suggestions:A?['ذكرني أتصل بالعميل باچر الساعة 10 الصبح','ملاحظة: أغراض البيت','سو لي نموذج تسجيل']:['Remind me to call a client tomorrow at 10 am','Note: shopping list','Create a registration form']};
+ if(/^(hi|hello|hey|salam|السلام|مرحبا|اهلا|أهلا|هلا)(\s|$|!|،|,)/.test(t))return {type:'answer',reply:L("Hello! I'm PHONIEX AI. Ask me anything, or tell me what you'd like to organise today.","هلا والله! أنا مساعد العنقاء. اسألني أي شي، أو قول لي شو تبا ترتب اليوم."),suggestions:A?['شو تقدر تسوي؟','سو لي نموذج حجز','ذكرني أتصل بالعميل باچر الساعة 10 الصبح']:['What can you do?','Create a booking form','Remind me to call a client tomorrow at 10 am']};
+ if(kind==='note'||/^(note|take a note|write down|save this|keep this)\b|ملاحظة|ملاحظه|دوّن|دون |سجل عندك|اكتب لي/i.test(text)){const body=text.replace(/^(note|take a note|write down|save this|keep this|ملاحظة|ملاحظه)\s*:?\s*/i,'').trim();
+  return {type:'note',reply:AR.test(text)?'سجلتها لك. عدّل اللي تبا واضغط حفظ.':'Here is your note. Edit anything, then tap Save.',note:{title:(body.split('\n')[0]||'Note').slice(0,60),text:body,tags:[]},suggestions:[AR.test(text)?'ذكرني فيها باچر':'Remind me about this tomorrow','Make it a checklist']}}
+ if(!kind&&!/form|survey|register|registration|sign.?up|application|apply|intake|feedback|rsvp|questionnaire|remind|reminder|book|booking|appointment|meeting|schedule|reserve|نموذج|استبيان|تسجيل|تذكير|ذكرني|ذكريني|فكرني|نبهني|موعد|حجز|احجز|اجتماع/i.test(t)){
+  return {type:'answer',reply:L("I can help with that. Tell me a bit more, or ask me to turn it into something useful: a form to collect details, a reminder so you don't forget, or an appointment for your calendar.","أقدر أساعدك. قول لي أكثر، أو خلني أحوله لشي ينفعك: نموذج تجمع فيه البيانات، أو تذكير عشان ما تنسى، أو موعد في تقويمك."),suggestions:A?['سو نموذج لهذا','ذكرني فيه باچر الساعة 9 الصبح','احجز موعد لهذا']:['Make a form for this','Remind me about this tomorrow at 9 am','Book an appointment for this']}}
+ const k=kind||(/^(book|احجز)|appointment|موعد/.test(t)?'appointment':/remind|reminder|ذكر|فكرني|نبهني|تذكير/.test(t)?'reminder':/book |booking|reserve|meeting|حجز/.test(t)?'appointment':'form');
+ let title=text.replace(/^(please\s+)?(create|make|build|add|book|set|remind me( to| about)?|remind)\s+((a|an|the|me)\s+)?/i,'').replace(/\b(today|tomorrow|at \d.*|on \w+day.*|every .*|in \d+ days?.*)$/i,'').trim();
+ if(!AR.test(title))title=title.replace(/\s*(on\s+)?\d{4}-\d{2}-\d{2}.*$/i,'').trim();
+ if(AR.test(title))title=title.split(/[.!؟،,\n]/)[0].replace(/(يوم\s+)?\d{4}-\d{2}-\d{2}/g,' ').replace(/^(لو سمحت\s+)?(ذكرني|ذكريني|فكرني|نبهني|احجز لي|احجزلي|احجز|سجل لي|عندي)\s*(ب|بـ|ان|إن|أن)?\s*/,'').replace(/(باچر|باكر|باجر|بكرة|بكره|اليوم|غدا|(يوم\s+)?(الاحد|الأحد|الاثنين|الإثنين|الثلاثاء|الاربعاء|الأربعاء|الخميس|الجمعة|السبت)|الساعة\s*\d{1,2}(:\d{2})?|\d{1,2}(:\d{2})?(\s*(ص|م)(?![\u0600-\u06FF]))?|الصبح|الصباح|العصر|الظهر|المغرب|المسا|مساء|بالليل|الليل)/g,' ').replace(/\s{2,}/g,' ').trim();
+ const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+ if(k==='reminder'){const w=whenFrom(text);return {type:'reminder',reply:L('Here is your reminder. Check the date and time, then add it to your calendar.','هذا تذكيرك. شيّك على اليوم والساعة، وبعدين احفظه أو ضيفه للتقويم.'),reminder:{title:cap(title)||L('Reminder','تذكير'),...w,note:''},suggestions:A?['خله يتكرر كل أسبوع','ذكرني بعد قبل بساعة','سو نموذج لهذا']:['Make it repeat every week','Also remind me 1 hour before','Create a form for this']}}
+ if(k==='appointment'){const w=whenFrom(text);return {type:'appointment',reply:L('Here is the appointment. Adjust anything, then add it to your calendar or share it.','هذا الموعد. عدّل اللي تبا، وبعدين ضيفه للتقويم أو شاركه.'),appointment:{title:cap(title)||L('Appointment','موعد'),with:'',date:w.date,time:w.time,minutes:30,place:'',note:''},suggestions:A?['ذكرني قبله بيوم','سو نموذج حجز لهذا','خله 60 دقيقة']:['Add a reminder the day before','Create a booking form for this','Make it 60 minutes']}}
+ const f=JSON.parse(JSON.stringify(TPL[pickTpl(text,cat)]));if(/arabic|عربي/.test(t))f.description+=' (Arabic and English)';
+ return {type:'form',reply:L('Here is a form to start with. Tap any field to see options, or add more fields below.','هذا نموذج تبدا فيه. اضغط أي خانة تشوف الخيارات، أو ضيف خانات تحت.'),form:f,suggestions:A?['ضيف سؤال تقييم','خله أقصر','ضيف رفع ملف','ذكرني بالموعد النهائي']:['Add a rating question','Make it shorter','Add a file upload','Create a reminder for the deadline']}}
+
+/* your own fields (areas) */
+function C(k){if(CATS[k])return CATS[k];if(k&&k.startsWith('my:')){const n=k.slice(3);return {name:n,ex:[['form',`${n} booking form`,'Name, phone and preferred time',`Create a booking form for ${n}`],['form',`${n} registration`,'Collect details from new people',`Create a registration form for ${n}`],['appointment',`${n} appointment`,'Add a meeting to your calendar',`Book a ${n} appointment tomorrow at 10 am`],['reminder',`${n} reminder`,'Never miss a task',`Remind me about ${n} tomorrow at 9 am`],['form',`${n} feedback`,'Ask people how it went',`Create a feedback form for ${n}`]],sugg:[`Booking form for ${n}`,`Registration form for ${n}`,`Feedback form for ${n}`,`Request form for ${n}`,`Reminder for ${n} every week`]}}return null}
+/* ---------- state ---------- */
+let myCats=LS.get('phx_mycats',[]),cat=LS.get('phx_cat',''),kind='',chats=LS.get('phx_chats',[]),items=LS.get('phx_items',[]),pins=LS.get('phx_pins',[]),cur=null,busy=false;
+const save=()=>{LS.set('phx_chats',chats.slice(0,40));LS.set('phx_items',items.slice(0,200));LS.set('phx_pins',pins);renderSide();try{window.PHX_onItems&&window.PHX_onItems(upcoming())}catch(_){}try{window.PHX_onSave&&window.PHX_onSave()}catch(_){}};
+function newChat(){cur={id:Date.now().toString(36),title:'New chat',msgs:[]};render();closeSide();$('q').focus()}
+function openChat(id){const c=chats.find(x=>x.id===id);if(c){cur=c;render();closeSide()}}
+
+/* ---------- sidebar ---------- */
+function renderSide(){
+ ['form','reminder','appointment','note'].forEach(k=>{const n=items.filter(i=>i.type===k).length;$('c'+k[0].toUpperCase()+k.slice(1)).textContent=n||''});
+ $('cUpcoming').textContent=upcoming().length||'';
+ const term=($('search').value||'').toLowerCase();
+ const pinned=chats.filter(c=>pins.includes(c.id));
+ $('pinned').innerHTML=$('pinT').getAttribute('aria-expanded')==='false'?'':(pinned.length?pinned.map(c=>row(c,true)).join(''):'<p class="empty" style="color:var(--dim);font-size:13px;padding:2px 12px;margin:0">Pin a chat to keep it here.</p>');
+ const rec=chats.filter(c=>!pins.includes(c.id)&&(!term||c.title.toLowerCase().includes(term)));
+ $('recents').innerHTML=rec.length?rec.map(c=>row(c,false)).join(''):'<p class="empty">Your chats will appear here.</p>';
+ const n=(LS.get('phx_name','')||'P').trim()[0]||'P';$('meIni').textContent=n.toUpperCase()}
+const row=(c,p)=>`<button data-open="${c.id}"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>${esc(c.title)}</span></button>`;
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openChat(o.dataset.open)});
+$('pinT').onclick=()=>{const b=$('pinT');b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true');b.querySelector('svg').style.transform=b.getAttribute('aria-expanded')==='true'?'':'rotate(180deg)';renderSide()};
+$('searchBtn').onclick=()=>{$('search').hidden=!$('search').hidden;if(!$('search').hidden)$('search').focus()};
+$('search').oninput=renderSide;
+$('newChat').onclick=newChat;
+$('pinBtn').onclick=()=>{if(!cur)return;pins=pins.includes(cur.id)?pins.filter(x=>x!==cur.id):[cur.id,...pins];save();render()};
+const closeSide=()=>{$('side').classList.remove('open');$('shade').classList.remove('open')};
+$('openSide').onclick=()=>{if(innerWidth>860){document.querySelector('.app').classList.toggle('closed');LS.set('phx_sideclosed',document.querySelector('.app').classList.contains('closed'))}else{$('side').classList.add('open');$('shade').classList.add('open')}};
+if(LS.get('phx_sideclosed',false))document.querySelector('.app').classList.add('closed');
+$('shade').onclick=closeSide;
+document.querySelectorAll('.nav [data-view]').forEach(b=>b.onclick=()=>{showSaved(b.dataset.view);closeSide()});
+
+/* ---------- main view ---------- */
+function render(){view='';$('title').textContent=cur&&cur.msgs.length?cur.title:'PHONIEX AI';$('pinBtn').hidden=!(cur&&cur.msgs.length);if(cur)$('pinBtn').style.borderColor=pins.includes(cur.id)?'var(--or)':'';
+ const inner=$('inner');inner.innerHTML='';
+ if(!cur||!cur.msgs.length){inner.innerHTML=welcome();bindWelcome();return}
+ cur.msgs.forEach(m=>inner.append(msgEl(m)));scrollEnd()}
+function welcome(){const h=uaeNow().getUTCHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+ const ex=['Remind me to call the client tomorrow at 10 am','ذكرني باچر الساعة 8 الصبح أودي السيارة الكراج','Book a meeting with Ahmed on Sunday at 11 am','Note: things to bring for the camping trip','Create an event registration form','عندي موعد أسنان يوم الخميس الساعة 4 العصر'];
+ return `<div class="hello" style="padding-top:9vh">${window.PHX_avatar?PHX_avatar(88):FEATHER}<h1>${g}. What should I keep track of?</h1><p>Bookings, appointments, reminders, notes and registrations, in English, عربي or إماراتي. I'll notify you so nothing gets missed.</p><div class="tiles" id="wTiles"></div><p style="margin:22px 0 0;color:var(--dim);font-size:13px">Or just type it, for example:</p><div class="sugg" id="wEx" style="justify-content:center;margin-top:18px">${ex.map(x=>`<span class="chip" data-ask="${esc(x)}" dir="auto">${esc(x)}</span>`).join('')}</div><button type="button" class="snapchip" id="wSnap"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Snap an invitation card or appointment slip, and I’ll book it</button></div>`}
+function bindWelcome(){const tw=$('wTiles');if(tw){tw.innerHTML=tilesHtml();tw.onclick=tileClick};const w=$('wEx');if(w)w.onclick=e=>{const c=e.target.closest('[data-ask]');if(c)ask(c.dataset.ask)};const s=$('wSnap');if(s)s.onclick=pickPhoto}
+function msgEl(m){const d=document.createElement('div');d.className='msg '+(m.role==='user'?'user':'ai');
+ if(m.role==='user'){const th=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.thumb||'')?`<img src="${m.thumb}" alt="">`:'';d.innerHTML=`<div class="bub" dir="auto">${th}${esc(m.text)}</div>`;return d}
+ d.innerHTML=(window.PHX_avatar?PHX_avatar(32,m.loading?'think':'still'):FEATHER)+'<div class="body"></div>';const body=d.querySelector('.body');
+ if(m.loading){body.innerHTML='<p class="dots"><span></span><span></span><span></span></p>';return d}
+ body.innerHTML=`<p dir="auto">${esc(m.data.reply||'')}</p>`+(m.data.offline?'<p class="mode" style="text-align:left">Simple demo answer: the full AI is not connected right now.</p>':'');
+ const r=m.data;if(r.type==='form'&&r.form)body.append(formCard(r.form,m));
+ if(r.type==='reminder'&&r.reminder)body.append(timeCard('reminder',r.reminder,m));
+ if(r.type==='appointment'&&r.appointment)body.append(timeCard('appointment',r.appointment,m));
+ if(r.type==='note'&&r.note)body.append(noteCard(r.note,m));
+ if(r.type==='request'&&r.request)body.append(requestCard(r.request,m));
+ try{window.PHX_msg&&window.PHX_msg(body,m)}catch(_){}
+ if(r.suggestions&&r.suggestions.length){const s=document.createElement('div');s.className='sugg';s.innerHTML=r.suggestions.slice(0,5).map(x=>`<span class="chip" data-ask="${esc(x)}">${esc(x)}</span>`).join('');s.onclick=e=>{const c=e.target.closest('[data-ask]');if(c)ask(c.dataset.ask)};body.append(s)}
+ return d}
+const TYPES={short:'Short answer',long:'Paragraph',email:'Email',phone:'Phone',number:'Number',date:'Date',time:'Time',select:'Dropdown',radio:'Multiple choice',checkbox:'Checkboxes',rating:'Rating 1–5',yesno:'Yes / No',file:'File upload'};
+function optsFor(label){for(const [re,o] of OPTS)if(re.test(label))return o;return null}
+function formCard(f,m){const el=document.createElement('div');el.className='card';let open=null;
+ const isChoice=t=>['select','radio','checkbox'].includes(t);
+ const draw=()=>{const extra=(EXTRA[cat]||EXTRA['']).filter(x=>!f.fields.some(q=>q.label.toLowerCase()===x.toLowerCase()));
+  el.innerHTML=`<span class="kind">Form</span><h3 dir="auto" contenteditable="true" spellcheck="false" data-edit="title">${esc(f.title)}</h3>${f.description?`<p class="d" dir="auto">${esc(f.description)}</p>`:''}
+  ${f.fields.map((q,i)=>{const sug=(optsFor(q.label)||[]).filter(o=>!(q.options||[]).includes(o));return `<div class="fld${i===open?' open':''}" data-i="${i}" tabindex="0"><div class="h"><b dir="auto">${esc(q.label)}${q.required?' <span style="color:var(--or2)">*</span>':''}</b><span class="t">${TYPES[q.type]||q.type}</span><button class="x" data-del="${i}" aria-label="Remove ${esc(q.label)}">×</button></div>
+   ${q.options&&q.options.length&&i!==open?`<div class="opts">${q.options.slice(0,8).map(o=>`<span>${esc(o)}</span>`).join('')}${q.options.length>8?`<span>+${q.options.length-8}</span>`:''}</div>`:''}
+   <div class="sub"><small>Question</small><input class="inp" data-label="${i}" value="${esc(q.label)}" dir="auto" aria-label="Question text">
+    <small style="margin-top:10px">Answer type</small><div class="opts">
+    ${Object.entries(TYPES).map(([k,v])=>`<span class="chip" data-type="${k}" data-i="${i}" style="${k===q.type?'border-color:var(--or);background:#2A160B':''}">${v}</span>`).join('')}
+    <span class="chip" data-req="${i}">${q.required?'Make optional':'Make required'}</span></div>
+    <small style="margin-top:10px">Choices ${isChoice(q.type)?'':'(adding one turns this into a dropdown)'}</small>
+    <div class="opts">${(q.options||[]).map((o,j)=>`<span class="chip" style="border-color:var(--or)">${esc(o)} <b data-rmopt="${j}" data-i="${i}" role="button" aria-label="Remove ${esc(o)}" style="margin-left:4px;color:var(--mut)">×</b></span>`).join('')||'<span style="color:var(--dim);border:0;background:none;padding:0">No choices yet</span>'}</div>
+    <div class="addrow"><input class="inp" data-newopt="${i}" placeholder="Add your own choice…" dir="auto" aria-label="New choice"><button class="btn ghost sm" data-addopt="${i}">Add</button></div>
+    ${sug.length?`<small style="margin-top:8px">Suggested choices:</small><div class="opts">${sug.map(o=>`<span class="chip add" data-opt="${esc(o)}" data-i="${i}">+ ${esc(o)}</span>`).join('')}</div>`:''}
+   </div></div>`}).join('')}
+  <small style="display:block;color:var(--dim);margin-top:14px">Add your own question:</small>
+  <div class="addrow"><input class="inp" data-newf placeholder="Type any question, e.g. Favourite colour" dir="auto" aria-label="New question"><select class="inp" data-newft aria-label="Answer type" style="max-width:150px">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><button class="btn ghost sm" data-addown>Add</button></div>
+  ${extra.length?`<small style="display:block;color:var(--dim);margin-top:10px">Or pick one:</small><div class="opts">${extra.slice(0,8).map(x=>`<span class="chip add" data-addf="${esc(x)}">+ ${esc(x)}</span>`).join('')}</div>`:''}
+  <div class="row"><button class="btn" data-act="save">Save form</button><button class="btn ghost" data-act="copy">Copy</button><button class="btn ghost" data-act="wa">Share on WhatsApp</button></div>`};
+ draw();
+ const addOpt=(i,val)=>{val=(val||'').trim();if(!val)return;const q=f.fields[i];q.options=q.options||[];if(!q.options.includes(val))q.options.push(val);if(!isChoice(q.type))q.type='select';open=i;draw();persist(m);const n=el.querySelector(`[data-newopt="${i}"]`);n&&n.focus()};
+ const addOwn=()=>{const inp=el.querySelector('[data-newf]'),ty=el.querySelector('[data-newft]').value,l=inp.value.trim();if(!l)return;const o=optsFor(l);f.fields.push({label:l,type:ty,required:false,...(isChoice(ty)?{options:o||[]}:{})});open=isChoice(ty)?f.fields.length-1:null;draw();persist(m)};
+ el.addEventListener('click',e=>{const t=e.target;
+  if(t.closest('[data-del]')){f.fields.splice(+t.closest('[data-del]').dataset.del,1);open=null;draw();persist(m);return}
+  const ty=t.closest('[data-type]');if(ty){const i=+ty.dataset.i,q=f.fields[i];q.type=ty.dataset.type;if(isChoice(q.type)&&!(q.options||[]).length)q.options=(optsFor(q.label)||[]).slice(0,4);open=i;draw();persist(m);return}
+  const rq=t.closest('[data-req]');if(rq){const i=+rq.dataset.req;f.fields[i].required=!f.fields[i].required;open=i;draw();persist(m);return}
+  const rm=t.closest('[data-rmopt]');if(rm){const i=+rm.dataset.i;f.fields[i].options.splice(+rm.dataset.rmopt,1);open=i;draw();persist(m);return}
+  const op=t.closest('[data-opt]');if(op){addOpt(+op.dataset.i,op.dataset.opt);return}
+  const ao=t.closest('[data-addopt]');if(ao){const i=+ao.dataset.addopt;addOpt(i,el.querySelector(`[data-newopt="${i}"]`).value);return}
+  if(t.closest('[data-addown]')){addOwn();return}
+  const ad=t.closest('[data-addf]');if(ad){const l=ad.dataset.addf;const o=optsFor(l);f.fields.push({label:l,type:/date/i.test(l)?'date':/upload|file|cv/i.test(l)?'file':/phone/i.test(l)?'phone':/email/i.test(l)?'email':/rating/i.test(l)?'rating':/number|guests/i.test(l)?'number':o?'select':/comment|allerg|medication/i.test(l)?'long':'short',required:false,...(o?{options:o.slice(0,4)}:{})});draw();persist(m);return}
+  const act=t.closest('[data-act]');if(act){const txt=f.title+'\n\n'+f.fields.map((q,i)=>`${i+1}. ${q.label}${q.required?' *':''} (${TYPES[q.type]||q.type})${q.options&&q.options.length?': '+q.options.join(', '):''}`).join('\n');
+   if(act.dataset.act==='save'){saveItem('form',f.title,f);act.textContent='Saved ✓'}
+   if(act.dataset.act==='copy'){navigator.clipboard&&navigator.clipboard.writeText(txt);act.textContent='Copied ✓'}
+   if(act.dataset.act==='wa')window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');return}
+  if(t.closest('input,select,.sub'))return;
+  const fl=t.closest('.fld');if(fl){const i=+fl.dataset.i;open=open===i?null:i;draw()}});
+ el.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;
+  if(t.dataset.newopt!==undefined){e.preventDefault();addOpt(+t.dataset.newopt,t.value)}
+  else if(t.dataset.newf!==undefined){e.preventDefault();addOwn()}
+  else if(t.dataset.label!==undefined){e.preventDefault();t.blur()}});
+ el.addEventListener('input',e=>{const t=e.target;if(t.dataset.edit==='title'){f.title=t.textContent.trim();persist(m)}
+  if(t.dataset.label!==undefined){const i=+t.dataset.label;f.fields[i].label=t.value;const b=el.querySelector(`.fld[data-i="${i}"] .h b`);if(b)b.textContent=t.value;persist(m)}});
+ return el}
+const ALERTS=[[0,'At the time'],[15,'15 min before'],[60,'1 hour before'],[120,'2 hours before'],[1440,'1 day before'],[10080,'1 week before'],[43200,'30 days before'],[129600,'90 days before']];
+const AR=/[؀-ۿ]/;
+/* ---------- Ramadan timing: times that follow Iftar (Maghrib) and Suhoor (Fajr), UAE ---------- */
+function sunAt(ymdStr,angle,rise){const R=Math.PI/180,lat=25.2048,lng=55.2708;const J=Date.parse(ymdStr+'T12:00:00Z')/864e5+2440587.5;
+ const n=Math.ceil(J-2451545.0+0.0008),Js=n-lng/360;const M=(357.5291+0.98560028*Js)%360;const C=1.9148*Math.sin(M*R)+0.02*Math.sin(2*M*R)+0.0003*Math.sin(3*M*R);
+ const L=(M+C+180+102.9372)%360;const Jt=2451545+Js+0.0053*Math.sin(M*R)-0.0069*Math.sin(2*L*R);const d=Math.asin(Math.sin(L*R)*Math.sin(23.44*R));
+ const w=Math.acos((Math.sin(angle*R)-Math.sin(lat*R)*Math.sin(d))/(Math.cos(lat*R)*Math.cos(d)))/R;const Jx=rise?Jt-w/360:Jt+w/360;
+ const t=new Date((Jx-2440587.5)*864e5+4*36e5);return t.getUTCHours()*60+t.getUTCMinutes()}
+const maghrib=d=>sunAt(d,-0.833,false),fajr=d=>sunAt(d,-18.2,true);
+const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
+const RAM=[['','Normal time'],['i0','At Iftar'],['i30','30 min after Iftar'],['i90','1½ hours after Iftar'],['i150','After Taraweeh (about 2½ hours after Iftar)'],['s-90','1½ hours before Suhoor ends'],['s-45','45 min before Suhoor ends']];
+function applyRam(o){if(!o.ram||!o.date)return;const base=o.ram[0]==='i'?maghrib(o.date):fajr(o.date),off=+o.ram.slice(1);o.time=hm(base+off);
+ const mg=maghrib(o.date),start=base+off;const before=o.alerts.length;o.alerts=o.alerts.filter(a=>{const at=((start-a)%1440+1440)%1440;return !(at>=mg-15&&at<=mg+30)});o._quiet=before!==o.alerts.length;}
+function ramNote(o){if(!o.ram||!o.date)return '';const ar=window.PHX_LANG!=='en';
+ return ar?`الفطور (المغرب) في دبي هاليوم حوالي ${hm(maghrib(o.date))}، والإمساك (الفجر) ${hm(fajr(o.date))}. الوقت يمشي مع الفطور كل يوم. ما نرسل تنبيهات وقت الفطور.${o._quiet?' شلنا تنبيه كان بيي وقت الفطور.':''}`
+  :`Iftar (Maghrib) in Dubai that day: about ${hm(maghrib(o.date))}. Suhoor ends (Fajr): ${hm(fajr(o.date))}. The time follows Iftar each day. No alerts are sent around Iftar.${o._quiet?' An alert that fell at Iftar was removed.':''}`}
+function timeCard(k,o,m){const el=document.createElement('div');el.className='card';const isA=k==='appointment';
+ o.alerts=(Array.isArray(o.alerts)?o.alerts:[]).map(Number).filter(n=>n>=0&&n<=129600);if(!o.alerts.length)o.alerts=isA?[1440,60]:[0];
+ const draw=()=>{el.innerHTML=`<span class="kind">${isA?'Appointment':'Reminder'}</span><h3 dir="auto" contenteditable="true" spellcheck="false">${esc(o.title)}</h3>
+ <div class="grid2" style="margin-top:10px"><label>Date<input type="date" value="${esc(o.date)}" data-k="date"></label><label>Time<input type="time" value="${esc(o.time)}" data-k="time"></label>
+ ${isA?`<label>With<input value="${esc(o.with||'')}" data-k="with" placeholder="Name" dir="auto"></label><label>Length<select data-k="minutes">${[15,30,45,60,90,120].map(n=>`<option ${+o.minutes===n?'selected':''}>${n}</option>`).join('')}</select></label><label style="grid-column:1/-1">Place or link<input value="${esc(o.place||'')}" data-k="place" placeholder="Clinic, office or video link" dir="auto"></label>`
+ :`<label style="grid-column:1/-1">Repeat<select data-k="repeat">${['none','daily','weekly','monthly'].map(r=>`<option value="${r}" ${o.repeat===r?'selected':''}>${r==='none'?'Does not repeat':'Every '+{daily:'day',weekly:'week',monthly:'month'}[r]}</option>`).join('')}</select></label>`}</div>
+  <div class="grid2" style="margin-top:10px"><label style="grid-column:1/-1">Ramadan timing<select data-ram>${RAM.map(([v,l])=>`<option value="${v}" ${(o.ram||'')===v?'selected':''}>${l}</option>`).join('')}</select></label></div>
+ ${o.ram?`<p class="d" dir="auto" style="margin-top:6px">${esc(ramNote(o))}</p>`:''}
+ ${o.note?`<p class="d" dir="auto" style="margin-top:8px">${esc(o.note)}</p>`:''}
+ <small class="lbl">Notify me</small><div class="opts">${ALERTS.map(([v,l])=>`<span class="chip${o.alerts.includes(v)?' on':''}" data-al="${v}">${l}</span>`).join('')}</div>
+ <div class="row"><button class="btn" data-act="save">${o._saved?'Saved · I’ll notify you ✓':'Save &amp; notify me'}</button><button class="btn ghost" data-act="cal">Add to calendar</button><button class="btn ghost" data-act="wa">Share on WhatsApp</button>${isA?'<a class="btn ghost" href="index.html">Book with PHONIEX</a>':''}</div>`;try{window.PHX_cardx&&window.PHX_cardx(el,k,o,()=>sync2(),draw)}catch(_){}};
+ draw();
+ const sync2=()=>{if(o._saved)saveItem(k,o.title,o,o._saved);else persist(m)};
+ el.addEventListener('input',e=>{const t=e.target;if(t.dataset.k)o[t.dataset.k]=t.value;if(t.tagName==='H3')o.title=t.textContent.trim();sync2()});
+ el.addEventListener('change',e=>{const t=e.target;if(t.hasAttribute('data-ram')){o.ram=t.value;if(o.ram)applyRam(o);draw();sync2();return}if(t.dataset.k==='date'&&o.ram){applyRam(o);draw()}if(t.dataset.k)sync2()});
+ el.addEventListener('click',async e=>{const al=e.target.closest('[data-al]');if(al){const v=+al.dataset.al;o.alerts=o.alerts.includes(v)?o.alerts.filter(x=>x!==v):[...o.alerts,v].sort((a,b)=>b-a);if(!o.alerts.length)o.alerts=[0];draw();sync2();return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const when=startOf(o);const txt=`${o.title}\n${whenTxt(when)} (UAE)${o.with?'\nWith: '+o.with:''}${o.place?'\n'+o.place:''}`;
+  if(a.dataset.act==='cal')ics(o,isA,when);
+  if(a.dataset.act==='save'){o._saved=o._saved||Date.now().toString(36);saveItem(k,o.title,o,o._saved);draw();persist(m);const p=await askNotify();
+   toast(p==='granted'?'Notifications on ✓':'Saved ✓',(o.status==='sent'&&p==='granted')?((window.PHX_LANG||'en')==='ar'?'الطلب محفوظ. التذكيرات تبدا لين يأكدون الموعد.':'Request saved. Reminders start once the place confirms.'):p==='granted'?`I'll remind you ${o.alerts.map(x=>(ALERTS.find(y=>y[0]===x)||[0,''])[1].toLowerCase()).join(', ')}.`:'Notifications are off in this browser, so tap “Add to calendar” and your phone will remind you.');checkDue()}
+  if(a.dataset.act==='wa')window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')});
+ return el}
+/* ---------- who has your request now (عند منو الحين؟) ---------- */
+function makeRequest(text){const ar=AR.test(text)||window.PHX_LANG!=='en';const t=text.replace(/^(track|follow)( my| a)? request( for| about)?:?\s*/i,'').replace(/^(عند منو|وين وصل) (طلبي|الطلب)\s*/,'').trim();
+ const steps=ar?['أنت: قدّمت الطلب','المدير يوافق','الحسابات تراجع','خلص']:['You: send the request','Manager approves','Finance checks','Done'];
+ return {type:'request',reply:ar?'رتبت لك متابعة الطلب. عدّل الخطوات على حسب طلبك، وحرّكه لين يتغير مكانه. بنعلمك مرة وحدة بس لين يصير الدور عندك.':'I set up a tracker for your request. Edit the steps to match yours and move it on when it changes hands. You get one message only, when it is your turn.',
+  request:{title:t&&t.length<80?t:(ar?'طلبي':'My request'),steps:steps.map((n,i)=>({name:n,you:i===0})),at:1},suggestions:ar?['ذكرني أتابع الطلب باچر','اكتب ملاحظة عن الطلب']:['Remind me to check on it tomorrow','Write a note about this request']}}
+function requestCard(o,m){const el=document.createElement('div');el.className='card';const ar=window.PHX_LANG!=='en';
+ const draw=()=>{const cur=o.steps[o.at]||{};const done=o.at>=o.steps.length-1;
+  el.innerHTML=`<span class="kind">${ar?'متابعة طلب':'Request tracker'}</span><h3 dir="auto" contenteditable="true" spellcheck="false" data-t>${esc(o.title)}</h3>
+  <p class="d" dir="auto" style="margin:6px 0 10px;font-size:16px;color:#fff">${done?(ar?'✓ خلص الطلب':'✓ Request finished'):(ar?'عند منو الحين؟ ':'Who has it now? ')+'<b style="color:var(--or2)">'+esc(cur.name||'')+'</b>'}</p>
+  ${!done&&cur.you?`<p class="d" style="color:var(--gold)">${ar?'الدور عندك الحين. هذي الرسالة الوحيدة اللي بتوصلك.':'It is your turn now. This is the only message you get.'}</p>`:''}
+  <ol style="margin:0;padding-inline-start:22px">${o.steps.map((s2,i)=>`<li style="padding:4px 0;${i<o.at?'color:var(--dim);text-decoration:line-through':i===o.at?'color:var(--or2);font-weight:600':''}"><span contenteditable="true" spellcheck="false" data-step="${i}" dir="auto">${esc(s2.name)}</span> <label style="font-size:12px;color:var(--dim);white-space:nowrap"><input type="checkbox" data-you="${i}" ${s2.you?'checked':''}> ${ar?'أنا':'me'}</label> <button class="x" data-rm="${i}" aria-label="Remove step" style="border:0;background:none;color:var(--dim)">×</button></li>`).join('')}</ol>
+  <div class="row"><button class="btn" data-next ${done?'disabled':''}>${ar?'انتقل للخطوة الياية':'Move to next step'}</button><button class="btn ghost" data-back ${o.at<=0?'disabled':''}>${ar?'رجوع':'Back'}</button><button class="btn ghost" data-add>${ar?'+ خطوة':'+ Step'}</button><button class="btn ghost" data-act="save">${o._saved?(ar?'محفوظ ✓':'Saved ✓'):(ar?'احفظ':'Save')}</button></div>`};
+ draw();const sync2=()=>{if(o._saved)saveItem('request',o.title,o,o._saved);else persist(m)};
+ el.addEventListener('input',e=>{const t=e.target;if(t.dataset.t!==undefined)o.title=t.textContent.trim();if(t.dataset.step!==undefined)o.steps[+t.dataset.step].name=t.textContent.trim();sync2()});
+ el.addEventListener('change',e=>{const t=e.target;if(t.dataset.you!==undefined){o.steps[+t.dataset.you].you=t.checked;draw();sync2()}});
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.next!==undefined){o.at=Math.min(o.steps.length-1,o.at+1);const c=o.steps[o.at];if(c&&c.you&&o.at<o.steps.length-1){try{toast&&toast(o.title,(ar?'الدور عندك: ':'Your turn: ')+c.name,()=>{})}catch(_){}}}
+  else if(b.dataset.back!==undefined)o.at=Math.max(0,o.at-1);
+  else if(b.dataset.add!==undefined)o.steps.splice(Math.max(o.steps.length-1,0),0,{name:ar?'خطوة يديدة':'New step',you:false});
+  else if(b.dataset.rm!==undefined){if(o.steps.length>2){o.steps.splice(+b.dataset.rm,1);o.at=Math.min(o.at,o.steps.length-1)}}
+  else if(b.dataset.act==='save'){saveItem('request',o.title,o,o._saved);o._saved=items[0].id;}
+  else return;draw();sync2()});
+ return el}
+function noteCard(o,m){const el=document.createElement('div');el.className='card';
+ const draw=()=>{el.innerHTML=`<span class="kind">Note</span><h3 dir="auto" contenteditable="true" spellcheck="false" data-t>${esc(o.title)}</h3>
+ <textarea class="inp" data-x rows="${Math.min(14,Math.max(3,String(o.text||'').split('\n').length+1))}" dir="auto" style="margin-top:8px;resize:vertical;color:#fff;font:inherit" aria-label="Note text">${esc(o.text)}</textarea>
+ ${(Array.isArray(o.tags)?o.tags:[]).filter(Boolean).length?`<div class="opts">${o.tags.filter(Boolean).map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}
+ <div class="row"><button class="btn" data-act="save">${o._saved?'Saved ✓':'Save note'}</button><button class="btn ghost" data-act="remind">Remind me about this</button><button class="btn ghost" data-act="copy">Copy</button><button class="btn ghost" data-act="wa">Share on WhatsApp</button></div>`};
+ draw();
+ const sync2=()=>{if(o._saved)saveItem('note',o.title,o,o._saved);else persist(m)};
+ el.addEventListener('input',e=>{const t=e.target;if(t.dataset.t!==undefined)o.title=t.textContent.trim();if(t.dataset.x!==undefined)o.text=t.value;sync2()});
+ el.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const txt=(o.title||'')+'\n\n'+(o.text||'');
+  if(a.dataset.act==='save'){o._saved=o._saved||Date.now().toString(36);saveItem('note',o.title,o,o._saved);draw();persist(m)}
+  if(a.dataset.act==='remind')ask(AR.test(o.title||'')?`ذكرني بـ "${o.title}" باچر الساعة 9 الصبح`:`Remind me about "${o.title}" tomorrow at 9 am`);
+  if(a.dataset.act==='copy'){navigator.clipboard&&navigator.clipboard.writeText(txt);a.textContent='Copied ✓'}
+  if(a.dataset.act==='wa')window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')});
+ return el}
+function ics(o,isA,start){const end=new Date(start.getTime()+(isA?(+o.minutes||30):15)*60000);const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const rr=!isA&&o.repeat&&o.repeat!=='none'?'RRULE:FREQ='+o.repeat.toUpperCase():'';const cl=x=>String(x||'').replace(/[\n,;]/g,' ');
+ const alarms=(o.alerts&&o.alerts.length?o.alerts:[15]).flatMap(a=>['BEGIN:VALARM','TRIGGER:'+(a?'-PT'+a+'M':'PT0M'),'ACTION:DISPLAY','DESCRIPTION:'+cl(o.title||'Reminder'),'END:VALARM']);
+ const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PHONIEX//AI//EN','BEGIN:VEVENT','UID:'+(o._saved||Date.now())+'@phoniexintelligence.com','DTSTAMP:'+f(new Date()),'DTSTART:'+f(start),'DTEND:'+f(end),'SUMMARY:'+cl(o.title||'PHONIEX'),o.place?'LOCATION:'+cl(o.place):'',(o.with||o.note)?'DESCRIPTION:'+cl((o.with?'With '+o.with+'. ':'')+(o.note||'')):'',rr,...alarms,'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download=(o.title||'phoniex').replace(/[^\w\- ؀-ۿ]/g,'').slice(0,40)+'.ics';document.body.append(a);a.click();a.remove()}
+function saveItem(type,title,data,id){id=id||Date.now().toString(36);const old=items.find(x=>x.id===id);items=items.filter(x=>x.id!==id);
+ items.unshift({id,type,title,data:JSON.parse(JSON.stringify(data)),at:old?old.at:Date.now()});save()}
+function persist(){save()}
+function showSaved(type){if(type==='upcoming')return showUpcoming();try{if(window.PHX_view&&window.PHX_view(type))return}catch(_){}view=type;const list=items.filter(i=>i.type===type);const name={form:'Forms & registrations',reminder:'Reminders',appointment:'Scheduled',note:'Notes',request:'Requests'}[type];
+ cur=null;$('title').textContent=name;$('pinBtn').hidden=true;const inner=$('inner');
+ inner.innerHTML=`<h2 style="font:600 24px 'DM Sans',sans-serif;margin:8px 0 14px">${name}</h2>`+(list.length?'':`<p style="color:var(--mut)">Nothing saved yet. Ask PHONIEX AI to create one, then tap Save.</p>`);
+ list.forEach(it=>{const wrap=document.createElement('div');const fake={data:{}};it.data._saved=it.id;wrap.append(type==='form'?formCard(it.data,fake):type==='note'?noteCard(it.data,fake):type==='request'?requestCard(it.data,fake):timeCard(type,it.data,fake));
+  const del=document.createElement('button');del.className='btn ghost';del.textContent='Delete';del.style.marginTop='-4px';del.onclick=()=>{items=items.filter(x=>x.id!==it.id);save();showSaved(type)};wrap.append(del);inner.append(wrap)});
+ try{window.PHX_viewAfter&&window.PHX_viewAfter(type,inner)}catch(_){}}
+
+/* ---------- notifications: nothing gets missed ---------- */
+let view='',swReg=null;
+const startOf=o=>{const d=new Date((o.date||ymd(uaeNow()))+'T'+(o.time||'09:00')+':00+04:00');return isNaN(d)?new Date():d};
+const whenTxt=d=>d.toLocaleString('en-GB',{timeZone:'Asia/Dubai',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const step=(d,r)=>{const x=new Date(d);if(r==='daily')x.setUTCDate(x.getUTCDate()+1);else if(r==='weekly')x.setUTCDate(x.getUTCDate()+7);else x.setUTCMonth(x.getUTCMonth()+1);return x};
+function nextStart(it){let s=startOf(it.data);const r=it.type==='reminder'?it.data.repeat:'none';let n=0;while(r&&r!=='none'&&s.getTime()<Date.now()-36e5&&n++<5000)s=step(s,r);return s}
+const upcoming=()=>items.filter(i=>i.type==='reminder'||i.type==='appointment').map(it=>({it,s:nextStart(it)})).filter(x=>x.s.getTime()>Date.now()-36e5).sort((a,b)=>a.s-b.s);
+window.PHX_upcoming=upcoming; // used by the PHONIEX iPhone app to schedule native reminders
+const LEAD={15:['15 min','15 دقيقة'],60:['1 hour','ساعة'],120:['2 hours','ساعتين'],1440:['1 day','يوم']};
+function toast(title,body,onClick){const t=document.createElement('div');t.className='toast';t.dir='auto';t.innerHTML=`<b>${esc(title)}</b><span>${esc(body||'')}</span>`;
+ t.onclick=()=>{t.remove();(onClick||(()=>{}))()};$('toasts').append(t);setTimeout(()=>t.remove(),12000)}
+async function askNotify(){if(!('Notification' in window))return 'none';if(Notification.permission==='default'){try{await Notification.requestPermission()}catch(_){}}return Notification.permission}
+function fire(it,s,a){const o=it.data,ar=AR.test(o.title||'');
+ const lead=a===0?(ar?'الحين':'Now'):(ar?'باقي '+(LEAD[a]||[a+' min',a+' دقيقة'])[1]:'In '+(LEAD[a]||[a+' min'])[0]);
+ const title=(it.type==='appointment'?'📅 ':'⏰ ')+(o.title||'PHONIEX');const body=lead+' · '+whenTxt(s)+(o.with?' · '+o.with:'')+(o.place?' · '+o.place:'');
+ try{window.PHX_onFire&&window.PHX_onFire(it,s,a)}catch(_){}
+ toast(title,body,()=>showUpcoming());try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ const opt={body,tag:it.id+'-'+a,icon:'/icon.svg',badge:'/icon.svg',renotify:true,data:{url:'/assistant.html'}};
+ if(swReg)swReg.showNotification(title,opt).catch(()=>{});else{try{new Notification(title,opt)}catch(_){}}}
+const alertsFor=(it,s)=>{const a=it.data.alerts&&it.data.alerts.length?it.data.alerts:[0];try{return window.PHX_alerts?window.PHX_alerts(it,s,a):a}catch(_){return a}};
+function checkDue(){const now=Date.now(),fired=LS.get('phx_fired',{});let changed=false;
+ upcoming().forEach(({it,s})=>{alertsFor(it,s).forEach(a=>{const at=s.getTime()-a*60000,key=it.id+'|'+s.getTime()+'|'+a;
+  if(now>=at&&now-at<6*36e5&&at>=(it.at||0)-6e4&&!fired[key]){fired[key]=now;changed=true;fire(it,s,a)}})});
+ if(changed){Object.keys(fired).forEach(k=>{if(fired[k]<now-40*864e5)delete fired[k]});LS.set('phx_fired',fired);renderSide()}}
+function rel(ms){const m=Math.round((ms-Date.now())/6e4);if(m<=0)return 'now';if(m<60)return 'in '+m+' min';const h=Math.round(m/60);if(h<24)return 'in '+h+' h';const dd=Math.round(h/24);return 'in '+dd+(dd===1?' day':' days')}
+function showUpcoming(){view='upcoming';cur=null;$('title').textContent='Upcoming';$('pinBtn').hidden=true;const inner=$('inner');const list=upcoming();
+ const perm='Notification' in window?Notification.permission:'none';const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone;
+ const banner=perm==='granted'?'Notifications are on ✓ PHONIEX AI notifies you while it’s open in a tab or on your home screen. Tap <b>Add to calendar</b> on anything important so your phone reminds you even when it’s closed.'
+  :ios&&perm!=='denied'?'On iPhone: tap Share → <b>Add to Home Screen</b>, open PHONIEX AI from there, then turn on notifications. Until then, use <b>Add to calendar</b>.'
+  :perm==='denied'?'Notifications are blocked for this site in your browser settings. Use <b>Add to calendar</b> so your phone reminds you.'
+  :perm==='none'?'This browser can’t show notifications. Use <b>Add to calendar</b> so your phone reminds you.'
+  :'Turn on notifications so PHONIEX AI can remind you. <button class="btn sm" id="nOn" style="margin-top:8px">Turn on notifications</button>';
+ let html=`<h2 style="font:600 24px 'DM Sans',sans-serif;margin:8px 0 14px">Upcoming</h2><div class="banner">${banner}</div>`;
+ if(!list.length)html+=`<p style="color:var(--mut)">Nothing coming up. Try “Remind me to pay the rent on the 1st of every month at 9 am” or “ذكرني باچر الساعة 10”.</p>`;
+ let lastDay='';const dayOf=d=>d.toLocaleDateString('en-GB',{timeZone:'Asia/Dubai',weekday:'long',day:'numeric',month:'long'});const todayS=dayOf(new Date()),tomS=dayOf(new Date(Date.now()+864e5));
+ list.forEach(({it,s},i)=>{const d=dayOf(s);if(d!==lastDay){lastDay=d;html+=`<div class="dayh">${d===todayS?'Today':d===tomS?'Tomorrow':d}</div>`}
+  const o=it.data;html+=`<div class="up"><span class="t">${s.toLocaleTimeString('en-GB',{timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit'})}</span><div class="m"><b dir="auto">${it.type==='appointment'?'📅':'⏰'} ${esc(o.title)}</b><span dir="auto">${rel(s.getTime())}${o.with?' · '+esc(o.with):''}${it.type==='reminder'&&o.repeat&&o.repeat!=='none'?' · every '+{daily:'day',weekly:'week',monthly:'month'}[o.repeat]:''}</span></div><button class="btn ghost sm" data-upcal="${i}">Calendar</button></div>`});
+ inner.innerHTML=html;
+ inner.querySelectorAll('[data-upcal]').forEach(b=>b.onclick=()=>{const x=list[+b.dataset.upcal];ics(x.it.data,x.it.type==='appointment',x.s)});
+ const on=$('nOn');if(on)on.onclick=async()=>{await askNotify();showUpcoming()}}
+
+/* ---------- asking ---------- */
+
+/* ---------- everything in one chat: tools chooser + in-chat panels ---------- */
+const IC={cal:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0',id:'M3 5h18v14H3zM8.5 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4M14 10h4M14 13h3',chk:'M4 12l5 5L20 6',form:'M4 3h16v18H4zM8 8h8M8 12h8M8 16h5',min:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3',req:'M4 6h4v4H4zM10 8h4M16 6h4v4h-4zM4 16h4v4H4zM6 10v6',note:'M5 3h10l4 4v14H5zM9 12h6M9 16h6',cam:'M4 8h3l2-3h6l2 3h3v12H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7',room:'M3 18h18M4 18v-5h16v5M6 13V9h12v4',page:'M3 4h18v16H3zM3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2',fol:'M4 5h16v11H8l-4 4zM8 10h8',up:'M12 3v18M5 10l7-7 7 7',log:'M4 12a8 8 0 1 0 2.4-5.7L4 8.7M4 4v4.7h4.7M12 8v4l3 2',me:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7',set:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3',mic:'M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3',soc:'M4 4h16v12H9l-5 4zM8 8h8M8 12h5',wave:'M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4',cup:'M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2'};
+const TOOLS=[
+ ['g','For you'],
+ ['talk','wave','Talk to PHONIEX','Hands-free: speak, it answers out loud',{talk:1},1],
+ ['occ','cup','Book by occasion','Fuala, lunch, majlis visit',{fill:'Book afternoon fuala on Thursday for 6 people'}],
+ ['appt','cal','Book an appointment','Clinic, salon or any place',{kind:'appointment'}],
+ ['rem','bell','Set a reminder','At most three, never more',{kind:'reminder'}],
+ ['ren','id','Renewals','Emirates ID, Mulkiya, passport',{view:'renewal'}],
+ ['ready','chk','What do I need?','Check before any registration',{fill:'What do I need to renew my Emirates ID?'}],
+ ['snap','cam','Snap a card or slip','I read the date, time and place',{snap:1}],
+ ['note','note','Write a note','Lists and things to remember',{kind:'note'}],
+ ['g','Work and family'],
+ ['form','form','Form or registration','Events, classes, sign-ups',{kind:'form'}],
+ ['min','min','Meeting minutes','From your notes, each person’s part',{kind:'minutes'}],
+ ['req','req','Who has my request?','See whose turn it is',{kind:'request'}],
+ ['meet','room','Book a meeting','Private meeting room',{panel:'index.html',t:'Book a meeting'}],
+ ['g','For businesses'],
+ ['build','page','Booking page','Salons, clinics, event and wedding planners',{panel:'builder.html',t:'Booking page builder'},1],
+ ['soc','soc','Social posts','Plan, write and schedule posts, with AI ideas',{panel:'social.html',t:'Social posts'},1],
+ ['fol','fol','Follow-up agent','Customer reminders you approve',{panel:'followup.html',t:'Follow-up agent'}],
+ ['g','Yours'],
+ ['upc','up','Upcoming','Everything coming next',{upcoming:1}],
+ ['log','log','Activity log','Every step I took',{view:'log'}],
+ ['know','me','What I know','Memory you control',{view:'know'}],
+ ['set','set','At your pace','Larger text, read aloud, evening message',{view:'settings'}],
+ ['voice','mic','Voice & dictionary','Languages and your own words',{voice:1}]];
+function tilesHtml(){return TOOLS.map(x=>x[0]==='g'?`<div class="tgrp">${esc(x[1])}</div>`:`<button type="button" class="tile${x[5]?' new':''}" data-tool="${x[0]}"><span class="ti"><svg class="i" viewBox="0 0 24 24"><path d="${IC[x[1]]}"/></svg></span><span><b>${esc(x[2])}${x[5]?'<em class="nb">New</em>':''}</b><small>${esc(x[3])}</small></span></button>`).join('')}
+function openPanel(src,title){closeSheet();closeSide();$('panelT').textContent=title;const f=$('panelF');if(f.dataset.src!==src){f.src=src;f.dataset.src=src}$('panel').hidden=false;$('panelBack').focus()}
+$('panelF').addEventListener('load',()=>{try{const d=$('panelF').contentDocument;d.querySelectorAll('a[href*="assistant.html"],a[href="/"],a[href="home.html"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();closePanel()}))}catch(_){}});
+function closePanel(){$('panel').hidden=true;q.focus()}
+$('panelBack').onclick=closePanel;
+function openSheet(){$('sheetTiles').innerHTML=tilesHtml();$('sheet').hidden=false;$('sheetX').focus()}
+function closeSheet(){$('sheet').hidden=true}
+$('toolsBtn').onclick=openSheet;$('sheetX').onclick=closeSheet;
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet();else tileClick(e)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('sheet').hidden)closeSheet();else if(!$('panel').hidden)closePanel()}});
+function tileClick(e){const b=e.target.closest('[data-tool]');if(!b)return;const a=TOOLS.find(x=>x[0]===b.dataset.tool)[4];closeSheet();
+ if(a.panel)return openPanel(a.panel,a.t);
+ if(a.talk){$('panel').hidden=true;return window.PHX_talk&&PHX_talk()}
+ $('panel').hidden=true;
+ if(a.view)return showSaved(a.view);
+ if(a.upcoming)return showUpcoming();
+ if(a.snap)return pickPhoto();
+ if(a.voice)return openVoice();
+ if(a.kind){kind=a.kind;setKind();q.focus();return}
+ if(a.fill){q.value=a.fill;grow();sync();q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+document.querySelectorAll('[data-panel]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPanel(a.dataset.panel,a.textContent.trim())}));
+const PANEL_RE=[[/social (media )?(posts?|planner|plan)|(plan|schedule|write).{0,20}(posts?|instagram|tiktok|snapchat)|سوشال ميديا|جدول(ة)? (ال)?(بوستات|منشورات)/i,'social.html','Social posts'],[/(build|make|create).{0,20}booking page|booking page (builder|for my)|(event|wedding) planner page|صفحة (ال)?حجز|سو(ّ)? صفحة/i,'builder.html','Booking page builder'],[/follow-?up agent|وكيل المتابعة/i,'followup.html','Follow-up agent'],[/^(open |show )?(all )?tools$|^الأدوات$/i,null,null]];
+
+async function ask(text){text=text.trim();if(!text||busy)return;
+ for(const [re,src,t] of PANEL_RE)if(re.test(text)){q.value='';grow();sync();if(src)openPanel(src,t);else openSheet();return}
+ if(!cur)cur={id:Date.now().toString(36),title:'New chat',msgs:[]};
+ if(!chats.includes(cur))chats.unshift(cur);
+ if(!cur.msgs.length)cur.title=text.slice(0,48);
+ cur.msgs.push({role:'user',text});const wait={role:'ai',loading:true};cur.msgs.push(wait);render();save();
+ $('q').value='';grow();hideDrop();dropOff=false;busy=true;sync();
+ const hist=cur.msgs.filter(m=>!m.loading).slice(-7,-1).map(m=>({role:m.role==='user'?'user':'assistant',content:m.role==='user'?m.text:(m.data&&m.data.reply)||''}));
+ let data=null;
+ try{if(window.PHX_pre)data=window.PHX_pre(text,kind)||null}catch(_){}
+ if(!data&&(kind==='request'||/who has my request|track (my|a) request|عند منو (الطلب|طلبي)|وين وصل طلبي|تتبع طلب/i.test(text)))data=makeRequest(text);
+ if(!data)try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:(kind==='minutes'?'[Meeting minutes] ':kind?`[Create a ${kind}] `:'')+text,category:C(cat)?.name||'',history:hist})});if(r.ok)data=await r.json()}catch(_){}
+ if(!data||!data.type){data=localAnswer(text,kind,cat);data.offline=true}
+ try{if(window.PHX_post)data=window.PHX_post(text,data)||data}catch(_){}
+ if(data.offline)$('demoTag').hidden=false;
+ delete wait.loading;wait.data=data;busy=false;kind='';setKind();render();save();sync();
+ try{window.PHX_after&&window.PHX_after(data,text)}catch(_){}
+ try{window.dispatchEvent(new CustomEvent('phx:reply',{detail:data}))}catch(_){}}
+window.PHX_ask=ask;
+function scrollEnd(){const c=$('chat');c.scrollTop=c.scrollHeight}
+
+/* ---------- snap it, book it: a photo of a card or slip becomes an appointment or reminder ---------- */
+const T=s=>(window.PHX_t||(x=>x))(s);
+function pickPhoto(){if(busy)return;$('pop').classList.remove('show');$('photoIn').value='';$('photoIn').click()}
+$('snap').onclick=pickPhoto;
+$('photoIn').onchange=()=>{const f=$('photoIn').files&&$('photoIn').files[0];if(f)askPhoto(f)};
+// Shrinks the photo in the browser (longest side `max` px, JPEG) so it uploads fast.
+async function shrink(file,max,qual){const url=URL.createObjectURL(file);
+ try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.naturalWidth*s));c.height=Math.max(1,Math.round(img.naturalHeight*s));
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',qual)}
+ finally{URL.revokeObjectURL(url)}}
+async function askPhoto(file){if(busy)return;
+ if(file.type&&!/^image\//.test(file.type)){say(T('That file isn’t a photo.'));return}
+ let big,thumb;try{big=await shrink(file,1600,.82);thumb=await shrink(file,160,.6)}catch(_){say(T('I couldn’t open that photo. Try another one.'));return}
+ const note=q.value.trim();
+ if(!cur)cur={id:Date.now().toString(36),title:'New chat',msgs:[]};
+ if(!chats.includes(cur))chats.unshift(cur);
+ if(!cur.msgs.length)cur.title=(note||T('Photo of a card or slip')).slice(0,48);
+ cur.msgs.push({role:'user',text:note||'📷 Photo of a card or slip',thumb});const wait={role:'ai',loading:true};cur.msgs.push(wait);render();save();
+ q.value='';grow();hideDrop();busy=true;sync();say(T('Your photo is only used to read the details. PHONIEX doesn’t keep it.'));
+ let data=null;
+ try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'photo',image:big,message:note,category:C(cat)?.name||''})});if(r.ok)data=await r.json()}catch(_){}
+ if(!data||!data.type)$('demoTag').hidden=false;
+ if(!data||!data.type)data={type:'answer',offline:true,reply:T('I couldn’t read the photo right now. Type the date, time and place, and I’ll set it up.'),suggestions:[T('Book a meeting on Sunday at 11 am'),T('Remind me to call the client tomorrow at 10 am')]};
+ delete wait.loading;wait.data=data;busy=false;kind='';setKind();render();save();sync()}
+
+/* ---------- composer ---------- */
+const q=$('q');
+function grow(){q.style.height='auto';q.style.height=Math.min(q.scrollHeight,180)+'px'}
+function sync(){$('send').disabled=busy||!q.value.trim()}
+q.addEventListener('input',()=>{grow();sync();showDrop()});
+q.addEventListener('focus',()=>showDrop());
+q.addEventListener('input',()=>{if(!q.value.trim())dropOff=false});
+q.addEventListener('keydown',e=>{const d=$('drop');const bs=[...d.querySelectorAll('button[data-s]')];let k=bs.findIndex(b=>b.classList.contains('hl'));
+ if(d.classList.contains('show')&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();bs.forEach(b=>b.classList.remove('hl'));k=e.key==='ArrowDown'?(k+1)%bs.length:(k-1+bs.length)%bs.length;bs[k]&&bs[k].classList.add('hl');return}
+ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(k>=0&&d.classList.contains('show')&&bs[k].dataset.s){q.value=bs[k].dataset.s+' ';dropOff=true;hideDrop();grow();sync()}else ask(q.value)}
+ if(e.key==='Escape'){dropOff=true;hideDrop()}});
+$('send').onclick=()=>ask(q.value);
+const TOPIC=[[/school|student|class|teacher|exam|test|quiz|homework|assignment|project|course|lesson|university|college|grade|مدرسة|طالب|طلاب|امتحان|واجب|معلم/i,'education'],[/hospital|clinic|doctor|patient|medic|dental|dentist|nurse|health|lab|pharma|مستشفى|عيادة|طبيب|مريض|دواء/i,'hospital'],[/client|customer|lead|sales|invoice|company|business|office|job|hire|staff|عميل|شركة|موظف/i,'business'],[/event|wedding|party|rsvp|workshop|conference|guest|حفل|زفاف|فعالية/i,'events'],[/salon|hair|beauty|nail|spa|barber|صالون|تجميل/i,'salon'],[/restaurant|table|cater|food|cafe|menu|مطعم|كافيه/i,'restaurant']];
+let dropOff=false;
+function showDrop(force){const v=q.value.trim();const low=v.toLowerCase();
+ if((!force&&(dropOff||v.length<2))||busy){hideDrop();return}
+ const topics=[...new Set([...TOPIC.filter(([re])=>re.test(v)).map(t=>t[1]),...(C(cat)?[cat]:[])])];
+ const groups=[];
+ const sn=(V.snips||[]).filter(x=>x.say&&x.text).map(x=>{const k=x.say.toLowerCase();if(low.endsWith(k))return v.slice(0,v.length-k.length)+x.text;if(k.startsWith(low)&&low.length>=2)return x.text;return ''}).filter(Boolean);
+ if(sn.length)groups.push(['Your snippets',sn]);
+ topics.forEach(k=>{const c=C(k);if(c)groups.push([c.name,[...c.ex.map(e=>e[3]),...c.sugg]])});
+ const words=low.split(/\s+/).filter(w=>w.length>2);
+ const all=[...new Set(Object.values(CATS).flatMap(c=>[...c.ex.map(e=>e[3]),...c.sugg]))];
+ const hits=all.filter(x=>words.some(w=>x.toLowerCase().includes(w)));
+ if(hits.length)groups.push(['Matches',hits]);
+ if(/remind|reminder|تذكير|ذكرني/i.test(v))groups.push(['Reminder',['Remind me '+v.replace(/^.*?remind(er)?( me)?( to| about)?/i,'').trim()+' tomorrow at 9 am','Make it repeat every week']]);
+ if(force&&!groups.length)groups.push(['Ideas',['Create a booking form','Remind me to call the client tomorrow at 10 am','Book a meeting on Sunday at 11 am','Create a feedback form','Create a test registration form','Book a dental appointment tomorrow at 4 pm']]);
+ const seen=new Set();const html=groups.map(([g,list])=>{const items=list.filter(x=>x&&x.trim()&&x.toLowerCase()!==low&&!seen.has(x)&&seen.add(x)).slice(0,4);return items.length?`<div class="grp">${esc(g)}</div>`+items.map(x=>`<button type="button" data-s="${esc(x)}">${esc(x)}</button>`).join(''):''}).join('');
+ const d=$('drop');if(!html){hideDrop();return}
+ d.innerHTML=`<div class="dh"><span>Suggestions · tap to use, or keep typing</span><button type="button" class="dx" data-close aria-label="Hide suggestions">✕</button></div>`+html;d.classList.add('show')}
+function hideDrop(){$('drop').classList.remove('show')}
+$('drop').addEventListener('mousedown',e=>{e.preventDefault();if(e.target.closest('[data-close]')){dropOff=true;hideDrop();q.focus();return}const b=e.target.closest('[data-s]');if(b){q.value=b.dataset.s+' ';dropOff=true;hideDrop();grow();sync();q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
+function popHtml(){const k=[['note','Write a note','M5 3h10l4 4v14H5zM9 12h6M9 16h6'],['form','Create a form or registration','M4 3h16v18H4zM8 8h8M8 12h8M8 16h5'],['reminder','Set a reminder','M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0'],['appointment','Book an appointment','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4'],['minutes','Meeting minutes from notes','M5 3h14v18H5zM9 8h6M9 12h6M9 16h3'],['request','Who has my request now?','M4 6h4v4H4zM10 8h4M16 6h4v4h-4zM4 16h4v4H4zM6 10v6']];
+ return k.map(([v,l,d])=>`<button role="menuitem" data-pk="${v}" class="${kind===v?'on':''}"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>${l}</button>`).join('')+(window.PHX_popExtra?window.PHX_popExtra():'')
+ +`<button role="menuitem" data-psnap><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Snap a card or slip</button>`
+ +`<button role="menuitem" data-pbuild><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Build my booking page</button>`+`<button role="menuitem" data-voice><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice &amp; dictionary</button>`
+ +`<hr><div class="pg">Your field (helps the suggestions)</div>`+Object.entries(CATS).map(([v,c])=>`<button role="menuitem" data-pc="${v}" class="${cat===v?'on':''}">${c.name}</button>`).join('')
+ +myCats.map(n=>`<button role="menuitem" data-pc="my:${esc(n)}" class="${cat==='my:'+n?'on':''}">${esc(n)}</button>`).join('')
+ +`<button role="menuitem" data-pown>+ Your own field</button>${cat?'<button role="menuitem" data-pc="">No field</button>':''}<hr><button role="menuitem" data-pideas>Show ideas</button>`}
+$('ideas').onclick=e=>{e.stopPropagation();const p=$('pop');if(p.classList.toggle('show'))p.innerHTML=popHtml();hideDrop()};
+$('pop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=$('pop');
+ if(b.dataset.pbuild!==undefined){p.classList.remove('show');openPanel('builder.html','Booking page builder');return}
+ if(b.dataset.voice!==undefined){p.classList.remove('show');openVoice();return}
+ if(b.dataset.psnap!==undefined){pickPhoto();return}
+ if(b.dataset.pk){kind=kind===b.dataset.pk?'':b.dataset.pk;setKind()}
+ else if(b.dataset.pc!==undefined){cat=b.dataset.pc;LS.set('phx_cat',cat)}
+ else if(b.dataset.pown!==undefined){const n=(prompt('Your field, for example Law firm, Gym or School bus:')||'').trim().slice(0,40);if(n){if(!myCats.includes(n))myCats.push(n);LS.set('phx_mycats',myCats);cat='my:'+n;LS.set('phx_cat',cat)}}
+ else if(b.dataset.pideas!==undefined){p.classList.remove('show');dropOff=false;showDrop(true);q.focus();return}
+ p.classList.remove('show');q.focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('#pop')&&!e.target.closest('#ideas'))$('pop').classList.remove('show')});
+document.addEventListener('click',e=>{if(!e.target.closest('#box'))hideDrop()});
+
+function setKind(){q.placeholder=kind?{note:'What should I note down?',form:'Describe the form or registration you need…',reminder:'What should I remind you about, and when?',appointment:'Who is the appointment with, and when?',minutes:'Speak or paste your meeting notes, then send…',request:'What is the request? e.g. Leave request, building permit…'}[kind]:'Book, remind, note or register… English · عربي · إماراتي'}
+
+/* ---------- voice: languages, smart clean-up, dictionary, snippets ---------- */
+const LANGS=[['en-US','English','EN'],['ar-AE','العربية (Arabic)','ع'],['hi-IN','हिन्दी (Hindi)','HI'],['ur-PK','اردو (Urdu)','UR'],['ml-IN','മലയാളം (Malayalam)','ML'],['tl-PH','Filipino (Tagalog)','TL'],['bn-BD','বাংলা (Bengali)','BN'],['fa-IR','فارسی (Persian)','FA'],['fr-FR','Français (French)','FR'],['ru-RU','Русский (Russian)','RU'],['zh-CN','中文 (Chinese)','中'],['es-ES','Español (Spanish)','ES'],['de-DE','Deutsch (German)','DE'],['tr-TR','Türkçe (Turkish)','TR']];
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,heard=false;
+let vlang=LS.get('phx_vlang',(window.PHX_LANG||'en')==='ar'||(navigator.language||'').startsWith('ar')?'ar-AE':'en-US');
+if(!LANGS.some(l=>l[0]===vlang))vlang='en-US';
+const setLang=()=>{const l=LANGS.find(x=>x[0]===vlang);$('lang').textContent=l[2];$('lang').title='Voice language: '+l[1]+' (tap to change)'};setLang();
+$('lang').onclick=()=>openVoice();
+function say(t){$('voiceMsg').textContent=t;clearTimeout(say.t);if(t)say.t=setTimeout(()=>{if(!rec)$('voiceMsg').textContent=''},6000)}
+function sayUndo(t,undo){const m=$('voiceMsg');m.innerHTML=esc(t)+'<button type="button" class="lnk" id="vUndo">Undo</button>';$('vUndo').onclick=()=>{undo();m.textContent='Back to your exact words.';q.focus()};clearTimeout(say.t);say.t=setTimeout(()=>{if(!rec)m.textContent=''},10000)}
+
+const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const phraseRe=x=>new RegExp('(?<![\\p{L}\\p{N}])'+reEsc(x.trim()).replace(/\s+/g,'\\s+')+'(?![\\p{L}\\p{N}])','giu');
+function applyDict(t){V.dict.forEach(d=>{if(!d.write)return;[d.say,d.write].filter(Boolean).forEach(x=>{t=t.replace(phraseRe(x),()=>d.write)})});return t}
+function quickClean(t){
+ t=t.replace(/(?<![\p{L}])(u+m+|u+h+m*|e+r+m*|h+m+|a+h+|ا+م+|م{3,})(?![\p{L}])[,.]?/giu,'');
+ t=t.replace(/(?<![\p{L}\p{N}])([\p{L}\p{N}']+)(\s+\1)+(?![\p{L}\p{N}])/giu,'$1');
+ t=t.replace(/\s+([,.!?؟،])/g,'$1').replace(/[ \t]{2,}/g,' ').trim();
+ t=t.replace(/^[a-z]/,c=>c.toUpperCase()).replace(/([.!?]\s+)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+ if(t.split(/\s+/).length>=4&&/[\p{L}\p{N}]$/u.test(t))t+='.';
+ return t}
+let V=Object.assign({clean:true,dict:[],snips:[]},LS.get('phx_voice',{}));
+const saveV=()=>LS.set('phx_voice',V);
+
+async function finishVoice(base,raw){
+ raw=raw.replace(/\s+/g,' ').trim();if(!raw)return;
+ const toks=[];let t=raw;
+ V.snips.forEach(x=>{if(x.say&&x.text)t=t.replace(phraseRe(x.say),()=>{toks.push(x.text);return '[['+toks.length+']]'})});
+ t=applyDict(t);
+ const fill=x=>x.replace(/\[\[(\d+)\]\]/g,(m,n)=>toks[n-1]??m);
+ const put=x=>{q.value=(base+fill(x)).trimStart();grow();sync()};
+ const exact=()=>put(raw);
+ const quick=V.clean?quickClean(t):t;put(quick);
+ if(!V.clean){toks.length?sayUndo('Snippet added.',exact):say('Got it. Edit if needed, then send.');showDrop();return}
+ const shown=q.value;say('Cleaning up your words…');
+ let out=null;
+ try{const r=await fetch('/api/voice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,lang:vlang,words:V.dict.map(d=>d.write).filter(Boolean)})});
+  if(r.ok){const j=await r.json();if(typeof j.text==='string'&&j.text.trim()){out=applyDict(j.text.trim());if(toks.some((_,i)=>!out.includes('[['+(i+1)+']]')))out=null}}}catch(_){}
+ if(q.value!==shown){say('');return}
+ if(out)put(out);
+ if(q.value.trim()!==(base+raw).trim())sayUndo(out?'Cleaned up ✓':'Tidied up ✓',exact);else say('Got it. Edit if needed, then send.');
+ showDrop()}
+
+const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/i.test(navigator.userAgent);
+$('mic').onclick=()=>{
+ if(!SR){say(inApp?'Open this page in Safari or Chrome to use the mic, or use your keyboard’s mic.':'Voice isn’t supported here. Use your keyboard’s mic button.');q.focus();return}
+ if(rec){rec.stop();return}
+ try{rec=new SR()}catch(_){say('Voice isn’t available. Use your keyboard’s mic button.');return}
+ rec.lang=vlang;rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;heard=false;
+ const base=q.value.trim()?q.value.trim()+' ':'';let finalText='',lastText='';
+ $('mic').classList.add('rec');say('Listening… tap the mic again to stop');
+ rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t+' ';else interim+=t}
+  heard=true;lastText=finalText+interim;q.value=(base+lastText).replace(/\s+/g,' ').trimStart();grow();sync()};
+ rec.onerror=ev=>{const m={'not-allowed':'Microphone is blocked. Allow it: Settings → Safari → Microphone.','service-not-allowed':'Voice is turned off. On iPhone, turn on Dictation in Settings → General → Keyboard.','no-speech':'I didn’t hear anything. Try again closer to the phone.','audio-capture':'No microphone found.','network':'Voice needs an internet connection.','language-not-supported':'This language isn’t supported by your browser’s voice. Pick another in Voice & dictionary.'}[ev.error]||'Voice stopped. Try again, or use your keyboard’s mic.';say(m)};
+ rec.onend=()=>{$('mic').classList.remove('rec');rec=null;if(heard)finishVoice(base,lastText);else if($('voiceMsg').textContent.startsWith('Listening'))say('I didn’t catch that. Tap the mic and try again.');q.focus()};
+ try{rec.start()}catch(_){$('mic').classList.remove('rec');rec=null;say('Voice isn’t available. Use your keyboard’s mic button.')}};
+
+/* voice & dictionary panel */
+const vset=$('vset');
+$('vLang').innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join('');
+function renderVoice(){
+ $('vLang').value=vlang;$('vClean').checked=!!V.clean;
+ $('dList').innerHTML=V.dict.length?V.dict.map((d,i)=>`<div><span><b>${esc(d.write)}</b>${d.say?` <em>· when it hears “${esc(d.say)}”</em>`:''}</span><button type="button" class="x" data-dx="${i}" aria-label="Remove ${esc(d.write)}">×</button></div>`).join(''):'<small>No words yet.</small>';
+ $('sList').innerHTML=V.snips.length?V.snips.map((x,i)=>`<div><span><b>“${esc(x.say)}”</b> <em>→</em> ${esc(x.text.length>120?x.text.slice(0,120)+'…':x.text)}</span><button type="button" class="x" data-sx="${i}" aria-label="Remove snippet ${esc(x.say)}">×</button></div>`).join(''):'<small>No snippets yet.</small>'}
+function openVoice(){renderVoice();$('side').classList.remove('open');$('shade').classList.remove('open');if(vset.showModal)vset.showModal();else vset.setAttribute('open','')}
+document.querySelectorAll('[data-voice]').forEach(b=>b.addEventListener('click',openVoice));
+vset.addEventListener('click',e=>{
+ if(e.target===vset||e.target.closest('[data-vclose]')){vset.close?vset.close():vset.removeAttribute('open');q.focus();return}
+ const dx=e.target.closest('[data-dx]');if(dx){V.dict.splice(+dx.dataset.dx,1);saveV();renderVoice();return}
+ const sx=e.target.closest('[data-sx]');if(sx){V.snips.splice(+sx.dataset.sx,1);saveV();renderVoice()}});
+$('vLang').onchange=()=>{vlang=$('vLang').value;LS.set('phx_vlang',vlang);setLang();say('Voice set to '+LANGS.find(l=>l[0]===vlang)[1])};
+$('vClean').onchange=()=>{V.clean=$('vClean').checked;saveV()};
+$('dAdd').onclick=()=>{const w=$('dWrite').value.trim(),h=$('dSay').value.trim();if(!w){$('dWrite').focus();return}
+ V.dict=V.dict.filter(d=>d.write.toLowerCase()!==w.toLowerCase()||(d.say||'')!==h);V.dict.push({write:w,say:h});V.dict=V.dict.slice(-200);saveV();$('dWrite').value='';$('dSay').value='';renderVoice();$('dWrite').focus()};
+[$('dWrite'),$('dSay')].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('dAdd').click()}}));
+$('sAdd').onclick=()=>{const k=$('sSay').value.trim(),t=$('sText').value.trim();if(!k){$('sSay').focus();return}if(!t){$('sText').focus();return}
+ V.snips=V.snips.filter(x=>x.say.toLowerCase()!==k.toLowerCase());V.snips.push({say:k,text:t});V.snips=V.snips.slice(-100);saveV();$('sSay').value='';$('sText').value='';renderVoice();$('sSay').focus()};
+$('vExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({phoniex:'voice',dict:V.dict,snips:V.snips},null,2)],{type:'application/json'}));a.download='phoniex-dictionary.json';document.body.append(a);a.click();a.remove()};
+$('vImp').onchange=async()=>{const f=$('vImp').files[0];$('vImp').value='';if(!f)return;
+ try{const j=JSON.parse(await f.text());const okD=(Array.isArray(j.dict)?j.dict:[]).filter(d=>d&&typeof d.write==='string'&&d.write.trim()).map(d=>({write:d.write.trim().slice(0,60),say:typeof d.say==='string'?d.say.trim().slice(0,60):''}));
+  const okS=(Array.isArray(j.snips)?j.snips:[]).filter(x=>x&&typeof x.say==='string'&&typeof x.text==='string'&&x.say.trim()&&x.text.trim()).map(x=>({say:x.say.trim().slice(0,40),text:x.text.trim().slice(0,2000)}));
+  okD.forEach(d=>{if(!V.dict.some(x=>x.write===d.write&&(x.say||'')===d.say))V.dict.push(d)});
+  okS.forEach(s2=>{V.snips=V.snips.filter(x=>x.say.toLowerCase()!==s2.say.toLowerCase());V.snips.push(s2)});
+  V.dict=V.dict.slice(-200);V.snips=V.snips.slice(-100);saveV();renderVoice();alert(`Added ${okD.length} words and ${okS.length} snippets.`)}
+ catch(_){alert('That file isn’t a PHONIEX dictionary file.')}};
+
+/* ---------- start ---------- */
+chats.forEach(c=>c.msgs=c.msgs.filter(m=>!m.loading));
+renderSide();render();sync();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').then(r=>{swReg=r}).catch(()=>{});
+/* hooks for assistant-tools.js (renewals, ready-check, activity log, settings…) */
+window.PHX_A={get items(){return items},set items(v){items=v},get cur(){return cur},get swReg(){return swReg},save,saveItem,toast,ask,render,showSaved,showUpcoming,closeSide,localAnswer,whenFrom,normAr,startOf,whenTxt,askNotify,upcoming,esc,LS,uaeNow,ymd,pad,
+ page(title,v){view=v||'tools';cur=null;$('title').textContent=title;$('pinBtn').hidden=true;closeSide();const inner=$('inner');inner.innerHTML='';$('chat').scrollTop=0;const d=document.createElement('div');inner.append(d);return d},
+ pushAI(data,userText){if(!cur)cur={id:Date.now().toString(36),title:'New chat',msgs:[]};if(!chats.includes(cur))chats.unshift(cur);if(!cur.msgs.length)cur.title=(userText||data.reply||'PHONIEX').slice(0,48);if(userText)cur.msgs.push({role:'user',text:userText});cur.msgs.push({role:'ai',data});render();save()}};
+function boot(){
+ checkDue();setInterval(checkDue,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkDue();if(view==='upcoming'&&!cur)showUpcoming()}});
+ if(location.hash==='#upcoming')showUpcoming();
+ try{const pq=new URLSearchParams(location.search).get('q');if(pq){history.replaceState(null,'',location.pathname);cur=null;ask(pq.slice(0,1000))}}catch(_){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+}
+</script>
+<script src="/assistant-tools.js"></script>
+<script>document.getElementById('talkBtn').onclick=()=>window.PHX_talk&&PHX_talk();addEventListener('load',()=>{if(location.hash==='#talk'&&window.PHX_talk)PHX_talk()})</script>
+</body>
+</html>

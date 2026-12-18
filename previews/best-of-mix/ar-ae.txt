@@ -1318,3 +1318,5 @@ Follow, like or comment for you || يتابع أو يلايك أو يعلق عن
 Account name || اسم الحساب
 Preview: this is a sample sign-in. Nothing is connected. || معاينة: هذا دخول تجريبي. ما في شي مربوط.
 Allow and connect || اسمح واربط
+Talk to PHONIEX || كلّم العنقاء
+Hands-free: speak, it answers out loud || بدون ما تكتب: تكلّم ويرد عليك بصوت
