@@ -213,6 +213,7 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
   <button data-voice><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice &amp; dictionary</button>
   <a href="followup.html" data-panel="followup.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Follow-up agent</a>
   <a href="builder.html" data-panel="builder.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2"/></svg>Booking page builder</a>
+  <a href="social.html" data-panel="social.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/></svg>Social posts</a>
  </nav>
  <button class="sec" id="pinT" aria-expanded="true">Pinned<svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 15 6-6 6 6"/></svg></button>
  <div class="list" id="pinned" style="flex:none;max-height:30vh"></div>
@@ -612,7 +613,7 @@ function showUpcoming(){view='upcoming';cur=null;$('title').textContent='Upcomin
 /* ---------- asking ---------- */
 
 /* ---------- everything in one chat: tools chooser + in-chat panels ---------- */
-const IC={cal:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0',id:'M3 5h18v14H3zM8.5 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4M14 10h4M14 13h3',chk:'M4 12l5 5L20 6',form:'M4 3h16v18H4zM8 8h8M8 12h8M8 16h5',min:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3',req:'M4 6h4v4H4zM10 8h4M16 6h4v4h-4zM4 16h4v4H4zM6 10v6',note:'M5 3h10l4 4v14H5zM9 12h6M9 16h6',cam:'M4 8h3l2-3h6l2 3h3v12H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7',room:'M3 18h18M4 18v-5h16v5M6 13V9h12v4',page:'M3 4h18v16H3zM3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2',fol:'M4 5h16v11H8l-4 4zM8 10h8',up:'M12 3v18M5 10l7-7 7 7',log:'M4 12a8 8 0 1 0 2.4-5.7L4 8.7M4 4v4.7h4.7M12 8v4l3 2',me:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7',set:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3',mic:'M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3',cup:'M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2'};
+const IC={cal:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0',id:'M3 5h18v14H3zM8.5 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4M14 10h4M14 13h3',chk:'M4 12l5 5L20 6',form:'M4 3h16v18H4zM8 8h8M8 12h8M8 16h5',min:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3',req:'M4 6h4v4H4zM10 8h4M16 6h4v4h-4zM4 16h4v4H4zM6 10v6',note:'M5 3h10l4 4v14H5zM9 12h6M9 16h6',cam:'M4 8h3l2-3h6l2 3h3v12H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7',room:'M3 18h18M4 18v-5h16v5M6 13V9h12v4',page:'M3 4h18v16H3zM3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2',fol:'M4 5h16v11H8l-4 4zM8 10h8',up:'M12 3v18M5 10l7-7 7 7',log:'M4 12a8 8 0 1 0 2.4-5.7L4 8.7M4 4v4.7h4.7M12 8v4l3 2',me:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7',set:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3',mic:'M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3',soc:'M4 4h16v12H9l-5 4zM8 8h8M8 12h5',cup:'M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2'};
 const TOOLS=[
  ['g','For you'],
  ['occ','cup','Book by occasion','Fuala, lunch, majlis visit',{fill:'Book afternoon fuala on Thursday for 6 people'}],
@@ -629,6 +630,7 @@ const TOOLS=[
  ['meet','room','Book a meeting','Private meeting room',{panel:'index.html',t:'Book a meeting'}],
  ['g','For businesses'],
  ['build','page','Booking page','Salons, clinics, event and wedding planners',{panel:'builder.html',t:'Booking page builder'},1],
+ ['soc','soc','Social posts','Plan, write and schedule posts, with AI ideas',{panel:'social.html',t:'Social posts'},1],
  ['fol','fol','Follow-up agent','Customer reminders you approve',{panel:'followup.html',t:'Follow-up agent'}],
  ['g','Yours'],
  ['upc','up','Upcoming','Everything coming next',{upcoming:1}],
@@ -656,7 +658,7 @@ function tileClick(e){const b=e.target.closest('[data-tool]');if(!b)return;const
  if(a.kind){kind=a.kind;setKind();q.focus();return}
  if(a.fill){q.value=a.fill;grow();sync();q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
 document.querySelectorAll('[data-panel]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPanel(a.dataset.panel,a.textContent.trim())}));
-const PANEL_RE=[[/(build|make|create).{0,20}booking page|booking page (builder|for my)|(event|wedding) planner page|صفحة (ال)?حجز|سو(ّ)? صفحة/i,'builder.html','Booking page builder'],[/follow-?up agent|وكيل المتابعة/i,'followup.html','Follow-up agent'],[/^(open |show )?(all )?tools$|^الأدوات$/i,null,null]];
+const PANEL_RE=[[/social (media )?(posts?|planner|plan)|(plan|schedule|write).{0,20}(posts?|instagram|tiktok|snapchat)|سوشال ميديا|جدول(ة)? (ال)?(بوستات|منشورات)/i,'social.html','Social posts'],[/(build|make|create).{0,20}booking page|booking page (builder|for my)|(event|wedding) planner page|صفحة (ال)?حجز|سو(ّ)? صفحة/i,'builder.html','Booking page builder'],[/follow-?up agent|وكيل المتابعة/i,'followup.html','Follow-up agent'],[/^(open |show )?(all )?tools$|^الأدوات$/i,null,null]];
 
 async function ask(text){text=text.trim();if(!text||busy)return;
  for(const [re,src,t] of PANEL_RE)if(re.test(text)){q.value='';grow();sync();if(src)openPanel(src,t);else openSheet();return}
