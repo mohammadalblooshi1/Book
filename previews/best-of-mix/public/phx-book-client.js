@@ -19,7 +19,8 @@
   /* ---------- styles ---------- */
   var st = document.createElement('style');
   st.textContent =
-    '.pk{margin:0 0 14px}.pkv{display:inline-flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:12px}' +
+    '.pk [hidden],.tqs[hidden]{display:none!important}.pk{margin:0 0 14px}'+
+    '.pkx{margin:0 0 12px;font-size:14px;color:var(--mut)}.pkx summary{cursor:pointer;color:var(--c);font-weight:600;margin-bottom:8px}.pkv{display:inline-flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:12px}' +
     '.pkv button{border:0;background:none;border-radius:999px;padding:7px 14px;font:600 14px inherit;color:var(--mut);cursor:pointer}.pkv button[aria-selected=true]{background:var(--c);color:#fff}' +
     '.pkd{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}' +
     '.pkd button{flex:none;min-width:64px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 10px;font:inherit;cursor:pointer;text-align:center;line-height:1.25;color:var(--ink)}' +
@@ -29,10 +30,12 @@
     '.pkm .hd button{border:1px solid var(--line);background:#fff;border-radius:10px;width:34px;height:34px;cursor:pointer;font:inherit;color:var(--ink)}' +
     '.pkm .gr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.pkm .gr span{font-size:12px;color:var(--mut)}' +
     '.pkm .gr button{border:0;background:none;border-radius:10px;padding:8px 0;font:inherit;cursor:pointer;color:var(--ink)}.pkm .gr button:hover{background:var(--bg)}' +
-    '.pkm .gr button.on{background:var(--c);color:#fff}.pkm .gr button:disabled{color:#B9AEA4;cursor:not-allowed;background:none;text-decoration:line-through}' +
+    '.pkm .gr button.on{background:var(--c);color:#fff}.pkm .gr button:disabled{color:#B9AEA4;cursor:not-allowed;background:none;opacity:.55}' +
     '.pkt{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}' +
     '.pkt button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 0;font:600 15px inherit;cursor:pointer;color:var(--ink)}.pkt button:hover{border-color:var(--c)}' +
     '.pkt button.on{background:var(--c);border-color:var(--c);color:#fff}' +
+    '.pks{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:15px}.pks b{color:var(--ink)}.pks button,.pkgo{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.pkgo{margin-top:8px;background:#fff;color:var(--c);border:1px solid var(--c)}'+
+    '.cc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 10px 26px rgba(60,40,20,.08)}.cch{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;color:var(--c)}.cch small{color:var(--mut);font-weight:500}.cch b{color:var(--ink);letter-spacing:.06em}.ccs{margin:10px 0 0;font:700 20px inherit;color:var(--ink)}.cct{margin:2px 0 10px;color:var(--ink);font-size:16px}.ccn{margin:0;padding-inline-start:20px;color:var(--mut);font-size:14px}'+
     '.pkn{margin:8px 0 0;font-size:14px;color:var(--mut)}.pkn b{color:var(--ink)}' +
     '.pkw{display:inline-block;margin-top:8px;font-size:14px;color:var(--c);font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}' +
     '.vbx{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}' +
@@ -72,10 +75,16 @@
     return { list: out, h: h };
   }
   function openDay(d) { var t = times(d); return t.list.length > 0; }
+  function nextOpening(from) {
+    var d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    for (var i = 0; i < 60; i++) { var t = times(d).list; if (t.length) return { d: new Date(d), t: t[0] }; d.setDate(d.getDate() + 1); }
+    return null;
+  }
+  function dayName(d) { return d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' }); }
 
   /* ---------- picker ---------- */
   var pk = document.createElement('div'); pk.className = 'pk';
-  pk.innerHTML = '<div class="pkv" role="tablist" aria-label="' + X('How to see free times', 'طريقة عرض الأوقات') + '">' +
+  pk.innerHTML = '<div class="pks" id="pkSoon"></div><div class="pkv" role="tablist" aria-label="' + X('How to see free times', 'طريقة عرض الأوقات') + '">' +
     '<button type="button" role="tab" data-v="today">' + X('Today', 'اليوم') + '</button>' +
     '<button type="button" role="tab" data-v="week">' + X('This week', 'هالأسبوع') + '</button>' +
     '<button type="button" role="tab" data-v="cal">' + X('Calendar', 'التقويم') + '</button></div>' +
@@ -84,6 +93,9 @@
     (C.phone ? '<button type="button" class="pkw" id="pkWait">' + X('No time that suits you? Tell me if one opens', 'ما لقيت وقت يناسبك؟ خبرني لين ينفتح وقت') + '</button>' : '');
   s2.insertBefore(pk, s2.firstChild);
   var old = s2.querySelector('.tqs'); if (old) old.hidden = true;
+  // the plain date and time boxes stay, folded under "type it instead", for anyone who prefers typing
+  var g2 = $('dt') && $('dt').closest('.g2');
+  if (g2) { var dx = document.createElement('details'); dx.className = 'pkx'; dx.innerHTML = '<summary>' + X('Type a date and time instead', 'اكتب التاريخ والوقت بنفسك') + '</summary>'; g2.parentNode.insertBefore(dx, g2); dx.appendChild(g2); }
 
   var view = 'week', sel = new Date(), month = new Date(); month.setDate(1);
   var D = pk.querySelector('.pkd'), M = pk.querySelector('.pkm'), T = pk.querySelector('.pkt'), H = $('pkHead');
@@ -96,8 +108,12 @@
   function drawTimes() {
     var r = times(sel), label = sel.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' });
     var note = r.h.note ? ' · <b>' + esc(r.h.note) + (r.h.closed ? '' : X(' hours', ' (مواعيد خاصة)')) + '</b>' : '';
-    if (r.h.closed) { H.innerHTML = esc(label) + ' · ' + X('Closed', 'مسكّر') + note; T.innerHTML = ''; return; }
-    if (!r.list.length) { H.innerHTML = esc(label) + ' · ' + X('No free times left', 'ما في أوقات فاضية') + note; T.innerHTML = ''; return; }
+    if (r.h.closed || !r.list.length) {
+      var nx = new Date(sel); nx.setDate(nx.getDate() + 1); var no = nextOpening(nx);
+      H.innerHTML = esc(label) + ' · ' + (r.h.closed ? X('Closed', 'مسكّر') : X('No free times left', 'ما في أوقات فاضية')) + note;
+      T.innerHTML = no ? '<button type="button" class="pkgo" data-jump="' + iso(no.d) + '|' + no.t + '">' + X('Next opening: ', 'أقرب وقت فاضي: ') + esc(dayName(no.d)) + ' · ' + no.t + '</button>' : '';
+      return;
+    }
     H.innerHTML = esc(label) + ' · ' + r.list.length + X(' free times', ' وقت فاضي') + note;
     T.innerHTML = r.list.map(function (t) { return '<button type="button" data-t="' + t + '"' + ($('tm').value === t ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + t + '</button>'; }).join('');
   }
@@ -137,6 +153,11 @@
     if (b.dataset.v) { view = b.dataset.v; if (view === 'today') { setDay(new Date()); return; } draw(); }
     else if (b.dataset.d) setDay(new Date(b.dataset.d + 'T00:00'));
     else if (b.dataset.mv) { month.setMonth(month.getMonth() + +b.dataset.mv); var now = new Date(); if (month < new Date(now.getFullYear(), now.getMonth(), 1)) month = new Date(now.getFullYear(), now.getMonth(), 1); drawMonth(); }
+    else if (b.dataset.jump || b.id === 'pkSoonGo') {
+      var jv = (b.dataset.jump || b.dataset.v2).split('|'); setDay(new Date(jv[0] + 'T00:00'));
+      $('tm').value = jv[1]; $('tm').dispatchEvent(new Event('change')); drawTimes();
+      if (b.id === 'pkSoonGo' && typeof step === 'function') { try { if (typeof dayCheck !== 'function' || dayCheck()) step(3); } catch (e) {} }
+    }
     else if (b.dataset.t) { $('tm').value = b.dataset.t; $('tm').dispatchEvent(new Event('change')); drawTimes(); }
     else if (b.id === 'pkWait') {
       var msg = X('Hello ' + (C.name || '') + ', please tell me if a time opens on ', 'هلا ' + (C.name || '') + '، خبروني لو انفتح وقت يوم ') +
@@ -147,15 +168,43 @@
   // start on the first day that is open
   (function () { var d = new Date(); for (var i = 0; i < 14 && !openDay(d); i++) d.setDate(d.getDate() + 1); sel = d; $('dt').value = iso(d); })();
   draw();
+  (function () {
+    var so = nextOpening(new Date()), el = $('pkSoon');
+    if (!so) { el.hidden = true; return; }
+    el.innerHTML = '<span>' + X('Soonest free time: ', 'أقرب وقت فاضي: ') + '<b>' + esc(dayName(so.d)) + ' · ' + so.t + '</b></span><button type="button" id="pkSoonGo" data-v2="' + iso(so.d) + '|' + so.t + '">' + X('Book this', 'احجز هذا') + '</button>';
+  })();
+
+  /* ---------- summary line: months spelled out, never 2026-12-18 ---------- */
+  var sum = $('sum');
+  if (sum) new MutationObserver(function () {
+    var m = /(\d{4})-(\d{2})-(\d{2})/.exec(sum.textContent); if (!m) return;
+    sum.textContent = sum.textContent.replace(m[0], dayName(new Date(+m[1], +m[2] - 1, +m[3])));
+  }).observe(sum, { childList: true, characterData: true, subtree: true });
+
+  /* ---------- confirmation card people can screenshot ---------- */
+  var ok = $('ok');
+  if (ok) new MutationObserver(function () {
+    if (!ok.classList.contains('show') || ok.querySelector('.cc')) return;
+    var otx = $('okText'), om = otx && /(\d{4})-(\d{2})-(\d{2})/.exec(otx.textContent);
+    if (om) otx.textContent = otx.textContent.replace(om[0], dayName(new Date(+om[1], +om[2] - 1, +om[3])));
+    var ref = 'PX-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+    var d = $('dt').value ? new Date($('dt').value + 'T00:00') : null;
+    var cc = document.createElement('div'); cc.className = 'cc';
+    cc.innerHTML = '<div class="cch"><span>' + esc(C.name || '') + '</span><small>' + X('Reference', 'رقم المرجع') + ' <b>' + ref + '</b></small></div>' +
+      '<p class="ccs">' + esc($('sv') ? $('sv').value : '') + '</p><p class="cct">' + (d ? esc(dayName(d)) : '') + ' · ' + esc($('tm').value) + '</p>' +
+      '<ol class="ccn"><li>' + X('Your request goes to ' + (C.name || 'the business') + '.', 'طلبك يوصل لـ ' + (C.name || 'المكان') + '.') + '</li><li>' + X('They confirm it with you. Until then it is a request, not a booking.', 'يأكدونه وياك. لين ذاك الوقت هو طلب، مب حجز.') + '</li><li>' + X('Add it to your calendar so you get a reminder.', 'ضيفه لتقويمك عشان يوصلك تذكير.') + '</li></ol>';
+    ok.insertBefore(cc, ok.querySelector('p') || null);
+  }).observe(ok, { attributes: true, attributeFilter: ['class'] });
 
   /* ---------- book by voice ---------- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (SR) {
     var vb = document.createElement('div'); vb.className = 'vbx';
     var vlang = AR ? 'ar-AE' : 'en-US';
+    var first = ($('sv') && $('sv').options[0] ? $('sv').options[0].text : X('An appointment', 'موعد')).slice(0, 40);
     vb.innerHTML = '<button type="button" id="vbGo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>' + X('Book by voice', 'احجز بصوتك') + '</button>' +
       '<button type="button" class="l" id="vbLang" aria-label="' + X('Language you speak', 'اللغة اللي بتتكلم فيها') + '">' + (AR ? 'عربي' : 'English') + '</button>' +
-      '<span class="h" id="vbH" aria-live="polite">' + X('Say it like: “Haircut tomorrow at 5 pm”', 'قول مثلاً: «قص شعر باجر الساعة ٥ المسا»') + '</span>';
+      '<span class="h" id="vbH" aria-live="polite">' + X('Say it like: “' + first + ' tomorrow at 5 pm”', 'قول مثلاً: «' + first + ' باجر الساعة ٥ المسا»') + '</span>';
     form.insertBefore(vb, form.firstChild);
     $('vbLang').onclick = function () { vlang = vlang === 'en-US' ? 'ar-AE' : 'en-US'; this.textContent = vlang === 'en-US' ? 'English' : 'عربي'; };
     $('vbGo').onclick = function () {
@@ -170,7 +219,7 @@
   var AD = '٠١٢٣٤٥٦٧٨٩';
   function understand(raw) {
     var t = raw.replace(/[٠-٩]/g, function (c) { return AD.indexOf(c); }).toLowerCase();
-    var got = [];
+    var got = [], svOk = !$('sv') || $('sv').options.length < 2;
     // service: the option sharing the most words with what was said
     var sv = $('sv');
     if (sv) {
@@ -180,7 +229,7 @@
         var s = w.filter(function (x) { return t.indexOf(x) >= 0; }).length / (w.length || 1);
         if (s > score) { score = s; best = o; }
       });
-      if (best && score > 0) { sv.value = best.value; got.push(best.text); }
+      if (best && score > 0) { sv.value = best.value; got.push(best.text); svOk = true; }
     }
     // day
     var d = null, now = new Date(); now.setHours(0, 0, 0, 0);
@@ -200,7 +249,11 @@
       if (hh < 24 && mm < 60) { var tt = pad(hh) + ':' + pad(Math.round(mm / 5) * 5 % 60); $('tm').value = tt; $('tm').dispatchEvent(new Event('change')); drawTimes(); got.push(tt); }
     }
     $('vbH').innerHTML = X('I heard: ', 'سمعت: ') + '“' + esc(raw) + '”' + (got.length ? ' → <b>' + esc(got.join(' · ')) + '</b>' : X(' Please choose below.', ' اختار من تحت.'));
-    if (d && m && typeof step === 'function') { try { if ($('dt').checkValidity() && (typeof dayCheck !== 'function' || dayCheck())) step(3); else step(2); } catch (e) {} }
+    if (d && m && !svOk && typeof step === 'function') {
+      // day and time understood, service not: ask for it rather than guess
+      try { step(1); } catch (e) {}
+      $('vbH').innerHTML += ' ' + X('Which service would you like?', 'أي خدمة تبا؟');
+    } else if (d && m && typeof step === 'function') { try { if ($('dt').checkValidity() && (typeof dayCheck !== 'function' || dayCheck())) step(3); else step(2); } catch (e) {} }
   }
 
   /* ---------- share link + QR ---------- */

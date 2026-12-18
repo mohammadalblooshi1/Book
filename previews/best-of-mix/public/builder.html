@@ -143,6 +143,7 @@ summary{cursor:pointer;font-weight:600}
   </section>
  </div>
 </div>
+<script src="/phx-book-builder.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -165,6 +166,14 @@ $('colors').onclick=e=>{const b=e.target.closest('[data-c]');if(b){color=b.datas
 
 /* ---------- instant template (works without AI) ---------- */
 function services(txt){return (txt||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.split(/\s+[-–:]\s+|\s{2,}/);return {name:m[0],price:m.slice(1).join(' - ')}})}
+/* free-time views, breaks, holiday hours, voice booking and share: settings + script for each booking page */
+function bookExtras(d,EV,phone,fri,closed){
+ const m=String(d.hours||'').match(/(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\s*(?:-|–|—|to|إلى|الى)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/i);
+ const hm=(h,mi,ap)=>{h=+h;if(ap&&/pm/i.test(ap)&&h<12)h+=12;if(ap&&/am/i.test(ap)&&h===12)h=0;return String(h%24).padStart(2,'0')+':'+(mi||'00')};
+ const hours=m?[hm(m[1],m[2],m[3]),hm(m[4],m[5],m[6])]:['09:00','21:00'];
+ const cfg={hours,slot:30,breaks:d.breaks||[],special:d.special||[],fri,closed,phone,name:d.name||'',ev:EV};
+ if(!window.PHXB_CLIENT)return '';
+ return '<script>window.PHXB='+JSON.stringify(cfg).replace(/</g,'\\u003c')+'<\/script><script>'+window.PHXB_CLIENT+'<\/script>'}
 function makePage(d){
  const EV=EVENT_RE.test(d.type||'');
  const sv=d.services.length?d.services:EV?['Wedding','Engagement (Milcha)','Birthday party','Graduation party','Eid gathering','Baby welcome (Aqeeqa)','Company event'].map(n=>({name:n,price:'Price on request'})):[{name:'Consultation',price:'Price on request'},{name:'Standard appointment',price:'Price on request'}];
@@ -268,10 +277,10 @@ $('f').onsubmit=e=>{e.preventDefault();if(!stepOk(3))return;if(!dayCheck()){step
 $('ics').onclick=()=>{if(!last)return;const s=new Date(last.d+'T'+last.t+':00+04:00'),e=new Date(s.getTime()+${EV?4:1}*3600e3),f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\\.\\d{3}/,'');
  const b=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PHONIEX//Booking//EN','BEGIN:VEVENT','UID:'+Date.now()+'@phoniexintelligence.com','DTSTAMP:'+f(new Date()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:'+last.s+' - ${name.replace(/'/g,"\\'")}','END:VEVENT','END:VCALENDAR'].join('\\r\\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'text/calendar'}));a.download='booking.ics';a.click()};
-<\/script></body></html>`}
+<\/script>${bookExtras(d,EV,phone,fri,closed)}</body></html>`}
 
 /* ---------- state + preview ---------- */
-function details(){return {name:$('bName').value.trim(),type:$('bType').value.trim(),city:$('bCity').value.trim(),services:services($('bServices').value),hours:$('bHours').value.trim(),phone:$('bPhone').value.trim(),about:$('bAbout').value.trim(),home:$('bHome').checked,friFrom:$('bFriFrom').value,friTo:$('bFriTo').value,closed:$('bClosed').value,policy:$('bPolicy').value.trim(),color}}
+function details(){return {name:$('bName').value.trim(),type:$('bType').value.trim(),city:$('bCity').value.trim(),services:services($('bServices').value),hours:$('bHours').value.trim(),phone:$('bPhone').value.trim(),about:$('bAbout').value.trim(),home:$('bHome').checked,friFrom:$('bFriFrom').value,friTo:$('bFriTo').value,closed:$('bClosed').value,policy:$('bPolicy').value.trim(),color,...(window.PHXBX?PHXBX.get():{})}}
 function show(){const has=!!(page&&page.html);$('start').hidden=has;$('chat').hidden=!has;$('compose').hidden=!has;$('emptyPrev').hidden=has;$('frame').hidden=!has;
  if(has){$('frame').srcdoc=page.html;$('pTitle').textContent=page.name||'Your booking page';$('url').textContent=(page.name||'booking').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html · live preview';drawLog()}}
 function drawLog(){$('log').innerHTML=(page.log||[]).map(m=>`<div class="m ${m.r}" dir="auto">${m.busy?'<span class="busy"><i></i><i></i><i></i></span> ':''}${esc(m.t)}</div>`).join('');
@@ -285,7 +294,7 @@ $('newBtn').onclick=()=>{if(page&&!confirm('Start a new page? Your current page 
 
 /* ---------- edit details (rebuild instantly) ---------- */
 $('editBtn').onclick=()=>{const d=page.d||{};
- $('bHome').checked=!!d.home;$('bFriFrom').value=d.friFrom||'';$('bFriTo').value=d.friTo||'';$('bClosed').value=d.closed??'';$('bPolicy').value=d.policy||'';['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
+ $('bHome').checked=!!d.home;$('bFriFrom').value=d.friFrom||'';$('bFriTo').value=d.friTo||'';$('bClosed').value=d.closed??'';$('bPolicy').value=d.policy||'';window.PHXBX&&PHXBX.set(d);['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
  $('bServices').value=(d.services||[]).map(s=>s.name+(s.price?' - '+s.price:'')).join('\n');color=d.color||COLORS[0];markColor();
  typeCheck();$('start').hidden=false;$('chat').hidden=true;$('compose').hidden=true;$('scroll').scrollTop=0};
 
