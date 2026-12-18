@@ -1,0 +1,91 @@
+/* PHONIEX · Desert Dawn (design B). Loaded last on every page.
+   Colours from the phoenix: ivory sky, white cards, deep amber buttons.
+   Every text colour here passes WCAG AA on its background. */
+html:root{color-scheme:light;
+ --bg:#FBF5EC;--bg2:#F6ECDD;--side:#F6ECDD;--card:#FFFFFF;--card2:#F8F0E4;--line:#EADBC6;--line2:#D8C3A5;
+ --ink:#2B1A0E;--txt:#2B1A0E;--mut:#6B5545;--dim:#7A6250;
+ --or:#B4500A;--or2:#9D420E;--acc:#B4500A;--gold:#9D420E;--cream:#6B4A2E;--sadu:#9B3A1F;
+ --ok:#23784A;--bad:#B3261E;--pv:#2C7A93;
+ --ring:rgba(180,80,10,.16);--shadow:0 18px 40px rgba(107,70,40,.12);
+ --fh:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--fb:'IBM Plex Sans Arabic','Readex Pro',system-ui,sans-serif}
+html body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.65}
+html[lang=ar] body{font-size:18px;line-height:1.8}
+html body :is(button,input,select,textarea){font-family:inherit}
+html body :is(h1,h2,h3,h4,h5){font-family:var(--fh);font-weight:600;color:var(--ink)}
+html[lang=ar] body :is(h1,h2,h3){line-height:1.35;letter-spacing:0}
+:focus-visible{outline-color:var(--or)!important}
+::selection{background:#F6D9B8;color:#2B1A0E}
+a{color:inherit}
+html body .small,html body small{color:var(--mut)}
+/* primary buttons: deep amber with white text (5.1:1) */
+html body :is(.cta,.btn,.b1,.pbtn,.okb,.nx,.go2.btn){background:var(--or)!important;color:#fff!important;border-color:var(--or)!important;box-shadow:0 10px 24px rgba(180,80,10,.2)}
+html body :is(.cta,.btn):hover{background:#9D420E!important}
+html body .ghost{border-color:var(--line2);color:var(--ink)}
+
+/* ---------- Homepage ---------- */
+html .home{font-size:17px;background:var(--bg)}
+html .home.big{font-size:20px}
+html[lang=ar] .home{font-size:18px}
+html .hd{background:rgba(251,245,236,.92);border-bottom-color:var(--line)}
+html .logo b{font-family:var(--fh)}
+html .rooms a:hover{background:var(--card2)}
+html .tbtn{background:var(--card);border-color:var(--line)}
+html .tbtn[aria-pressed=true]{border-color:var(--or);color:var(--or)}
+/* hero: ivory at the top fading into a soft version of the live Dubai sky */
+html .hero{background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 35%,color-mix(in srgb,var(--k3) 22%,#FBF5EC) 72%,color-mix(in srgb,var(--k3) 38%,#F3E2C8) 100%)!important}
+html .hero .ai{background:#FCEBD6;border-color:#E9C79C;color:#7A3A0C}
+html .hello{color:var(--or2)}
+html .skytag{background:rgba(255,255,255,.75);border-color:var(--line2);color:var(--ink)}
+html .scene g[fill="#1C0D06"],html .scene g[fill="#140904"]{fill:#D7B98F}
+html .scene g[fill="#4A220D"]{fill:#C9A57A}
+html .scene path[fill="#3A1A0B"]{fill:#E7CFAE}
+html .scene path[fill="#0E0705"]{fill:#EBD9C0}
+html .scene rect[fill="url(#lat)"]{opacity:.06}
+html .fly{border-color:#E9CFA8;box-shadow:0 0 0 6px #F6E8D3,0 22px 50px rgba(180,80,10,.18);background-color:#E9D9C4}
+html .fly::after{background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 50%,rgba(43,26,14,.12))}
+html .ask{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
+html .ask .who em{color:var(--or2);border-color:#E9C79C}
+html .bub{background:var(--card2)}
+html .bub.me{background:#FCEBD6;color:#4A2208}
+html .chip{background:#fff;border-color:var(--line2);color:var(--ink)}
+html .chip:hover,html .chip[aria-pressed=true]{background:#FCEBD6;border-color:var(--or);color:#4A2208}
+html .go2{color:var(--or2)}
+html .listen{background:#fff;border-color:var(--line2);color:var(--ink)}
+html .sec{border-top-color:var(--line)}
+html .sec.alt{background:var(--bg2)}
+html .sadu{filter:saturate(.9)}
+/* cards and panels that had dark fills */
+html :is(.o,.fields div,.mine div,.notif){background:#fff;border-color:var(--line)}
+html .o[aria-pressed=true]{background:#FCEBD6;border-color:var(--or)}
+html :is(.consent,.hand){background:#fff;border-color:var(--line)}
+html .hand .tt em{background:#FCEBD6;color:var(--or2)}
+html :is(.policy,.note2){background:#FFF6E6;border-color:#EBD2A6;color:#5A3A12}
+html .cant{background:#FFF6E6;border-color:#EBD2A6}
+html .sos{color:#9B2A14}
+html .yes{color:#fff}
+html .rn .go{border-color:var(--line2)}
+html .sw .k{background:#E3D3BD}
+html .sw .k::after{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+html .sw[aria-pressed=true] .k{background:var(--or)}
+html .how li::before{background:#FCEBD6;color:var(--or2)}
+html .st::before{background:#F3E6D3;color:var(--mut)}
+html .st.on{background:#FFF6EC;border-color:var(--or)}
+html .mph{background:#fff;border-color:var(--line2);box-shadow:0 30px 60px rgba(107,70,40,.18),inset 0 0 0 6px #F6ECDD}
+html .pill.s{background:#FCEBD6;color:#7A3A0C}html .pill.c{background:#E3F2E8;color:#1D5E3A}
+html .evp{border-color:#fff;box-shadow:0 30px 60px rgba(107,70,40,.2)}
+html .evp .bt{background:var(--or)}
+html .final{background:radial-gradient(90% 120% at 50% 100%,#F6DDBD,var(--bg) 70%)}
+html .invite{box-shadow:0 10px 24px rgba(107,70,40,.25)}
+/* film section */
+html .vbox{box-shadow:0 30px 70px -30px rgba(180,80,10,.35)}
+html .vrow input{background:#fff;border-color:var(--line2)}
+html :is(.vch button,.vopts button){background:#fff;border-color:var(--line);color:var(--mut)}
+html :is(.vch button[aria-current=true],.vopts button[aria-pressed=true]){background:#FCEBD6;border-color:var(--or);color:#4A2208}
+html .vb{border-color:var(--line2);color:var(--ink);background:#fff}
+html .orbit span{background:#fff;border-color:var(--line);color:var(--mut)}
+html .orbit span.on{background:#FCEBD6;color:#4A2208;border-color:var(--or);box-shadow:0 0 0 4px var(--ring)}
+/* bento tiles */
+html .b-talk{background:radial-gradient(120% 90% at 80% 20%,#FCE3C4,#fff 60%)}
+html .calp{background:#E3F2E8;color:#1D5E3A}
+html .msgp{background:#E3F2E8;color:#173F2A}
+html .bguide span{background:#2B1A0E;color:#FFF6EA;box-shadow:0 10px 30px rgba(43,26,14,.25)}

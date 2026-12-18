@@ -125,9 +125,18 @@ index 818df90..74c78f6 100644
  </body>
  </html>
 diff --git a/public/builder.html b/public/builder.html
-index 84433d0..7eca68d 100644
+index 84433d0..e71d1e4 100644
 --- a/public/builder.html
 +++ b/public/builder.html
+@@ -104,7 +104,7 @@ summary{cursor:pointer;font-weight:600}
+      <h1>Build your booking page</h1>
+      <p class="sub">Tell us about your business. Your page appears on the right, and clients book you on WhatsApp.</p>
+      <label for="bName">Business name</label><input class="inp" id="bName" placeholder="e.g. Noor Beauty Salon" dir="auto">
+-     <div class="g2"><div><label for="bType">Type of business</label><input class="inp" id="bType" list="types" placeholder="e.g. Salon" dir="auto"><datalist id="types"><option>Salon</option><option>Barber</option><option>Clinic</option><option>Dental clinic</option><option>Tutor</option><option>School</option><option>Restaurant</option><option>Gym</option><option>Spa</option><option>Consultant</option><option>Car service</option><option>Photographer</option><option>Event planner</option><option>Wedding planner</option></datalist></div>
++     <div class="g2"><div><label for="bType">Type of business</label><input class="inp" id="bType" list="types" placeholder="e.g. Salon" dir="auto"><datalist id="types"><option>Salon</option><option>Barber</option><option>Clinic</option><option>Dental clinic</option><option>Hospital</option><option>University</option><option>Company</option><option>Tutor</option><option>School</option><option>Restaurant</option><option>Gym</option><option>Spa</option><option>Consultant</option><option>Car service</option><option>Photographer</option><option>Event planner</option><option>Wedding planner</option></datalist></div>
+      <div><label for="bCity">City</label><input class="inp" id="bCity" list="cities" placeholder="e.g. Dubai" dir="auto"><datalist id="cities"><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option><option>Al Ain</option></datalist></div></div>
+      <label for="bServices" id="svcLbl">Services and prices (one per line)</label><textarea class="inp" id="bServices" dir="auto" placeholder="Haircut - 80 AED&#10;Blow dry - 60 AED&#10;Hair colour - from 250 AED"></textarea>
+      <div class="g2"><div><label for="bHours">Opening hours</label><input class="inp" id="bHours" placeholder="Sat–Thu 10:00–22:00" dir="auto"></div>
 @@ -183,6 +183,7 @@ function makePage(d){
  .wrap{max-width:980px;margin:auto;padding:0 20px}
  header{padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -182,8 +191,15 @@ index 84433d0..7eca68d 100644
   const msg='${EV?'New event request for ':'New booking for '}${name.replace(/'/g,"\\'")}\\n${EV?'Occasion':'Service'}: '+last.s+'\\nDate: '+last.d+' at '+last.t+'\\nName: '+last.n+'\\nPhone: '+last.p+last.e+last.h+(last.x?'\\nNotes: '+last.x:'');
   $('okText').textContent=last.s+' on '+last.d+' at '+last.t+'. '+(PHONE?'WhatsApp opens to send your request.':'We will contact you to confirm.');$('ok').classList.add('show');
   if(PHONE)window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank')};
+@@ -312,5 +320,6 @@ $('dDesk').onclick=()=>dev(false);$('dPhone').onclick=()=>dev(true);
+ show();
+ }
+ </script>
++<script>(function(){try{var t=new URLSearchParams(location.search).get('type');if(t){var i=document.getElementById('bType');if(i&&!i.value){i.value=t.slice(0,40);i.dispatchEvent(new Event('input',{bubbles:true}))}}}catch(e){}})();</script>
+ </body>
+ </html>
 diff --git a/public/home.html b/public/home.html
-index fd357f6..6d902bb 100644
+index fd357f6..17f5a7a 100644
 --- a/public/home.html
 +++ b/public/home.html
 @@ -3,7 +3,98 @@
@@ -286,6 +302,15 @@ index fd357f6..6d902bb 100644
  <script>(function(){var h=document.documentElement;h.classList.add("phx-pre");setTimeout(function(){h.classList.remove("phx-pre")},1500)})()</script>
  <title>PHONIEX Intelligence · AI assistant for bookings, renewals and meetings</title>
  <meta name="description" content="PHONIEX is an AI assistant built in the UAE. It prepares your bookings and renewals, sends timely reminders and writes meeting minutes, in English or Emirati Arabic. مساعد العنقاء: مواعيدك وحجوزاتك وتجديداتك، بلهجتك.">
+@@ -24,7 +115,7 @@
+ <meta name="twitter:image" content="https://phoniexintelligence.com/og-image.png">
+ <link rel="icon" href="/icon.svg">
+ <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
++<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+ <style>
+ /* VOICE occasion, warm and calm: an Emirati welcome, then a working product
+    IDEA walking into an Emirati house: Sadu-bordered doorway, majlis, coffee, rooms as sections
 @@ -79,6 +170,17 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
  .ghost{display:inline-flex;align-items:center;background:none;border:1px solid #5A3A28;border-radius:14px;padding:12px 18px;color:var(--ink);text-decoration:none;font-size:1em}
  .scene{position:relative;height:clamp(200px,34vw,330px);margin-top:-10px;margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px))}
@@ -304,7 +329,66 @@ index fd357f6..6d902bb 100644
  .ask{background:rgba(20,13,9,.92);border:1px solid #4A3326;border-radius:22px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
  .ask .who{display:flex;align-items:center;gap:8px;font-weight:600}
  .ask .who svg{width:18px;height:24px}
-@@ -382,6 +484,7 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
+@@ -346,7 +448,58 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
+ .final .big{display:block;width:clamp(90px,12vw,140px);height:auto;margin:0 auto 18px;filter:drop-shadow(0 0 24px rgba(255,159,67,.55))}
+ .final h2{font-size:clamp(2em,5vw,3.4em)}
+ @media(prefers-reduced-motion:reduce){.st{transition:none}}
++
++/* ---------- Two doors: who PHONIEX is for ---------- */
++.doors .dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);margin-top:26px;position:relative}
++.door{position:relative;background:var(--card);border:1px solid var(--line);border-radius:min(220px,40%) min(220px,40%) 24px 24px/120px 120px 24px 24px;padding:clamp(56px,7vw,84px) clamp(18px,3vw,32px) 24px;text-align:center;box-shadow:var(--shadow,0 18px 40px rgba(0,0,0,.25));transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;outline:none}
++.door:hover,.door:focus-within,.door.on{transform:translateY(-4px);border-color:var(--or);box-shadow:0 24px 60px rgba(180,80,10,.16)}
++.door .ic{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#FCEBD6;color:var(--or2)}
++.door .ic svg{width:28px;height:28px}
++.door h3{font-size:clamp(1.3em,2.4vw,1.6em)}
++.door>p{color:var(--mut);margin:8px auto 16px;max-width:30em}
++.door ul{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
++.door li{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.88em;color:var(--ink);background:var(--bg)}
++.door .cta{justify-content:center}
++.dphx{position:absolute;top:-34px;left:0;width:96px;height:auto;pointer-events:none;z-index:3;transition:transform .9s cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 10px 18px rgba(180,80,10,.3))}
++.dphx.flip{transform-origin:center}
++.biz{margin-top:14px;text-align:start}
++.biz label{display:block;font-weight:600;margin-bottom:6px}
++.bizrow{display:flex;gap:8px}
++.bizrow input{flex:1;min-width:0;background:#fff;border:1.5px solid var(--line2,#D8C3A5);border-radius:14px;padding:0 14px;min-height:50px;font:inherit;color:var(--ink)}
++.bizrow input:focus{border-color:var(--or);outline:3px solid var(--ring,rgba(180,80,10,.16));outline-offset:0}
++.bizrow .cta{min-height:50px;padding:0 18px}
++.bchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
++.bchips button{background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.86em;min-height:36px;color:var(--ink)}
++.bchips button:hover,.bchips button[aria-pressed=true]{border-color:var(--or);background:#FCEBD6}
++.bdemo{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
++.bdemo[hidden]{display:none}
++.bdemo>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow,none);animation:bdin .5s both}
++.bdemo>div:nth-child(2){animation-delay:.08s}.bdemo>div:nth-child(3){animation-delay:.16s}
++@keyframes bdin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
++.bdemo h4{font-size:1.02em;margin:0 0 10px;display:flex;align-items:center;gap:8px}
++.bdemo h4 small{font-family:inherit;font-weight:500;color:var(--mut);font-size:.82em;margin-inline-start:auto}
++.bk-n{font:600 1.15em var(--fh,inherit);margin-bottom:8px}
++.bk-s{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:.93em}
++.bk-s span{color:var(--mut);font-size:.9em}
++.bk-s.on{border-color:var(--or);box-shadow:0 0 0 3px var(--ring,rgba(180,80,10,.16))}
++.bk-t{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
++.bk-t i{font-style:normal;border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:.88em}
++.bk-t i.on{background:var(--or);border-color:var(--or);color:#fff}
++.wa{background:#EFE7DC;border-radius:16px;padding:10px;display:grid;gap:6px}
++.wa p{margin:0;background:#fff;border-radius:12px 12px 12px 4px;padding:8px 10px;font-size:.92em;max-width:92%}
++.wa p.me{background:#DCF5D4;border-radius:12px 12px 4px 12px;justify-self:end}
++.rm{display:grid;gap:8px}
++.rm div{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:.92em}
++.rm b{display:block}
++.rm span{color:var(--mut);font-size:.9em}
++.rm i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#FCEBD6;color:var(--or2);font-weight:700;font-size:.8em}
++.bnote{grid-column:1/-1;color:var(--mut);font-size:.9em;margin:0}
++.bnote a{color:var(--or2);font-weight:600}
++@media(max-width:900px){.bdemo{grid-template-columns:1fr}}
++@media(max-width:760px){.doors .dd{grid-template-columns:1fr}.dphx{display:none}.door{border-radius:140px 140px 22px 22px/90px 90px 22px 22px}}
++@media(prefers-reduced-motion:reduce){.dphx,.door,.bdemo>div{transition:none;animation:none}}
+ </style>
++<link rel="stylesheet" href="/phx-dawn.css">
+ </head>
+ <body>
+ 
+@@ -382,6 +535,7 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
        <div class="ctas"><a class="cta" href="/assistant.html" data-en="Try the assistant">كلّم المساعد</a><a class="cta" href="#h-diwan" style="background:none;border:1px solid var(--line);color:var(--ink)" data-en="Book by occasion">احجز بالمناسبة</a></div>
      </div>
      <div class="askwrap">
@@ -312,9 +396,35 @@ index fd357f6..6d902bb 100644
        <div class="ask" aria-live="polite">
          <div class="who"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg><span data-en="PHONIEX assistant">مساعد العنقاء</span><em data-en="AI">ذكاء اصطناعي</em></div>
          <div class="bub" data-en="Good afternoon. What would you like to arrange? Choose an occasion or type your request.">هلا والله! شو نرتّب اليوم؟ اختر مناسبة، أو اكتبها على كيفك.</div>
-@@ -437,6 +540,71 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
+@@ -436,7 +590,97 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
+ </section>
  <div class="sadu thin"></div>
  
++<!-- Two doors: who PHONIEX is for -->
++<section class="sec g doors" id="h-doors"><div class="in">
++  <h2 data-en="Who is PHONIEX for?">العنقاء لمن؟</h2>
++  <p class="lead" data-en="For you and your family, and for any business. Choose your door.">لك ولأهلك، ولأي محل أو شركة. اختر بابك.</p>
++  <div class="dd" id="dd">
++    <img class="dphx" id="dphx" src="/phoenix-cut.webp" alt="" width="860" height="650" aria-hidden="true">
++    <div class="door" data-door="me" tabindex="-1">
++      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
++      <h3 data-en="For me and my family">لي ولأهلي</h3>
++      <p data-en="Renewals before they expire, family occasions, clinic visits and meetings, arranged in your own words.">التجديدات قبل لا تخلص، مناسبات العيلة، مواعيد العيادة والاجتماعات، مرتّبة بكلامك.</p>
++      <ul><li data-en="Emirates ID and visa">الهوية والإقامة</li><li data-en="Car registration">الملكية</li><li data-en="Family lunch">غدا العيلة</li><li data-en="Clinic visit">موعد عيادة</li></ul>
++      <a class="cta" href="/assistant.html" data-en="Start for me">ابدأ لي</a>
++    </div>
++    <div class="door" data-door="biz" tabindex="-1">
++      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></div>
++      <h3 data-en="For my business">لمحلي أو شركتي</h3>
++      <p data-en="Any business: a booking page in minutes, reminders for your customers and posts for your week.">أي نشاط: صفحة حجز في دقايق، تذكير لعملائك، وبوستات أسبوعك.</p>
++      <form class="biz" id="bizF"><label for="bizIn" data-en="What’s your business?">شو نشاطك؟</label>
++        <div class="bizrow"><input id="bizIn" maxlength="40" dir="auto" autocomplete="off"><button class="cta" type="submit" data-en="Show me">ورّني</button></div>
++        <div class="bchips" id="bChips"></div></form>
++    </div>
++  </div>
++  <div class="bdemo" id="bDemo" hidden aria-live="polite"></div>
++</div></section>
++
  <!-- How it works -->
 +<!-- Meet your PHONIEX: a personal film -->
 +<section class="sec g" id="h-meet"><div class="in">
@@ -384,7 +494,7 @@ index fd357f6..6d902bb 100644
  <section class="sec g" id="h-how"><div class="in">
    <h2 data-en="How it works">شلون يشتغل</h2>
    <ol class="how">
-@@ -755,5 +923,46 @@ setLang(saved==='en');
+@@ -755,5 +999,47 @@ setLang(saved==='en');
  document.documentElement.classList.remove('phx-pre');
  }
  </script>
@@ -429,6 +539,7 @@ index fd357f6..6d902bb 100644
 +else if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}});io.observe(f)}else go();
 +})();
 +</script>
++<script src="/phx-biz.js"></script>
  </body>
  </html>
 diff --git a/public/i18n/ar-ae.js b/public/i18n/ar-ae.js

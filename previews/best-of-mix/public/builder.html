@@ -104,7 +104,7 @@ summary{cursor:pointer;font-weight:600}
      <h1>Build your booking page</h1>
      <p class="sub">Tell us about your business. Your page appears on the right, and clients book you on WhatsApp.</p>
      <label for="bName">Business name</label><input class="inp" id="bName" placeholder="e.g. Noor Beauty Salon" dir="auto">
-     <div class="g2"><div><label for="bType">Type of business</label><input class="inp" id="bType" list="types" placeholder="e.g. Salon" dir="auto"><datalist id="types"><option>Salon</option><option>Barber</option><option>Clinic</option><option>Dental clinic</option><option>Tutor</option><option>School</option><option>Restaurant</option><option>Gym</option><option>Spa</option><option>Consultant</option><option>Car service</option><option>Photographer</option><option>Event planner</option><option>Wedding planner</option></datalist></div>
+     <div class="g2"><div><label for="bType">Type of business</label><input class="inp" id="bType" list="types" placeholder="e.g. Salon" dir="auto"><datalist id="types"><option>Salon</option><option>Barber</option><option>Clinic</option><option>Dental clinic</option><option>Hospital</option><option>University</option><option>Company</option><option>Tutor</option><option>School</option><option>Restaurant</option><option>Gym</option><option>Spa</option><option>Consultant</option><option>Car service</option><option>Photographer</option><option>Event planner</option><option>Wedding planner</option></datalist></div>
      <div><label for="bCity">City</label><input class="inp" id="bCity" list="cities" placeholder="e.g. Dubai" dir="auto"><datalist id="cities"><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option><option>Al Ain</option></datalist></div></div>
      <label for="bServices" id="svcLbl">Services and prices (one per line)</label><textarea class="inp" id="bServices" dir="auto" placeholder="Haircut - 80 AED&#10;Blow dry - 60 AED&#10;Hair colour - from 250 AED"></textarea>
      <div class="g2"><div><label for="bHours">Opening hours</label><input class="inp" id="bHours" placeholder="Sat–Thu 10:00–22:00" dir="auto"></div>
@@ -320,5 +320,6 @@ $('dDesk').onclick=()=>dev(false);$('dPhone').onclick=()=>dev(true);
 show();
 }
 </script>
+<script>(function(){try{var t=new URLSearchParams(location.search).get('type');if(t){var i=document.getElementById('bType');if(i&&!i.value){i.value=t.slice(0,40);i.dispatchEvent(new Event('input',{bubbles:true}))}}}catch(e){}})();</script>
 </body>
 </html>
