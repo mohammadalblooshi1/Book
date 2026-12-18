@@ -198,3 +198,5 @@ html body:is(.pg-chat,.pg-build,.pg-social,[data-pg]){background:radial-gradient
 [data-pg=workforce] header{background:radial-gradient(120% 90% at 50% 0%,#F6E0BF,#FBF5EC 60%)}
 html body #phxLang{background:#fff!important;color:var(--or2)!important;border-color:var(--line2)!important;font-family:var(--fb)!important;box-shadow:0 6px 18px rgba(107,70,40,.15)}
 [data-pg=index] h1 span{background:linear-gradient(180deg,#C25A0E,#9D420E);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* hero: second button is a quiet outline, so there is one clear first step */
+html body .hero .ctas .cta+.cta{background:#fff!important;color:var(--or2)!important;border:1px solid var(--line2)!important;box-shadow:none!important}

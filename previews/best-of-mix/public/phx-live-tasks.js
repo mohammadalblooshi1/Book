@@ -57,7 +57,7 @@
     if (saved.length) {
       h += '<p class="h" style="margin-top:10px">' + X('Saved: ', 'المحفوظ: ') + saved.length + '</p><div class="acts">' +
         '<button type="button" data-copy>' + X('Copy the list', 'انسخ القائمة') + '</button>' +
-        '<a href="/assistant.html?ask=' + encodeURIComponent(X('Remind me about: ', 'ذكرني بـ: ') + saved.map(function (s) { return s.t; }).join(' / ')) + '">' + X('Turn into reminders', 'حوّلها تذكيرات') + '</a>' +
+        '<a href="/assistant.html?q=' + encodeURIComponent(X('Remind me about: ', 'ذكرني بـ: ') + saved.map(function (s) { return s.t; }).join(' / ')) + '">' + X('Turn into reminders', 'حوّلها تذكيرات') + '</a>' +
         '<button type="button" data-clear>' + X('Clear', 'امسح') + '</button></div>';
     }
     wrap.innerHTML = h;

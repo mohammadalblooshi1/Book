@@ -1324,3 +1324,9 @@ My day || يومي
 My business || شغلي
 Me || أنا
 Form builder || صانع النماذج
+Book anything || احجز أي شي
+A table, a class, a venue or any place || طاولة، دورة، قاعة أو أي مكان
+Book a table for 6 on Thursday at 7:30 pm || احجز طاولة لستة يوم الخميس الساعة ٧:٣٠ المسا
+ID, passport, car, rent, licence || الهوية، الجواز، السيارة، الإيجار، الرخصة
+Any business: clinic, salon, university, company || أي شغل: عيادة، صالون، جامعة، شركة
+Meeting room (sample) || غرفة الاجتماع (تجربة)

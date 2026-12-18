@@ -629,10 +629,10 @@ const IC={cal:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',bell:'M6 8a6 6 0 1 1 12 0c0 7
 const TOOLS=[
  ['g','For you'],
  ['talk','wave','Talk to PHONIEX','Hands-free: speak, it answers out loud',{talk:1},1],
- ['occ','cup','Book by occasion','Fuala, lunch, majlis visit',{fill:'Book afternoon fuala on Thursday for 6 people'}],
+ ['occ','cup','Book anything','A table, a class, a venue or any place',{fill:'Book a table for 6 on Thursday at 7:30 pm'}],
  ['appt','cal','Book an appointment','Clinic, salon or any place',{kind:'appointment'}],
  ['rem','bell','Set a reminder','At most three, never more',{kind:'reminder'}],
- ['ren','id','Renewals','Emirates ID, Mulkiya, passport',{view:'renewal'}],
+ ['ren','id','Renewals','ID, passport, car, rent, licence',{view:'renewal'}],
  ['ready','chk','What do I need?','Check before any registration',{fill:'What do I need to renew my Emirates ID?'}],
  ['snap','cam','Snap a card or slip','I read the date, time and place',{snap:1}],
  ['note','note','Write a note','Lists and things to remember',{kind:'note'}],
@@ -642,7 +642,7 @@ const TOOLS=[
  ['req','req','Who has my request?','See whose turn it is',{kind:'request'}],
  ['meet','room','Book a meeting','Private meeting room',{panel:'index.html',t:'Book a meeting'}],
  ['g','For businesses'],
- ['build','page','Booking page','Salons, clinics, event and wedding planners',{panel:'builder.html',t:'Booking page builder'},1],
+ ['build','page','Booking page','Any business: clinic, salon, university, company',{panel:'builder.html',t:'Booking page builder'},1],
  ['soc','soc','Social posts','Plan, write and schedule posts, with AI ideas',{panel:'social.html',t:'Social posts'},1],
  ['fol','fol','Follow-up agent','Customer reminders you approve',{panel:'followup.html',t:'Follow-up agent'}],
  ['g','Yours'],
@@ -872,6 +872,8 @@ window.PHX_A={get items(){return items},set items(v){items=v},get cur(){return c
 function boot(){
  checkDue();setInterval(checkDue,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkDue();if(view==='upcoming'&&!cur)showUpcoming()}});
  if(location.hash==='#upcoming')showUpcoming();
+ try{const op=new URLSearchParams(location.search).get('open');const P={social:['social.html','Social posts'],builder:['builder.html','Booking page builder'],followup:['followup.html','Follow-up agent'],forms:['forms.html','Form builder'],inbox:['inbox.html','Inbox'],bookings:['index.html','Bookings'],meet:['room.html?demo=1','Meeting room (sample)']};
+ if(op){history.replaceState(null,'',location.pathname);if(P[op])openPanel(P[op][0],P[op][1]);else if(['renewal','reminder','appointment','note','request','form','log','know','settings'].includes(op))showSaved(op);else if(op==='book'||op==='snap'){kind='appointment';setKind();q.focus();if(op==='snap'){const b=$('wSnap');if(b){b.classList.add('pulse');b.focus()}}}}}catch(_){}
  try{const pq=new URLSearchParams(location.search).get('q');if(pq){history.replaceState(null,'',location.pathname);cur=null;ask(pq.slice(0,1000))}}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 }

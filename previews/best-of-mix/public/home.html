@@ -56,7 +56,7 @@
 .bt h3{margin:0;font-size:1.2em}
 .bt .go{margin-top:auto;color:var(--or2);font-weight:600;font-size:.92em}
 .b-talk{grid-column:span 2;grid-row:span 2;background:radial-gradient(120% 90% at 80% 20%,#3A1A08,var(--card) 60%)}
-.b-soc{grid-column:span 2}.b-bk{grid-row:span 2}
+.b-soc{grid-column:span 2}.b-bk{grid-row:span 2}.b-book,.b-meet{grid-column:span 2}.bkchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.bkchips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--mut)}.mtasks{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}.mtasks li{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)}.mtasks li:before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid var(--or);flex:none}
 .wave{display:flex;align-items:center;gap:5px;height:110px;margin:10px 0}
 .wave i{flex:1;max-width:12px;border-radius:6px;background:linear-gradient(var(--or2),var(--or));height:20%;animation:wv 1.2s ease-in-out infinite}
 .wave i:nth-child(3n){animation-delay:-.3s}.wave i:nth-child(3n+1){animation-delay:-.7s}.wave i:nth-child(4n){animation-delay:-.5s}
@@ -92,7 +92,7 @@
 .bguide span{background:#FFF3E3;color:#2A140A;border-radius:14px;padding:8px 12px;font-size:.86em;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 @keyframes gfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b-bk{grid-row:span 1}}
-@media(max-width:560px){.bento{grid-template-columns:1fr}.b-talk,.b-soc{grid-column:auto}.b-talk{grid-row:auto}.bguide{display:none}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.b-talk,.b-soc,.b-book,.b-meet{grid-column:auto}.b-talk{grid-row:auto}.bguide{display:none}}
 @media(prefers-reduced-motion:reduce){.tphx,.bar2 i,.wave i,.sg i,.st3 li,.calp,.bguide img{animation:none!important}.bguide{transition:none}}
 </style>
 <script>(function(){var h=document.documentElement;h.classList.add("phx-pre");setTimeout(function(){h.classList.remove("phx-pre")},1500)})()</script>
@@ -516,9 +516,9 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
 <header class="hd g"><div class="in">
   <a class="logo" href="/" aria-label="PHONIEX Intelligence"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg><span><b data-en="PHONIEX">العنقاء</b><small>PHONIEX Intelligence</small></span></a>
   <nav class="rooms" aria-label="الأقسام" data-aria-en="Sections">
-    <a href="#h-diwan" data-en="Bookings">الديوان <span>· الحجوزات</span></a>
-    <a href="#h-majlis" data-en="Meetings">المجلس <span>· الاجتماعات</span></a>
-    <a href="#h-dalla" data-en="Renewals">ركن الدلّة <span>· التذكيرات</span></a>
+    <a href="#h-doors" data-en="Who it’s for">لمن؟</a>
+    <a href="#h-all" data-en="What it does">شو يسوي</a>
+    <a href="#h-story" data-en="How it works">شلون يشتغل</a>
   </nav>
   <div class="tools">
     <span class="menu2"><a href="/assistant.html" data-en="Assistant">المساعد</a><a class="wide" href="/index.html" data-en="Book a meeting">احجز اجتماع</a></span>
@@ -530,23 +530,24 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
 <section class="hero g" id="h-door">
   <div class="in">
     <div>
-      <div class="hello" style="margin-top:10px"><svg viewBox="-24 -88 72 96" fill="currentColor" color="#E2A64B"><use href="#dalla"/></svg><span data-en="AI assistant · built in the UAE">حيّاك الله، تفضّل</span></div>
-      <h1><span data-en="Bookings, renewals and meetings, handled for you">مواعيدك وحجوزاتك، مرتّبة بلهجتك</span><span class="h1alt" lang="ar" dir="rtl" data-en="مواعيدك وحجوزاتك، مرتّبة بلهجتك" data-alt="1">Bookings, renewals and meetings, handled for you</span></h1>
-      <p class="lead" data-en="PHONIEX prepares your bookings and renewals, reminds you on time, and turns meetings into clear minutes, in English or Emirati Arabic. <span class='ai'>It is an AI, not a person</span>, and it always says so.">أنا مساعد العنقاء. <span class="ai">مساعد ذكي، مب إنسان</span>، وأقولها لك من أول كلمة. أرتّب حجوزاتك وتجديداتك، أذكّرك على الوقت، وأكتب ملاحظاتك ومحاضر اجتماعاتك، بالإماراتي أو بالإنجليزي.</p>
-      <div class="ctas"><a class="cta" href="/assistant.html" data-en="Try the assistant">كلّم المساعد</a><a class="cta" href="#h-diwan" style="background:none;border:1px solid var(--line);color:var(--ink)" data-en="Book by occasion">احجز بالمناسبة</a></div>
+      <div class="hello" style="margin-top:10px"><svg viewBox="-24 -88 72 96" fill="currentColor" color="#E2A64B"><use href="#dalla"/></svg><span data-en="AI agent · Made in the UAE for the world">حيّاك الله · صُنع في الإمارات للعالم</span></div>
+      <h1><span data-en="One AI agent for your bookings, reminders and meetings">وكيل ذكي واحد لحجوزاتك وتذكيراتك واجتماعاتك</span><span class="h1alt" lang="ar" dir="rtl" data-en="وكيل ذكي واحد لحجوزاتك وتذكيراتك واجتماعاتك" data-alt="1">One AI agent for your bookings, reminders and meetings</span></h1>
+      <p class="lead" data-en="For you, your family and any business. Tell PHONIEX what you need, in English or Arabic, and it books, reminds you on time and writes the minutes. <span class='ai'>It is an AI, not a person</span>, and it always says so.">لك، لعيلتك، ولأي شغل. قول للعنقاء شو تبا بالعربي أو بالإنجليزي، ويحجز، ويذكرك في وقتك، ويكتب المحضر. <span class="ai">ذكاء اصطناعي، مب إنسان</span>، ويقولها لك من أول كلمة.</p>
+      <div class="ctas"><a class="cta" href="/assistant.html" data-en="Try the assistant">كلّم المساعد</a><a class="cta" href="#h-all" style="background:none;border:1px solid var(--line);color:var(--ink)" data-en="See what it does">شوف شو يسوي</a></div>
     </div>
     <div class="askwrap">
       <div class="fly" id="fly"><video id="flyV" muted playsinline preload="auto" poster="/phoenix-fly.webp" aria-label="العنقاء طاير يسلّم عليك" data-aria-en="The PHONIEX phoenix flying in to greet you"><source src="/phoenix-fly.webm" type="video/webm"><source src="/phoenix-fly.mp4" type="video/mp4"></video><button type="button" class="again" id="flyAgain" aria-label="شوف مرة ثانية" data-aria-en="Watch again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
       <div class="ask" aria-live="polite">
         <div class="who"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg><span data-en="PHONIEX assistant">مساعد العنقاء</span><em data-en="AI">ذكاء اصطناعي</em></div>
-        <div class="bub" data-en="Good afternoon. What would you like to arrange? Choose an occasion or type your request.">هلا والله! شو نرتّب اليوم؟ اختر مناسبة، أو اكتبها على كيفك.</div>
+        <div class="bub" data-en="Hello! I’m PHONIEX, your AI agent. What should we sort out today? Pick one and I’ll open it for you.">هلا والله! أنا العنقاء، وكيلك الذكي. شو نرتّب اليوم؟ اختار وحدة، وأفتحها لك.</div>
         <div class="bub me" id="askMe" hidden></div>
         <div class="bub" id="askAi" hidden></div>
         <div class="chips" id="askChips">
-          <button class="chip" data-k="fuala" data-en="Afternoon fuala">فوالة العصر</button>
-          <button class="chip" data-k="ghada" data-en="Family lunch">غدا العيلة</button>
-          <button class="chip" data-k="majlis" data-en="Majlis visit">زيارة مجلس</button>
-          <button class="chip" data-k="clinic" data-en="Clinic appointment">موعد عيادة</button>
+          <button class="chip" data-k="book" data-en="Book something">احجز شي</button>
+          <button class="chip" data-k="renewal" data-en="Remind me">ذكرني</button>
+          <button class="chip" data-k="meet" data-en="Meeting minutes">محضر اجتماع</button>
+          <button class="chip" data-k="builder" data-en="My booking page">صفحة حجز لشغلي</button>
+          <button class="chip" data-k="social" data-en="Posts for my week">بوستات أسبوعي</button>
         </div>
         <a class="go2" id="askGo" href="/assistant.html" data-en="Continue in the assistant →">كمّل ويّا المساعد ←</a>
         <button type="button" class="listen" id="listen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span data-en="Listen">اسمع</span></button>
@@ -616,7 +617,6 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
   <div class="bdemo" id="bDemo" hidden aria-live="polite"></div>
 </div></section>
 
-<!-- How it works -->
 <!-- Meet your PHONIEX: a personal film -->
 <section class="sec g" id="h-meet"><div class="in">
   <div class="mhead">
@@ -657,55 +657,52 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
       <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <p class="q" dir="auto" data-en="“Remind me to renew the Mulkiya next month”">«ذكرني أجدد الملكية الشهر الياي»</p>
       <span class="go" data-en="Try it →">جرّبه ←</span><img class="tphx" src="/phoenix-cut.webp" alt="" width="430" height="325" loading="lazy" decoding="async"></a>
-    <a class="bt b-soc" href="/social.html" data-say-en="I write a week of posts from your real services. You approve before anything goes out." data-say-ar="أكتب بوستات أسبوع كامل من خدماتك الحقيقية. وانت توافق قبل لا ينشر شي.">
+    <a class="bt b-soc" href="/assistant.html?open=social" data-say-en="I write a week of posts from your real services. You approve before anything goes out." data-say-ar="أكتب بوستات أسبوع كامل من خدماتك الحقيقية. وانت توافق قبل لا ينشر شي.">
       <small data-en="For businesses">للأعمال</small><h3 data-en="Social posts, planned">بوستاتك، مخططة</h3>
       <div class="sg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <span class="go" data-en="Plan my week →">خطط أسبوعي ←</span></a>
-    <a class="bt b-bk" href="/builder.html" data-say-en="Your own booking page in three steps: service, time, details. Bookings come to your WhatsApp." data-say-ar="صفحة حجز خاصة فيك بثلاث خطوات: الخدمة، الوقت، البيانات. والحجوزات توصلك على الواتساب.">
+    <a class="bt b-bk" href="/assistant.html?open=builder" data-say-en="Your own booking page in three steps: service, time, details. Bookings come to your WhatsApp." data-say-ar="صفحة حجز خاصة فيك بثلاث خطوات: الخدمة، الوقت، البيانات. والحجوزات توصلك على الواتساب.">
       <small data-en="For businesses">للأعمال</small><h3 data-en="Booking page">صفحة الحجز</h3>
       <ol class="st3" aria-hidden="true"><li data-en="Service">الخدمة</li><li data-en="Time">الوقت</li><li data-en="Details">البيانات</li></ol>
       <span class="go" data-en="Build mine →">سوّ صفحتي ←</span></a>
-    <a class="bt b-rem" href="/assistant.html" data-say-en="I remind you on time, three times at most. Never more." data-say-ar="أذكرك في وقتك، ثلاث مرات بالكثير. ولا مرة زيادة.">
+    <a class="bt b-rem" href="/assistant.html?open=renewal" data-say-en="I remind you on time, three times at most. Never more." data-say-ar="أذكرك في وقتك، ثلاث مرات بالكثير. ولا مرة زيادة.">
       <small data-en="Reminders">التذكير</small><h3 data-en="Emirates ID">الهوية</h3>
       <p class="big" data-en="28 days left">باقي 28 يوم</p><span class="dots3" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span></a>
-    <a class="bt b-snap" href="/assistant.html" data-say-en="Snap an invitation card or appointment slip, and I turn it into a booking." data-say-ar="صوّر بطاقة دعوة أو ورقة موعد، وأحولها لحجز.">
+    <a class="bt b-snap" href="/assistant.html?open=snap" data-say-en="Snap an invitation card or appointment slip, and I turn it into a booking." data-say-ar="صوّر بطاقة دعوة أو ورقة موعد، وأحولها لحجز.">
       <small data-en="Snap it, book it">صوّر واحجز</small><h3 data-en="Card to calendar">من البطاقة للتقويم</h3>
       <div class="snap" aria-hidden="true"><span class="cardp"></span><svg class="sarrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="calp">✓</span></div></a>
-    <a class="bt b-fol" href="/followup.html" data-say-en="Friendly follow-ups to your customers, and you approve each one." data-say-ar="متابعة ودّية لزباينك، وانت توافق على كل وحدة.">
+    <a class="bt b-fol" href="/assistant.html?open=followup" data-say-en="Friendly follow-ups to your customers, and you approve each one." data-say-ar="متابعة ودّية لزباينك، وانت توافق على كل وحدة.">
       <small data-en="For businesses">للأعمال</small><h3 data-en="Follow-ups you approve">متابعات توافق عليها</h3>
       <p class="msgp" dir="auto" data-en="Hi Sara, see you tomorrow at 10:00. Reply 1 to confirm.">هلا سارة، نشوفج باچر الساعة 10. ردي 1 للتأكيد.</p>
       <span class="okb" data-en="✓ Approve">✓ وافق</span></a>
-    <a class="bt b-form" href="/forms.html" data-say-en="Registration forms for events and classes. I count the sign-ups for you." data-say-ar="فورمات تسجيل للفعاليات والدورات. وأنا أعد المسجلين عنك.">
+    <a class="bt b-form" href="/assistant.html?open=forms" data-say-en="Registration forms for events and classes. I count the sign-ups for you." data-say-ar="فورمات تسجيل للفعاليات والدورات. وأنا أعد المسجلين عنك.">
       <small data-en="Forms">الفورمات</small><h3 data-en="Family day registration">تسجيل يوم العائلة</h3>
       <div class="bar2" aria-hidden="true"><i></i></div><p class="cnt" data-en="Sign-ups open">التسجيل مفتوح</p></a>
+    <a class="bt b-book" href="/assistant.html?open=book" data-say-en="Book anything in your own words: a table, a clinic, a salon, a class or a venue. I send the request and tell you when it is confirmed." data-say-ar="احجز أي شي بكلامك: مطعم، عيادة، صالون، دورة أو قاعة. أرسل الطلب وأخبرك لين يتأكد.">
+      <small data-en="Bookings">الحجوزات</small><h3 data-en="Book anything, anywhere">احجز أي شي، في أي مكان</h3>
+      <div class="bkchips" aria-hidden="true"><span data-en="Table for 6">طاولة لـ 6</span><span data-en="Dentist">طبيب أسنان</span><span data-en="Haircut">قص شعر</span><span data-en="Yoga class">حصة يوغا</span><span data-en="Wedding hall">قاعة عرس</span><span data-en="Car service">صيانة سيارة</span></div>
+      <p class="msgp" dir="auto" data-en="Request sent · waiting for the place to confirm">انرسل الطلب · ننطر المكان يأكد</p>
+      <span class="go" data-en="Book something →">احجز شي ←</span></a>
+    <a class="bt b-meet" href="/assistant.html?open=meet" data-say-en="I ask everyone before recording, write the minutes, and give each person only their own tasks." data-say-ar="أستأذن الكل قبل التسجيل، أكتب المحضر، وكل واحد ياخذ مهامه بس.">
+      <small data-en="Meetings">الاجتماعات</small><h3 data-en="Minutes, with consent first">محضر، بعد الاستئذان</h3>
+      <ul class="mtasks" aria-hidden="true"><li data-en="Send the venue list · Thu">رسل قائمة القاعات · الخميس</li><li data-en="Confirm the guest count · Sun">أكد عدد الضيوف · الأحد</li></ul>
+      <span class="go" data-en="Start a meeting →">ابدأ اجتماع ←</span></a>
   </div>
 </div></section>
 
 
-<section class="sec g" id="h-how"><div class="in">
-  <h2 data-en="How it works">شلون يشتغل</h2>
-  <ol class="how">
-    <li><span><b data-en="Describe what you need, or upload a photo.">قول لي بكلامك أو أرسل صورة.</b></span></li>
-    <li><span><b data-en="PHONIEX checks the requirements and prepares the request.">أجهّز لك شو تحتاج قبل لا نبدأ، وأرسل الطلب.</b></span></li>
-    <li><span><b data-en="Once the venue confirms, you receive up to three reminders.">أتأكد ويّا المكان، وبعدها أذكّرك 3 مرات بالكثير.</b></span></li>
-  </ol>
-  <div class="note2">
-    <p data-en="A request is never shown as a booking: it reads &quot;Request sent&quot; until the venue confirms.">الطلب مب حجز مؤكد. تشوف «انرسل الطلب» لين يأكّد المكان، وبعدها «مؤكد».</p>
-    <p data-en="During the preview, you approve and send every message yourself. Automatic sending arrives with accounts.">حالياً أجهّز الرسالة وانت تضغط إرسال. الإرسال التلقائي ييي ويّا الحسابات.</p>
-    <p data-en="Every action is recorded in your activity log, and memory stays off unless you turn it on.">كل خطوة تلقاها في سجل العنقاء. وما أتذكر شي عنك إلا إذا شغّلت الذاكرة.</p>
-  </div>
-</div></section>
+
 
 
 <!-- One booking, start to finish -->
 <section class="sec g alt" id="h-story"><div class="in">
-  <div class="room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span data-en="One booking, start to finish">حجز واحد، من البداية للنهاية</span></div>
-  <h2 data-en="Thursday fuala, from one message to one reminder">فوالة الخميس، من رسالة وحدة لتذكير واحد</h2>
+  <div class="room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span data-en="How it works">شلون يشتغل</span></div>
+  <h2 data-en="One message in, one reminder out">رسالة وحدة منك، وتذكير واحد مني</h2>
   <p class="lead" data-en="Follow a single booking. Scroll, and the phone shows what you would see at each step.">تابع حجز واحد. انزل تحت، والتيلفون يوريك شو بتشوف في كل خطوة.</p>
   <div class="story">
     <ol class="sts" id="sts">
-      <li class="st on" data-s="0"><h3 data-en="You ask, in your own words">تطلب بكلامك</h3><p data-en="&quot;Fuala for six at Al Fanar on Thursday.&quot; No forms, no menus.">«فوالة لستة في الفنار يوم الخميس.» بدون نماذج وبدون قوايم.</p></li>
-      <li class="st" data-s="1"><h3 data-en="PHONIEX prepares the request">العنقاء يجهّز الطلب</h3><p data-en="It suggests 4:30 pm, the customary fuala time, and sends the request. It says &quot;Request sent&quot;, never &quot;booked&quot;.">يقترح 4:30 العصر، وقت الفوالة المعتاد، ويرسل الطلب. يكتب «انرسل الطلب»، مب «انحجز».</p><span class="tag" data-en="Honest status">حالة صادقة</span></li>
+      <li class="st on" data-s="0"><h3 data-en="You ask, in your own words">تطلب بكلامك</h3><p data-en="&quot;Dinner for six on Thursday.&quot; Or a clinic, a salon, a class or a meeting room. No forms, no menus.">«عشا لستة يوم الخميس.» أو عيادة، صالون، دورة أو قاعة اجتماع. بدون نماذج وبدون قوايم.</p></li>
+      <li class="st" data-s="1"><h3 data-en="PHONIEX prepares the request">العنقاء يجهّز الطلب</h3><p data-en="It suggests a time that suits you and the place, and sends the request. It says &quot;Request sent&quot;, never &quot;booked&quot;.">يقترح وقت يناسبك ويناسب المكان، ويرسل الطلب. يكتب «انرسل الطلب»، مب «انحجز».</p><span class="tag" data-en="Honest status">حالة صادقة</span></li>
       <li class="st" data-s="2"><h3 data-en="The place confirms">المكان يأكّد</h3><p data-en="Only now does it become a booking, and only now do reminders start.">الحين بس يصير حجز، والحين بس تبدا التذكيرات.</p></li>
       <li class="st" data-s="3"><h3 data-en="One evening message">رسالة وحدة في الليل</h3><p data-en="Wednesday night, one short message about tomorrow, instead of many alerts.">ليلة الأربعاء، رسالة قصيرة وحدة عن باچر، بدال تنبيهات واجد.</p></li>
       <li class="st" data-s="4"><h3 data-en="One reminder, then quiet">تذكير واحد، وبعدها هدوء</h3><p data-en="An hour before, with where to go. After that, nothing more about it. Three reminders at most, ever.">قبل بساعة، ويّا وين تروح. وبعدها ولا شي. ثلاث تذكيرات بالكثير، دوم.</p></li>
@@ -716,126 +713,28 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
       <div class="scr" id="scr"></div>
     </div></div>
   </div>
-</div></section>
-
-<!-- Diwan: booking by occasion -->
-<section class="sec g" id="h-diwan"><div class="in">
-  <div class="shead"><div>
-    <div class="room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/></svg><span data-en="Bookings">الديوان · الحجوزات</span></div>
-    <h2 data-en="Book by occasion, not only by time">احجز بالمناسبة، مب بس بالساعة</h2>
-    <p class="lead" data-en="Choose an occasion, such as fuala, a family lunch or a majlis visit, and PHONIEX suggests the customary time. Four steps, with your progress shown as you go.">فوالة، غدا، زيارة مجلس: اختر المناسبة وأنا أقترح الوقت المعتاد لها. أربع خطوات واضحة، والضفيرة تكمل ويّاك خطوة خطوة.</p>
-  </div></div>
-  <div class="two">
-    <div class="card" id="flow">
-      <div class="braid" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="خطوات الحجز" data-aria-en="Booking steps"><i id="braidFill"></i></div>
-      <div class="steps" id="stepNames"><span data-en="Occasion">المناسبة</span><span data-en="Day">اليوم</span><span data-en="Who">لمن</span><span data-en="Confirm">التأكيد</span></div>
-      <div id="flowBody"></div>
-      <div class="nav2"><button class="bk" id="fBack" data-en="Back">رجوع</button><button class="nx" id="fNext" data-en="Next">التالي</button></div>
-    </div>
-    <div class="feats">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg></div><div><h3 data-en="Scan an invitation or appointment card">صوّرها واحجزها</h3><p data-en="Upload a photo of a wedding invitation or clinic slip. PHONIEX reads the date, time and venue for you to confirm. Photos are not stored.">صوّر بطاقة العرس أو ورقة العيادة، وأنا أقرا التاريخ والوقت والمكان، وانت تتأكد وتحفظ. الصورة ما تنحفظ.</p></div></div>
-      <div class="snap" aria-hidden="true">
-        <div class="invite"><span data-en="You are invited to the wedding of">يسعدنا حضوركم حفل زفاف</span><b data-en="Saeed &amp; Mariam">سعيد ومريم</b><span data-en="Thu 17 Dec · after Isha<br>Al Qasba hall, Sharjah">الخميس 17 ديسمبر · بعد العشا<br>قاعة القصباء، الشارقة</span></div>
-        <div class="arrow">←</div>
-        <div class="fields"><div><span data-en="Date">التاريخ</span><span style="color:var(--ink)" data-en="Thu 17 Dec">الخميس 17 ديسمبر</span></div><div><span data-en="Time">الوقت</span><span style="color:var(--ink)" data-en="After Isha · 8:30 pm">بعد العشا · 8:30 م</span></div><div><span data-en="Place">المكان</span><span style="color:var(--ink)" data-en="Al Qasba hall">قاعة القصباء</span></div></div>
-      </div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M14 20c0-2.5 1.5-4 3-4s3 1.5 3 4"/></svg></div><div><h3 data-en="Booking on behalf of a parent">تحجز لأبوك أو أمك</h3><p data-en="PHONIEX asks once whether a companion will attend, and adds their place to the booking.">أسأل مرة وحدة إذا في مرافق، وأضيف مكانه في الحجز.</p></div></div>
-    </div>
+  <div class="note2 honest">
+    <p data-en="A request is never shown as a booking: it reads &quot;Request sent&quot; until the place confirms.">الطلب مب حجز مؤكد. تشوف «انرسل الطلب» لين يأكّد المكان، وبعدها «مؤكد».</p>
+    <p data-en="During the preview, you approve and send every message yourself. Automatic sending arrives with accounts.">حالياً أجهّز الرسالة وانت تضغط إرسال. الإرسال التلقائي ييي ويّا الحسابات.</p>
+    <p data-en="Every action is recorded in your activity log, and memory stays off unless you turn it on.">كل خطوة تلقاها في سجل العنقاء. وما أتذكر شي عنك إلا إذا شغّلت الذاكرة.</p>
   </div>
 </div></section>
 
-<!-- Majlis: minutes -->
-<section class="sec g alt" id="h-majlis"><div class="in">
-  <div class="shead"><div>
-    <div class="room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18h18M4 18v-5h16v5M6 13V9h12v4"/></svg><span data-en="Meetings">المجلس · الاجتماعات</span></div>
-    <h2 data-en="Meeting minutes, with consent first">أستأذن قبل ما أسجّل، والصوت ما ينحفظ</h2>
-    <p class="lead" data-en="PHONIEX asks permission before recording and deletes the audio once the text is written. Each attendee receives only their own action items, and open items are summarised before the next meeting.">أكتب المحضر. وبعدها أجهّز لكل واحد نصيبه بس عشان ترسله له، وقبل الاجتماع الياي اللي باقي عليه.</p>
-  </div></div>
-  <div class="two">
-    <div class="consent">
-      <div class="bub" style="max-width:100%;margin:0" data-en="Good morning everyone. I'm the PHONIEX assistant, an AI. May I take the minutes of this meeting? I'll delete the audio once the text is written.">صباح الخير يا الربع. أنا مساعد العنقاء، ذكاء اصطناعي. تسمحون أكتب محضر هالاجتماع؟ الصوت أمسحه أول ما يتكتب النص.</div>
-      <div class="row"><button class="yes" id="cYes" data-en="Yes, go ahead">إي، تفضّل</button><button class="no" data-en="Not this time">مب هالمرة</button></div>
-      <p class="small" id="cMsg" hidden data-en="Recording started with everyone's consent · audio deleted after writing">بدأ التسجيل بموافقة الكل · الصوت ينمسح بعد الكتابة</p>
-    </div>
-    <div>
-      <b data-en="Your part, Khalid:">نصيبك يا خالد:</b>
-      <div class="mine">
-        <div><i></i><span style="color:var(--ink);white-space:normal" data-en="Send the hall quote to the committee">ترسل عرض سعر القاعة للجنة</span><span data-en="Wed">الأربعاء</span></div>
-        <div><i></i><span style="color:var(--ink);white-space:normal" data-en="Confirm the guest list with Hessa">تأكد قائمة الضيوف ويّا حصة</span><span data-en="Sun">الأحد</span></div>
-      </div>
-      <p class="small" data-en="Example: one item still open from the last meeting, sent once before the next one.">مثال. باقي من آخر جلسة: بند واحد. جاهز ترسله مرة وحدة قبل الاجتماع الياي.</p>
-      <a class="go2" href="/index.html" data-en="Book a meeting with PHONIEX →">احجز اجتماع بغرفته الخاصة ←</a>
-    </div>
-  </div>
-</div></section>
 
-<!-- Dalla corner: renewals -->
-<section class="sec g" id="h-dalla"><div class="in">
-  <div class="shead"><div>
-    <div class="room"><svg viewBox="-24 -88 72 96" fill="currentColor"><use href="#dalla"/></svg><span data-en="Renewals">ركن الدلّة · التذكيرات</span></div>
-    <h2 data-en="Renewals, before they expire">تجديداتك، قبل لا تنتهي</h2>
-    <p class="lead" data-en="Add your Emirates ID, Mulkiya, Ejari or a family member's passport. PHONIEX stores only the document type and expiry date, never the number, and each reminder includes the next step.">قول لي متى تنتهي هويتك أو ملكية السيارة أو الإيجار أو جواز ولدك، أو صوّرها. أحفظ التاريخ والنوع بس، والرقم أبداً. وكل تذكير يعطيك الخطوة اللي بعدها.</p>
-  </div></div>
-  <div class="two">
-    <div class="ren">
-      <div class="rn"><b data-en="Emirates ID">الهوية الإماراتية</b><span class="left soon" data-en="28 days left">باقي 28 يوم</span><span class="dots"><i class="f"></i><i class="f"></i><i></i><span data-en="2 of 3 reminders sent">وصلك 2 من 3</span></span><span class="who" data-en="Me">أنا</span><a class="go" href="/assistant.html" data-qar="شو أحتاج لتجديد الهوية" data-qen="what do I need to renew my Emirates ID" data-en="Get ready for biometrics?">نتجهّز للبصمة؟</a></div>
-      <div class="rn"><b data-en="Car registration (Mulkiya)">ملكية السيارة</b><span class="left" data-en="64 days left">باقي 64 يوم</span><span class="dots"><i class="f"></i><i></i><i></i><span data-en="1 of 3">وصلك 1 من 3</span></span><span class="who" data-en="Me">أنا</span><a class="go" href="/assistant.html" data-qar="شو أحتاج لتجديد ملكية السيارة" data-qen="what do I need to renew my car registration" data-en="Get ready for the test?">نتجهّز للفحص؟</a></div>
-      <div class="rn"><b data-en="Passport · Hamdan">جواز سفر · حمدان</b><span class="left" data-en="5 months left">باقي 5 شهور</span><span class="dots"><i></i><i></i><i></i><span data-en="first reminder at 90 days">أول تذكير قبل 90 يوم</span></span><span class="who" data-en="My son">ولدي</span><a class="go" href="/assistant.html" data-qar="ضيف تجديد: جواز ولدي حمدان" data-qen="add a renewal: my son Hamdan's passport" data-en="Add it to my renewals">ضيفه لتجديداتي</a></div>
-      <a class="cta" style="justify-self:start" href="/assistant.html" data-qar="أبا أضيف تجديد" data-qen="I want to add a renewal" data-en="Add a renewal">ضيف تجديد</a>
-    </div>
-    <div class="feats">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3 data-en="90, 30 and 7 days before">قبل 90 و30 و7 أيام</h3><p data-en="At most three reminders, or a single evening summary of tomorrow.">ثلاث تذكيرات، ولا وحدة زيادة. أو رسالة وحدة في الليل عن باچر، إذا تبا.</p></div></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg></div><div><h3 data-en="Requirements first">الخطوة الياية جاهزة</h3><p data-en="Medical test, typing centre, biometrics: see what's required before you book.">فحص طبي، طباعة، بصمة: أوريك شو تحتاج أول، بعدين تحجز.</p></div></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><h3 data-en="No ID numbers stored">ما أحفظ أرقام الهويات</h3><p data-en="Only the expiry date and the document type.">تاريخ الانتهاء ونوع الوثيقة بس.</p></div></div>
-    </div>
-  </div>
-</div></section>
 
-<!-- Ease -->
-<section class="sec g alt" id="h-ease"><div class="in">
-  <div class="shead"><div>
-    <div class="room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M8 10h8M10 21l2-7 2 7"/></svg><span data-en="Accessibility">على راحتك</span></div>
-    <h2 data-en="Designed for every pace">أهدى وأسهل، متى ما تبا</h2>
-    <p class="lead" data-en="For senior citizens, People of Determination, or anyone who prefers it: larger text with one switch.">لكبار المواطنين وأصحاب الهمم، أو لأي حد يباها: مفتاح واحد.</p>
-  </div></div>
-  <div class="ease2">
-    <div style="display:grid;gap:10px">
-      <button class="sw" id="swBig" aria-pressed="false"><span><span data-en="Larger text">خط أكبر</span><small data-en="On every visit">يتذكرها كل مرة</small></span><span class="k"></span></button>
-      <button class="sw" id="swRead" aria-pressed="false"><span><span data-en="Read it aloud">اقرا لي الرد</span><small data-en="Try it on the reply here">جرّبها على الرد اللي هني</small></span><span class="k"></span></button>
-      <p class="small" data-en="In the assistant: replies read aloud, one question at a time, and larger text.">في المساعد: أقرا لك الرد، سؤال واحد كل مرة، وخط أكبر.</p>
-    </div>
-    <div class="prev" aria-live="polite">
-      <div class="who" style="display:flex;gap:8px;align-items:center;font-weight:600"><svg viewBox="0 0 300 380" style="width:18px;height:24px" aria-hidden="true"><use href="#bot"/></svg><span data-en="PHONIEX assistant">مساعد العنقاء</span></div>
-      <div class="bub" id="easeQ" data-en="One question at a time: which day suits you for the clinic, Sunday or Monday?">سؤال واحد كل مرة: أي يوم يناسبك للعيادة، الأحد ولا الاثنين؟</div>
-      <div class="chips"><span class="chip" data-en="Sunday">الأحد</span><span class="chip" data-en="Monday">الاثنين</span></div>
-    </div>
-  </div>
-</div></section>
+
+
+
+
+
 
 <!-- For business -->
-<section class="sec g biz" id="h-biz"><div class="in biz2">
-  <div>
-  <h2 data-en="For businesses">عندك محل أو شركة؟</h2>
-  <p class="lead" data-en="Create a booking page by describing your business, and let the follow-up agent prepare customer reminders for your approval.">سوّ صفحة الحجز لمحلك بالسوالف. ووكيل المتابعة يكتب لك تذكيرات زباينك، وانت ترسلها.</p>
-  <!-- PLACEHOLDER: price line. The owner confirms this wording before launch. -->
-  <span class="price" data-en="Free during the preview">مجاني خلال الفترة التجريبية</span>
-  <div class="types"><span data-en="Salons">الصالونات</span><span data-en="Clinics">العيادات</span><span data-en="Event and wedding planners">منظمين الحفلات والأعراس</span><span data-en="Tutors">المدرسين</span><span data-en="Restaurants">المطاعم</span></div>
-  <div class="ctas"><a class="cta" href="/builder.html" data-en="Build your booking page">سوّ صفحة الحجز</a><a class="ghost" href="/followup.html" data-en="Follow-up agent">وكيل المتابعة</a></div>
-  </div>
-  <div class="evp" aria-label="Example booking page for an event planner" role="img">
-    <small>EVENT PLANNER · DUBAI</small><b class="t">Layali Events</b>
-    <div class="f"><span>Occasion</span><b>Wedding</b></div>
-    <div class="f"><span>Guests</span><b>150</b></div>
-    <div class="f"><span>Seating</span><b>Men’s and women’s sections</b></div>
-    <div class="k"><i class="on">Kosha</i><i>Catering</i><i class="on">Female photographer</i><i>Henna</i><i>Folk band</i></div>
-    <div class="bt">Send my event request on WhatsApp</div>
-  </div>
-</div></section>
+
 
 <section class="sec final g"><div class="in">
   <svg class="big" viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>
   <h2 data-en="Tell PHONIEX what you need. It handles the rest.">قول لي شو نرتّب، والباقي عليّ</h2>
-  <p class="lead" style="margin-inline:auto" data-en="Available in English and Emirati Arabic. No app required.">بالإماراتي أو بالإنجليزي. بدون تطبيق تنزّله.</p>
+  <p class="lead" style="margin-inline:auto" data-en="In English and Arabic, for you, your family or your business. No app to download.">بالعربي أو بالإنجليزي، لك أو لعيلتك أو لشغلك. بدون تطبيق تنزّله.</p>
   <div class="ctas"><a class="cta" href="/assistant.html" data-en="Try the assistant">كلّم المساعد</a></div>
 </div></section>
 <div class="trust g"><div class="in">
@@ -875,58 +774,23 @@ const t=(ar,e)=>en?e:ar;
 
 
 /* big text */
-function setBig(v){try{localStorage.setItem('phx_big',v?'1':'')}catch(_){}$('.home').classList.toggle('big',v);$('#bigA').setAttribute('aria-pressed',String(v));$('#swBig').setAttribute('aria-pressed',String(v));}
+function setBig(v){try{localStorage.setItem('phx_big',v?'1':'')}catch(_){}$('.home').classList.toggle('big',v);$('#bigA').setAttribute('aria-pressed',String(v));const sw=$('#swBig');if(sw)sw.setAttribute('aria-pressed',String(v));}
 $('#bigA').addEventListener('click',()=>setBig(!$('.home').classList.contains('big')));
-$('#swBig').addEventListener('click',()=>setBig(!$('.home').classList.contains('big')));
+
 
 /* hero ask demo */
 const ASK={
- fuala:[['فوالة العصر','Afternoon fuala'],['حاضر. الفوالة عادةً 4:30 العصر. لكم شخص؟ وأي يوم يناسبكم؟','Sure. Fuala is usually at 4:30 pm. For how many, and which day?']],
- ghada:[['غدا العيلة','Family lunch'],['أكيد. الغدا عادةً 1:30 الظهر. كم واحد بيحضر؟','Of course. Lunch is usually at 1:30 pm. How many people?']],
- majlis:[['زيارة مجلس','Majlis visit'],['زين. زيارات المجلس عادةً بعد المغرب. مجلس منو، وأي يوم؟','Great. Majlis visits are usually after Maghrib. Whose majlis, and which day?']],
- clinic:[['موعد عيادة','Clinic appointment'],['تمام. أي عيادة؟ وإذا عندك ورقة الموعد، صوّرها وأنا أقرا التفاصيل.','Okay. Which clinic? If you have the appointment slip, send a photo and I will read it.']]
+ book:[['احجز شي','Book something'],['أكيد. مطعم، عيادة، صالون، دورة أو قاعة؟ قول لي بكلامك، وأجهز الطلب وأخبرك لين يتأكد.','Sure. A table, a clinic, a salon, a class or a venue? Tell me in your own words. I prepare the request and tell you when it is confirmed.']],
+ renewal:[['ذكرني','Remind me'],['حاضر. هوية، جواز، ملكية، إيجار، أو موعد عيلة؟ أذكرك في وقتك، ثلاث مرات بالكثير.','Of course. An ID, passport, car registration, rent or a family date? I remind you on time, three times at most.']],
+ meet:[['محضر اجتماع','Meeting minutes'],['أستأذن الكل قبل التسجيل، وأكتب المحضر، وكل واحد ياخذ مهامه بس. شركة، جامعة، عيادة أو عيلة.','I ask everyone first, write the minutes, and each person gets only their own tasks. For a company, a university, a clinic or a family.']],
+ builder:[['صفحة حجز لشغلي','My booking page'],['قول لي شو شغلك، وأسوي لك صفحة حجز في دقايق: خدماتك، أوقاتك الفاضية، والإجازات.','Tell me your business and I make your booking page in minutes: your services, your free times and your holiday hours.']],
+ social:[['بوستات أسبوعي','Posts for my week'],['أكتب بوستات أسبوع كامل من خدماتك الحقيقية، بلغتين، وانت توافق قبل لا ينشر شي.','I write a week of posts from your real services, in two languages, and you approve before anything goes out.']]
 };
 let askK=null;
-function renderAsk(){const me=$('#askMe'),ai=$('#askAi');if(!askK){me.hidden=ai.hidden=true;return;}const a=ASK[askK];$('#askGo').href='/assistant.html?q='+encodeURIComponent(t(a[0][0],a[0][1]));me.textContent=t(a[0][0],a[0][1]);ai.textContent=t(a[1][0],a[1][1]);me.hidden=ai.hidden=false;document.querySelectorAll('#askChips .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===askK)));}
+function renderAsk(){const me=$('#askMe'),ai=$('#askAi');if(!askK){me.hidden=ai.hidden=true;return;}const a=ASK[askK];$('#askGo').href='/assistant.html?open='+askK;me.textContent=t(a[0][0],a[0][1]);ai.textContent=t(a[1][0],a[1][1]);me.hidden=ai.hidden=false;document.querySelectorAll('#askChips .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===askK)));}
 document.querySelectorAll('#askChips .chip').forEach(c=>c.addEventListener('click',()=>{askK=c.dataset.k;renderAsk();}));
 
-/* booking flow */
-const OCC=[{k:'fuala',ar:'فوالة العصر',en:'Afternoon fuala',tar:'4:30 م',ten:'4:30 pm'},{k:'ghada',ar:'غدا',en:'Lunch',tar:'1:30 م',ten:'1:30 pm'},{k:'asha',ar:'عشا',en:'Dinner',tar:'8:30 م',ten:'8:30 pm'},{k:'majlis',ar:'زيارة مجلس',en:'Majlis visit',tar:'بعد المغرب · 6:00 م',ten:'after Maghrib · 6:00 pm'}];
-const DAY=(()=>{const out=[],arD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],enD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
- for(let i=1;i<=4;i++){const d=new Date();d.setDate(d.getDate()+i);const ar=d.toLocaleDateString('ar-AE',{day:'numeric',month:'long'}),e2=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-  out.push({ar:i===1?'باچر':arD[d.getDay()],en:i===1?'Tomorrow':enD[d.getDay()],sar:(i===1?arD[d.getDay()]+' ':'')+ar,sen:(i===1?enD[d.getDay()].slice(0,3)+' ':'')+e2,iso:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})}return out})();
-const WHO=[{k:'me',ar:'لي ولربعي',en:'Me and friends',sar:'4 أشخاص',sen:'4 people'},{k:'dad',ar:'لوالدي',en:'For my father',sar:'ويا مرافق',sen:'with a companion'},{k:'mum',ar:'لوالدتي',en:'For my mother',sar:'ويا مرافق',sen:'with a companion'},{k:'fam',ar:'للعيلة',en:'The family',sar:'8 أشخاص',sen:'8 people'}];
-const S={step:0,occ:0,day:0,who:0,comp:null};
-function optBtns(list,sel,key){return '<div class="opt">'+list.map((o,i)=>'<button class="o" data-key="'+key+'" data-i="'+i+'" aria-pressed="'+(i===sel)+'"><b>'+(en?o.en:o.ar)+'</b><span>'+(key==='occ'?(en?o.ten:o.tar):(en?o.sen:o.sar))+'</span></button>').join('')+'</div>';}
-function renderFlow(){
-  const b=$('#flowBody');let h='';
-  const w=WHO[S.who],parent=w.k==='dad'||w.k==='mum';
-  if(S.step===0)h='<p class="q">'+t('شو المناسبة؟','What is the occasion?')+'</p>'+optBtns(OCC,S.occ,'occ');
-  if(S.step===1)h='<p class="q">'+t('أي يوم؟','Which day?')+'</p>'+optBtns(DAY,S.day,'day');
-  if(S.step===2){h='<p class="q">'+t('الحجز لمن؟','Who is it for?')+'</p>'+optBtns(WHO,S.who,'who');
-    if(parent)h+='<div class="policy" style="margin-top:12px">'+t(w.k==='dad'?'بيكون معاه مرافق؟':'بيكون معاها مرافق؟','Will someone go with '+(w.k==='dad'?'him':'her')+'?')+'<div class="chips"><button class="chip" data-comp="1" aria-pressed="'+(S.comp===true)+'">'+t('إي، مرافق واحد','Yes, one companion')+'</button><button class="chip" data-comp="0" aria-pressed="'+(S.comp===false)+'">'+t('لا','No')+'</button></div><p class="small" style="color:#C9BC9A">'+t('مكان المرافق مجاني في هالمكان.','The companion place is free at this venue.')+'</p></div>';}
-  if(S.step===3){const o=OCC[S.occ],d=DAY[S.day];
-    const ppl=parent?(S.comp?t('2 (مع المرافق)','2 (with companion)'):'1'):(en?w.sen:w.sar);
-    h='<p class="q">'+t('تأكد قبل الحجز','Check before booking')+'</p><div class="sum"><div><span>'+t('المناسبة','Occasion')+'</span><b>'+(en?o.en:o.ar)+'</b></div><div><span>'+t('الموعد','When')+'</span><b>'+(en?d.en+' '+d.sen:d.ar+' '+d.sar)+' · '+(en?o.ten:o.tar)+'</b></div><div><span>'+t('لمن','For')+'</span><b>'+(en?w.en:w.ar)+' · '+ppl+'</b></div><div><span>'+t('التذكيرات','Reminders')+'</span><b>'+t('ليلة قبل، وساعة قبل','Night before, 1 hour before')+'</b></div></div>'+
-      '<div class="policy">'+t('إذا في رسوم إلغاء، صاحب المكان يقرر، مب أنا.','If there is a cancellation fee, the owner of the place decides it, not me.')+'</div>'+
-      '';}
-  b.innerHTML=h;
-  $('#braidFill').style.width=((S.step+1)*25)+'%';
-  document.querySelector('.braid').setAttribute('aria-valuenow',S.step+1);
-  document.querySelectorAll('#stepNames span').forEach((s,i)=>s.classList.toggle('on',i<=S.step));
-  $('#fBack').disabled=S.step===0;
-  const nx=$('#fNext');nx.textContent=S.step===3?t('احفظه في المساعد','Save it in the assistant'):t('التالي','Next');
-  nx.disabled=S.step===2&&parent&&S.comp===null;
-}
-$('#flowBody').addEventListener('click',e=>{const o=e.target.closest('.o');if(o){S[o.dataset.key]=+o.dataset.i;if(o.dataset.key==='who')S.comp=null;renderFlow();return;}const c=e.target.closest('[data-comp]');if(c){S.comp=c.dataset.comp==='1';renderFlow();}});
-const OT={fuala:'16:30',ghada:'13:30',asha:'20:30',majlis:'18:00'};
-$('#fNext').addEventListener('click',()=>{if(S.step<3){S.step++;renderFlow();return}
- const o=OCC[S.occ],d=DAY[S.day],w=WHO[S.who],parent=w.k==='dad'||w.k==='mum';
- const msg=en?`Book ${o.en.toLowerCase()} on ${d.iso} at ${OT[o.k]}, for ${w.en.toLowerCase()}${parent&&S.comp?', with one companion':''}. Remind me the night before and 1 hour before.`
-  :`احجز ${o.ar} يوم ${d.iso} الساعة ${OT[o.k]}، ${w.ar}${parent&&S.comp?'، ومعاه مرافق واحد':''}. ذكرني ليلة الموعد وقبل بساعة.`;
- location.href='/assistant.html?q='+encodeURIComponent(msg)});
-$('#fBack').addEventListener('click',()=>{if(S.step>0)S.step--;renderFlow();});
-
+function renderFlow(){} // the booking demo now lives inside the assistant
 
 /* ---------- living Dubai sky ---------- */
 const lerp=(a,b,f)=>a+(b-a)*f;
@@ -974,24 +838,21 @@ function speak(text,btn){if(!canSpeak)return;speechSynthesis.cancel();const u=ne
  if(btn){btn.setAttribute('aria-pressed','true');u.onend=u.onerror=()=>btn.setAttribute('aria-pressed','false')}speechSynthesis.speak(u)}
 $('#listen').addEventListener('click',e=>{const b=e.currentTarget;if(b.getAttribute('aria-pressed')==='true'){speechSynthesis.cancel();b.setAttribute('aria-pressed','false');return}
  const txt=[...document.querySelectorAll('.ask .bub')].filter(x=>!x.hidden).map(x=>x.textContent).join('. ');speak(txt,b)});
-$('#swRead').addEventListener('click',e=>{const b=e.currentTarget;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));if(on)speak($('#easeQ').textContent);else if(canSpeak)speechSynthesis.cancel()});
-if(!canSpeak)$('#swRead').hidden=true;
+
 
 /* ---------- story ---------- */
 const SCR=[
- ()=>`<div class="bub me" style="margin-inline-start:auto">${t('فوالة لستة في الفنار يوم الخميس','Fuala for six at Al Fanar on Thursday')}</div>`,
- ()=>`<div class="bub me" style="margin-inline-start:auto">${t('فوالة لستة في الفنار يوم الخميس','Fuala for six at Al Fanar on Thursday')}</div><div class="bub">${t('جهزت الطلب: الخميس 4:30 العصر، 6 أشخاص. للحين مب محجوز.','Request ready: Thursday 4:30 pm, 6 people. Not booked yet.')}</div><div class="notif"><small>${t('فوالة · الفنار','Fuala · Al Fanar')}</small><span class="pill s">${t('انرسل الطلب','Request sent')}</span></div>`,
- ()=>`<div class="notif"><small>${t('فوالة · الفنار','Fuala · Al Fanar')}</small><span class="pill c">${t('مؤكد','Confirmed')}</span><div style="margin-top:6px">${t('الخميس 4:30 العصر · 6 أشخاص','Thursday 4:30 pm · 6 people')}</div></div><div class="bub">${t('أكدوا الموعد. بذكرك ليلة قبل، وقبل بساعة.','They confirmed. I will remind you the night before and an hour before.')}</div>`,
- ()=>`<div class="notif"><small>${t('الأربعاء 8:00 م · العنقاء','Wed 8:00 pm · PHONIEX')}</small><b>${t('باچر عندك:','Tomorrow:')}</b><br>• 4:30 ${t('العصر فوالة في الفنار (6)','pm Fuala at Al Fanar (6)')}<br>${t('تصبح على خير.','Good night.')}</div>`,
- ()=>`<div class="notif"><small>${t('الخميس 3:30 العصر · العنقاء','Thu 3:30 pm · PHONIEX')}</small><b>${t('بعد ساعة: فوالة في الفنار','In 1 hour: fuala at Al Fanar')}</b><br>${t('وقف في الباركن جنب البوابة 2.','Park near Gate 2.')}</div><p class="quiet">${t('وبعدها ولا شي. هدوء.','After that, nothing. Quiet.')}</p>`];
-const TIMES=['16:02','16:03','18:40','20:00','15:30'];
+ ()=>`<div class="bub me" style="margin-inline-start:auto">${t('عشا لستة يوم الخميس','Dinner for six on Thursday')}</div>`,
+ ()=>`<div class="bub me" style="margin-inline-start:auto">${t('عشا لستة يوم الخميس','Dinner for six on Thursday')}</div><div class="bub">${t('جهزت الطلب: الخميس 7:30 المسا، 6 أشخاص. للحين مب محجوز.','Request ready: Thursday 7:30 pm, 6 people. Not booked yet.')}</div><div class="notif"><small>${t('عشا · المطعم','Dinner · Restaurant')}</small><span class="pill s">${t('انرسل الطلب','Request sent')}</span></div>`,
+ ()=>`<div class="notif"><small>${t('عشا · المطعم','Dinner · Restaurant')}</small><span class="pill c">${t('مؤكد','Confirmed')}</span><div style="margin-top:6px">${t('الخميس 7:30 المسا · 6 أشخاص','Thursday 7:30 pm · 6 people')}</div></div><div class="bub">${t('أكدوا الموعد. بذكرك ليلة قبل، وقبل بساعة.','They confirmed. I will remind you the night before and an hour before.')}</div>`,
+ ()=>`<div class="notif"><small>${t('الأربعاء 8:00 م · العنقاء','Wed 8:00 pm · PHONIEX')}</small><b>${t('باچر عندك:','Tomorrow:')}</b><br>• 7:30 ${t('المسا عشا (6)','pm Dinner (6)')}<br>${t('تصبح على خير.','Good night.')}</div>`,
+ ()=>`<div class="notif"><small>${t('الخميس 6:30 المسا · العنقاء','Thu 6:30 pm · PHONIEX')}</small><b>${t('بعد ساعة: عشاكم','In 1 hour: your dinner')}</b><br>${t('وقف في الباركن جنب البوابة 2.','Park near Gate 2.')}</div><p class="quiet">${t('وبعدها ولا شي. هدوء.','After that, nothing. Quiet.')}</p>`];
+const TIMES=['16:02','16:03','18:40','20:00','18:30'];
 let cur=0;
 function showStep(i){cur=i;const s=$('#scr');s.style.opacity=0;setTimeout(()=>{s.innerHTML=SCR[i]();$('#pTime').textContent=TIMES[i];s.style.opacity=1},180);document.querySelectorAll('.st').forEach(el=>el.classList.toggle('on',+el.dataset.s===i))}
 const stObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)showStep(+e.target.dataset.s)})},{rootMargin:'-45% 0px -45% 0px'});
 document.querySelectorAll('.st').forEach(el=>{stObs.observe(el);el.addEventListener('click',()=>showStep(+el.dataset.s))});
 
-/* consent */
-$('#cYes').addEventListener('click',()=>{$('#cMsg').hidden=false;});
 
 
 let saved='en';try{if(localStorage.getItem('phx_lang_v')!=='2'){localStorage.setItem('phx_lang','en');localStorage.setItem('phx_lang_v','2')}saved=localStorage.getItem('phx_lang')||'en';if(localStorage.getItem('phx_big'))setBig(true)}catch(_){}
