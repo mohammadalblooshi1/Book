@@ -1320,3 +1320,7 @@ Preview: this is a sample sign-in. Nothing is connected. || معاينة: هذا
 Allow and connect || اسمح واربط
 Talk to PHONIEX || كلّم العنقاء
 Hands-free: speak, it answers out loud || بدون ما تكتب: تكلّم ويرد عليك بصوت
+My day || يومي
+My business || شغلي
+Me || أنا
+Form builder || صانع النماذج

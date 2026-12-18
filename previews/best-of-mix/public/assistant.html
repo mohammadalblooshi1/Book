@@ -9,12 +9,12 @@
 <link rel="manifest" href="/assistant.webmanifest"><meta name="theme-color" content="#0B0806"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>PHONIEX AI</title>
 <meta name="description" content="PHONIEX AI: create forms, reminders and appointments by typing or speaking.">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0B0806;--side:#120D0A;--card:#1A1411;--card2:#221A15;--line:#2E241E;--mut:#BCA99B;--dim:#8C7A6E;--or:#F26B1D;--or2:#FF9F43;--gold:#FFD45E;--ok:#4CC38A;--bad:#FF8A73}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:#fff;font:15px/1.55 Inter,'Noto Kufi Arabic',system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.55 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -24,7 +24,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* sidebar (like the Claude app) */
 .side{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 12px 12px}
 .shead{display:flex;align-items:center;gap:8px;padding:6px 6px 14px}
-.brand{display:flex;align-items:center;gap:8px;font:700 22px 'DM Sans',sans-serif;flex:1;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:8px;font:700 22px 'Readex Pro','IBM Plex Sans Arabic',sans-serif;flex:1;white-space:nowrap}
 .brand svg{width:22px;height:28px;flex:none}
 .round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:#fff}
 .nav a,.nav button{display:flex;align-items:center;gap:14px;width:100%;padding:11px 12px;border-radius:14px;border:0;background:none;color:#fff;font-size:16px;text-align:left}
@@ -52,12 +52,12 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .pop hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
 .pop .pg{color:var(--dim);font-size:12px;padding:6px 10px 2px}
 .mode{font-size:12px;color:var(--dim);text-align:center;margin:4px 0 0}
-.top b{font:600 16px 'DM Sans',sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top b{font:600 16px 'Readex Pro','IBM Plex Sans Arabic',sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat{flex:1;overflow-y:auto;padding:24px 16px 8px}
 .inner{max-width:760px;margin:0 auto}
 .hello{text-align:center;padding:6vh 0 18px}
 .hello svg{width:44px;height:56px}
-.hello h1{font:600 clamp(26px,5vw,36px)/1.2 'DM Sans',sans-serif;margin:12px 0 6px}
+.hello h1{font:600 clamp(26px,5vw,36px)/1.2 'Readex Pro','IBM Plex Sans Arabic',sans-serif;margin:12px 0 6px}
 .hello p{color:var(--mut);margin:0}
 .cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 14px}
 .cats button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 14px;font-weight:500}
@@ -80,7 +80,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
 @keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:6px 0 10px}
-.card h3{font:600 18px 'DM Sans',sans-serif;margin:0 0 2px}
+.card h3{font:600 18px 'Readex Pro','IBM Plex Sans Arabic',sans-serif;margin:0 0 2px}
 .card .kind{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--or2);text-transform:uppercase}
 .card .d{color:var(--mut);font-size:14px;margin:2px 0 8px}
 .fld{border:1px solid var(--line);background:#120D0A;border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer}
@@ -135,8 +135,8 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 dialog.vset{width:min(560px,94vw);max-height:88dvh;overflow-y:auto;background:var(--card);color:#fff;border:1px solid #3A2A20;border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
 dialog.vset::backdrop{background:rgba(0,0,0,.6)}
 .vset .vh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.vset .vh b{font:600 20px 'DM Sans',sans-serif}
-.vset h4{font:600 16px 'DM Sans',sans-serif;margin:18px 0 2px}
+.vset .vh b{font:600 20px 'Readex Pro','IBM Plex Sans Arabic',sans-serif}
+.vset h4{font:600 16px 'Readex Pro','IBM Plex Sans Arabic',sans-serif;margin:18px 0 2px}
 .vset small{color:var(--dim);display:block;font-size:13px}
 .vset .vrow{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:14px;color:var(--mut)}
 .vset select{background:#120D0A;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
@@ -162,11 +162,11 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
 .lbl{display:block;color:var(--dim);font-size:12px;margin-top:12px}
 .toasts{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;width:min(420px,92vw)}
 .toast{background:#1F1611;border:1px solid var(--or);border-radius:16px;padding:12px 14px;box-shadow:0 12px 40px #000a;cursor:pointer;animation:tin .25s ease-out}
-.toast b{display:block;font:600 15px 'DM Sans','Noto Kufi Arabic',sans-serif}.toast span{color:var(--mut);font-size:13px}
+.toast b{display:block;font:600 15px 'Readex Pro','IBM Plex Sans Arabic',sans-serif}.toast span{color:var(--mut);font-size:13px}
 @keyframes tin{from{opacity:0;transform:translateY(-8px)}}
 .banner{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--mut);font-size:14px;margin:0 0 14px}
 .up{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px}
-.up .t{font:600 15px 'DM Sans',sans-serif;min-width:52px;color:var(--or2)}.up .m{flex:1;min-width:0}.up .m b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.up .m span{color:var(--mut);font-size:13px}
+.up .t{font:600 15px 'Readex Pro','IBM Plex Sans Arabic',sans-serif;min-width:52px;color:var(--or2)}.up .m{flex:1;min-width:0}.up .m b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.up .m span{color:var(--mut);font-size:13px}
 .dayh{color:var(--dim);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 8px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px;margin:22px auto 0;max-width:760px;text-align:start}
 .tile{text-align:start;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;color:var(--ink);min-height:60px;cursor:pointer;font:inherit}
@@ -180,7 +180,7 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
 .sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
 .sheet .in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:min(820px,100%);max-height:86vh;overflow:auto;padding:16px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom))}
-.sheet .sh{display:flex;align-items:center;gap:10px}.sheet .sh b{font:600 20px 'DM Sans',sans-serif}.sheet .sh button{margin-inline-start:auto}
+.sheet .sh{display:flex;align-items:center;gap:10px}.sheet .sh b{font:600 20px 'Readex Pro','IBM Plex Sans Arabic',sans-serif}.sheet .sh button{margin-inline-start:auto}
 .sheet .tiles{margin-top:10px}
 .panel{position:absolute;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
 .panel[hidden]{display:none}
@@ -189,9 +189,12 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
 .panel .pb small{color:var(--dim);margin-inline-start:auto;font-size:12px}
 .panel iframe{flex:1;border:0;width:100%;background:var(--bg)}
 .main{position:relative}
+.nav .ng{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:14px 12px 4px}
+.nav .ng:first-child{padding-top:4px}
 </style>
+<link rel="stylesheet" href="/phx-dawn.css">
 </head>
-<body>
+<body class="pg-chat">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
 <div class="app">
 <aside class="side" id="side" aria-label="PHONIEX menu">
@@ -201,21 +204,26 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
  </div>
  <input id="search" placeholder="Search your chats and items" hidden style="margin:0 6px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px">
  <nav class="nav">
+  <div class="ng">My day</div>
   <button data-view="upcoming"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Upcoming<span class="count" id="cUpcoming"></span></button>
-  <a href="index.html" data-panel="index.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Bookings</a>
-  <button data-view="form"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Forms &amp; registrations<span class="count" id="cForm"></span></button>
   <button data-view="reminder"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Reminders<span class="count" id="cReminder"></span></button>
+  <button data-view="renewal"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h4M14 13h3"/></svg>Renewals<span class="count" id="cRenewal"></span></button>
+  <button data-view="appointment"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Scheduled<span class="count" id="cAppointment"></span></button>
   <button data-view="note"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6"/></svg>Notes<span class="count" id="cNote"></span></button>
   <button data-view="request"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h4v4H4zM10 8h4M16 6h4v4h-4zM4 16h4v4H4zM6 10v6"/></svg>Requests<span class="count" id="cRequest"></span></button>
-  <button data-view="appointment"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Scheduled<span class="count" id="cAppointment"></span></button>
-  <button data-view="renewal"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h4M14 13h3"/></svg>Renewals<span class="count" id="cRenewal"></span></button>
-  <button data-view="log"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.7"/><path d="M4 4v4.7h4.7M12 8v4l3 2"/></svg>Activity log</button>
-  <button data-view="know"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>What I know</button>
-  <button data-view="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</button>
-  <button data-voice><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice &amp; dictionary</button>
-  <a href="followup.html" data-panel="followup.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Follow-up agent</a>
+  <button data-view="form"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Forms &amp; registrations<span class="count" id="cForm"></span></button>
+  <div class="ng">My business</div>
+  <a href="index.html" data-panel="index.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Bookings</a>
   <a href="builder.html" data-panel="builder.html"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2"/></svg>Booking page builder</a>
   <a href="social.html" data-panel="social.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/></svg>Social posts</a>
+  <a href="followup.html" data-panel="followup.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Follow-up agent</a>
+  <a href="inbox.html" data-panel="inbox.html"><svg class="i" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg>Inbox</a>
+  <a href="forms.html" data-panel="forms.html"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><path d="M15 15l2 2 3-3"/></svg>Form builder</a>
+  <div class="ng">Me</div>
+  <button data-view="log"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.7"/><path d="M4 4v4.7h4.7M12 8v4l3 2"/></svg>Activity log</button>
+  <button data-view="know"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>What I know</button>
+  <button data-voice><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice &amp; dictionary</button>
+  <button data-view="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</button>
  </nav>
  <button class="sec" id="pinT" aria-expanded="true">Pinned<svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 15 6-6 6 6"/></svg></button>
  <div class="list" id="pinned" style="flex:none;max-height:30vh"></div>
@@ -566,7 +574,7 @@ function saveItem(type,title,data,id){id=id||Date.now().toString(36);const old=i
 function persist(){save()}
 function showSaved(type){if(type==='upcoming')return showUpcoming();try{if(window.PHX_view&&window.PHX_view(type))return}catch(_){}view=type;const list=items.filter(i=>i.type===type);const name={form:'Forms & registrations',reminder:'Reminders',appointment:'Scheduled',note:'Notes',request:'Requests'}[type];
  cur=null;$('title').textContent=name;$('pinBtn').hidden=true;const inner=$('inner');
- inner.innerHTML=`<h2 style="font:600 24px 'DM Sans',sans-serif;margin:8px 0 14px">${name}</h2>`+(list.length?'':`<p style="color:var(--mut)">Nothing saved yet. Ask PHONIEX AI to create one, then tap Save.</p>`);
+ inner.innerHTML=`<h2 style="font:600 24px 'Readex Pro','IBM Plex Sans Arabic',sans-serif;margin:8px 0 14px">${name}</h2>`+(list.length?'':`<p style="color:var(--mut)">Nothing saved yet. Ask PHONIEX AI to create one, then tap Save.</p>`);
  list.forEach(it=>{const wrap=document.createElement('div');const fake={data:{}};it.data._saved=it.id;wrap.append(type==='form'?formCard(it.data,fake):type==='note'?noteCard(it.data,fake):type==='request'?requestCard(it.data,fake):timeCard(type,it.data,fake));
   const del=document.createElement('button');del.className='btn ghost';del.textContent='Delete';del.style.marginTop='-4px';del.onclick=()=>{items=items.filter(x=>x.id!==it.id);save();showSaved(type)};wrap.append(del);inner.append(wrap)});
  try{window.PHX_viewAfter&&window.PHX_viewAfter(type,inner)}catch(_){}}
@@ -604,7 +612,7 @@ function showUpcoming(){view='upcoming';cur=null;$('title').textContent='Upcomin
   :perm==='denied'?'Notifications are blocked for this site in your browser settings. Use <b>Add to calendar</b> so your phone reminds you.'
   :perm==='none'?'This browser can’t show notifications. Use <b>Add to calendar</b> so your phone reminds you.'
   :'Turn on notifications so PHONIEX AI can remind you. <button class="btn sm" id="nOn" style="margin-top:8px">Turn on notifications</button>';
- let html=`<h2 style="font:600 24px 'DM Sans',sans-serif;margin:8px 0 14px">Upcoming</h2><div class="banner">${banner}</div>`;
+ let html=`<h2 style="font:600 24px 'Readex Pro','IBM Plex Sans Arabic',sans-serif;margin:8px 0 14px">Upcoming</h2><div class="banner">${banner}</div>`;
  if(!list.length)html+=`<p style="color:var(--mut)">Nothing coming up. Try “Remind me to pay the rent on the 1st of every month at 9 am” or “ذكرني باچر الساعة 10”.</p>`;
  let lastDay='';const dayOf=d=>d.toLocaleDateString('en-GB',{timeZone:'Asia/Dubai',weekday:'long',day:'numeric',month:'long'});const todayS=dayOf(new Date()),tomS=dayOf(new Date(Date.now()+864e5));
  list.forEach(({it,s},i)=>{const d=dayOf(s);if(d!==lastDay){lastDay=d;html+=`<div class="dayh">${d===todayS?'Today':d===tomS?'Tomorrow':d}</div>`}

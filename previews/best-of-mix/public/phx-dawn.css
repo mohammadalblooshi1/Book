@@ -11,7 +11,7 @@ html:root{color-scheme:light;
 html body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.65}
 html[lang=ar] body{font-size:18px;line-height:1.8}
 html body :is(button,input,select,textarea){font-family:inherit}
-html body :is(h1,h2,h3,h4,h5){font-family:var(--fh);font-weight:600;color:var(--ink)}
+html body :is(h1,h2,h3,h4,h5):not(#_){font-family:var(--fh);color:var(--ink)}
 html[lang=ar] body :is(h1,h2,h3){line-height:1.35;letter-spacing:0}
 :focus-visible{outline-color:var(--or)!important}
 ::selection{background:#F6D9B8;color:#2B1A0E}
@@ -89,3 +89,112 @@ html .b-talk{background:radial-gradient(120% 90% at 80% 20%,#FCE3C4,#fff 60%)}
 html .calp{background:#E3F2E8;color:#1D5E3A}
 html .msgp{background:#E3F2E8;color:#173F2A}
 html .bguide span{background:#2B1A0E;color:#FFF6EA;box-shadow:0 10px 30px rgba(43,26,14,.25)}
+
+/* ---------- Chat (assistant.html) ---------- */
+html body.pg-chat{color:var(--ink);font-size:16px}
+html[lang=ar] body.pg-chat{font-size:17px}
+.pg-chat :is(.round,.nav a,.nav button,.list button,.chip,.ib,.vset .chk,.snapchip,.kind-btn.on){color:var(--ink)}
+.pg-chat :is(.brand,.top b,.card h3,.vset .vh b,.vset h4,.toast b){font-family:var(--fh)}
+.pg-chat aside,.pg-chat .side{background:var(--side)}
+.pg-chat .nav a:hover,.pg-chat .nav button:hover,.pg-chat .list button:hover{background:#EFE3D2}
+.pg-chat .newchat{background:var(--ink);color:#FFF6EA}
+.pg-chat .demo{border-color:#E9C79C}
+.pg-chat :is(.pop,.drop){background:#fff;border-color:var(--line);box-shadow:0 12px 30px rgba(107,70,40,.18)}
+.pg-chat :is(.cats button.on,.chip.on,.snapchip){background:#FCEBD6}
+.pg-chat .ex button:hover{border-color:var(--line2)}
+.pg-chat :is(.fld,.grid2 input,.grid2 select,.inp,.vset select,.vlist div){background:#fff;border-color:var(--line2);color:var(--ink)}
+.pg-chat .btn.ghost{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line2)!important;box-shadow:none}
+.pg-chat .box{background:#fff;border-color:var(--line2);box-shadow:0 10px 30px rgba(107,70,40,.10)}
+.pg-chat .ib{background:var(--card2)}
+.pg-chat dialog.vset{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:0 20px 50px rgba(107,70,40,.25)}
+.pg-chat dialog.vset::backdrop,.pg-chat .shade.open,.pg-chat .sheet{background:rgba(43,26,14,.35)}
+.pg-chat .toast{background:#fff;color:var(--ink);box-shadow:0 12px 40px rgba(107,70,40,.25)}
+.pg-chat .tile .ti{background:#FCEBD6;color:var(--or2)}
+.pg-chat .msg.user .bub{background:#FCEBD6;border-color:#EFD3AE}
+
+/* ---------- Booking page builder (builder.html) ---------- */
+html body.pg-build{color:var(--ink);font-size:16px}
+.pg-build :is(.brand,h1){font-family:var(--fh)}
+.pg-build .round{background:#fff;border-color:var(--line2);color:var(--ink)}
+.pg-build .tag{border-color:#E9C79C}
+.pg-build .tabs button.on{background:#FCEBD6}
+.pg-build .right{background:#F1E6D6}
+.pg-build iframe{box-shadow:0 10px 40px rgba(107,70,40,.18)}
+.pg-build .inp{background:#fff;border-color:var(--line2);color:var(--ink)}
+.pg-build .inp::placeholder{color:#8A7464}
+.pg-build .colors button.on{border-color:var(--ink);box-shadow:0 0 0 2px #fff inset}
+.pg-build .btn.ghost{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line2)!important;box-shadow:none}
+.pg-build .box{background:#fff;border-color:var(--line2)}
+.pg-build .send{background:var(--or)}
+
+/* ---------- Social posts (social.html) ---------- */
+html body.pg-social{color:var(--ink)}
+.pg-social .top{background:rgba(251,245,236,.94)}
+.pg-social :is(.logo,.logo b){color:var(--ink);font-family:var(--fh)}
+.pg-social .tag{border-color:#E9C79C;color:var(--or2)}
+.pg-social .lnk{color:var(--ink);border-color:var(--line2)}
+.pg-social :is(.inp,.res input){background:#fff;border-color:var(--line2);color:var(--ink)}
+.pg-social .inp::placeholder{color:#8A7464}
+.pg-social .chip{background:#fff;border-color:var(--line2);color:var(--ink)}
+.pg-social .chip[aria-pressed=true]{background:#FCEBD6;color:#4A2208}
+.pg-social .btn.gh{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line2)!important;box-shadow:none}
+.pg-social :is(.warn,.demo){background:#FFF6E6;border-color:#EBD2A6;color:#5A3A12}
+.pg-social .ai{background:linear-gradient(180deg,#FFF8EF,#fff);border-color:#EFD3AE}
+.pg-social :is(.idea,.prev,.pc,.ch,.chc){background:#fff;border-color:var(--line)}
+.pg-social .prev :is(b,.ph){color:var(--ink)}
+.pg-social .day .occ{border-color:#E2C08F}
+.pg-social .pill.s{background:#FCEBD6;color:#7A3A0C}.pg-social .pill.d{background:#EFE7DC;color:#5E4634}.pg-social .pill.p,.pg-social .pill.a{background:#E3F2E8;color:#1D5E3A}.pg-social .pill.w{background:#FFF0D6;color:#7A4A06}
+.pg-social .toast{background:#fff;color:var(--ink);box-shadow:0 12px 30px rgba(107,70,40,.2)}
+.pg-social .chc.on{border-color:#7CC29A}
+.pg-social .ap{background:linear-gradient(90deg,#EAF6EE,#fff);border-color:#9ACDB0}
+.pg-social dialog{background:#fff;color:var(--ink);border-color:var(--line)}
+.pg-social dialog::backdrop{background:rgba(43,26,14,.4)}
+.pg-social .gt{background:linear-gradient(135deg,#F6DDBD,#FCEBD6);color:var(--ink)}
+.pg-social .gt em{background:rgba(255,255,255,.9);color:var(--or2)}
+
+/* ---------- Other pages (forms, form, followup, inbox, room, privacy, workforce, index) ---------- */
+html body[data-pg]{color:var(--ink)}
+[data-pg] :is(.logo,.nav .logo){color:var(--ink)}
+[data-pg] :is(.top,.tabs,.compose){background:rgba(251,245,236,.95)}
+[data-pg] :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]){color:var(--ink);background:#fff;border-color:var(--line2)}
+[data-pg] :is(input,textarea)::placeholder{color:#8A7464}
+[data-pg] .tabs button.on{color:var(--ink)}
+[data-pg] :is(.icon,.calhd button,.mini,.tools a,.tpl button,.cv){color:var(--ink)}
+[data-pg] :is(.icon,.calhd button){background:#fff;border-color:var(--line2)}
+[data-pg] :is(.fq,.keybox,.ch label,.q textarea,label.f input,label.f select,label.f textarea){background:#fff;border-color:var(--line2);color:var(--ink)}
+[data-pg] .fq .tools label{color:var(--ink)}
+[data-pg] .mini:hover{color:var(--ink);border-color:var(--line2)}
+[data-pg] th{background:var(--bg2)}
+[data-pg] tr.r:hover td,[data-pg] :is(.cv:hover,.cv.on){background:#FCEBD6}
+[data-pg] dialog{background:#fff;color:var(--ink);border-color:var(--line)}
+[data-pg] dialog::backdrop{background:rgba(43,26,14,.4)}
+[data-pg] .prog{background:#EFE3D2}
+[data-pg] .nav a.l:hover{color:var(--ink)}
+[data-pg] .btn.ghost{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line2)!important;box-shadow:none}
+[data-pg] .q.owner{background:#FFF6E6;border-color:#E2C08F}
+[data-pg] :is(.modes button[aria-pressed=true],.chipsP button[aria-pressed=true],.chips button.on,.steps span.on,.node.hl,.mini.live){color:#4A2208;background:#FCEBD6}
+[data-pg] :is(.cal,.meet){background:#fff}
+[data-pg] :is(.grid button,.slots button){background:var(--bg2);color:var(--ink)}
+[data-pg] .sum{background:#FCEBD6;border-color:#E9C79C;color:#4A2208}
+[data-pg] pre{background:#FBF5EC;color:#3A2A1E}
+[data-pg] :is(h4,.setup span b){color:var(--ink)}
+[data-pg] .pill.LIVE{background:var(--or);color:#fff}
+
+/* ---------- All in one: tools shown inside the PHONIEX chat drop their own top bar ---------- */
+.inpanel .pg-build :is(.top .brand,.top .tag,.top a.round),
+.inpanel [data-pg=forms] .top .logo,.inpanel [data-pg=inbox] .top .logo,
+.inpanel [data-pg=followup] nav.nav,.inpanel [data-pg=index] header{display:none!important}
+.inpanel [data-pg=inbox] .top a[href="forms.html"]{display:none!important}
+
+/* ---------- One background everywhere: the homepage's soft dawn glow ---------- */
+html body:is(.pg-chat,.pg-build,.pg-social,[data-pg]){background:radial-gradient(1100px 360px at 50% -140px,#F6E0BF 0%,rgba(246,224,191,0) 72%) no-repeat,var(--bg)}
+.inpanel body{background:var(--bg)!important}
+.pg-chat main,.pg-chat .main{background:transparent}
+[data-pg] :is(.steps span,.stats div){background:#fff}
+
+[data-pg=followup] header{background:radial-gradient(120% 120% at 100% 0%,#F6E0BF,#FBF5EC 60%)}
+[data-pg=followup] .brief{border-color:var(--line);box-shadow:var(--shadow)}
+.inpanel #phxLang{display:none!important}
+[data-pg=workforce] header{background:radial-gradient(120% 90% at 50% 0%,#F6E0BF,#FBF5EC 60%)}
+html body #phxLang{background:#fff!important;color:var(--or2)!important;border-color:var(--line2)!important;font-family:var(--fb)!important;box-shadow:0 6px 18px rgba(107,70,40,.15)}
+[data-pg=index] h1 span{background:linear-gradient(180deg,#C25A0E,#9D420E);-webkit-background-clip:text;background-clip:text;color:transparent}
