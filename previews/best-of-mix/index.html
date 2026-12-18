@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHONIEX Sunday sample</title>
+<meta name="claude:search" content="PHONIEX Intelligence preview: a talking phoenix avatar, a personal film made for each visitor, live feature tiles, social posts with automatic posting and approvals, a 3-step booking page, and the full website to click through.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0806;--card:#1A1411;--line:#33281F;--ink:#F6EDE4;--mut:#C2AF9F;--dim:#9A8778;--or:#F26B1D;--or2:#FF9F43;--gold:#E2A64B;--ok:#5FC28F}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#0B0806;--card:#1A1411;--line:#33281F;--ink:#F6EDE4;--mut:#C2AF9F;--dim:#9A8778}}
+:root[data-theme="dark"]{--bg:#0B0806}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Reem Kufi',Inter,sans-serif;line-height:1.15;margin:0}
+a{color:var(--or2)}
+.w{max-width:1100px;margin:auto;padding:0 max(16px,4vw)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding:48px 0 28px}
+.tag{display:inline-block;border:1px solid rgba(226,166,75,.5);color:var(--gold);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(32px,5vw,52px);margin:12px 0}
+.hero p{color:var(--mut);margin:0 0 20px;max-width:34em}
+.arch{width:min(380px,100%);margin:auto;aspect-ratio:439/388;border-radius:50% 50% 22px 22px/42% 42% 22px 22px;overflow:hidden;border:1px solid rgba(226,166,75,.55);box-shadow:0 0 0 7px rgba(242,107,29,.08),0 24px 60px rgba(242,107,29,.3);animation:fl 5s ease-in-out infinite}.arch video{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(100deg,#D9480F,var(--or) 55%,var(--or2));color:#fff;border-radius:14px;padding:13px 22px;font-weight:600;text-decoration:none}
+.cta.gh{background:none;border:1px solid var(--line);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+h2{font-size:clamp(24px,3.4vw,32px);margin:40px 0 6px}
+.sub{color:var(--mut);margin:0 0 18px}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.films figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px}
+.films video{width:100%;border-radius:12px;display:block;aspect-ratio:4/5;background:#000}
+.films figcaption{color:var(--mut);font-size:14px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.f h3{font-size:20px}
+.f p{margin:0;color:var(--mut);font-size:15px}
+.f .u{color:var(--ink)}
+.f .u b{color:var(--gold)}
+.f .i{font-size:13px;color:var(--dim)}
+.f a{margin-top:auto;font-weight:600;text-decoration:none}
+.note{border:1px dashed #5A4422;border-radius:16px;padding:14px 16px;color:var(--mut);margin:28px 0 48px;font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.arch{max-width:300px}.films{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.arch{animation:none}}
+</style>
+</head>
+<body>
+<main class="w">
+ <section class="hero">
+  <div>
+   <span class="tag">Preview for your review · not live</span>
+   <h1>Your PHONIEX, now with a voice and a face</h1>
+   <p>The best ideas from leading apps around the world, mixed into something only PHONIEX has: a phoenix that talks to you, a film made for each visitor, and features you can try right on the page.</p>
+   <div class="row"><a class="cta" href="site/home.html#h-meet">Open the website preview</a><a class="cta gh" href="styles.html">Fonts and colours: 3 options</a><a class="cta gh" href="site/assistant.html#talk">Talk to the phoenix</a></div>
+  </div>
+  <div class="arch"><video src="site/phoenix-fly.mp4" poster="site/phoenix-fly.webp" muted autoplay playsinline loop aria-label="The PHONIEX phoenix flying in"></video></div>
+ </section>
+
+ <h2>The phoenix films</h2>
+ <p class="sub">Ready to post on Instagram (4:5). On the website, each visitor gets their own version with their name, their time of day and a voice.</p>
+ <div class="films">
+  <figure><video src="site/films/phoniex-film-en.mp4" controls playsinline preload="metadata"></video><figcaption>English · 56 seconds · captions included</figcaption></figure>
+  <figure><video src="site/films/phoniex-film-ar.mp4" controls playsinline preload="metadata"></video><figcaption>Emirati Arabic · 56 seconds · captions included</figcaption></figure>
+ </div>
+
+ <h2>Fonts and colours</h2>
+ <p class="sub">Three professional directions with colours taken from your phoenix, the same clear sizes for English and Arabic, and all passing the readability standard. <a href="styles.html">Compare the three options →</a></p>
+
+ <h2>What’s new, and why it’s unique</h2>
+ <p class="sub">Each idea is inspired by a leading app, then turned into something new for PHONIEX.</p>
+ <div class="grid">
+  <div class="f"><h3>Your phoenix flies in</h3><p>The first thing visitors see: your own phoenix flies into an arch at the top of the homepage and lands with a smile above the chat. It moves gently while they read, and there’s a button to watch again.</p><p class="u"><b>Unique:</b> your own character greets every visitor, not a stock robot.</p><p class="i">Inspired by Fireflies’ Fred, made with your phoenix</p><a href="site/home.html">See it at the top →</a></div>
+  <div class="f"><h3>A film made for each visitor</h3><p>Type a name or business, and the phoenix stars in a short film that greets them by name, for their time of day, in English or Emirati Arabic. They can download it to share.</p><p class="u"><b>Unique:</b> explainer videos elsewhere are the same for everyone.</p><p class="i">Inspired by YouTube chapters and Apple-style captions</p><a href="site/home.html#h-meet">See it on the homepage →</a></div>
+  <div class="f"><h3>A phoenix that talks</h3><p>Your phoenix flaps, blinks and moves its beak while it speaks. In “Talk to PHONIEX” you speak, it answers out loud with live captions, and it saves reminders for you.</p><p class="u"><b>Unique:</b> a mascot that is also the working assistant, in Emirati Arabic.</p><p class="i">Inspired by Fireflies (Fred) and voice agents</p><a href="site/assistant.html#talk">Talk to it →</a></div>
+  <div class="f"><h3>Three layout options</h3><p>Choose how the film section looks: A · Cinema, B · Side by side, or C · Phoenix stage, where features float around the phoenix and light up as it explains them.</p><p class="u"><b>Your choice:</b> buttons under the film switch between them.</p><p class="i">Inspired by Fireflies’ stage, made our own</p><a href="site/home.html#h-meet">Compare the layouts →</a></div>
+  <div class="f"><h3>Live feature tiles</h3><p>Every tile is a small working demo. Point at a tile and the phoenix flies to it and explains it.</p><p class="u"><b>Unique:</b> a guide that moves with you through the features.</p><p class="i">Inspired by 2026 bento grids and interactive demos (Linear, Vercel)</p><a href="site/home.html#h-all">Try the tiles →</a></div>
+  <div class="f"><h3>Automatic posting, with your OK</h3><p>Connect Instagram and Facebook once. At the planned time you get “Post it?”, or approve early from the queue.</p><p class="u"><b>Unique:</b> UAE times, Friday prayer and Ramadan tips, and Emirati Arabic built in.</p><p class="i">Inspired by Buffer and Planable</p><a href="site/social.html#channels">Open My channels →</a></div>
+  <div class="f"><h3>Instagram grid and a week from your page</h3><p>See how your profile will look before you post, and let PHONIEX write five posts from your real booking page.</p><p class="u"><b>Unique:</b> posts come from your own services and prices, never invented.</p><p class="i">Inspired by Later and Google NotebookLM</p><a href="site/social.html#grid">See the grid →</a></div>
+  <div class="f"><h3>Booking in three steps</h3><p>Customers choose the service, then the time with quick buttons, then their details, with a summary before they confirm.</p><p class="u"><b>Unique:</b> works for salons, clinics and wedding planners, straight to WhatsApp.</p><p class="i">Inspired by Fresha and Booksy</p><a href="site/builder.html">Build a page →</a></div>
+ </div>
+
+ <p class="note">This is a preview. Automatic posting and “Connect” are samples until your Meta developer app is ready; nothing is posted and no account is connected. The voice uses each visitor’s own device, so it sounds different on iPhone, Android and computers. The films are silent with captions, ready for music or your own voice-over.</p>
+</main>
+</body>
+</html>
