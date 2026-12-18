@@ -1186,7 +1186,7 @@ index 901e186..196e330 100644
  <nav class="top"><a href="/">PHONIEX Intelligence</a><a href="/assistant.html">PHONIEX AI</a></nav>
  
 diff --git a/public/room.html b/public/room.html
-index 37bf1f2..80a65c1 100644
+index 37bf1f2..ea7120a 100644
 --- a/public/room.html
 +++ b/public/room.html
 @@ -5,17 +5,17 @@
@@ -1260,6 +1260,14 @@ index 37bf1f2..80a65c1 100644
   $('dWord').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+page],{type:'application/msword'}));a.download=name+'.doc';document.body.append(a);a.click();a.remove()};
   $('dPdf').onclick=()=>{const w=window.open('','_blank');if(!w)return;w.document.write(page);w.document.close();w.focus();setTimeout(()=>w.print(),400)};
   const sh=$('dShare');if(sh)sh.onclick=async()=>{const txt=[m.title||'Meeting minutes','',m.summary,...(L(m.decisions).length?['','Decisions:',...L(m.decisions).map(x=>'- '+x)]:[]),...(L(m.actions).length?['','Action items:',...L(m.actions).map(x=>'- '+(x.task||x)+(x.owner?' ('+x.owner+')':'')+(x.due?' · '+x.due:''))]:[])].join('\n').slice(0,3990);
+@@ -243,5 +245,6 @@ function showMinutes(){const m=minutes;partWho=null;$('minOut').innerHTML=`<div
+ load();
+ }
+ </script>
++<script src="/phx-live-tasks.js"></script>
+ </body>
+ </html>
+\ No newline at end of file
 diff --git a/public/sitemap.xml b/public/sitemap.xml
 index 2037c73..ac5d467 100644
 --- a/public/sitemap.xml
