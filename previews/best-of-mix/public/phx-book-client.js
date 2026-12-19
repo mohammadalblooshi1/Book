@@ -36,6 +36,7 @@
     '.pkt button.on{background:var(--c);border-color:var(--c);color:#fff}' +
     '.pks{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:15px}.pks b{color:var(--ink)}.pks button,.pkgo{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.pkgo{margin-top:8px;background:#fff;color:var(--c);border:1px solid var(--c)}'+
     '.cc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 10px 26px rgba(60,40,20,.08)}.cch{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;color:var(--c)}.cch small{color:var(--mut);font-weight:500}.cch b{color:var(--ink);letter-spacing:.06em}.ccs{margin:10px 0 0;font:700 20px inherit;color:var(--ink)}.cct{margin:2px 0 10px;color:var(--ink);font-size:16px}.ccn{margin:0;padding-inline-start:20px;color:var(--mut);font-size:14px}'+
+    '.pkt .pkgo{margin:0;grid-column:1/-1;text-align:start;padding:11px 14px;font-weight:600}.ccu{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px;font-size:15px}.ccu b{color:var(--ink)}.ccu small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.ccu .r{display:flex;gap:8px;align-items:center}.ccu .r button{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.ccu .r .l{background:none;color:var(--mut);padding:8px 4px;text-decoration:underline}.chk{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}.chk button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer;color:var(--c)}.cca{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:14px;color:var(--ink)}.cca a{color:var(--c);font-weight:600}'+
     '.pkn{margin:8px 0 0;font-size:14px;color:var(--mut)}.pkn b{color:var(--ink)}' +
     '.pkw{display:inline-block;margin-top:8px;font-size:14px;color:var(--c);font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}' +
     '.vbx{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}' +
@@ -80,6 +81,12 @@
     for (var i = 0; i < 60; i++) { var t = times(d).list; if (t.length) return { d: new Date(d), t: t[0] }; d.setDate(d.getDate() + 1); }
     return null;
   }
+  // up to n choices on different days: the first free time of each of the next open days
+  function nextOpenings(from, n) {
+    var out = [], d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    for (var i = 0; i < 60 && out.length < n; i++) { var t = times(d).list; if (t.length) out.push({ d: new Date(d), t: t[0] }); d.setDate(d.getDate() + 1); }
+    return out;
+  }
   function dayName(d) { return d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' }); }
 
   /* ---------- picker ---------- */
@@ -111,7 +118,8 @@
     if (r.h.closed || !r.list.length) {
       var nx = new Date(sel); nx.setDate(nx.getDate() + 1); var no = nextOpening(nx);
       H.innerHTML = esc(label) + ' · ' + (r.h.closed ? X('Closed', 'مسكّر') : X('No free times left', 'ما في أوقات فاضية')) + note;
-      T.innerHTML = no ? '<button type="button" class="pkgo" data-jump="' + iso(no.d) + '|' + no.t + '">' + X('Next opening: ', 'أقرب وقت فاضي: ') + esc(dayName(no.d)) + ' · ' + no.t + '</button>' : '';
+      var alts = nextOpenings(nx, 3);
+      T.innerHTML = alts.length ? '<p class="pkn" style="grid-column:1/-1;margin:0">' + X('These are free instead:', 'هذي الأوقات فاضية بدالها:') + '</p>' + alts.map(function (a) { return '<button type="button" class="pkgo" data-jump="' + iso(a.d) + '|' + a.t + '">' + esc(dayName(a.d)) + ' · ' + a.t + '</button>'; }).join('') : '';
       return;
     }
     H.innerHTML = esc(label) + ' · ' + r.list.length + X(' free times', ' وقت فاضي') + note;
@@ -283,5 +291,54 @@
       if (window.QRCode) make();
       else { var sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; sc.onload = make; document.head.appendChild(sc); }
     };
+  }
+
+  /* ---------- check your answers: change any part without starting again ---------- */
+  var sumEl = $('sum');
+  if (sumEl && typeof window.step === 'function') {
+    var chk = document.createElement('div'); chk.className = 'chk';
+    chk.innerHTML = '<button type="button" data-go="1">' + X('Change service', 'غيّر الخدمة') + '</button><button type="button" data-go="2">' + X('Change day or time', 'غيّر اليوم أو الوقت') + '</button>';
+    sumEl.parentNode.insertBefore(chk, sumEl.nextSibling);
+    chk.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) window.step(+b.dataset.go); });
+  }
+
+  /* ---------- arrival kit on the confirmation card ---------- */
+  if (ok && !C.ev) new MutationObserver(function () {
+    var cc = ok.querySelector('.cc'); if (!cc || cc.querySelector('.cca')) return;
+    var tm = toMin($('tm').value); if (tm == null) return;
+    var q = [C.name, C.city].filter(Boolean).join(' ');
+    var a = document.createElement('p'); a.className = 'cca';
+    a.innerHTML = X('Arrive by ', 'تعال قبل ') + '<b>' + toT(tm - 10) + '</b>' + X(' (10 minutes early).', ' (بعشر دقايق).') +
+      (q ? ' <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">' + X('Open the map', 'افتح الخريطة') + '</a>' : '');
+    cc.appendChild(a);
+  }).observe(ok, { childList: true, subtree: true });
+
+  /* ---------- "my usual": a returning visitor books the same thing in one tap ---------- */
+  // kept only in this visitor's own browser, for this page; "Not me" forgets it
+  var UK = 'phxb_usual:' + location.pathname + ':' + (C.name || '');
+  var getU = function () { try { return JSON.parse(localStorage.getItem(UK) || 'null'); } catch (e) { return null; } };
+  if (ok) new MutationObserver(function () {
+    if (!ok.classList.contains('show')) return;
+    try { localStorage.setItem(UK, JSON.stringify({ s: $('sv') ? $('sv').value : '', t: $('tm').value, n: ($('nm') || {}).value || '', p: ($('ph') || {}).value || '' })); } catch (e) {}
+  }).observe(ok, { attributes: true, attributeFilter: ['class'] });
+  var U = getU();
+  if (U && U.s && typeof window.step === 'function' && [].some.call(($('sv') || { options: [] }).options, function (o) { return o.value === U.s || o.text === U.s; })) {
+    var ut = toMin(U.t), pick = null, d0 = new Date();
+    for (var k = 0; k < 21 && !pick && ut != null; k++) { var dd = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + k); if (times(dd).list.indexOf(U.t) >= 0) pick = { d: dd, t: U.t }; }
+    if (!pick) pick = nextOpening(new Date());
+    if (pick) {
+      var fn1 = (U.n || '').trim().split(/\s+/)[0];
+      var bar = document.createElement('div'); bar.className = 'ccu'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', X('Book your usual', 'احجز المعتاد'));
+      bar.innerHTML = '<div>' + (fn1 ? X('Welcome back, ', 'هلا والله ') + esc(fn1) + '. ' : X('Welcome back. ', 'هلا والله. ')) + X('Same as last time? ', 'نفس المرة اللي طافت؟ ') +
+        '<b>' + esc(U.s) + ' · ' + esc(dayName(pick.d)) + ' · ' + pick.t + '</b><small>' + X('Saved on this device only.', 'محفوظ في جهازك بس.') + '</small></div>' +
+        '<div class="r"><button type="button" id="usGo">' + X('Book my usual', 'احجز المعتاد') + '</button><button type="button" class="l" id="usNo">' + X('Not me', 'مب أنا') + '</button></div>';
+      form.insertBefore(bar, form.firstChild);
+      $('usGo').onclick = function () {
+        $('sv').value = U.s; setDay(pick.d); $('tm').value = pick.t; $('tm').dispatchEvent(new Event('change')); drawTimes();
+        if ($('nm') && !$('nm').value) $('nm').value = U.n || ''; if ($('ph') && !$('ph').value) $('ph').value = U.p || '';
+        bar.remove(); window.step(3);
+      };
+      $('usNo').onclick = function () { try { localStorage.removeItem(UK); } catch (e) {} bar.remove(); };
+    }
   }
 })();

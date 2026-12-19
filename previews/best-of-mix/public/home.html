@@ -792,7 +792,7 @@ document.querySelectorAll('#askChips .chip').forEach(c=>c.addEventListener('clic
 
 function renderFlow(){} // the booking demo now lives inside the assistant
 
-/* ---------- living Dubai sky ---------- */
+/* ---------- living sky: the visitor's own city and time ---------- */
 const lerp=(a,b,f)=>a+(b-a)*f;
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,f)=>{const A=hx(a),B=hx(b);return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],f)).toString(16).padStart(2,'0')).join('')};
@@ -802,14 +802,24 @@ const PH=[ // [name ar, name en, k1,k2,k3]
  ['النهار','Day','#10273F','#2F5878','#C9A57A'],
  ['العصر','Afternoon','#1A2436','#6A4A33','#D88A3E'],
  ['المغرب','Maghrib','#1E1026','#5A1E1A','#F26B1D']];
-function dubai(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const g=k=>+p.find(x=>x.type===k).value;
- const d=new Date(Date.UTC(g('year'),g('month')-1,g('day')));const doy=Math.round((d-Date.UTC(g('year'),0,0))/864e5);return {m:g('hour')*60+g('minute'),doy,h:g('hour'),mi:g('minute')}}
-function sunTimes(doy){const lat=25.2*Math.PI/180,dec=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+doy)/365);
+/* the sky follows the visitor's own clock and city (Dubai when we can't tell) */
+const ZONES={'Asia/Dubai':['Dubai','دبي',25.2,55.3],'Asia/Muscat':['Muscat','مسقط',23.6,58.4],'Asia/Riyadh':['Riyadh','الرياض',24.7,46.7],'Asia/Qatar':['Doha','الدوحة',25.3,51.5],'Asia/Kuwait':['Kuwait','الكويت',29.4,48],'Asia/Bahrain':['Manama','المنامة',26.2,50.6],'Asia/Amman':['Amman','عمّان',31.9,35.9],'Asia/Beirut':['Beirut','بيروت',33.9,35.5],'Africa/Cairo':['Cairo','القاهرة',30,31.2],'Africa/Casablanca':['Casablanca','الدار البيضاء',33.6,-7.6],'Europe/Istanbul':['Istanbul','إسطنبول',41,29],'Europe/London':['London','لندن',51.5,-0.1],'Europe/Paris':['Paris','باريس',48.9,2.4],'Europe/Berlin':['Berlin','برلين',52.5,13.4],'America/New_York':['New York','نيويورك',40.7,-74],'America/Chicago':['Chicago','شيكاغو',41.9,-87.6],'America/Los_Angeles':['Los Angeles','لوس أنجلوس',34,-118.2],'America/Toronto':['Toronto','تورنتو',43.7,-79.4],'Asia/Kolkata':['India','الهند',19.1,72.9],'Asia/Calcutta':['India','الهند',19.1,72.9],'Asia/Karachi':['Karachi','كراتشي',24.9,67],'Asia/Dhaka':['Dhaka','دكا',23.8,90.4],'Asia/Manila':['Manila','مانيلا',14.6,121],'Asia/Singapore':['Singapore','سنغافورة',1.35,103.8],'Asia/Shanghai':['Shanghai','شنغهاي',31.2,121.5],'Asia/Tokyo':['Tokyo','طوكيو',35.7,139.7],'Australia/Sydney':['Sydney','سيدني',-33.9,151.2]};
+const TZ=(()=>{let z='Asia/Dubai';try{const q=new URLSearchParams(location.search).get('tz');z=q||Intl.DateTimeFormat().resolvedOptions().timeZone||z;new Intl.DateTimeFormat('en',{timeZone:z})}catch(_){z='Asia/Dubai'}return z})();
+function zoneInfo(){const k=ZONES[TZ];if(k)return {en:k[0],ar:k[1],lat:k[2],lon:k[3]};const nm=(TZ.split('/').pop()||'Dubai').replace(/_/g,' ');return {en:nm,ar:nm,lat:25,lon:null}}
+function dubai(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const g=k=>+p.find(x=>x.type===k).value;
+ const d=new Date(Date.UTC(g('year'),g('month')-1,g('day')));const doy=Math.round((d-Date.UTC(g('year'),0,0))/864e5);
+ const off=Math.round(((Date.UTC(g('year'),g('month')-1,g('day'),g('hour')%24,g('minute'))-Date.now())/6e4)/15)*15;
+ return {m:g('hour')*60+g('minute'),doy,h:g('hour'),mi:g('minute'),off}}
+function sunTimes(doy,off){const z=zoneInfo(),mer=(off??240)/4,lon=z.lon??mer,lat=z.lat*Math.PI/180,dec=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+doy)/365);
  const B=2*Math.PI*(doy-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
- const H=Math.acos((Math.sin(-0.833*Math.PI/180)-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)*Math.cos(dec)))*180/Math.PI;
- const noon=720+(60-55.3)*4-eot;return {rise:noon-H*4,set:noon+H*4}}
+ const c=(Math.sin(-0.833*Math.PI/180)-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)*Math.cos(dec));
+ const H=Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI;
+ const noon=720+(mer-lon)*4-eot;return {rise:noon-H*4,set:noon+H*4}}
 (function stars(){let h='';for(let i=0;i<46;i++){const x=(i*173)%800,y=(i*97)%170+8,r=((i*7)%3)*.4+.6;h+=`<circle cx="${x}" cy="${y}" r="${r}"/>`}$('#stars').innerHTML=h})();
-function sky(){const n=dubai(),st=sunTimes(n.doy),m=n.m;
+/* a hello in the visitor's own language, when it isn't English or Arabic */
+const HELLO={fr:'Bonjour',es:'Hola',de:'Hallo',it:'Ciao',pt:'Olá',ru:'Привет',tr:'Merhaba',hi:'नमस्ते',ur:'السلام علیکم',fa:'سلام',zh:'你好',ja:'こんにちは',ko:'안녕하세요',id:'Halo',ms:'Helo',tl:'Kumusta',fil:'Kumusta',bn:'নমস্কার',ml:'നമസ്കാരം',ta:'வணக்கம்',nl:'Hallo',sw:'Habari'};
+const HI=(()=>{try{const l=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase().split('-')[0];return HELLO[l]||''}catch(_){return ''}})();
+function sky(){const n=dubai(),st=sunTimes(n.doy,n.off),m=n.m,z=zoneInfo();
  let a,b,f,label;
  const R=st.rise,S=st.set;
  if(m<R-70||m>S+75){a=b=PH[0];f=0;label=0}
@@ -827,7 +837,7 @@ function sky(){const n=dubai(),st=sunTimes(n.doy),m=n.m;
  $('#stars').style.opacity=label===0?1:(label===4&&m>S+20?.6:0);
  $('#wins').style.opacity=label===0||m>S-10?.9:0;
  const tt=new Date(0,0,0,n.h,n.mi).toLocaleTimeString(en?'en-US':'ar-AE',{hour:'numeric',minute:'2-digit'});
- $('#skytxt').textContent=t('سما دبي الحين · ','Dubai sky, live · ')+tt+' · '+(en?PH[label][1]:PH[label][0]);
+ $('#skytxt').textContent=(HI?HI+' · ':'')+t('سما '+z.ar+' الحين · ',z.en+' sky, live · ')+tt+' · '+(en?PH[label][1]:PH[label][0]);
 }
 sky();setInterval(sky,60000);
 

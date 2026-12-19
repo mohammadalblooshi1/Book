@@ -63,7 +63,7 @@ index e473492..cf5a1bc 100644
 +Meeting room (sample) || غرفة الاجتماع (تجربة)
 +My skills || مهاراتي
 diff --git a/public/assistant.html b/public/assistant.html
-index 818df90..0face48 100644
+index 818df90..862532d 100644
 --- a/public/assistant.html
 +++ b/public/assistant.html
 @@ -3,16 +3,18 @@
@@ -301,7 +301,7 @@ index 818df90..0face48 100644
  function scrollEnd(){const c=$('chat');c.scrollTop=c.scrollHeight}
  
  /* ---------- snap it, book it: a photo of a card or slip becomes an appointment or reminder ---------- */
-@@ -856,10 +874,15 @@ window.PHX_A={get items(){return items},set items(v){items=v},get cur(){return c
+@@ -856,10 +874,16 @@ window.PHX_A={get items(){return items},set items(v){items=v},get cur(){return c
  function boot(){
   checkDue();setInterval(checkDue,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkDue();if(view==='upcoming'&&!cur)showUpcoming()}});
   if(location.hash==='#upcoming')showUpcoming();
@@ -313,12 +313,13 @@ index 818df90..0face48 100644
  </script>
  <script src="/assistant-tools.js"></script>
 +<script src="/phx-skills.js"></script>
++<script src="/phx-brief.js"></script>
 +<script>document.getElementById('talkBtn').onclick=()=>window.PHX_talk&&PHX_talk();addEventListener('load',()=>{if(location.hash==='#talk'&&window.PHX_talk)PHX_talk()})</script>
 +<script src="/phx-arrive.js"></script>
  </body>
  </html>
 diff --git a/public/builder.html b/public/builder.html
-index 84433d0..c0aa4e8 100644
+index 84433d0..246ca95 100644
 --- a/public/builder.html
 +++ b/public/builder.html
 @@ -1,6 +1,7 @@
@@ -407,7 +408,7 @@ index 84433d0..c0aa4e8 100644
 + const m=String(d.hours||'').match(/(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\s*(?:-|–|—|to|إلى|الى)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/i);
 + const hm=(h,mi,ap)=>{h=+h;if(ap&&/pm/i.test(ap)&&h<12)h+=12;if(ap&&/am/i.test(ap)&&h===12)h=0;return String(h%24).padStart(2,'0')+':'+(mi||'00')};
 + const hours=m?[hm(m[1],m[2],m[3]),hm(m[4],m[5],m[6])]:['09:00','21:00'];
-+ const cfg={hours,slot:30,breaks:d.breaks||[],special:d.special||[],fri,closed,phone,name:d.name||'',ev:EV};
++ const cfg={hours,slot:30,breaks:d.breaks||[],special:d.special||[],fri,closed,phone,name:d.name||'',city:d.city||'',ev:EV};
 + if(!window.PHXB_CLIENT)return '';
 + return '<script>window.PHXB='+JSON.stringify(cfg).replace(/</g,'\\u003c')+'<\/script><script>'+window.PHXB_CLIENT+'<\/script>'}
  function makePage(d){
@@ -731,7 +732,7 @@ index 9cc0c60..2d26a2c 100644
    b.append(h('div',{class:'item'},h('span',{class:'note'},c.label),v&&v.url&&/^https:\/\//.test(v.url)?h('a',{href:v.url,target:'_blank',rel:'noopener',style:'display:block'},'Open '+v.name):h('p',{dir:'auto',style:'margin:2px 0 0;white-space:pre-wrap'},show(v)||'—')))})});
   $('rdlg').showModal()});
 diff --git a/public/home.html b/public/home.html
-index fd357f6..da2de8b 100644
+index fd357f6..0f14c3d 100644
 --- a/public/home.html
 +++ b/public/home.html
 @@ -3,7 +3,98 @@
@@ -1301,7 +1302,7 @@ index fd357f6..da2de8b 100644
    <div class="ctas"><a class="cta" href="/assistant.html" data-en="Try the assistant">كلّم المساعد</a></div>
  </div></section>
  <div class="trust g"><div class="in">
-@@ -630,58 +774,23 @@ const t=(ar,e)=>en?e:ar;
+@@ -630,60 +774,25 @@ const t=(ar,e)=>en?e:ar;
  
  
  /* big text */
@@ -1364,12 +1365,55 @@ index fd357f6..da2de8b 100644
 -  :`احجز ${o.ar} يوم ${d.iso} الساعة ${OT[o.k]}، ${w.ar}${parent&&S.comp?'، ومعاه مرافق واحد':''}. ذكرني ليلة الموعد وقبل بساعة.`;
 - location.href='/assistant.html?q='+encodeURIComponent(msg)});
 -$('#fBack').addEventListener('click',()=>{if(S.step>0)S.step--;renderFlow();});
--
 +function renderFlow(){} // the booking demo now lives inside the assistant
  
- /* ---------- living Dubai sky ---------- */
+-
+-/* ---------- living Dubai sky ---------- */
++/* ---------- living sky: the visitor's own city and time ---------- */
  const lerp=(a,b,f)=>a+(b-a)*f;
-@@ -729,24 +838,21 @@ function speak(text,btn){if(!canSpeak)return;speechSynthesis.cancel();const u=ne
+ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ const mix=(a,b,f)=>{const A=hx(a),B=hx(b);return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],f)).toString(16).padStart(2,'0')).join('')};
+@@ -693,14 +802,24 @@ const PH=[ // [name ar, name en, k1,k2,k3]
+  ['النهار','Day','#10273F','#2F5878','#C9A57A'],
+  ['العصر','Afternoon','#1A2436','#6A4A33','#D88A3E'],
+  ['المغرب','Maghrib','#1E1026','#5A1E1A','#F26B1D']];
+-function dubai(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',hour:'2-digit',minute:'2-digit',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const g=k=>+p.find(x=>x.type===k).value;
+- const d=new Date(Date.UTC(g('year'),g('month')-1,g('day')));const doy=Math.round((d-Date.UTC(g('year'),0,0))/864e5);return {m:g('hour')*60+g('minute'),doy,h:g('hour'),mi:g('minute')}}
+-function sunTimes(doy){const lat=25.2*Math.PI/180,dec=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+doy)/365);
++/* the sky follows the visitor's own clock and city (Dubai when we can't tell) */
++const ZONES={'Asia/Dubai':['Dubai','دبي',25.2,55.3],'Asia/Muscat':['Muscat','مسقط',23.6,58.4],'Asia/Riyadh':['Riyadh','الرياض',24.7,46.7],'Asia/Qatar':['Doha','الدوحة',25.3,51.5],'Asia/Kuwait':['Kuwait','الكويت',29.4,48],'Asia/Bahrain':['Manama','المنامة',26.2,50.6],'Asia/Amman':['Amman','عمّان',31.9,35.9],'Asia/Beirut':['Beirut','بيروت',33.9,35.5],'Africa/Cairo':['Cairo','القاهرة',30,31.2],'Africa/Casablanca':['Casablanca','الدار البيضاء',33.6,-7.6],'Europe/Istanbul':['Istanbul','إسطنبول',41,29],'Europe/London':['London','لندن',51.5,-0.1],'Europe/Paris':['Paris','باريس',48.9,2.4],'Europe/Berlin':['Berlin','برلين',52.5,13.4],'America/New_York':['New York','نيويورك',40.7,-74],'America/Chicago':['Chicago','شيكاغو',41.9,-87.6],'America/Los_Angeles':['Los Angeles','لوس أنجلوس',34,-118.2],'America/Toronto':['Toronto','تورنتو',43.7,-79.4],'Asia/Kolkata':['India','الهند',19.1,72.9],'Asia/Calcutta':['India','الهند',19.1,72.9],'Asia/Karachi':['Karachi','كراتشي',24.9,67],'Asia/Dhaka':['Dhaka','دكا',23.8,90.4],'Asia/Manila':['Manila','مانيلا',14.6,121],'Asia/Singapore':['Singapore','سنغافورة',1.35,103.8],'Asia/Shanghai':['Shanghai','شنغهاي',31.2,121.5],'Asia/Tokyo':['Tokyo','طوكيو',35.7,139.7],'Australia/Sydney':['Sydney','سيدني',-33.9,151.2]};
++const TZ=(()=>{let z='Asia/Dubai';try{const q=new URLSearchParams(location.search).get('tz');z=q||Intl.DateTimeFormat().resolvedOptions().timeZone||z;new Intl.DateTimeFormat('en',{timeZone:z})}catch(_){z='Asia/Dubai'}return z})();
++function zoneInfo(){const k=ZONES[TZ];if(k)return {en:k[0],ar:k[1],lat:k[2],lon:k[3]};const nm=(TZ.split('/').pop()||'Dubai').replace(/_/g,' ');return {en:nm,ar:nm,lat:25,lon:null}}
++function dubai(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const g=k=>+p.find(x=>x.type===k).value;
++ const d=new Date(Date.UTC(g('year'),g('month')-1,g('day')));const doy=Math.round((d-Date.UTC(g('year'),0,0))/864e5);
++ const off=Math.round(((Date.UTC(g('year'),g('month')-1,g('day'),g('hour')%24,g('minute'))-Date.now())/6e4)/15)*15;
++ return {m:g('hour')*60+g('minute'),doy,h:g('hour'),mi:g('minute'),off}}
++function sunTimes(doy,off){const z=zoneInfo(),mer=(off??240)/4,lon=z.lon??mer,lat=z.lat*Math.PI/180,dec=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+doy)/365);
+  const B=2*Math.PI*(doy-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
+- const H=Math.acos((Math.sin(-0.833*Math.PI/180)-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)*Math.cos(dec)))*180/Math.PI;
+- const noon=720+(60-55.3)*4-eot;return {rise:noon-H*4,set:noon+H*4}}
++ const c=(Math.sin(-0.833*Math.PI/180)-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)*Math.cos(dec));
++ const H=Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI;
++ const noon=720+(mer-lon)*4-eot;return {rise:noon-H*4,set:noon+H*4}}
+ (function stars(){let h='';for(let i=0;i<46;i++){const x=(i*173)%800,y=(i*97)%170+8,r=((i*7)%3)*.4+.6;h+=`<circle cx="${x}" cy="${y}" r="${r}"/>`}$('#stars').innerHTML=h})();
+-function sky(){const n=dubai(),st=sunTimes(n.doy),m=n.m;
++/* a hello in the visitor's own language, when it isn't English or Arabic */
++const HELLO={fr:'Bonjour',es:'Hola',de:'Hallo',it:'Ciao',pt:'Olá',ru:'Привет',tr:'Merhaba',hi:'नमस्ते',ur:'السلام علیکم',fa:'سلام',zh:'你好',ja:'こんにちは',ko:'안녕하세요',id:'Halo',ms:'Helo',tl:'Kumusta',fil:'Kumusta',bn:'নমস্কার',ml:'നമസ്കാരം',ta:'வணக்கம்',nl:'Hallo',sw:'Habari'};
++const HI=(()=>{try{const l=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase().split('-')[0];return HELLO[l]||''}catch(_){return ''}})();
++function sky(){const n=dubai(),st=sunTimes(n.doy,n.off),m=n.m,z=zoneInfo();
+  let a,b,f,label;
+  const R=st.rise,S=st.set;
+  if(m<R-70||m>S+75){a=b=PH[0];f=0;label=0}
+@@ -718,7 +837,7 @@ function sky(){const n=dubai(),st=sunTimes(n.doy),m=n.m;
+  $('#stars').style.opacity=label===0?1:(label===4&&m>S+20?.6:0);
+  $('#wins').style.opacity=label===0||m>S-10?.9:0;
+  const tt=new Date(0,0,0,n.h,n.mi).toLocaleTimeString(en?'en-US':'ar-AE',{hour:'numeric',minute:'2-digit'});
+- $('#skytxt').textContent=t('سما دبي الحين · ','Dubai sky, live · ')+tt+' · '+(en?PH[label][1]:PH[label][0]);
++ $('#skytxt').textContent=(HI?HI+' · ':'')+t('سما '+z.ar+' الحين · ',z.en+' sky, live · ')+tt+' · '+(en?PH[label][1]:PH[label][0]);
+ }
+ sky();setInterval(sky,60000);
+ 
+@@ -729,24 +848,21 @@ function speak(text,btn){if(!canSpeak)return;speechSynthesis.cancel();const u=ne
   if(btn){btn.setAttribute('aria-pressed','true');u.onend=u.onerror=()=>btn.setAttribute('aria-pressed','false')}speechSynthesis.speak(u)}
  $('#listen').addEventListener('click',e=>{const b=e.currentTarget;if(b.getAttribute('aria-pressed')==='true'){speechSynthesis.cancel();b.setAttribute('aria-pressed','false');return}
   const txt=[...document.querySelectorAll('.ask .bub')].filter(x=>!x.hidden).map(x=>x.textContent).join('. ');speak(txt,b)});
@@ -1401,7 +1445,7 @@ index fd357f6..da2de8b 100644
  
  
  let saved='en';try{if(localStorage.getItem('phx_lang_v')!=='2'){localStorage.setItem('phx_lang','en');localStorage.setItem('phx_lang_v','2')}saved=localStorage.getItem('phx_lang')||'en';if(localStorage.getItem('phx_big'))setBig(true)}catch(_){}
-@@ -755,5 +861,47 @@ setLang(saved==='en');
+@@ -755,5 +871,47 @@ setLang(saved==='en');
  document.documentElement.classList.remove('phx-pre');
  }
  </script>
@@ -1643,7 +1687,7 @@ index 901e186..196e330 100644
  <nav class="top"><a href="/">PHONIEX Intelligence</a><a href="/assistant.html">PHONIEX AI</a></nav>
  
 diff --git a/public/room.html b/public/room.html
-index 37bf1f2..ea7120a 100644
+index 37bf1f2..d70d136 100644
 --- a/public/room.html
 +++ b/public/room.html
 @@ -5,17 +5,17 @@
@@ -1717,10 +1761,11 @@ index 37bf1f2..ea7120a 100644
   $('dWord').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+page],{type:'application/msword'}));a.download=name+'.doc';document.body.append(a);a.click();a.remove()};
   $('dPdf').onclick=()=>{const w=window.open('','_blank');if(!w)return;w.document.write(page);w.document.close();w.focus();setTimeout(()=>w.print(),400)};
   const sh=$('dShare');if(sh)sh.onclick=async()=>{const txt=[m.title||'Meeting minutes','',m.summary,...(L(m.decisions).length?['','Decisions:',...L(m.decisions).map(x=>'- '+x)]:[]),...(L(m.actions).length?['','Action items:',...L(m.actions).map(x=>'- '+(x.task||x)+(x.owner?' ('+x.owner+')':'')+(x.due?' · '+x.due:''))]:[])].join('\n').slice(0,3990);
-@@ -243,5 +245,6 @@ function showMinutes(){const m=minutes;partWho=null;$('minOut').innerHTML=`<div
+@@ -243,5 +245,7 @@ function showMinutes(){const m=minutes;partWho=null;$('minOut').innerHTML=`<div
  load();
  }
  </script>
++<script src="/phx-room-kind.js"></script>
 +<script src="/phx-live-tasks.js"></script>
  </body>
  </html>
@@ -2103,6 +2148,32 @@ index 5015bba..54fb98b 100644
  <div class="stats"><div><b>8</b><span>agents</span></div><div><b>3</b><span>LIVE now</span></div><div><b>5</b><span>in TRAINING</span></div><div><b>0 AED</b><span>monthly cost (Ollama + n8n)</span></div></div>
  </div></header>
  
+diff --git a/src/app/api/assistant/route.ts b/src/app/api/assistant/route.ts
+index 6326031..3a376af 100644
+--- a/src/app/api/assistant/route.ts
++++ b/src/app/api/assistant/route.ts
+@@ -295,7 +295,7 @@ async function handle(req: Request): Promise<Response> {
+   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+   if (limited(ip)) return Response.json({ error: "slow_down" }, { status: 429 });
+ 
+-  let body: { message?: unknown; category?: unknown; history?: unknown; mode?: unknown; transcript?: unknown; title?: unknown; image?: unknown };
++  let body: { message?: unknown; category?: unknown; history?: unknown; mode?: unknown; transcript?: unknown; title?: unknown; image?: unknown; kind?: unknown };
+   try {
+     body = await req.json();
+   } catch {
+@@ -323,7 +323,11 @@ async function handle(req: Request): Promise<Response> {
+       const transcript = typeof body.transcript === "string" ? body.transcript.trim().slice(0, 40000) : "";
+       if (transcript.length < 20) return Response.json({ error: "empty" }, { status: 400 });
+       const title = typeof body.title === "string" ? body.title.slice(0, 120) : "";
+-      const r = await run(MINUTES.replace("{TODAY}", today()), [{ role: "user", content: (title ? `Meeting: ${title}\n\n` : "") + "Transcript:\n" + transcript }], okMinutes, true);
++      const kind = typeof body.kind === "string" ? body.kind.replace(/[^\p{L}\p{N} ’'&-]/gu, "").slice(0, 40) : "";
++      // The kind of meeting shapes the points: an interview gets strengths, concerns and next step; a class gets key ideas and homework;
++      // a doctor's visit gets what was said, medicines and the next appointment; a family gathering or event gets who brings what.
++      const kindLine = kind ? `Kind of meeting: ${kind}. Shape the main points and actions for this kind of meeting, without inventing anything.\n` : "";
++      const r = await run(MINUTES.replace("{TODAY}", today()), [{ role: "user", content: kindLine + (title ? `Meeting: ${title}\n\n` : "") + "Transcript:\n" + transcript }], okMinutes, true);
+       if (!r || "refusal" in r) return Response.json({ error: "ai_failed" }, { status: 503 });
+       if ("out" in r) return Response.json({ ...r.out, engine: r.engine });
+       return Response.json({ title: title || "Meeting minutes", summary: (r.raw ?? "").trim(), points: [], decisions: [], actions: [], reminders: [], engine: r.engine });
 diff --git a/src/app/api/social/route.ts b/src/app/api/social/route.ts
 index b1149b7..ecfc839 100644
 --- a/src/app/api/social/route.ts
