@@ -1330,3 +1330,4 @@ Book a table for 6 on Thursday at 7:30 pm || احجز طاولة لستة يوم
 ID, passport, car, rent, licence || الهوية، الجواز، السيارة، الإيجار، الرخصة
 Any business: clinic, salon, university, company || أي شغل: عيادة، صالون، جامعة، شركة
 Meeting room (sample) || غرفة الاجتماع (تجربة)
+My skills || مهاراتي

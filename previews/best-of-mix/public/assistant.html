@@ -651,7 +651,9 @@ const TOOLS=[
  ['know','me','What I know','Memory you control',{view:'know'}],
  ['set','set','At your pace','Larger text, read aloud, evening message',{view:'settings'}],
  ['voice','mic','Voice & dictionary','Languages and your own words',{voice:1}]];
-function tilesHtml(){return TOOLS.map(x=>x[0]==='g'?`<div class="tgrp">${esc(x[1])}</div>`:`<button type="button" class="tile${x[5]?' new':''}" data-tool="${x[0]}"><span class="ti"><svg class="i" viewBox="0 0 24 24"><path d="${IC[x[1]]}"/></svg></span><span><b>${esc(x[2])}${x[5]?'<em class="nb">New</em>':''}</b><small>${esc(x[3])}</small></span></button>`).join('')}
+const SKMAP={talk:'voice',voice:'voice',occ:'book',appt:'book',meet:'book',rem:'remind',ren:'renew',ready:'renew',snap:'snap',note:'notes',form:'forms',min:'minutes',build:'page',soc:'posts',fol:'follow'};
+const skOff=()=>{try{return (JSON.parse(localStorage.getItem('phx_skills')||'{}')||{}).off||{}}catch(_){return {}}};
+function tilesHtml(){return TOOLS.filter(x=>x[0]==='g'||!SKMAP[x[0]]||!skOff()[SKMAP[x[0]]]).map(x=>x[0]==='g'?`<div class="tgrp">${esc(x[1])}</div>`:`<button type="button" class="tile${x[5]?' new':''}" data-tool="${x[0]}"><span class="ti"><svg class="i" viewBox="0 0 24 24"><path d="${IC[x[1]]}"/></svg></span><span><b>${esc(x[2])}${x[5]?'<em class="nb">New</em>':''}</b><small>${esc(x[3])}</small></span></button>`).join('')}
 function openPanel(src,title){closeSheet();closeSide();$('panelT').textContent=title;const f=$('panelF');if(f.dataset.src!==src){f.src=src;f.dataset.src=src}$('panel').hidden=false;$('panelBack').focus()}
 $('panelF').addEventListener('load',()=>{try{const d=$('panelF').contentDocument;d.querySelectorAll('a[href*="assistant.html"],a[href="/"],a[href="home.html"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();closePanel()}))}catch(_){}});
 function closePanel(){$('panel').hidden=true;q.focus()}
@@ -879,6 +881,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }
 </script>
 <script src="/assistant-tools.js"></script>
+<script src="/phx-skills.js"></script>
 <script>document.getElementById('talkBtn').onclick=()=>window.PHX_talk&&PHX_talk();addEventListener('load',()=>{if(location.hash==='#talk'&&window.PHX_talk)PHX_talk()})</script>
 <script src="/phx-arrive.js"></script>
 </body>
