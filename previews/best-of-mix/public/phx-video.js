@@ -33,6 +33,7 @@
   window.PHX_video = function (cv, o) {
     o = o || {};
     var ctx = cv.getContext('2d'), ar = o.lang === 'ar', S = script(ar, o.name), idx = 0, sceneT = 0, playing = false, last = 0, raf = 0;
+    var intro = 0, INTRO = 3.4, pendingSpeak = null, sparks = [];
     var speaking = false, voiceOn = o.voice !== false, minDur = 0, words = [], wordAt = 0, boundary = false, ended = false;
     var stars = []; for (var i = 0; i < 70; i++) stars.push([Math.random(), Math.random() * 0.62, Math.random() * 1.4 + 0.3, Math.random() * 6]);
     var pc = document.createElement('canvas'), A = PHX_anim(pc, { src: o.src, w: 600, h: 600, dpr: 1, zoom: 0.95 });
@@ -41,8 +42,8 @@
     function startScene(i) {
       idx = i; sceneT = 0; var s = S[i]; minDur = dur(s); words = s.say.split(/\s+/); wordAt = 0; boundary = false; A.set(s.st === 'hello' ? 'hello' : 'speak');
       if (o.onstate) o.onstate({ idx: idx, ch: s.ch, playing: playing, n: S.length });
-      speaking = false;
-      if (voiceOn && canSpeak && playing) {
+      speaking = false; intro = 0; pendingSpeak = null;
+      var doSpeak = function () { if (voiceOn && canSpeak && playing) {
         speechSynthesis.cancel();
         var u = new SpeechSynthesisUtterance(s.say); u.lang = ar ? 'ar-AE' : 'en-US'; u.rate = ar ? 0.95 : 1;
         var vs = speechSynthesis.getVoices() || [], v = vs.find(function (x) { return ar ? /^ar/i.test(x.lang) : /^en(-|_)(GB|US)/i.test(x.lang); }); if (v) u.voice = v;
@@ -50,12 +51,17 @@
         u.onboundary = function (e) { if (e.name && e.name !== 'word') return; boundary = true; var n = 0; while (n + 1 < starts.length && starts[n + 1] <= e.charIndex) n++; wordAt = n + 1; A.beat(); };
         u.onend = u.onerror = function () { speaking = false; };
         speaking = true; speechSynthesis.speak(u);
-      }
+      } };
+      // the opening: the phoenix flies in, comes to the camera and lands on the ledge before it talks
+      if (i === 0 && playing) { intro = INTRO; pendingSpeak = doSpeak; A.set('idle'); } else doSpeak();
     }
     function tick(now) {
       raf = requestAnimationFrame(tick);
       var dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
-      if (playing) {
+      if (playing && intro > 0) {
+        intro -= dt;
+        if (intro <= 0) { intro = 0; A.set(S[idx].st === 'hello' ? 'hello' : 'speak'); var f = pendingSpeak; pendingSpeak = null; if (f) f(); }
+      } else if (playing) {
         sceneT += dt;
         if (!boundary) { var est = Math.floor(sceneT / ((minDur - 1) / words.length)); if (est > wordAt && est <= words.length) { wordAt = est; A.beat(); } }
         if (sceneT > minDur && !speaking) {
@@ -76,17 +82,64 @@
       // phoenix
       var s = S[idx], p = playing || ended ? ease(sceneT / 0.9) : 1;
       var ps = port ? W * 0.62 : H * 0.78, px = port ? (W - ps) / 2 : W * 0.06, py = port ? H * 0.06 : (H - ps) / 2;
-      if (idx === 0 && (playing || ended)) { var k = 0.6 + 0.4 * p; ctx.globalAlpha = p; ctx.drawImage(pc, px + ps * (1 - k) / 2, py + ps * (1 - k) / 2 + (1 - p) * ps * 0.25, ps * k, ps * k); ctx.globalAlpha = 1; }
-      else ctx.drawImage(pc, px, py, ps, ps);
+      ledge(px, py, ps, u, t);
+      var inFlight = idx === 0 && playing && intro > 0;
+      if (inFlight) { ledgeFront(px, py, ps, u); flight(1 - intro / INTRO, px, py, ps, W, H, u, t); }
+      else {
+        // just landed: a small settle, then it stands and talks
+        var land = idx === 0 && (playing || ended) ? Math.max(0, 1 - sceneT / 0.45) : 0;
+        var sq = 1 - 0.06 * Math.sin(land * Math.PI);
+        ctx.drawImage(pc, px + ps * (1 - 1 / sq) / 2, py + ps * (1 - sq), ps / sq, ps * sq);
+      }
+      if (!inFlight) ledgeFront(px, py, ps, u);
+      drawSparks(u);
       // card area
       var cx = port ? W * 0.07 : W * 0.5, cy = port ? H * 0.5 : H * 0.14, cw = port ? W * 0.86 : W * 0.44, ch = port ? H * 0.27 : H * 0.56;
       ctx.save(); ctx.globalAlpha = playing || ended ? ease((sceneT - 0.3) / 0.6) : 1; ctx.translate(0, (1 - ctx.globalAlpha) * 3 * u);
       card(s.card, cx, cy, cw, ch, u, t); ctx.restore();
       // captions
-      captions(s, W, H, u, port);
+      if (!(idx === 0 && intro > 0)) captions(s, W, H, u, port);
       // watermark
       ctx.font = '600 ' + (2.2 * u) + 'px ' + FONT_H; ctx.fillStyle = 'rgba(255,214,150,.75)'; ctx.textAlign = ar ? 'left' : 'right'; ctx.direction = 'ltr';
       ctx.fillText('PHONIEX', ar ? 3 * u : W - 3 * u, 4.5 * u);
+    }
+    var easeIO = function (x) { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var FEET = 0.83; // where the phoenix's feet are in its own picture
+    function ledge(px, py, ps, u, t) {
+      // a sandstone ledge with a woven band, where the phoenix lands and stands
+      var lw = ps * 0.78, lx = px + (ps - lw) / 2, ly = py + ps * FEET;
+      var gl = ctx.createRadialGradient(px + ps / 2, ly, 0, px + ps / 2, ly, lw * 0.7);
+      gl.addColorStop(0, 'rgba(255,170,70,' + (0.18 + 0.05 * Math.sin(t * 2)) + ')'); gl.addColorStop(1, 'rgba(255,170,70,0)');
+      ctx.fillStyle = gl; ctx.fillRect(lx - lw * 0.3, ly - lw * 0.5, lw * 1.6, lw);
+    }
+    function ledgeFront(px, py, ps, u) {
+      var lw = ps * 0.78, lx = px + (ps - lw) / 2, ly = py + ps * FEET, lh = ps * 0.07;
+      var g2 = ctx.createLinearGradient(0, ly, 0, ly + lh); g2.addColorStop(0, '#D9A066'); g2.addColorStop(1, '#8A5530');
+      ctx.fillStyle = g2; rr(ctx, lx, ly, lw, lh, lh * 0.35); ctx.fill();
+      ctx.fillStyle = 'rgba(255,230,190,.55)'; ctx.fillRect(lx + lh * 0.3, ly, lw - lh * 0.6, Math.max(1, lh * 0.08));
+      // woven band (Sadu-style triangles)
+      var n = 14, bw = lw / n, by = ly + lh * 0.45, bh = lh * 0.35;
+      for (var i = 0; i < n; i++) { ctx.fillStyle = i % 2 ? '#7A1F14' : '#F2E2C4'; ctx.beginPath(); ctx.moveTo(lx + i * bw, by + bh); ctx.lineTo(lx + i * bw + bw / 2, by); ctx.lineTo(lx + (i + 1) * bw, by + bh); ctx.fill(); }
+    }
+    function flight(q, px, py, ps, W, H, u, t) {
+      // three moves: across the sky, close to the camera, down onto the ledge
+      var fx = px + ps / 2, fy = py + ps / 2, x, y, sz, flip;
+      var rtl = ar, sx = rtl ? -W * 0.15 : W * 1.15;
+      if (q < 0.42) { var a = easeIO(q / 0.42); x = sx + (W * (rtl ? 0.72 : 0.28) - sx) * a; y = H * 0.14 + (H * 0.26 - H * 0.14) * a - Math.sin(a * Math.PI) * H * 0.06; sz = ps * (0.2 + 0.25 * a); flip = !rtl; }
+      else if (q < 0.7) { var b = easeIO((q - 0.42) / 0.28); x = W * (rtl ? 0.72 : 0.28) + (W / 2 - W * (rtl ? 0.72 : 0.28)) * b; y = H * 0.26 + (H * 0.38 - H * 0.26) * b; sz = ps * (0.45 + 1.05 * b); flip = b < 0.55 ? !rtl : false; }
+      else { var c = easeIO((q - 0.7) / 0.3); x = W / 2 + (fx - W / 2) * c; y = H * 0.38 + (fy - H * 0.38) * c; sz = ps * (1.5 - 0.5 * c); flip = false; }
+      var flap = q < 0.93 ? 1 - 0.13 * Math.abs(Math.sin(t * 13)) : 1, tilt = q < 0.7 ? Math.sin(t * 6.5) * 0.06 : 0;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.scale(flip ? -1 : 1, flap);
+      ctx.drawImage(pc, -sz / 2, -sz / 2, sz, sz); ctx.restore();
+      if (q < 0.95 && Math.random() < 0.8) sparks.push({ x: x + (flip ? 1 : -1) * sz * 0.25, y: y + sz * 0.1, vx: (Math.random() - 0.5) * u * 0.6 + (flip ? 1 : -1) * u * 0.4, vy: u * (0.3 + Math.random() * 0.5), life: 1 });
+      if (q > 0.93 && q < 0.99) for (var k = 0; k < 3; k++) sparks.push({ x: fx + (Math.random() - 0.5) * ps * 0.5, y: py + ps * FEET, vx: (Math.random() - 0.5) * u * 1.4, vy: -u * Math.random() * 0.8, life: 0.8 });
+    }
+    function drawSparks(u) {
+      for (var i = sparks.length - 1; i >= 0; i--) {
+        var p = sparks[i]; p.x += p.vx; p.y += p.vy; p.life -= 0.03; if (p.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = p.life; ctx.fillStyle = p.life > 0.5 ? '#FFD58A' : '#E4680B'; ctx.beginPath(); ctx.arc(p.x, p.y, u * 0.45 * p.life + 0.5, 0, 7); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
     }
     function skyline(W, H, u) {
       var base = H * 0.86; ctx.fillStyle = '#120A08';
