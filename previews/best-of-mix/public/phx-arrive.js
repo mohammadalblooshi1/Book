@@ -1,7 +1,8 @@
 /* PHONIEX arrives: when the chat opens, the phoenix flies in once and lands as the chat's own picture.
-   Runs once per visit (sessionStorage), never inside the chat panel, and not with reduced motion. Tap to skip. */
+   Runs once per visit (sessionStorage), also inside a preview frame, never inside the chat's tool panel, and not with reduced motion. Tap to skip. */
 (function () {
-  if (self !== top) return;
+  // skip only inside the chat's own tool panel; inside a preview frame it still flies
+  if (document.body && document.body.classList.contains('inpanel')) return;
   var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   try { if (rm || sessionStorage.getItem('phxArrived')) return; sessionStorage.setItem('phxArrived', '1'); } catch (e) { if (rm) return; }
 
