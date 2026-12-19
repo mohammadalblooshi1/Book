@@ -74,6 +74,23 @@
   var prev = window.PHX_view;
   window.PHX_view = function (type) { if (type === 'skills') { skillsView(); return true; } return prev ? prev(type) : false; };
 
+  // a small "skill used" note under each reply that did something, linking to the activity log
+  var TYPE2SK = { reminder: 'remind', appointment: 'book', request: 'book', note: 'notes', form: 'forms', renewal: 'renew', readycheck: 'renew', parked: 'remind', hand: 'book' };
+  var st2 = document.createElement('style');
+  st2.textContent = '.sku{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 0;font-size:12.5px;color:var(--dim,#6B5A4B)}.sku i{font-style:normal;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line,#E8DCCB);background:#fff;border-radius:999px;padding:3px 9px}.sku button{border:0;background:none;padding:0;font:inherit;color:var(--or2,#B54708);text-decoration:underline;cursor:pointer}';
+  document.head.appendChild(st2);
+  var prevMsg = window.PHX_msg;
+  window.PHX_msg = function (body, m) {
+    if (prevMsg) prevMsg(body, m);
+    var r = (m && m.data) || {}, k = TYPE2SK[r.type]; if (!k) return;
+    var sk = SK.filter(function (x) { return x[0] === k; })[0]; if (!sk) return;
+    var n = document.createElement('p'); n.className = 'sku';
+    n.innerHTML = '<i><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.6L12 15.8 7.1 18.3l.9-5.6-4-3.9 5.6-.8z"/></svg>' + L('Skill used: ', 'المهارة: ') + esc(L(sk[1], sk[2])) + '</i>' +
+      '<button type="button">' + L('See it in the activity log', 'شوفها في سجل العنقاء') + '</button>';
+    n.querySelector('button').onclick = function () { if (A.showSaved) A.showSaved('log'); };
+    body.append(n);
+  };
+
   // sidebar: "My skills" sits in the "Me" group, right after the activity log
   var log = document.querySelector('.nav [data-view="log"]');
   if (log && !document.querySelector('.nav [data-view="skills"]')) {

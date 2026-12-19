@@ -319,7 +319,7 @@ index 818df90..862532d 100644
  </body>
  </html>
 diff --git a/public/builder.html b/public/builder.html
-index 84433d0..246ca95 100644
+index 84433d0..fb6c723 100644
 --- a/public/builder.html
 +++ b/public/builder.html
 @@ -1,6 +1,7 @@
@@ -408,7 +408,7 @@ index 84433d0..246ca95 100644
 + const m=String(d.hours||'').match(/(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\s*(?:-|–|—|to|إلى|الى)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/i);
 + const hm=(h,mi,ap)=>{h=+h;if(ap&&/pm/i.test(ap)&&h<12)h+=12;if(ap&&/am/i.test(ap)&&h===12)h=0;return String(h%24).padStart(2,'0')+':'+(mi||'00')};
 + const hours=m?[hm(m[1],m[2],m[3]),hm(m[4],m[5],m[6])]:['09:00','21:00'];
-+ const cfg={hours,slot:30,breaks:d.breaks||[],special:d.special||[],fri,closed,phone,name:d.name||'',city:d.city||'',ev:EV};
++ const cfg={hours,slot:30,breaks:d.breaks||[],special:d.special||[],fri,closed,phone,name:d.name||'',city:d.city||'',ev:EV,prefs:!EV&&/salon|spa|beauty|barber|nail|lash|brow|massage|clinic|dental|dentist|doctor|physio|derma|skin|health|hospital|therap|groom|صالون|سبا|تجميل|حلاق|عيادة|أسنان|طبيب|دكتور|مستشفى|علاج/i.test(d.type||'')};
 + if(!window.PHXB_CLIENT)return '';
 + return '<script>window.PHXB='+JSON.stringify(cfg).replace(/</g,'\\u003c')+'<\/script><script>'+window.PHXB_CLIENT+'<\/script>'}
  function makePage(d){

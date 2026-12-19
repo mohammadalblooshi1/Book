@@ -37,6 +37,7 @@
     '.pks{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:15px}.pks b{color:var(--ink)}.pks button,.pkgo{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.pkgo{margin-top:8px;background:#fff;color:var(--c);border:1px solid var(--c)}'+
     '.cc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 10px 26px rgba(60,40,20,.08)}.cch{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;color:var(--c)}.cch small{color:var(--mut);font-weight:500}.cch b{color:var(--ink);letter-spacing:.06em}.ccs{margin:10px 0 0;font:700 20px inherit;color:var(--ink)}.cct{margin:2px 0 10px;color:var(--ink);font-size:16px}.ccn{margin:0;padding-inline-start:20px;color:var(--mut);font-size:14px}'+
     '.pkt .pkgo{margin:0;grid-column:1/-1;text-align:start;padding:11px 14px;font-weight:600}.ccu{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px;font-size:15px}.ccu b{color:var(--ink)}.ccu small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.ccu .r{display:flex;gap:8px;align-items:center}.ccu .r button{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.ccu .r .l{background:none;color:var(--mut);padding:8px 4px;text-decoration:underline}.chk{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}.chk button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer;color:var(--c)}.cca{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:14px;color:var(--ink)}.cca a{color:var(--c);font-weight:600}'+
+    '.prf .prq{margin:8px 0 6px;font-size:14px;color:var(--mut)}.prf .prc{display:flex;gap:6px;flex-wrap:wrap}.prf .prc button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:600 14px inherit;cursor:pointer;color:var(--ink)}.prf .prc button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.prf .prn{margin:8px 0 0;font-size:13px;color:var(--mut)}.ihr .r button+button{background:#fff;color:var(--ink);border:1px solid var(--line)}'+
     '.pkn{margin:8px 0 0;font-size:14px;color:var(--mut)}.pkn b{color:var(--ink)}' +
     '.pkw{display:inline-block;margin-top:8px;font-size:14px;color:var(--c);font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}' +
     '.vbx{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}' +
@@ -341,4 +342,58 @@
       $('usNo').onclick = function () { try { localStorage.removeItem(UK); } catch (e) {} bar.remove(); };
     }
   }
+
+  /* ---------- preferences: who serves you and in which language (salons, clinics, spas) ---------- */
+  // A request, never a promise: it goes into the WhatsApp message for the business to confirm.
+  var nt = $('nt');
+  if (C.prefs && nt) {
+    var pf = document.createElement('div'); pf.className = 'f prf';
+    var GEN = [['', X('No preference', 'ما يفرق')], ['f', X('A woman', 'حرمة')], ['m', X('A man', 'رجّال')]];
+    var LNG = [['', X('Any', 'أي لغة')], ['Arabic', 'العربي'], ['English', 'English'], ['Hindi', 'हिन्दी'], ['Urdu', 'اردو'], ['Tagalog', 'Tagalog'], ['Russian', 'Русский'], ['French', 'Français']];
+    var chip = function (g, v, t, on) { return '<button type="button" data-' + g + '="' + v + '" aria-pressed="' + on + '">' + esc(t) + '</button>'; };
+    pf.innerHTML = '<label>' + X('Your preferences (optional)', 'تفضيلاتك (اختياري)') + '</label>' +
+      '<p class="prq">' + X('Who would you like to see?', 'منو تبا يخدمك؟') + '</p><div class="prc" role="group">' + GEN.map(function (x, i) { return chip('g', x[0], x[1], i === 0); }).join('') + '</div>' +
+      '<p class="prq">' + X('Language you would like to speak', 'اللغة اللي تبا تتكلم فيها') + '</p><div class="prc" role="group">' + LNG.map(function (x, i) { return chip('l', x[0], x[1], i === 0); }).join('') + '</div>' +
+      '<p class="prn">' + X('We pass this on. The business confirms if it is possible.', 'نوصلها للمكان، وهم يأكدون إذا ممكن.') + '</p>';
+    nt.closest('.f').parentNode.insertBefore(pf, nt.closest('.f'));
+    var PG = '', PL = '';
+    pf.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var g = b.dataset.g !== undefined ? 'g' : 'l';
+      pf.querySelectorAll('[data-' + g + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      if (g === 'g') PG = b.dataset.g; else PL = b.dataset.l;
+    });
+    // add the choice to the notes just before the request is sent, then put the notes back
+    form.addEventListener('submit', function () {
+      var bits = [];
+      if (PG) bits.push(PG === 'f' ? 'Prefers a woman to serve them' : 'Prefers a man to serve them');
+      if (PL) bits.push('Language: ' + PL);
+      if (!bits.length) return;
+      var orig = nt.value; nt.value = (orig ? orig + '\n' : '') + bits.join(' · ');
+      setTimeout(function () { nt.value = orig; }, 0);
+    }, true);
+  }
+
+  /* ---------- "I'm here": check in on the day, from the reception or from the car ---------- */
+  var BK = 'phxb_last:' + location.pathname + ':' + (C.name || '');
+  if (ok) new MutationObserver(function () {
+    var cc = ok.querySelector('.cc'); if (!cc || cc.dataset.saved) return; cc.dataset.saved = '1';
+    var ref = (cc.querySelector('.cch b') || {}).textContent || '';
+    try { localStorage.setItem(BK, JSON.stringify({ d: $('dt').value, t: $('tm').value, s: $('sv') ? $('sv').value : '', ref: ref })); } catch (e) {}
+  }).observe(ok, { childList: true, subtree: true });
+  (function () {
+    var b; try { b = JSON.parse(localStorage.getItem(BK) || 'null'); } catch (e) {}
+    if (!b || !C.phone || b.d !== iso(new Date())) return;
+    var hb = document.createElement('div'); hb.className = 'ccu ihr'; hb.setAttribute('role', 'region'); hb.setAttribute('aria-label', X('Check in', 'سجّل وصولك'));
+    hb.innerHTML = '<div>' + X('Your booking today: ', 'موعدك اليوم: ') + '<b>' + esc(b.s) + ' · ' + esc(b.t) + '</b><small>' + X('Tell them you have arrived.', 'خبرهم إنك وصلت.') + '</small></div>' +
+      '<div class="r"><button type="button" data-here="in">' + X('I’m here', 'وصلت') + '</button><button type="button" data-here="car">' + X('I’m waiting in my car', 'أنا أنتظر في السيارة') + '</button></div>';
+    form.insertBefore(hb, form.firstChild);
+    hb.addEventListener('click', function (e) {
+      var k = e.target.closest('[data-here]'); if (!k) return;
+      var msg = X('Hello ' + (C.name || '') + ', I have arrived for my ' + b.t + ' ' + b.s + (b.ref ? ' (' + b.ref + ')' : '') + '. ', 'هلا ' + (C.name || '') + '، وصلت لموعدي الساعة ' + b.t + ' ' + b.s + (b.ref ? ' (' + b.ref + ')' : '') + '. ') +
+        (k.dataset.here === 'car' ? X('I am waiting in my car. Please message me when it is my turn.', 'أنا أنتظر في السيارة، طرشولي لين ييي دوري.') : X('I am at the reception.', 'أنا عند الاستقبال.'));
+      window.open('https://wa.me/' + C.phone + '?text=' + encodeURIComponent(msg), '_blank');
+      k.textContent = X('Sent ✓', 'انرسل ✓');
+    });
+  })();
 })();
