@@ -37,6 +37,14 @@
     '.pks{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:15px}.pks b{color:var(--ink)}.pks button,.pkgo{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.pkgo{margin-top:8px;background:#fff;color:var(--c);border:1px solid var(--c)}'+
     '.cc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 10px 26px rgba(60,40,20,.08)}.cch{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;color:var(--c)}.cch small{color:var(--mut);font-weight:500}.cch b{color:var(--ink);letter-spacing:.06em}.ccs{margin:10px 0 0;font:700 20px inherit;color:var(--ink)}.cct{margin:2px 0 10px;color:var(--ink);font-size:16px}.ccn{margin:0;padding-inline-start:20px;color:var(--mut);font-size:14px}'+
     '.pkt .pkgo{margin:0;grid-column:1/-1;text-align:start;padding:11px 14px;font-weight:600}.ccu{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px;font-size:15px}.ccu b{color:var(--ink)}.ccu small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.ccu .r{display:flex;gap:8px;align-items:center}.ccu .r button{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.ccu .r .l{background:none;color:var(--mut);padding:8px 4px;text-decoration:underline}.chk{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}.chk button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer;color:var(--c)}.cca{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:14px;color:var(--ink)}.cca a{color:var(--c);font-weight:600}'+
+    '.cbf{position:fixed;bottom:18px;right:18px;z-index:50;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 18px;background:var(--c);color:#fff;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 10px 28px rgba(40,25,10,.25)}html[dir=rtl] .cbf{right:auto;left:18px}' +
+    '.cbp{position:fixed;bottom:84px;right:18px;z-index:51;width:min(380px,calc(100vw - 24px));height:min(580px,calc(100vh - 110px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(40,25,10,.25);overflow:hidden}.cbp[hidden]{display:none}html[dir=rtl] .cbp{right:auto;left:18px}' +
+    '.cbh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}.cbh small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4}.cbx{border:0;background:none;font-size:18px;cursor:pointer;color:var(--ink);padding:4px 8px}' +
+    '.cbl{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}.cbb{max-width:88%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:15px;line-height:1.5}.cbb.me{align-self:flex-end;background:var(--c);border-color:var(--c);color:#fff}' +
+    '.cbr{margin:6px 0;padding-inline-start:18px}.cbc{display:flex;flex-wrap:wrap;gap:6px}.cbc button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink);text-align:start}.cbc button:hover{border-color:var(--c)}' +
+    '.cbc button.card{border-radius:14px;display:grid;gap:2px;flex:1 1 140px}.cbc button.card small{color:var(--c);font-weight:600}.cbc button.go{background:var(--c);border-color:var(--c);color:#fff}' +
+    '.cbi{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);background:#fff}.cbi input{flex:1;min-width:0;padding:11px 12px}.cbi button{border:1px solid var(--line);background:#fff;border-radius:12px;width:44px;cursor:pointer;color:var(--ink);font:inherit}.cbi .cbs{background:var(--c);border-color:var(--c);color:#fff}.cbi .cbm.on{background:#FDE8D7}' +
+    '@media(max-width:560px){.cbp{right:12px;left:12px;width:auto;bottom:76px;height:calc(100vh - 100px)}html[dir=rtl] .cbp{left:12px}.cbf{bottom:14px;right:14px}}' +
     '.mdx{display:grid;grid-template-columns:1.4fr 1fr .7fr auto;gap:6px;margin-bottom:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px}.mdx input{padding:10px;min-width:0}.mdrm{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;cursor:pointer;font:inherit;color:var(--ink)}.mdadd{border:1px dashed var(--c);background:none;color:var(--c);border-radius:12px;padding:10px 14px;font:600 14px inherit;cursor:pointer}.mdy .prq{margin:0 0 8px;font-size:14px;color:var(--mut)}.ccw{margin:10px 0 0;font-size:14px;color:var(--mut)}@media(max-width:560px){.mdx{grid-template-columns:1fr .7fr auto}.mdx input[data-k=n]{grid-column:1/-1}}' +
     '.prf .prq{margin:8px 0 6px;font-size:14px;color:var(--mut)}.prf .prc{display:flex;gap:6px;flex-wrap:wrap}.prf .prc button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:600 14px inherit;cursor:pointer;color:var(--ink)}.prf .prc button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.prf .prn{margin:8px 0 0;font-size:13px;color:var(--mut)}.ihr .r button+button{background:#fff;color:var(--ink);border:1px solid var(--line)}'+
     '.pkn{margin:8px 0 0;font-size:14px;color:var(--mut)}.pkn b{color:var(--ink)}' +
@@ -227,10 +235,10 @@
     };
   }
   var AD = '٠١٢٣٤٥٦٧٨٩';
-  function understand(raw) {
-    var t = raw.replace(/[٠-٩]/g, function (c) { return AD.indexOf(c); }).toLowerCase();
-    var got = [], svOk = !$('sv') || $('sv').options.length < 2;
-    // service: the option sharing the most words with what was said
+  // what a sentence asks for: service option, day, time (no side effects; used by voice and by the chat)
+  function parseSay(raw) {
+    var t = String(raw || '').replace(/[٠-٩]/g, function (c) { return AD.indexOf(c); }).toLowerCase();
+    var r = { o: null, d: null, tt: null };
     var sv = $('sv');
     if (sv) {
       var best = null, score = 0;
@@ -239,25 +247,30 @@
         var s = w.filter(function (x) { return t.indexOf(x) >= 0; }).length / (w.length || 1);
         if (s > score) { score = s; best = o; }
       });
-      if (best && score > 0) { sv.value = best.value; got.push(best.text); svOk = true; }
+      if (best && score > 0) r.o = best;
     }
-    // day
-    var d = null, now = new Date(); now.setHours(0, 0, 0, 0);
+    var now = new Date(); now.setHours(0, 0, 0, 0);
     var EN = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
     var ARD = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-    if (/today|اليوم/.test(t)) d = new Date(now);
-    else if (/tomorrow|باجر|بكرة|بكره|غدا|غداً/.test(t)) { d = new Date(now); d.setDate(d.getDate() + 1); }
-    else for (var i = 0; i < 7; i++) if (t.indexOf(EN[i]) >= 0 || t.indexOf(ARD[i]) >= 0 || t.indexOf(ARD[i].replace('ال', '')) >= 0) { d = new Date(now); d.setDate(d.getDate() + ((i - d.getDay() + 7) % 7 || 7)); break; }
-    if (d) { setDay(d); got.push(d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' })); }
-    // time
+    if (/today|اليوم/.test(t)) r.d = new Date(now);
+    else if (/tomorrow|باجر|بكرة|بكره|غدا|غداً/.test(t)) { r.d = new Date(now); r.d.setDate(r.d.getDate() + 1); }
+    else for (var i = 0; i < 7; i++) if (t.indexOf(EN[i]) >= 0 || t.indexOf(EN[i].slice(0, 3) + ' ') >= 0 || t.indexOf(ARD[i]) >= 0 || t.indexOf(ARD[i].replace('ال', '')) >= 0) { r.d = new Date(now); r.d.setDate(r.d.getDate() + ((i - r.d.getDay() + 7) % 7 || 7)); break; }
     var m = /(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?|الصبح|صباحا|صباحاً|العصر|المسا|مساء|مساءً|الليل|بالليل)?/.exec(t.replace(/(at|الساعة|الساعه)\s*/g, ''));
     if (m) {
       var hh = +m[1], mm = m[2] ? +m[2] : 0, ap = m[3] || '';
       if (/p|العصر|المسا|مساء|الليل/.test(ap) && hh < 12) hh += 12;
       else if (/a|الصبح|صباح/.test(ap) && hh === 12) hh = 0;
       else if (!ap && hh < 8) hh += 12;
-      if (hh < 24 && mm < 60) { var tt = pad(hh) + ':' + pad(Math.round(mm / 5) * 5 % 60); $('tm').value = tt; $('tm').dispatchEvent(new Event('change')); drawTimes(); got.push(tt); }
+      if (hh < 24 && mm < 60) r.tt = pad(hh) + ':' + pad(Math.round(mm / 5) * 5 % 60);
     }
+    return r;
+  }
+  function understand(raw) {
+    var p = parseSay(raw), got = [], sv = $('sv'), svOk = !sv || sv.options.length < 2;
+    if (p.o) { sv.value = p.o.value; got.push(p.o.text); svOk = true; }
+    var d = p.d, m = p.tt;
+    if (d) { setDay(d); got.push(d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' })); }
+    if (m) { $('tm').value = m; $('tm').dispatchEvent(new Event('change')); drawTimes(); got.push(m); }
     $('vbH').innerHTML = X('I heard: ', 'سمعت: ') + '“' + esc(raw) + '”' + (got.length ? ' → <b>' + esc(got.join(' · ')) + '</b>' : X(' Please choose below.', ' اختار من تحت.'));
     if (d && m && !svOk && typeof step === 'function') {
       // day and time understood, service not: ask for it rather than guess
@@ -460,5 +473,161 @@
     p.textContent = X('Covered: if the same problem comes back within ' + WD + ' days, you can book a free return visit from this page.', 'مضمون: لو رجعت نفس المشكلة خلال ' + WD + ' يوم، تقدر تحجز زيارة مجانية من هالصفحة.');
     cc.appendChild(p);
   }).observe(ok, { childList: true, subtree: true });
+  /* ---------- chat to book: an assistant that talks the visitor through the booking ---------- */
+  // Like an AI agent for estate agents that finds the right home and books the viewing, but for any business:
+  // it asks one thing at a time, shows choices and free times inside the chat, and fills the same form.
+  // It runs on this page only and sends nothing: the visitor taps Send, and WhatsApp opens as usual.
+  (function () {
+    var sv = $('sv'); if (!sv || typeof window.step !== 'function') return;
+    var NAME = C.name || X('us', 'عندنا');
+    var svcs = [].map.call(document.querySelectorAll('.svc'), function (c) { return { n: c.dataset.s, p: ((c.querySelector('span') || {}).textContent || '').trim() }; });
+    if (!svcs.length) svcs = [].map.call(sv.options, function (o) { return { n: o.text, p: '' }; });
+    var Q = { s: '', d: null, t: '', n: '', p: '', x: null, stage: 'what', want: '' };
+
+    var fab = document.createElement('button'); fab.type = 'button'; fab.className = 'cbf';
+    fab.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg><span>' + X('Chat to book', 'احجز بالدردشة') + '</span>';
+    var pn = document.createElement('div'); pn.className = 'cbp'; pn.hidden = true;
+    pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', X('Chat to book', 'احجز بالدردشة'));
+    pn.innerHTML = '<div class="cbh"><div><b>' + esc(C.name || X('Booking', 'الحجز')) + '</b><small>' + X('Booking assistant · nothing is sent until you tap Send', 'مساعد الحجز · ما ينرسل شي إلا لين تضغط إرسال') + '</small></div><button type="button" class="cbx" aria-label="' + X('Close', 'سكّر') + '">✕</button></div>' +
+      '<div class="cbl" aria-live="polite"></div>' +
+      '<form class="cbi"><input type="text" maxlength="200" dir="auto" aria-label="' + X('Your message', 'رسالتك') + '" placeholder="' + X('Type or tap a choice…', 'اكتب أو اختار…') + '">' +
+      (SR ? '<button type="button" class="cbm" aria-label="' + X('Speak', 'تكلم') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' : '') +
+      '<button type="submit" class="cbs" aria-label="' + X('Send message', 'أرسل') + '">➤</button></form>';
+    document.body.appendChild(fab); document.body.appendChild(pn);
+    var log = pn.querySelector('.cbl'), inp = pn.querySelector('.cbi input');
+
+    var say = function (html, chips) {
+      log.querySelectorAll('.cbc').forEach(function (c) { c.remove(); });
+      var m = document.createElement('div'); m.className = 'cbb'; m.innerHTML = html; log.appendChild(m);
+      if (chips && chips.length) {
+        var c = document.createElement('div'); c.className = 'cbc';
+        c.innerHTML = chips.map(function (x) { return '<button type="button" data-a="' + esc(x[0]) + '"' + (x[2] ? ' class="' + x[2] + '"' : '') + '>' + x[1] + '</button>'; }).join('');
+        log.appendChild(c);
+      }
+      log.scrollTop = log.scrollHeight;
+    };
+    var me = function (txt) { var m = document.createElement('div'); m.className = 'cbb me'; m.setAttribute('dir', 'auto'); m.textContent = txt; log.appendChild(m); log.scrollTop = log.scrollHeight; };
+    var dayKey = function (d) { return 'd:' + iso(d); };
+    var svcChips = function () { return svcs.slice(0, 8).map(function (v) { return ['s:' + v.n, '<b>' + esc(v.n) + '</b>' + (v.p ? '<small>' + esc(v.p) + '</small>' : ''), 'card']; }); };
+
+    function next() {
+      if (!Q.s) {
+        Q.stage = 'what';
+        return say(X('Hello, I’m the booking assistant for ', 'هلا، أنا مساعد الحجز لـ ') + '<b>' + esc(NAME) + '</b>. ' + (C.re ? X('Are you looking to rent, buy, or see a place? Choose one, or just tell me what you need.', 'تدوّر إيجار، شراء، ولا تبا تشوف مكان؟ اختار، أو قول لي شو تبا.') : X('What would you like to book? Choose one, or tell me in your own words.', 'شو تبا تحجز؟ اختار، أو قول لي بكلامك.')),
+          svcChips());
+      }
+      if (!Q.d) {
+        Q.stage = 'day';
+        var o = nextOpenings(new Date(), 5);
+        return say(X('Which day suits you? These days have free times:', 'أي يوم يناسبك؟ هذي الأيام فيها أوقات فاضية:'),
+          o.map(function (a) { return [dayKey(a.d), esc(dayName(a.d))]; }).concat([['soon', X('The soonest free time', 'أقرب وقت فاضي')]]));
+      }
+      var r = times(Q.d).list;
+      if (!r.length) {
+        Q.d = null; Q.stage = 'day';
+        var alt = nextOpenings(new Date(), 3);
+        return say(X('That day has no free times. These are free instead:', 'هاليوم ما فيه أوقات فاضية. هذي فاضية بدالها:'), alt.map(function (a) { return ['j:' + iso(a.d) + '|' + a.t, esc(dayName(a.d)) + ' · ' + a.t]; }));
+      }
+      if (!Q.t || r.indexOf(Q.t) < 0) {
+        Q.stage = 'time';
+        var head = X('Free times on ', 'الأوقات الفاضية يوم ') + '<b>' + esc(dayName(Q.d)) + '</b>:';
+        var list = r;
+        if (Q.t) {
+          var w = toMin(Q.t);
+          head = '<b>' + esc(Q.t) + '</b>' + X(' is not free that day. The closest free times:', ' مب فاضي هاليوم. أقرب الأوقات الفاضية:');
+          list = r.slice().sort(function (a, b) { return Math.abs(toMin(a) - w) - Math.abs(toMin(b) - w); }).slice(0, 6).sort();
+          Q.t = '';
+        }
+        return say(head, list.slice(0, 10).map(function (t) { return ['t:' + t, t]; }).concat([['day', X('Another day', 'يوم ثاني')]]));
+      }
+      if (!Q.n) { Q.stage = 'name'; return say(X('Great: ', 'تمام: ') + '<b>' + esc(Q.s) + ' · ' + esc(dayName(Q.d)) + ' · ' + Q.t + '</b>. ' + X('What name should I put it under?', 'باسم منو أحجز؟')); }
+      if (!Q.p) { Q.stage = 'phone'; return say(X('And your phone number, so ' + NAME + ' can confirm with you?', 'وشو رقمك، عشان ' + NAME + ' يأكدون وياك؟')); }
+      if (Q.x === null) {
+        Q.stage = 'extra';
+        return say(C.re ? X('Anything to add? For example the area, your budget, and how many bedrooms.', 'تبا تضيف شي؟ مثلاً المنطقة، الميزانية، وكم غرفة.') : X('Anything they should know? You can skip this.', 'في شي لازم يعرفونه؟ تقدر تتخطاه.'), [['x:', X('No, that’s all', 'لا، بس')]]);
+      }
+      Q.stage = 'review';
+      say('<b>' + X('Please check:', 'تأكد لو سمحت:') + '</b><ul class="cbr"><li>' + esc(Q.s) + '</li><li>' + esc(dayName(Q.d)) + ' · ' + Q.t + '</li><li dir="auto">' + esc(Q.n) + ' · <span dir="ltr">' + esc(Q.p) + '</span></li>' + (Q.x ? '<li dir="auto">' + esc(Q.x) + '</li>' : '') + '</ul>' +
+        X('This is a request. ' + NAME + ' confirms it with you.', 'هذا طلب، و' + NAME + ' يأكدونه وياك.'),
+        [['send', C.phone ? X('Send my request on WhatsApp', 'أرسل طلبي في الواتساب') : X('Send my request', 'أرسل طلبي'), 'go'], ['chg:s', X('Change service', 'غيّر الخدمة')], ['chg:d', X('Change day or time', 'غيّر اليوم أو الوقت')]]);
+    }
+
+    function fillAndSend() {
+      sv.value = Q.s; sv.dispatchEvent(new Event('change'));
+      setDay(Q.d); $('tm').value = Q.t; $('tm').dispatchEvent(new Event('change'));
+      var nm = $('nm'), ph = $('ph'), nt = $('nt');
+      if (nm) nm.value = Q.n; if (ph) ph.value = Q.p;
+      if (nt && Q.x) nt.value = (nt.value ? nt.value + '\n' : '') + Q.x;
+      window.step(3);
+      var miss = [].filter.call(form.querySelectorAll('.stp[data-st="3"] input,.stp[data-st="3"] select,.stp[data-st="3"] textarea'), function (e) { return !e.checkValidity(); });
+      if (miss.length) {
+        say(X('Almost done. I filled in the form for you; please add the last details there and tap the button.', 'باقي شوي. عبّيت لك النموذج، كمّل آخر التفاصيل هناك واضغط الزر.'), [['close', X('Go to the form', 'روح للنموذج'), 'go']]);
+        return;
+      }
+      if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true }));
+      setTimeout(function () {
+        var ref = ((ok && ok.querySelector('.cch b')) || {}).textContent || '';
+        say('✓ ' + X('Your request is ready', 'طلبك جاهز') + (ref ? ' (' + esc(ref) + ')' : '') + '. ' + (C.phone ? X('WhatsApp opens so you can send it to ' + NAME + '.', 'الواتساب بيفتح عشان ترسله لـ ' + NAME + '.') : X(NAME + ' will contact you to confirm.', NAME + ' بيتواصلون وياك عشان يأكدون.')), [['close', X('See it on the page', 'شوفه في الصفحة')]]);
+      }, 150);
+    }
+
+    function act(a) {
+      if (a.indexOf('s:') === 0) { Q.s = a.slice(2); }
+      else if (a.indexOf('d:') === 0) { var p = a.slice(2).split('-'); Q.d = new Date(+p[0], +p[1] - 1, +p[2]); Q.t = ''; }
+      else if (a.indexOf('j:') === 0) { var b = a.slice(2).split('|'), q = b[0].split('-'); Q.d = new Date(+q[0], +q[1] - 1, +q[2]); Q.t = b[1]; }
+      else if (a === 'soon') { var o = nextOpening(new Date()); if (o) { Q.d = o.d; Q.t = o.t; } }
+      else if (a.indexOf('t:') === 0) { Q.t = a.slice(2); }
+      else if (a === 'day') { Q.d = null; Q.t = ''; }
+      else if (a === 'x:') { Q.x = ''; }
+      else if (a === 'chg:s') { Q.s = ''; }
+      else if (a === 'chg:d') { Q.d = null; Q.t = ''; }
+      else if (a === 'send') { return fillAndSend(); }
+      else if (a === 'close') { close(); var tgt = (ok && ok.classList.contains('show')) ? ok : $('book'); if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      next();
+    }
+
+    function hear(text) {
+      text = String(text || '').trim(); if (!text) return; me(text);
+      if (Q.stage === 'name') { Q.n = text.slice(0, 60); return next(); }
+      if (Q.stage === 'phone') {
+        var digits = text.replace(/[٠-٩]/g, function (c) { return AD.indexOf(c); }).replace(/[^\d+]/g, '');
+        if (digits.replace(/\D/g, '').length < 7) return say(X('That doesn’t look like a phone number. Please type it again, e.g. 050 123 4567.', 'هذا مب رقم تلفون. اكتبه مرة ثانية، مثلاً 050 123 4567.'));
+        Q.p = digits.slice(0, 16); return next();
+      }
+      if (Q.stage === 'extra') { Q.x = /^(no|nope|nothing|that'?s all|لا|ما في|بس)$/i.test(text) ? '' : text.slice(0, 300); return next(); }
+      var r = parseSay(text), got = false;
+      if (r.o) { Q.s = r.o.text; got = true; }
+      if (r.d) { Q.d = r.d; got = true; }
+      if (r.tt && (r.d || Q.d || Q.stage === 'time')) { Q.t = r.tt; got = true; }
+      if (!got && Q.stage === 'what') { Q.note = text.slice(0, 200); return say(X('Thanks, I’ll pass that on to ' + NAME + '. Which of these is closest?', 'شكراً، بوصلها لـ ' + NAME + '. أي وحدة من هذي أقرب لطلبك؟'), svcChips()); }
+      if (!got) return say(X('Sorry, I didn’t catch that. You can tap a choice, or write something like “Thursday at 4 pm”.', 'آسف، ما فهمت عليك. اختار من الخيارات، أو اكتب مثلاً «الخميس الساعة ٤ العصر».'));
+      next();
+    }
+
+    function open() {
+      pn.hidden = false; fab.setAttribute('aria-expanded', 'true');
+      if (!log.children.length) next();
+      setTimeout(function () { inp.focus(); }, 50);
+    }
+    function close() { pn.hidden = true; fab.setAttribute('aria-expanded', 'false'); fab.focus(); }
+    fab.addEventListener('click', function () { pn.hidden ? open() : close(); });
+    pn.querySelector('.cbx').addEventListener('click', close);
+    pn.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    log.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; me(b.textContent.replace(/\s+/g, ' ').trim()); act(b.dataset.a); });
+    pn.querySelector('.cbi').addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; hear(v); });
+    var mic = pn.querySelector('.cbm');
+    if (mic) mic.addEventListener('click', function () {
+      var r; try { r = new SR(); } catch (e) { return; }
+      r.lang = AR ? 'ar-AE' : 'en-US'; r.interimResults = false;
+      mic.classList.add('on'); r.onresult = function (e) { hear(e.results[0][0].transcript); };
+      r.onend = function () { mic.classList.remove('on'); }; r.onerror = r.onend; r.start();
+    });
+    // anything written when no service matched is kept for the business
+    form.addEventListener('submit', function () {
+      if (!Q.note) return; var nt = $('nt'); if (!nt) return;
+      var orig = nt.value; nt.value = (orig ? orig + '\n' : '') + X('They wrote: ', 'كتبوا: ') + Q.note;
+      setTimeout(function () { nt.value = orig; }, 0);
+    }, true);
+  })();
 })();
 
