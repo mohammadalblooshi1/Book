@@ -1331,3 +1331,5 @@ ID, passport, car, rent, licence || الهوية، الجواز، السيارة
 Any business: clinic, salon, university, company || أي شغل: عيادة، صالون، جامعة، شركة
 Meeting room (sample) || غرفة الاجتماع (تجربة)
 My skills || مهاراتي
+Free return visit if the same problem comes back, within how many days? (optional) || زيارة ثانية مجانية لو رجعت نفس المشكلة، خلال كم يوم؟ (اختياري)
+e.g. 30 (leave empty if you don’t offer one) || مثلاً 30 (خلّها فاضية لو ما تعطي زيارة مجانية)

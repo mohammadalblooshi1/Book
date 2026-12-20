@@ -116,6 +116,7 @@ summary{cursor:pointer;font-weight:600}
      <p class="hint">Many places open later on Friday. Leave empty if Friday is like other days.</p>
      <label for="bClosed">Closed day</label><select class="inp" id="bClosed"><option value="">None</option><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select>
      <label for="bPolicy">Cancellation policy (optional)</label><input class="inp" id="bPolicy" maxlength="200" dir="auto" placeholder="e.g. Free cancellation up to 24 hours before">
+     <div id="bWtyRow"><label for="bWarranty">Free return visit if the same problem comes back, within how many days? (optional)</label><input class="inp" id="bWarranty" type="number" min="0" max="365" inputmode="numeric" placeholder="e.g. 30 (leave empty if you don’t offer one)"></div>
      <p class="hint">Your page shows it with the line: "If there is a fee, the owner decides it, not the assistant."</p>
      <label id="bHomeRow" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px;cursor:pointer"><input type="checkbox" id="bHome" style="width:18px;height:18px;accent-color:var(--or)"> Offer home visits (clients can add family members)</label>
      <label for="bAbout">About you (optional)</label><textarea class="inp" id="bAbout" dir="auto" placeholder="A short welcome for your clients" style="min-height:60px"></textarea>
@@ -158,7 +159,7 @@ let color=COLORS[0],page=LS.get('phx_builder',null),busy=false;
 const EVENT_RE=/event|wedding|party|planner|occasion|حفل|عرس|اعراس|أعراس|مناسب|تنظيم|منظم|ملچة|ملكة/i;
 const SVC_PH=$('bServices').placeholder;
 const EV_PH=AR?'عرس - السعر حسب الطلب\nملچة - السعر حسب الطلب\nعيد ميلاد - من 3,000 درهم':'Wedding - Price on request\nEngagement (Milcha) - Price on request\nBirthday party - from 3,000 AED';
-function typeCheck(){const ev=EVENT_RE.test($('bType').value);$('bServices').placeholder=ev?EV_PH:SVC_PH;$('bHomeRow').hidden=ev;$('svcLbl').textContent=ev?(AR?'المناسبات اللي تنظمها والأسعار (وحدة في كل سطر)':'Occasions you plan and prices (one per line)'):(AR?'الخدمات والأسعار (كل وحدة في سطر)':'Services and prices (one per line)')}
+function typeCheck(){const ev=EVENT_RE.test($('bType').value);$('bServices').placeholder=ev?EV_PH:SVC_PH;$('bHomeRow').hidden=ev;$('bWtyRow').hidden=ev;$('svcLbl').textContent=ev?(AR?'المناسبات اللي تنظمها والأسعار (وحدة في كل سطر)':'Occasions you plan and prices (one per line)'):(AR?'الخدمات والأسعار (كل وحدة في سطر)':'Services and prices (one per line)')}
 $('bType').addEventListener('input',typeCheck);
 $('colors').innerHTML=COLORS.map((c,i)=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="${CNAMES[i]}" aria-pressed="false"></button>`).join('');
 const markColor=()=>document.querySelectorAll('#colors button').forEach(b=>{b.classList.toggle('on',b.dataset.c===color);b.setAttribute('aria-pressed',b.dataset.c===color)});markColor();
@@ -171,12 +172,12 @@ function bookExtras(d,EV,phone,fri,closed){
  const m=String(d.hours||'').match(/(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\s*(?:-|–|—|to|إلى|الى)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/i);
  const hm=(h,mi,ap)=>{h=+h;if(ap&&/pm/i.test(ap)&&h<12)h+=12;if(ap&&/am/i.test(ap)&&h===12)h=0;return String(h%24).padStart(2,'0')+':'+(mi||'00')};
  const hours=m?[hm(m[1],m[2],m[3]),hm(m[4],m[5],m[6])]:['09:00','21:00'];
- const cfg={hours,slot:30,breaks:d.breaks||[],special:d.special||[],fri,closed,phone,name:d.name||'',city:d.city||'',ev:EV,prefs:!EV&&/salon|spa|beauty|barber|nail|lash|brow|massage|clinic|dental|dentist|doctor|physio|derma|skin|health|hospital|therap|groom|صالون|سبا|تجميل|حلاق|عيادة|أسنان|طبيب|دكتور|مستشفى|علاج/i.test(d.type||'')};
+ const cfg={hours,slot:30,breaks:d.breaks||[],special:d.special||[],fri,closed,phone,name:d.name||'',city:d.city||'',ev:EV,warranty:EV?0:Math.max(0,Math.min(365,parseInt(d.warranty,10)||0)),prefs:!EV&&/salon|spa|beauty|barber|nail|lash|brow|massage|clinic|dental|dentist|doctor|physio|derma|skin|health|hospital|therap|groom|صالون|سبا|تجميل|حلاق|عيادة|أسنان|طبيب|دكتور|مستشفى|علاج/i.test(d.type||'')};
  if(!window.PHXB_CLIENT)return '';
  return '<script>window.PHXB='+JSON.stringify(cfg).replace(/</g,'\\u003c')+'<\/script><script>'+window.PHXB_CLIENT+'<\/script>'}
 function makePage(d){
  const EV=EVENT_RE.test(d.type||'');
- const sv=d.services.length?d.services:EV?['Wedding','Engagement (Milcha)','Birthday party','Graduation party','Eid gathering','Baby welcome (Aqeeqa)','Company event'].map(n=>({name:n,price:'Price on request'})):[{name:'Consultation',price:'Price on request'},{name:'Standard appointment',price:'Price on request'}];
+ const sv=d.services.length?d.services:EV?['Wedding','Engagement (Milcha)','Henna or mehndi night','Birthday party','Graduation party','Eid gathering','Holiday party (Diwali, Christmas, Lunar New Year and more)','Baby shower or baby welcome (Aqeeqa)','Anniversary','Company event'].map(n=>({name:n,price:'Price on request'})):[{name:'Consultation',price:'Price on request'},{name:'Standard appointment',price:'Price on request'}];
  if(EV)d={...d,home:false};
  const phone=(d.phone||'').replace(/[^\d]/g,'');
  const name=esc(d.name||'Your business'),type=esc(d.type||'Business'),city=esc(d.city||'UAE');
@@ -240,10 +241,10 @@ ${d.home?`<div class="f"><label for="wh">Where</label><select id="wh"><option va
 <div class="f"><label for="fm">Family members joining (names only, optional)</label><textarea id="fm" rows="2" dir="auto" placeholder="One name per line"></textarea></div>
 <p style="margin:0 0 12px;color:var(--mut);font-size:14px">We only receive the number of people, never your guests' phone numbers. Share your exact address after we confirm.</p></div>`:''}
 ${EV?`<div class="g2"><div class="f"><label for="gs">Number of guests</label><input id="gs" type="number" min="1" max="5000" inputmode="numeric" required placeholder="e.g. 150"></div>
-<div class="f"><label for="vn">Venue</label><select id="vn"><option>Not decided yet</option><option>At home or in the majlis</option><option>Hall</option><option>Hotel</option><option>Outdoor or tent</option></select></div></div>
+<div class="f"><label for="vn">Venue</label><select id="vn"><option>Not decided yet</option><option>At home or in the majlis</option><option>Hall</option><option>Hotel</option><option>Outdoor or tent</option><option>Restaurant</option><option>Beach or desert camp</option></select></div></div>
 <div class="g2"><div class="f"><label for="ea">Area</label><input id="ea" dir="auto" placeholder="e.g. Al Khawaneej"></div>
 <div class="f"><label for="se">Seating</label><select id="se"><option>One area for everyone</option><option>Separate men’s and women’s sections</option></select></div></div>
-<div class="f"><label>What do you need? (choose any)</label><div class="chk">${['Decoration and stage (kosha)','Catering and hospitality','Photography (female photographer for the ladies’ side)','Henna','Music or folk band','Invitations','Gifts for guests'].map((x,i)=>`<label><input type="checkbox" name="ex" value="${x}"> ${x}</label>`).join('')}</div></div>
+<div class="f"><label>What do you need? (choose any)</label><div class="chk">${['Decoration and stage (kosha)','Catering and hospitality','Photography (female photographer for the ladies’ side)','Henna','Music, DJ or folk band','Invitations','Gifts for guests','Cake and sweets','Lighting and sound','Kids’ corner','Guest transport'].map((x,i)=>`<label><input type="checkbox" name="ex" value="${x}"> ${x}</label>`).join('')}</div></div>
 <div class="f"><label for="bd">Budget (optional)</label><input id="bd" dir="auto" placeholder="e.g. around 20,000 AED"></div>`:''}
 <div class="f"><label for="nt">Notes (optional)</label><textarea id="nt" rows="3" dir="auto"></textarea></div>
 <button class="btn" type="submit" style="width:100%">${EV?'Send my event request':'Confirm booking'}${phone?' on WhatsApp':''}</button><div class="nx" style="margin-top:10px"><button type="button" class="btn gh" data-back>Back</button><span></span></div></div></form>
@@ -280,7 +281,7 @@ $('ics').onclick=()=>{if(!last)return;const s=new Date(last.d+'T'+last.t+':00+04
 <\/script>${bookExtras(d,EV,phone,fri,closed)}</body></html>`}
 
 /* ---------- state + preview ---------- */
-function details(){return {name:$('bName').value.trim(),type:$('bType').value.trim(),city:$('bCity').value.trim(),services:services($('bServices').value),hours:$('bHours').value.trim(),phone:$('bPhone').value.trim(),about:$('bAbout').value.trim(),home:$('bHome').checked,friFrom:$('bFriFrom').value,friTo:$('bFriTo').value,closed:$('bClosed').value,policy:$('bPolicy').value.trim(),color,...(window.PHXBX?PHXBX.get():{})}}
+function details(){return {name:$('bName').value.trim(),type:$('bType').value.trim(),city:$('bCity').value.trim(),services:services($('bServices').value),hours:$('bHours').value.trim(),phone:$('bPhone').value.trim(),about:$('bAbout').value.trim(),home:$('bHome').checked,friFrom:$('bFriFrom').value,friTo:$('bFriTo').value,closed:$('bClosed').value,policy:$('bPolicy').value.trim(),warranty:Math.max(0,Math.min(365,parseInt($('bWarranty').value,10)||0)),color,...(window.PHXBX?PHXBX.get():{})}}
 function show(){const has=!!(page&&page.html);$('start').hidden=has;$('chat').hidden=!has;$('compose').hidden=!has;$('emptyPrev').hidden=has;$('frame').hidden=!has;
  if(has){$('frame').srcdoc=page.html;$('pTitle').textContent=page.name||'Your booking page';$('url').textContent=(page.name||'booking').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html · live preview';drawLog()}}
 function drawLog(){$('log').innerHTML=(page.log||[]).map(m=>`<div class="m ${m.r}" dir="auto">${m.busy?'<span class="busy"><i></i><i></i><i></i></span> ':''}${esc(m.t)}</div>`).join('');
@@ -294,7 +295,7 @@ $('newBtn').onclick=()=>{if(page&&!confirm('Start a new page? Your current page 
 
 /* ---------- edit details (rebuild instantly) ---------- */
 $('editBtn').onclick=()=>{const d=page.d||{};
- $('bHome').checked=!!d.home;$('bFriFrom').value=d.friFrom||'';$('bFriTo').value=d.friTo||'';$('bClosed').value=d.closed??'';$('bPolicy').value=d.policy||'';window.PHXBX&&PHXBX.set(d);['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
+ $('bHome').checked=!!d.home;$('bFriFrom').value=d.friFrom||'';$('bFriTo').value=d.friTo||'';$('bClosed').value=d.closed??'';$('bPolicy').value=d.policy||'';$('bWarranty').value=d.warranty||'';window.PHXBX&&PHXBX.set(d);['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
  $('bServices').value=(d.services||[]).map(s=>s.name+(s.price?' - '+s.price:'')).join('\n');color=d.color||COLORS[0];markColor();
  typeCheck();$('start').hidden=false;$('chat').hidden=true;$('compose').hidden=true;$('scroll').scrollTop=0};
 

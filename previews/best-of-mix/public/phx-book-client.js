@@ -37,6 +37,7 @@
     '.pks{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:15px}.pks b{color:var(--ink)}.pks button,.pkgo{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.pkgo{margin-top:8px;background:#fff;color:var(--c);border:1px solid var(--c)}'+
     '.cc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 10px 26px rgba(60,40,20,.08)}.cch{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;color:var(--c)}.cch small{color:var(--mut);font-weight:500}.cch b{color:var(--ink);letter-spacing:.06em}.ccs{margin:10px 0 0;font:700 20px inherit;color:var(--ink)}.cct{margin:2px 0 10px;color:var(--ink);font-size:16px}.ccn{margin:0;padding-inline-start:20px;color:var(--mut);font-size:14px}'+
     '.pkt .pkgo{margin:0;grid-column:1/-1;text-align:start;padding:11px 14px;font-weight:600}.ccu{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px;font-size:15px}.ccu b{color:var(--ink)}.ccu small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.ccu .r{display:flex;gap:8px;align-items:center}.ccu .r button{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.ccu .r .l{background:none;color:var(--mut);padding:8px 4px;text-decoration:underline}.chk{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}.chk button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer;color:var(--c)}.cca{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:14px;color:var(--ink)}.cca a{color:var(--c);font-weight:600}'+
+    '.mdx{display:grid;grid-template-columns:1.4fr 1fr .7fr auto;gap:6px;margin-bottom:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px}.mdx input{padding:10px;min-width:0}.mdrm{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;cursor:pointer;font:inherit;color:var(--ink)}.mdadd{border:1px dashed var(--c);background:none;color:var(--c);border-radius:12px;padding:10px 14px;font:600 14px inherit;cursor:pointer}.mdy .prq{margin:0 0 8px;font-size:14px;color:var(--mut)}.ccw{margin:10px 0 0;font-size:14px;color:var(--mut)}@media(max-width:560px){.mdx{grid-template-columns:1fr .7fr auto}.mdx input[data-k=n]{grid-column:1/-1}}' +
     '.prf .prq{margin:8px 0 6px;font-size:14px;color:var(--mut)}.prf .prc{display:flex;gap:6px;flex-wrap:wrap}.prf .prc button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:600 14px inherit;cursor:pointer;color:var(--ink)}.prf .prc button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.prf .prn{margin:8px 0 0;font-size:13px;color:var(--mut)}.ihr .r button+button{background:#fff;color:var(--ink);border:1px solid var(--line)}'+
     '.pkn{margin:8px 0 0;font-size:14px;color:var(--mut)}.pkn b{color:var(--ink)}' +
     '.pkw{display:inline-block;margin-top:8px;font-size:14px;color:var(--c);font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}' +
@@ -396,4 +397,68 @@
       k.textContent = X('Sent ✓', 'انرسل ✓');
     });
   })();
+  /* ---------- occasions over several days (henna night + wedding, mehndi + sangeet, nikah + walima, puja + dinner…) ---------- */
+  // One request, one reference; each extra day has its own name, date and guests. It goes into the WhatsApp message.
+  if (C.ev && nt) (function () {
+    var md = document.createElement('div'); md.className = 'f mdy';
+    var SUG = ['Henna night', 'Mehndi', 'Sangeet', 'Nikah', 'Walima', 'Rehearsal dinner', 'Reception', 'Day after brunch', 'Prayer or blessing', 'Family dinner', 'Second day'];
+    md.innerHTML = '<label>' + X('More than one day? (optional)', 'المناسبة أكثر من يوم؟ (اختياري)') + '</label>' +
+      '<p class="prq">' + X('Add each day of the occasion, all under one request.', 'زيد كل يوم من أيام المناسبة، وكلها في طلب واحد.') + '</p>' +
+      '<datalist id="mdyL">' + SUG.map(function (s) { return '<option value="' + esc(s) + '">'; }).join('') + '</datalist><div class="mdr"></div>' +
+      '<button type="button" class="mdadd">+ ' + X('Add another day', 'زيد يوم ثاني') + '</button>';
+    nt.closest('.f').parentNode.insertBefore(md, nt.closest('.f'));
+    var rows = md.querySelector('.mdr'), add = md.querySelector('.mdadd'), n = 0;
+    add.addEventListener('click', function () {
+      if (rows.children.length >= 6) return; n++;
+      var r = document.createElement('div'); r.className = 'mdx';
+      r.innerHTML = '<input list="mdyL" maxlength="40" dir="auto" data-k="n" aria-label="' + X('Name of this day', 'اسم هاليوم') + '" placeholder="' + X('e.g. Henna night', 'مثلاً: ليلة الحنا') + '">' +
+        '<input type="date" data-k="d" aria-label="' + X('Date', 'التاريخ') + '">' +
+        '<input type="number" min="1" max="5000" inputmode="numeric" data-k="g" aria-label="' + X('Guests', 'عدد الضيوف') + '" placeholder="' + X('Guests', 'الضيوف') + '">' +
+        '<button type="button" class="mdrm" aria-label="' + X('Remove this day', 'شيل هاليوم') + '">✕</button>';
+      var d = r.querySelector('[data-k=d]'); d.min = iso(new Date());
+      rows.appendChild(r); r.querySelector('input').focus();
+      add.hidden = rows.children.length >= 6;
+    });
+    rows.addEventListener('click', function (e) { var b = e.target.closest('.mdrm'); if (!b) return; b.parentNode.remove(); add.hidden = false; add.focus(); });
+    form.addEventListener('submit', function () {
+      var lines = [].map.call(rows.children, function (r) {
+        var v = function (k) { return r.querySelector('[data-k=' + k + ']').value.trim(); };
+        if (!v('n') && !v('d')) return '';
+        return '- ' + (v('n') || 'Another day') + (v('d') ? ' · ' + v('d') : ' · date to agree') + (v('g') ? ' · ' + v('g') + ' guests' : '');
+      }).filter(Boolean);
+      if (!lines.length) return;
+      var orig = nt.value; nt.value = (orig ? orig + '\n' : '') + 'More days of this occasion:\n' + lines.join('\n');
+      setTimeout(function () { nt.value = orig; }, 0);
+    }, true);
+  })();
+
+  /* ---------- "covered" card: the business's free return visit, counted down after the job ---------- */
+  var WD = Math.max(0, Math.min(365, parseInt(C.warranty, 10) || 0));
+  if (WD && C.phone && !C.ev) (function () {
+    var b; try { b = JSON.parse(localStorage.getItem(BK) || 'null'); } catch (e) {}
+    if (!b || !/^\d{4}-\d{2}-\d{2}$/.test(b.d)) return;
+    var done = new Date(b.d + 'T00:00'), until = new Date(done.getTime() + WD * 864e5), today = new Date(iso(new Date()) + 'T00:00');
+    if (today <= done || today > until) return;
+    var left = Math.round((until - today) / 864e5);
+    var ud = until.toLocaleDateString(LOC, { day: 'numeric', month: 'long' });
+    var wb = document.createElement('div'); wb.className = 'ccu wty'; wb.setAttribute('role', 'region'); wb.setAttribute('aria-label', X('Free return visit', 'زيارة مجانية ثانية'));
+    wb.innerHTML = '<div>' + X('Your ', 'شغلك ') + '<b>' + esc(b.s) + '</b>' + X(' is covered until ', ' مضمون لين ') + '<b>' + esc(ud) + '</b>' +
+      '<small>' + (left === 0 ? X('Last day today.', 'اليوم آخر يوم.') : X(left + (left === 1 ? ' day' : ' days') + ' left.', 'باقي ' + left + ' يوم.')) + ' ' +
+      X('Same problem back? ' + (C.name || 'The business') + ' offers a free return visit.', 'رجعت نفس المشكلة؟ ' + (C.name || 'المكان') + ' يعطيك زيارة ثانية مجاناً.') + '</small></div>' +
+      '<div class="r"><button type="button" data-wty>' + X('Book a free return visit', 'احجز زيارة مجانية') + '</button></div>';
+    form.insertBefore(wb, form.firstChild);
+    wb.querySelector('[data-wty]').addEventListener('click', function (e) {
+      var msg = X('Hello ' + (C.name || '') + ', the same problem is back after my ' + b.s + ' on ' + b.d + (b.ref ? ' (' + b.ref + ')' : '') + '. Can I book the free return visit?',
+        'هلا ' + (C.name || '') + '، رجعت نفس المشكلة بعد ' + b.s + ' يوم ' + b.d + (b.ref ? ' (' + b.ref + ')' : '') + '. أقدر أحجز الزيارة المجانية؟');
+      window.open('https://wa.me/' + C.phone + '?text=' + encodeURIComponent(msg), '_blank');
+      e.target.textContent = X('Sent ✓', 'انرسل ✓');
+    });
+  })();
+  if (WD && ok && !C.ev) new MutationObserver(function () {
+    var cc = ok.querySelector('.cc'); if (!cc || cc.querySelector('.ccw')) return;
+    var p = document.createElement('p'); p.className = 'ccw';
+    p.textContent = X('Covered: if the same problem comes back within ' + WD + ' days, you can book a free return visit from this page.', 'مضمون: لو رجعت نفس المشكلة خلال ' + WD + ' يوم، تقدر تحجز زيارة مجانية من هالصفحة.');
+    cc.appendChild(p);
+  }).observe(ok, { childList: true, subtree: true });
 })();
+

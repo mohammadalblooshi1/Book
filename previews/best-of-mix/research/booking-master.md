@@ -1,5 +1,5 @@
 # PHONIEX booking research: master list
-Running total of booking websites/apps checked one by one (with a source link each): **about 219**, plus aggregate sources (G2/Capterra category pages, UAE app charts, Sensor Tower UAE travel, award juries).
+Running total of booking websites/apps checked one by one (with a source link each): **about 333**, plus aggregate sources (G2/Capterra category pages, UAE app charts, Sensor Tower UAE travel, award juries).
 Count is honest: each report below says how many it actually checked; overlaps removed by name.
 
 | Date | Report | Products checked | Focus |
@@ -49,3 +49,24 @@ Count is honest: each report below says how many it actually checked; overlaps r
 10. "Ember" calendar: amber strength shows how open each day is, with a text legend (C2) — M
 11. Counter-offer 2–3 alternative slots when full (B8) — S
 12. "I'm here" check-in from the confirmation link (A8) — S
+
+## 20 Dec round
+| Date | Report | Products checked | Focus |
+|---|---|---|---|
+| 20 Dec | sweep-G.md | 40 | fitness, gyms, classes, sports courts (19 UAE/GCC/ME, 21 global), snippet-level |
+| 20 Dec | sweep-H.md | 41 | events, weddings, venues, catering, coworking (13 UAE, 6 GCC, 22 global), snippet-level |
+| 20 Dec | sweep-I.md | 33 | home services follow-up + car services (13 UAE, 7 GCC, 13 global), snippet-level |
+New running total: **about 333** (219 + 114).
+
+### Built 20 Dec
+- Occasions over several days under one request (H1): extra days with name, date and guests; wider occasion list for any culture (henna/mehndi, holiday parties, baby shower, anniversary), more needs and venues
+- Free return visit countdown for home services (I2): builder setting in days, "covered until" bar + one-tap WhatsApp return-visit request, note on the confirmation card
+- Muse direction: "Check before it goes" approval card before any WhatsApp/email from the chat, logged in the activity log
+
+### New candidates from 20 Dec
+- Pass my spot (G1, M) · Door pass for the slot (G2, M/L) · Pause, don't cancel (G3, S) · Follow my coach (G4, S) · Fill the bracket (G5, M)
+- One "Yes" link: package + terms + deposit plan (H2, M) · Date answered first + pencil queue (H3, S) · Notice/headcount rules per package (H4, S) · One brief, any occasion (H5, L)
+- Plate-first car booking + "Find my car" parking card (I1, M) · On-time promise (I3, M) · Building rules profile (I4, M) · Away mode for summer leave (I5, M)
+
+### Priority after 20 Dec
+1 beauty · 2 clinics · 3 restaurants · 4 home services (done twice) · 5 fitness (done) · 6 events (done) · next gaps: 7 education & universities, 8 car services (deeper), 9 government & company services, 10 hotels/attractions/tours, then global award-winning booking UX
