@@ -1,5 +1,5 @@
 # PHONIEX booking research: master list
-Running total of booking websites/apps checked one by one (with a source link each): **about 333**, plus aggregate sources (G2/Capterra category pages, UAE app charts, Sensor Tower UAE travel, award juries).
+Running total of booking websites/apps checked one by one (with a source link each): **about 442**, plus aggregate sources (G2/Capterra category pages, UAE app charts, Sensor Tower UAE travel, award juries).
 Count is honest: each report below says how many it actually checked; overlaps removed by name.
 
 | Date | Report | Products checked | Focus |
@@ -56,7 +56,7 @@ Count is honest: each report below says how many it actually checked; overlaps r
 | 20 Dec | sweep-G.md | 40 | fitness, gyms, classes, sports courts (19 UAE/GCC/ME, 21 global), snippet-level |
 | 20 Dec | sweep-H.md | 41 | events, weddings, venues, catering, coworking (13 UAE, 6 GCC, 22 global), snippet-level |
 | 20 Dec | sweep-I.md | 33 | home services follow-up + car services (13 UAE, 7 GCC, 13 global), snippet-level |
-New running total: **about 333** (219 + 114).
+New running total: **about 442** (219 + 114).
 
 ### Built 20 Dec
 - Occasions over several days under one request (H1): extra days with name, date and guests; wider occasion list for any culture (henna/mehndi, holiday parties, baby shower, anniversary), more needs and venues
@@ -70,3 +70,25 @@ New running total: **about 333** (219 + 114).
 
 ### Priority after 20 Dec
 1 beauty · 2 clinics · 3 restaurants · 4 home services (done twice) · 5 fitness (done) · 6 events (done) · next gaps: 7 education & universities, 8 car services (deeper), 9 government & company services, 10 hotels/attractions/tours, then global award-winning booking UX
+
+## 21 Dec round
+| Date | Report | Products checked | Focus |
+|---|---|---|---|
+| 21 Dec | sweep-J.md | 37 | education, universities, tutoring, test centres (16 UAE, 2 GCC, 19 global), snippet-level |
+| 21 Dec | sweep-K.md | 40 | government & company services, queues, banks, embassies (20 UAE, 6 GCC, 14 global), snippet-level |
+| 21 Dec | sweep-L.md | 32 | hotels, attractions, tours, day passes (16 UAE, 3 GCC, 13 global), snippet-level |
+New running total: **about 442** (333 + 109).
+
+### Built 21 Dec
+- "Before you book" rules (L1, any business): owner lists up to 6 rules; customer ticks them on the form; the chat asks; unticked ones are passed on, never hidden
+- "I'm running late" on the day (K4 "late, not lost"): 10 / 20 / 30+ min, one WhatsApp asking if it is still OK
+- Muse direction: "PHONIEX on WhatsApp" card on My skills, honest "coming soon" (needs the business account), "tell me when it's ready"
+- Also 20–21 Dec on request: Chat to book on every booking page (understands dates, times, parts of day, names, phones, questions, changes; replies in the customer's language; AI book mode on the live site), open days read from hours text, "9-6" fixed
+
+### New candidates from 21 Dec
+- Fit chat before the first booking (J1, S) · Find my level (J2, M) · Family run planner, careful: not the removed parent link (J3, M) · Change-freeze line (J4, M) · Missed-session credit (J5, M)
+- Papers before people: upload documents while booking (K1, M) · Do I even need to go? + walk-in label (K2, S) · Book for my staff (K3, M) · "This booking is free" seal + caller check code (K5, S)
+- Golden hour slots by real sunset (L2, M) · Weather go/no-go call (L3, M) · Pick me up here + concierge script (L4, M) · Day pass by the hour (L5, L)
+
+### Priority after 21 Dec
+All 10 starting categories now covered at least once. Next rounds: deeper UAE beauty and clinics (highest volume), restaurants follow-up, then global award-winning booking UX and AI booking agents.

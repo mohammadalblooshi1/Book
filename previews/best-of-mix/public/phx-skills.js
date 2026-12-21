@@ -47,6 +47,9 @@
             '<button type="button" class="sw" role="switch" aria-checked="' + on(s[0]) + '" aria-label="' + L(s[1], s[2]) + '" data-sk="' + s[0] + '"></button></div>';
         }).join('') + '</div>' +
         '<h3 class="h4t" style="margin-top:22px">' + L('Watching for you', 'أراقب لك') + '</h3>' + watchHtml() +
+        '<div class="skwa"><div><b>' + L('PHONIEX on WhatsApp', 'العنقاء على الواتساب') + ' <span class="skt">' + L('coming soon', 'قريباً') + '</span></b>' +
+        '<small>' + L('Message PHONIEX on WhatsApp like a friend: “remind me Thursday at 4”, a voice note, or a photo of an appointment card, and it saves it here. It needs PHONIEX’s WhatsApp Business account, which is not set up yet, so nothing is sent today.', 'راسل العنقاء على الواتساب مثل ما تراسل ربيعك: «ذكرني الخميس الساعة ٤»، أو فويس، أو صورة كرت موعد، ويحفظها هني. يحتاج حساب واتساب بزنس للعنقاء، وللحين مب جاهز، فما ينرسل شي اليوم.') + '</small></div>' +
+        '<button type="button" class="btn ghost sm" data-wa aria-pressed="' + !!S.waWant + '">' + (S.waWant ? L('✓ I’ll show it here when it’s ready', '✓ بوريك هني لين يجهز') : L('Tell me when it’s ready', 'خبرني لين يجهز')) + '</button></div>' +
         '<p class="xmut" style="margin-top:14px">' + L('In this preview I watch while PHONIEX is open. With accounts, I keep watching after you close it and message you only when something changes.', 'في هالنسخة التجريبية أراقب وPHONIEX مفتوح. ويّا الحسابات، أظل أراقب حتى لو سكّرته، وأرسلك بس لين يتغير شي.') + '</p>';
     }
     function watchHtml() {
@@ -59,6 +62,7 @@
     }
     draw();
     inner.addEventListener('click', function (e) {
+      if (e.target.closest('[data-wa]')) { S.waWant = !S.waWant; save(); draw(); return; }
       var b = e.target.closest('[data-sk]'); if (!b) return;
       S.off = S.off || {}; S.off[b.dataset.sk] = on(b.dataset.sk); save(); draw();
     });
@@ -66,7 +70,8 @@
   }
 
   var css = document.createElement('style');
-  css.textContent = '.skask{display:grid;gap:8px;border:1px solid var(--line);border-radius:16px;padding:14px;margin:6px 0 10px;background:var(--card,#fff)}' +
+  css.textContent = '.skwa{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed var(--line2,#D8C3A5);border-radius:16px;padding:14px;margin-top:18px;background:var(--card,#fff)}.skwa small{display:block;color:var(--mut);margin-top:4px;line-height:1.5}.skwa>div{flex:1 1 240px}' +
+    '.skask{display:grid;gap:8px;border:1px solid var(--line);border-radius:16px;padding:14px;margin:6px 0 10px;background:var(--card,#fff)}' +
     '.skask label{display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--ink)}.skask input{width:18px;height:18px;accent-color:var(--or)}' +
     '.skask small{color:var(--mut)}.skt{display:inline-block;margin-inline-start:6px;font-size:12px;font-weight:600;color:var(--or2,#9D420E);border:1px solid var(--line2,#D8C3A5);border-radius:999px;padding:1px 8px;vertical-align:2px}';
   document.head.appendChild(css);

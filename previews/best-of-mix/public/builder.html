@@ -116,6 +116,7 @@ summary{cursor:pointer;font-weight:600}
      <p class="hint">Many places open later on Friday. Leave empty if Friday is like other days.</p>
      <label for="bClosed">Closed day</label><select class="inp" id="bClosed"><option value="">None</option><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select>
      <label for="bPolicy">Cancellation policy (optional)</label><input class="inp" id="bPolicy" maxlength="200" dir="auto" placeholder="e.g. Free cancellation up to 24 hours before">
+     <label for="bRules">Before you book: rules customers should confirm (optional, one per line)</label><textarea class="inp" id="bRules" rows="3" maxlength="600" dir="auto" placeholder="e.g. Ages 12 and up&#10;Bring your Emirates ID&#10;Please arrive 10 minutes early"></textarea>
      <div id="bWtyRow"><label for="bWarranty">Free return visit if the same problem comes back, within how many days? (optional)</label><input class="inp" id="bWarranty" type="number" min="0" max="365" inputmode="numeric" placeholder="e.g. 30 (leave empty if you don’t offer one)"></div>
      <p class="hint">Your page shows it with the line: "If there is a fee, the owner decides it, not the assistant."</p>
      <label id="bHomeRow" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px;cursor:pointer"><input type="checkbox" id="bHome" style="width:18px;height:18px;accent-color:var(--or)"> Offer home visits (clients can add family members)</label>
@@ -184,7 +185,7 @@ function bookExtras(d,EV,phone,fri,closed){
   for(let k=0;k<found.length;k++){const a=found[k],b=found[k+1];const between=b?txt.slice(a.end,b.at):'';
    if(b&&/^\s*(-|–|—|to|till|until|through|thru|الى|إلى|لين|ل)\s*$/.test(between)){for(let j=a.i,n=0;n<7;j=(j+1)%7,n++){open[j]=1;if(j===b.i)break}k++}else open[a.i]=1}
   return open.some(Boolean)?open:null})(d.hours);
- const cfg={hours,open:openDays,slot:30,breaks:d.breaks||[],special:d.special||[],fri,closed,phone,name:d.name||'',city:d.city||'',ev:EV,api:/(^|\.)phoniexintelligence\.com$|\.vercel\.app$|^localhost:3000$/.test(location.host)?location.origin+'/api/assistant':'',warranty:EV?0:Math.max(0,Math.min(365,parseInt(d.warranty,10)||0)),prefs:!EV&&/salon|spa|beauty|barber|nail|lash|brow|massage|clinic|dental|dentist|doctor|physio|derma|skin|health|hospital|therap|groom|صالون|سبا|تجميل|حلاق|عيادة|أسنان|طبيب|دكتور|مستشفى|علاج/i.test(d.type||'')};
+ const cfg={hours,open:openDays,rules:String(d.rules||'').split('\n').map(x=>x.trim().slice(0,120)).filter(Boolean).slice(0,6),slot:30,breaks:d.breaks||[],special:d.special||[],fri,closed,phone,name:d.name||'',city:d.city||'',ev:EV,api:/(^|\.)phoniexintelligence\.com$|\.vercel\.app$|^localhost:3000$/.test(location.host)?location.origin+'/api/assistant':'',warranty:EV?0:Math.max(0,Math.min(365,parseInt(d.warranty,10)||0)),prefs:!EV&&/salon|spa|beauty|barber|nail|lash|brow|massage|clinic|dental|dentist|doctor|physio|derma|skin|health|hospital|therap|groom|صالون|سبا|تجميل|حلاق|عيادة|أسنان|طبيب|دكتور|مستشفى|علاج/i.test(d.type||'')};
  if(!window.PHXB_CLIENT)return '';
  return '<script>window.PHXB='+JSON.stringify(cfg).replace(/</g,'\\u003c')+'<\/script><script>'+window.PHXB_CLIENT+'<\/script>'}
 function makePage(d){
@@ -293,7 +294,7 @@ $('ics').onclick=()=>{if(!last)return;const s=new Date(last.d+'T'+last.t+':00+04
 <\/script>${bookExtras(d,EV,phone,fri,closed)}</body></html>`}
 
 /* ---------- state + preview ---------- */
-function details(){return {name:$('bName').value.trim(),type:$('bType').value.trim(),city:$('bCity').value.trim(),services:services($('bServices').value),hours:$('bHours').value.trim(),phone:$('bPhone').value.trim(),about:$('bAbout').value.trim(),home:$('bHome').checked,friFrom:$('bFriFrom').value,friTo:$('bFriTo').value,closed:$('bClosed').value,policy:$('bPolicy').value.trim(),warranty:Math.max(0,Math.min(365,parseInt($('bWarranty').value,10)||0)),color,...(window.PHXBX?PHXBX.get():{})}}
+function details(){return {name:$('bName').value.trim(),type:$('bType').value.trim(),city:$('bCity').value.trim(),services:services($('bServices').value),hours:$('bHours').value.trim(),phone:$('bPhone').value.trim(),about:$('bAbout').value.trim(),home:$('bHome').checked,friFrom:$('bFriFrom').value,friTo:$('bFriTo').value,closed:$('bClosed').value,policy:$('bPolicy').value.trim(),rules:$('bRules').value.trim(),warranty:Math.max(0,Math.min(365,parseInt($('bWarranty').value,10)||0)),color,...(window.PHXBX?PHXBX.get():{})}}
 function show(){const has=!!(page&&page.html);$('start').hidden=has;$('chat').hidden=!has;$('compose').hidden=!has;$('emptyPrev').hidden=has;$('frame').hidden=!has;
  if(has){$('frame').srcdoc=page.html;$('pTitle').textContent=page.name||'Your booking page';$('url').textContent=(page.name||'booking').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html · live preview';drawLog()}}
 function drawLog(){$('log').innerHTML=(page.log||[]).map(m=>`<div class="m ${m.r}" dir="auto">${m.busy?'<span class="busy"><i></i><i></i><i></i></span> ':''}${esc(m.t)}</div>`).join('');
@@ -307,7 +308,7 @@ $('newBtn').onclick=()=>{if(page&&!confirm('Start a new page? Your current page 
 
 /* ---------- edit details (rebuild instantly) ---------- */
 $('editBtn').onclick=()=>{const d=page.d||{};
- $('bHome').checked=!!d.home;$('bFriFrom').value=d.friFrom||'';$('bFriTo').value=d.friTo||'';$('bClosed').value=d.closed??'';$('bPolicy').value=d.policy||'';$('bWarranty').value=d.warranty||'';window.PHXBX&&PHXBX.set(d);['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
+ $('bHome').checked=!!d.home;$('bFriFrom').value=d.friFrom||'';$('bFriTo').value=d.friTo||'';$('bClosed').value=d.closed??'';$('bPolicy').value=d.policy||'';$('bRules').value=d.rules||'';$('bWarranty').value=d.warranty||'';window.PHXBX&&PHXBX.set(d);['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
  $('bServices').value=(d.services||[]).map(s=>s.name+(s.price?' - '+s.price:'')).join('\n');color=d.color||COLORS[0];markColor();
  typeCheck();$('start').hidden=false;$('chat').hidden=true;$('compose').hidden=true;$('scroll').scrollTop=0};
 

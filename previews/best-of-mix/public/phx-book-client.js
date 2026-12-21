@@ -36,7 +36,7 @@
     '.pkt button.on{background:var(--c);border-color:var(--c);color:#fff}' +
     '.pks{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:15px}.pks b{color:var(--ink)}.pks button,.pkgo{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.pkgo{margin-top:8px;background:#fff;color:var(--c);border:1px solid var(--c)}'+
     '.cc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 10px 26px rgba(60,40,20,.08)}.cch{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;color:var(--c)}.cch small{color:var(--mut);font-weight:500}.cch b{color:var(--ink);letter-spacing:.06em}.ccs{margin:10px 0 0;font:700 20px inherit;color:var(--ink)}.cct{margin:2px 0 10px;color:var(--ink);font-size:16px}.ccn{margin:0;padding-inline-start:20px;color:var(--mut);font-size:14px}'+
-    '.pkt .pkgo{margin:0;grid-column:1/-1;text-align:start;padding:11px 14px;font-weight:600}.ccu{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px;font-size:15px}.ccu b{color:var(--ink)}.ccu small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.ccu .r{display:flex;gap:8px;align-items:center}.ccu .r button{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.ccu .r .l{background:none;color:var(--mut);padding:8px 4px;text-decoration:underline}.chk{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}.chk button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer;color:var(--c)}.cca{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:14px;color:var(--ink)}.cca a{color:var(--c);font-weight:600}'+
+    '.pkt .pkgo{margin:0;grid-column:1/-1;text-align:start;padding:11px 14px;font-weight:600}.ccu{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px;font-size:15px}.ccu b{color:var(--ink)}.ccu small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.ccu .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ccu .lt{flex-basis:100%}.ccu .lt small{margin:0}.ccu .r [data-late]{background:#fff;color:var(--c);border:1px solid var(--c)}.rul .rc{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 6px;color:var(--ink);cursor:pointer}.rul .rc input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--c)}.rul .prn{margin:4px 0 0;font-size:13px;color:var(--mut)}.ccu .r button{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.ccu .r .l{background:none;color:var(--mut);padding:8px 4px;text-decoration:underline}.chk{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}.chk button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer;color:var(--c)}.cca{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:14px;color:var(--ink)}.cca a{color:var(--c);font-weight:600}'+
     '.cbf{position:fixed;bottom:18px;right:18px;z-index:50;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 18px;background:var(--c);color:#fff;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 10px 28px rgba(40,25,10,.25)}html[dir=rtl] .cbf{right:auto;left:18px}' +
     '.cbp{position:fixed;bottom:84px;right:18px;z-index:51;width:min(380px,calc(100vw - 24px));height:min(580px,calc(100vh - 110px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(40,25,10,.25);overflow:hidden}.cbp[hidden]{display:none}html[dir=rtl] .cbp{right:auto;left:18px}' +
     '.cbh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}.cbh small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4}.cbx{border:0;background:none;font-size:18px;cursor:pointer;color:var(--ink);padding:4px 8px}' +
@@ -481,9 +481,19 @@
     if (!b || !C.phone || b.d !== iso(new Date())) return;
     var hb = document.createElement('div'); hb.className = 'ccu ihr'; hb.setAttribute('role', 'region'); hb.setAttribute('aria-label', X('Check in', 'سجّل وصولك'));
     hb.innerHTML = '<div>' + X('Your booking today: ', 'موعدك اليوم: ') + '<b>' + esc(b.s) + ' · ' + esc(b.t) + '</b><small>' + X('Tell them you have arrived.', 'خبرهم إنك وصلت.') + '</small></div>' +
-      '<div class="r"><button type="button" data-here="in">' + X('I’m here', 'وصلت') + '</button><button type="button" data-here="car">' + X('I’m waiting in my car', 'أنا أنتظر في السيارة') + '</button></div>';
+      '<div class="r"><button type="button" data-here="in">' + X('I’m here', 'وصلت') + '</button><button type="button" data-here="car">' + X('I’m waiting in my car', 'أنا أنتظر في السيارة') + '</button><button type="button" data-late>' + X('I’m running late', 'بتأخر شوي') + '</button></div>' +
+      '<div class="r lt" hidden><small>' + X('About how late?', 'كم بتتأخر تقريباً؟') + '</small><button type="button" data-lm="10">' + X('10 min', '١٠ دقايق') + '</button><button type="button" data-lm="20">' + X('20 min', '٢٠ دقيقة') + '</button><button type="button" data-lm="30">' + X('30 min or more', 'نص ساعة أو أكثر') + '</button></div>';
     form.insertBefore(hb, form.firstChild);
     hb.addEventListener('click', function (e) {
+      // "late, not lost": say so early, so the place can keep the booking or offer another time
+      if (e.target.closest('[data-late]')) { hb.querySelector('.lt').hidden = false; hb.querySelector('[data-lm]').focus(); return; }
+      var lm = e.target.closest('[data-lm]');
+      if (lm) {
+        var n = lm.dataset.lm, lmsg = X('Hello ' + (C.name || '') + ', I’m running about ' + n + (n === '30' ? '+' : '') + ' minutes late for my ' + b.t + ' ' + b.s + (b.ref ? ' (' + b.ref + ')' : '') + '. Is that still OK, or should I take another time? Sorry about this.',
+          'هلا ' + (C.name || '') + '، بتأخر حوالي ' + n + (n === '30' ? '+' : '') + ' دقيقة عن موعدي الساعة ' + b.t + ' ' + b.s + (b.ref ? ' (' + b.ref + ')' : '') + '. عادي ولا آخذ وقت ثاني؟ السموحة.');
+        window.open('https://wa.me/' + C.phone + '?text=' + encodeURIComponent(lmsg), '_blank');
+        lm.textContent = X('Sent ✓', 'انرسل ✓'); return;
+      }
       var k = e.target.closest('[data-here]'); if (!k) return;
       var msg = X('Hello ' + (C.name || '') + ', I have arrived for my ' + b.t + ' ' + b.s + (b.ref ? ' (' + b.ref + ')' : '') + '. ', 'هلا ' + (C.name || '') + '، وصلت لموعدي الساعة ' + b.t + ' ' + b.s + (b.ref ? ' (' + b.ref + ')' : '') + '. ') +
         (k.dataset.here === 'car' ? X('I am waiting in my car. Please message me when it is my turn.', 'أنا أنتظر في السيارة، طرشولي لين ييي دوري.') : X('I am at the reception.', 'أنا عند الاستقبال.'));
@@ -554,6 +564,23 @@
     p.textContent = X('Covered: if the same problem comes back within ' + WD + ' days, you can book a free return visit from this page.', 'مضمون: لو رجعت نفس المشكلة خلال ' + WD + ' يوم، تقدر تحجز زيارة مجانية من هالصفحة.');
     cc.appendChild(p);
   }).observe(ok, { childList: true, subtree: true });
+  /* ---------- "before you book": the business's own rules, confirmed by the customer ---------- */
+  // e.g. age limits, ID to bring, arrive early, health notes. Unticked rules are passed on, never hidden.
+  var RULES = Array.isArray(C.rules) ? C.rules.filter(Boolean).slice(0, 6) : [];
+  if (RULES.length && $('nt')) (function () {
+    var rb = document.createElement('div'); rb.className = 'f rul';
+    rb.innerHTML = '<label>' + X('Before you book, please check', 'قبل لا تحجز، تأكد من هذي') + '</label>' +
+      RULES.map(function (r, i) { return '<label class="rc"><input type="checkbox" name="rul" value="' + i + '"> <span dir="auto">' + esc(r) + '</span></label>'; }).join('') +
+      '<p class="prn">' + X('Not sure about one? Leave it unticked and they will talk to you about it.', 'مب متأكد من شي؟ خله بدون علامة وبيكلمونك عنه.') + '</p>';
+    var ntf = $('nt').closest('.f'); ntf.parentNode.insertBefore(rb, ntf);
+    form.addEventListener('submit', function () {
+      var miss = RULES.filter(function (r, i) { var c = rb.querySelector('[name=rul][value="' + i + '"]'); return c && !c.checked; });
+      var nt = $('nt'), orig = nt.value;
+      nt.value = (orig ? orig + '\n' : '') + (miss.length ? 'Not confirmed yet: ' + miss.join(' · ') : 'Confirmed all the “before you book” points');
+      setTimeout(function () { nt.value = orig; }, 0);
+    }, true);
+  })();
+
   /* ---------- chat to book: an assistant that talks the visitor through the booking ---------- */
   // For any business: it talks the visitor through the booking, one question at a time:
   // it asks one thing at a time, shows choices and free times inside the chat, and fills the same form.
@@ -651,12 +678,17 @@
       }
       if (!Q.n) { Q.stage = 'name'; return say(XC('Great: ', 'تمام: ') + '<b>' + esc(Q.s) + ' · ' + esc(dayNameC(Q.d)) + ' · ' + Q.t + '</b>. ' + XC('What name should I put it under?', 'باسم منو أحجز؟')); }
       if (!Q.p) { Q.stage = 'phone'; return say(XC('And your phone number, so ' + NAME + ' can confirm with you?', 'وشو رقمك، عشان ' + NAME + ' يأكدون وياك؟')); }
+      if (RULES.length && Q.rules == null) {
+        Q.stage = 'rules';
+        return say(XC('Before you book, ' + NAME + ' asks you to check:', 'قبل الحجز، ' + NAME + ' يطلبون تتأكد من:') + '<ul class="cbr">' + RULES.map(function (r) { return '<li dir="auto">' + esc(r) + '</li>'; }).join('') + '</ul>' + XC('Is all of that fine for you?', 'كل هذا تمام عندك؟'),
+          [['ru:1', XC('Yes, all fine', 'هيه، كله تمام'), 'go'], ['ru:0', XC('Not sure, they can ask me', 'مب متأكد، يسألوني')]]);
+      }
       if (Q.x === null) {
         Q.stage = 'extra';
         return say(XC('Anything they should know? For example what you need, the area, or your budget. You can skip this.', 'في شي لازم يعرفونه؟ مثلاً شو تحتاج، المنطقة، أو الميزانية. تقدر تتخطاه.'), [['x:', XC('No, that’s all', 'لا، بس')]]);
       }
       Q.stage = 'review';
-      say('<b>' + XC('Please check:', 'تأكد لو سمحت:') + '</b><ul class="cbr"><li>' + esc(Q.s) + '</li><li>' + esc(dayNameC(Q.d)) + ' · ' + Q.t + '</li><li dir="auto">' + esc(Q.n) + ' · <span dir="ltr">' + esc(Q.p) + '</span></li>' + (Q.x ? '<li dir="auto">' + esc(Q.x) + '</li>' : '') + (Q.note ? '<li dir="auto">' + esc(Q.note) + '</li>' : '') + '</ul>' +
+      say('<b>' + XC('Please check:', 'تأكد لو سمحت:') + '</b><ul class="cbr"><li>' + esc(Q.s) + '</li><li>' + esc(dayNameC(Q.d)) + ' · ' + Q.t + '</li><li dir="auto">' + esc(Q.n) + ' · <span dir="ltr">' + esc(Q.p) + '</span></li>' + (Q.x ? '<li dir="auto">' + esc(Q.x) + '</li>' : '') + (Q.note ? '<li dir="auto">' + esc(Q.note) + '</li>' : '') + (RULES.length ? '<li>' + (Q.rules ? XC('“Before you book” points: all fine', 'شروط الحجز: كلها تمام') : XC('“Before you book” points: they will check with you', 'شروط الحجز: بيتأكدون وياك')) + '</li>' : '') + '</ul>' +
         XC('This is a request. ' + NAME + ' confirms it with you.', 'هذا طلب، و' + NAME + ' يأكدونه وياك.'),
         [['send', C.phone ? XC('Send my request on WhatsApp', 'أرسل طلبي في الواتساب') : XC('Send my request', 'أرسل طلبي'), 'go'], ['chg:s', XC('Change service', 'غيّر الخدمة')], ['chg:d', XC('Change day or time', 'غيّر اليوم أو الوقت')]]);
     }
@@ -667,6 +699,7 @@
       var nm = $('nm'), ph = $('ph'), nt = $('nt');
       if (nm) nm.value = Q.n; if (ph) ph.value = Q.p;
       if (nt && Q.x) nt.value = (nt.value ? nt.value + '\n' : '') + Q.x;
+      if (Q.rules) [].forEach.call(document.querySelectorAll('[name=rul]'), function (c) { c.checked = true; });
       window.step(3);
       var miss = [].filter.call(form.querySelectorAll('.stp[data-st="3"] input,.stp[data-st="3"] select,.stp[data-st="3"] textarea'), function (e) { return !e.checkValidity(); });
       if (miss.length) {
@@ -688,6 +721,7 @@
       else if (a.indexOf('t:') === 0) { Q.t = a.slice(2); }
       else if (a === 'day') { Q.d = null; Q.t = ''; }
       else if (a === 'x:') { Q.x = ''; }
+      else if (a.indexOf('ru:') === 0) { Q.rules = a === 'ru:1'; }
       else if (a === 'chg:s') { Q.s = ''; }
       else if (a === 'chg:d') { Q.d = null; Q.t = ''; }
       else if (a === 'send') { return fillAndSend(); }
@@ -751,6 +785,7 @@
       text = String(text || '').trim(); if (!text) return; me(text);
       if (/[\u0600-\u06FF]/.test(text)) CAR = true; else if (/[a-z]{2}/i.test(text)) CAR = false; H.push({ role: 'user', content: text.slice(0, 400) });
       if (Q.stage === 'review' && /^(yes|yeah|yep|yup|ok|okay|confirm|send|send it|book it|go ahead|sure|perfect|correct|هيه|ايوه|إيوه|اي|تمام|اوكي|اكد|أكد|ارسل|أرسل|احجز|صح)(?![a-z\u0600-\u06FF])/i.test(text)) return fillAndSend();
+      if (Q.stage === 'rules') { if (/^(yes|yeah|yep|ok|okay|fine|sure|all (good|fine)|هيه|ايوه|اي|تمام|اوكي|زين|كله تمام)/i.test(text)) { Q.rules = true; return next(); } if (/^(no|not sure|maybe|لا|مب متأكد|يمكن)/i.test(text)) { Q.rules = false; return next(); } }
       if (Q.stage === 'extra' && /^(no|nope|nothing|none|no,? thanks?( you)?|nothing else|that'?s all|that is all|all good|yes|ok|okay|لا|لا شكرا|لا مشكور|ما في|ماشي|بس|خلاص|ما في شي|هيه|تمام|اوكي)[.!]?$/i.test(text)) { Q.x = ''; return next(); }
       var r = parseSay(text), used = false, said = false;
       // cancel / move / a person
