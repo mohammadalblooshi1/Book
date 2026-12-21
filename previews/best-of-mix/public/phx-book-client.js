@@ -474,7 +474,7 @@
     cc.appendChild(p);
   }).observe(ok, { childList: true, subtree: true });
   /* ---------- chat to book: an assistant that talks the visitor through the booking ---------- */
-  // Like an AI agent for estate agents that finds the right home and books the viewing, but for any business:
+  // For any business: it talks the visitor through the booking, one question at a time:
   // it asks one thing at a time, shows choices and free times inside the chat, and fills the same form.
   // It runs on this page only and sends nothing: the visitor taps Send, and WhatsApp opens as usual.
   (function () {
@@ -513,7 +513,7 @@
     function next() {
       if (!Q.s) {
         Q.stage = 'what';
-        return say(X('Hello, I’m the booking assistant for ', 'هلا، أنا مساعد الحجز لـ ') + '<b>' + esc(NAME) + '</b>. ' + (C.re ? X('Are you looking to rent, buy, or see a place? Choose one, or just tell me what you need.', 'تدوّر إيجار، شراء، ولا تبا تشوف مكان؟ اختار، أو قول لي شو تبا.') : X('What would you like to book? Choose one, or tell me in your own words.', 'شو تبا تحجز؟ اختار، أو قول لي بكلامك.')),
+        return say(X('Hello, I’m the booking assistant for ', 'هلا، أنا مساعد الحجز لـ ') + '<b>' + esc(NAME) + '</b>. ' + X('What would you like to book, and when? Choose one, or tell me in your own words.', 'شو تبا تحجز، ومتى؟ اختار، أو قول لي بكلامك.'),
           svcChips());
       }
       if (!Q.d) {
@@ -544,7 +544,7 @@
       if (!Q.p) { Q.stage = 'phone'; return say(X('And your phone number, so ' + NAME + ' can confirm with you?', 'وشو رقمك، عشان ' + NAME + ' يأكدون وياك؟')); }
       if (Q.x === null) {
         Q.stage = 'extra';
-        return say(C.re ? X('Anything to add? For example the area, your budget, and how many bedrooms.', 'تبا تضيف شي؟ مثلاً المنطقة، الميزانية، وكم غرفة.') : X('Anything they should know? You can skip this.', 'في شي لازم يعرفونه؟ تقدر تتخطاه.'), [['x:', X('No, that’s all', 'لا، بس')]]);
+        return say(X('Anything they should know? For example what you need, the area, or your budget. You can skip this.', 'في شي لازم يعرفونه؟ مثلاً شو تحتاج، المنطقة، أو الميزانية. تقدر تتخطاه.'), [['x:', X('No, that’s all', 'لا، بس')]]);
       }
       Q.stage = 'review';
       say('<b>' + X('Please check:', 'تأكد لو سمحت:') + '</b><ul class="cbr"><li>' + esc(Q.s) + '</li><li>' + esc(dayName(Q.d)) + ' · ' + Q.t + '</li><li dir="auto">' + esc(Q.n) + ' · <span dir="ltr">' + esc(Q.p) + '</span></li>' + (Q.x ? '<li dir="auto">' + esc(Q.x) + '</li>' : '') + '</ul>' +
