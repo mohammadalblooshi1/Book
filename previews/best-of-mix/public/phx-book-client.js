@@ -235,34 +235,114 @@
     };
   }
   var AD = '٠١٢٣٤٥٦٧٨٩';
-  // what a sentence asks for: service option, day, time (no side effects; used by voice and by the chat)
+  // What a message asks for. No side effects; used by voice booking and by the chat.
+  // Returns { o: service option, d: day, tt: 'HH:MM', part: [from,to] minutes, soon, name, phone, ask: question kind, intent }
+  var AMON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var EMON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  var SYN = [[/تنظيف/, 'clean'], [/فحص|كشف/, 'check'], [/قص|قصة|حلاق/, 'cut'], [/صبغ/, 'colo'], [/مساج|تدليك/, 'massage'], [/تبييض/, 'whiten'], [/استشار/, 'consult'], [/أظافر|اظافر|مناكير|بديكير/, 'nail'], [/حنا|حناء/, 'henna'], [/زيارة|زياره/, 'visit'], [/تكييف|مكيف/, 'ac'], [/عرس|زواج/, 'wedding'], [/ميلاد/, 'birthday'], [/رموش/, 'lash'], [/حواجب/, 'brow'], [/علاج طبيعي/, 'physio'], [/درس|دروس|حصة/, 'lesson']];
+  var stem = function (w) { return w.replace(/(ing|ings|es|s)$/, '').replace(/[^a-z0-9\u0600-\u06FF]/g, ''); };
+  var near = function (a, b) { // one letter wrong, missing or extra
+    if (Math.abs(a.length - b.length) > 1 || a.length < 5) return false;
+    var i = 0, j = 0, e = 0;
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+    return e + (a.length - i) + (b.length - j) <= 1;
+  };
+  var at0 = function (d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
   function parseSay(raw) {
-    var t = String(raw || '').replace(/[٠-٩]/g, function (c) { return AD.indexOf(c); }).toLowerCase();
-    var r = { o: null, d: null, tt: null };
+    var t = ' ' + String(raw || '').replace(/[٠-٩]/g, function (c) { return AD.indexOf(c); }).replace(/[أإآ]/g, 'ا').toLowerCase().replace(/\s+/g, ' ') + ' ';
+    var r = { o: null, d: null, tt: null, part: null, soon: false, name: '', phone: '', ask: '', intent: '' };
+    var now = at0(new Date());
+    // phone first, so its digits are not read as a time
+    var pm = /(\+?\d[\d\s-]{7,16}\d)/.exec(t);
+    if (pm && pm[1].replace(/\D/g, '').length >= 9) { r.phone = pm[1].replace(/[\s-]/g, '').slice(0, 16); t = t.replace(pm[1], ' '); }
+    // name
+    var nm = /(?:my name is|name is|name:|this is|i am|i'm|im|اسمي|انا اسمي|معك|معاك)\s+([a-z\u0600-\u06FF][a-z\u0600-\u06FF'’-]{1,20}(?:\s+[a-z\u0600-\u06FF][a-z\u0600-\u06FF'’-]{1,20}){0,2})/i.exec(String(raw || ''));
+    if (nm && !/^(free|available|looking|interested|here|not|so|very|fine|good|ok|okay|busy|coming|late|sorry|asking|trying|new|a|an|the|in|at|on|going|wondering|after|from|calling|ready)\b/i.test(nm[1])) r.name = nm[1].replace(/\s+(and|و|,).*$/i, '').trim().slice(0, 40);
+    // service: words shared with a service name (also near-misses and a few Arabic words)
     var sv = $('sv');
     if (sv) {
+      var tw = t.split(/[\s,.!?،؟]+/).map(stem).filter(Boolean);
+      SYN.forEach(function (s) { if (s[0].test(t)) tw.push(s[1]); });
       var best = null, score = 0;
       [].forEach.call(sv.options, function (o) {
-        var w = o.text.toLowerCase().split(/[\s()\-–,]+/).filter(function (x) { return x.length > 2; });
-        var s = w.filter(function (x) { return t.indexOf(x) >= 0; }).length / (w.length || 1);
+        var w = o.text.toLowerCase().split(/[\s()\-–,/&]+/).map(stem).filter(function (x) { return x.length > 2 || /^ac$/.test(x); });
+        var hit = w.filter(function (x) { return tw.some(function (y) { return y === x || (y.length > 3 && x.indexOf(y) === 0) || (x.length > 3 && y.indexOf(x) === 0) || near(x, y); }) || t.indexOf(x) >= 0 && x.length > 3; }).length;
+        var s = hit / (w.length || 1);
         if (s > score) { score = s; best = o; }
       });
       if (best && score > 0) r.o = best;
     }
-    var now = new Date(); now.setHours(0, 0, 0, 0);
-    var EN = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-    var ARD = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-    if (/today|اليوم/.test(t)) r.d = new Date(now);
-    else if (/tomorrow|باجر|بكرة|بكره|غدا|غداً/.test(t)) { r.d = new Date(now); r.d.setDate(r.d.getDate() + 1); }
-    else for (var i = 0; i < 7; i++) if (t.indexOf(EN[i]) >= 0 || t.indexOf(EN[i].slice(0, 3) + ' ') >= 0 || t.indexOf(ARD[i]) >= 0 || t.indexOf(ARD[i].replace('ال', '')) >= 0) { r.d = new Date(now); r.d.setDate(r.d.getDate() + ((i - r.d.getDay() + 7) % 7 || 7)); break; }
-    var m = /(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?|الصبح|صباحا|صباحاً|العصر|المسا|مساء|مساءً|الليل|بالليل)?/.exec(t.replace(/(at|الساعة|الساعه)\s*/g, ''));
-    if (m) {
-      var hh = +m[1], mm = m[2] ? +m[2] : 0, ap = m[3] || '';
-      if (/p|العصر|المسا|مساء|الليل/.test(ap) && hh < 12) hh += 12;
-      else if (/a|الصبح|صباح/.test(ap) && hh === 12) hh = 0;
-      else if (!ap && hh < 8) hh += 12;
-      if (hh < 24 && mm < 60) r.tt = pad(hh) + ':' + pad(Math.round(mm / 5) * 5 % 60);
+    // day
+    var setD = function (d) { r.d = at0(d); };
+    var plus = function (n) { var d = new Date(now); d.setDate(d.getDate() + n); return d; };
+    var m;
+    if ((m = /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t))) { setD(new Date(+m[1], +m[2] - 1, +m[3])); t = t.replace(m[0], ' '); }
+    else if ((m = /\b(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?\b/.exec(t)) && +m[2] <= 12 && +m[1] <= 31 && !/[:]/.test(t.slice(m.index - 1, m.index))) {
+      var y = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : now.getFullYear(), dd = new Date(y, +m[2] - 1, +m[1]);
+      if (!m[3] && dd < now) dd.setFullYear(y + 1); setD(dd); t = t.replace(m[0], ' ');
+    } else {
+      var mon = -1, day = 0;
+      for (var k = 0; k < 12 && mon < 0; k++) {
+        var re1 = new RegExp('(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:of\\s*)?(' + EMON[k] + '[a-z]*|' + AMON[k].replace(/[أإآ]/g, 'ا') + ')'), re2 = new RegExp('(' + EMON[k] + '[a-z]*)\\s*(\\d{1,2})(?:st|nd|rd|th)?\\b');
+        var a1 = re1.exec(t), a2 = re2.exec(t);
+        if (a1 && +a1[1] <= 31) { mon = k; day = +a1[1]; t = t.replace(a1[0], ' '); }
+        else if (a2 && +a2[2] <= 31) { mon = k; day = +a2[2]; t = t.replace(a2[0], ' '); }
+      }
+      if (mon >= 0) { var md = new Date(now.getFullYear(), mon, day); if (md < now) md.setFullYear(md.getFullYear() + 1); setD(md); }
     }
+    if (!r.d) {
+      var EN = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'], EN3 = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+      var ARD = ['الاحد', 'الاثنين', 'الثلاثاء', 'الاربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      if (/day after tomorrow|بعد باجر|بعد باچر|بعد بكرة|بعد بكره|بعد بچر/.test(t)) setD(plus(2));
+      else if (/\btoday\b|tonight|this evening|اليوم|الليلة|الليله/.test(t)) setD(now);
+      else if (/tomorrow|tmrw|tmr|باجر|باچر|بكرة|بكره|غدا|بچر/.test(t)) setD(plus(1));
+      else if ((m = /\bin (\d{1,2}) days?\b|بعد (\d{1,2}) (?:ايام|يوم)/.exec(t))) setD(plus(+(m[1] || m[2])));
+      else if (/next week|الاسبوع الياي|الاسبوع الجاي|الأسبوع الياي|الاسبوع القادم/.test(t)) { var nw = plus(1); while (nw.getDay() !== 1) nw.setDate(nw.getDate() + 1); setD(nw); }
+      else if (/weekend|الويكند|نهاية الاسبوع|آخر الاسبوع/.test(t)) { var we = new Date(now); while (we.getDay() !== 6) we.setDate(we.getDate() + 1); setD(we); }
+      else for (var i = 0; i < 7; i++) if (new RegExp('\\b(' + EN[i] + '|' + EN3[i] + ')\\b').test(t) || t.indexOf(ARD[i]) >= 0 || t.indexOf(' ' + ARD[i].replace('ال', '') + ' ') >= 0) {
+        var wd = new Date(now); wd.setDate(wd.getDate() + ((i - wd.getDay() + 7) % 7 || 7));
+        setD(wd); break;
+      }
+    }
+    // soonest
+    if (/soonest|earliest|asap|as soon as|first (free|available)|any ?time|whenever|اقرب|أقرب|اسرع|أسرع|اي وقت|أي وقت|على طول/.test(t)) r.soon = true;
+    // part of the day, "after 5", "before 12"
+    if (/morning|الصبح|الصباح|صباحا|الضحى/.test(t)) r.part = [360, 720];
+    else if (/afternoon|بعد الظهر/.test(t)) r.part = [720, 1020];
+    else if (/العصر|عصرا/.test(t)) r.part = [900, 1080];
+    else if (/evening|المسا|المساء|مساء|المغرب/.test(t)) r.part = [1020, 1260];
+    else if (/night|tonight|الليل|بالليل/.test(t)) r.part = [1140, 1440];
+    if (/\bnoon\b|midday|الظهر/.test(t) && !/بعد الظهر|afternoon/.test(t)) r.tt = '12:00';
+    var hm = function (h, mi, ap) { h = +h; mi = mi ? +mi : 0; if (/p|العصر|المسا|مساء|الليل|بالليل|المغرب/.test(ap || '') && h < 12) h += 12; else if (/a|الصبح|صباح/.test(ap || '') && h === 12) h = 0; else if (!ap && h < 8) h += 12; return h < 24 && mi < 60 ? h * 60 + mi : null; };
+    if ((m = /(?:after|from|بعد|من) (?:the )?(?:الساعة |الساعه )?(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?/.exec(t)) && !/بعد (\d{1,2}) (ايام|يوم)/.test(t)) { var af = hm(m[1], m[2], m[3]); if (af != null) { r.part = [af, 1440]; t = t.replace(m[0], ' '); } }
+    else if ((m = /(?:before|by|until|قبل) (?:الساعة |الساعه )?(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?/.exec(t))) { var bf = hm(m[1], m[2], m[3]); if (bf != null) { r.part = [0, bf]; t = t.replace(m[0], ' '); } }
+    // a clock time: needs a cue (":", am/pm, "at", الساعة, a part of the day) so "2 people" is not read as 2 pm
+    var half = /half past (\d{1,2})|(\d{1,2}) (?:and a half|و ?نص)/.exec(t), qtr = /quarter past (\d{1,2})|(\d{1,2}) (?:و ?ربع)/.exec(t);
+    var TRX = /(?:\bat |@|الساعة |الساعه |ساعة )?(\d{1,2})(?:[:.](\d{2}))?\s*(a\.?m\.?|p\.?m\.?|o'?clock|الصبح|صباحا|العصر|المسا|مساء|الليل|بالليل|المغرب)?/g, cue = false;
+    while ((m = TRX.exec(t))) {
+      cue = !!(m[2] || m[3] || /(\bat |@|الساعة |الساعه |ساعة )\d/.test(m[0]) || /^\s*\d{1,2}([:.]\d{2})?\s*$/.test(t) || (r.part && !/^\s*(people|persons|guests|kids|children|adults|rooms|bedrooms|اشخاص|نفر|ضيوف|غرف)/.test(t.slice(m.index + m[0].trimEnd().length))));
+      if (cue) break;
+    }
+    if (half || qtr) { var hh = +(half ? (half[1] || half[2]) : (qtr[1] || qtr[2])), base = hm(hh, half ? 30 : 15, (m && m[3]) || (r.part && r.part[0] >= 720 ? 'pm' : '')); if (base != null) r.tt = toT(base); }
+    else if (m && cue && !r.tt) {
+      var ap = m[3] || '';
+      if (!ap && r.part && r.part[0] >= 720 && +m[1] < 12) ap = 'pm';
+      var v = hm(m[1], m[2], ap);
+      if (v != null) { r.tt = toT(Math.round(v / 5) * 5); if (r.part && r.part[1] < 1440 && r.part[0] === 0) r.part = null; }
+    }
+    if (r.tt && r.part && r.part[0] !== 0 && r.part[1] !== 1440) r.part = null;
+    // questions and other wishes
+    if (/how much|price|prices|cost|fee|charges?|rate|كم سعر|كم السعر|بكم|السعر|الاسعار|كم يكلف|كم الحساب|التكلفة/.test(t)) r.ask = 'price';
+    else if (/what time do you|when do you (open|close)|opening|working hours|\bhours\b|are you open|open on|closed on|دوام|تفتحون|تسكرون|مفتوحين|مسكرين|متى تفتح|اوقات العمل/.test(t)) r.ask = 'hours';
+    else if (/where are you|where is|location|address|\bmap\b|directions|parking|وين|الموقع|موقعكم|العنوان|لوكيشن|مواقف/.test(t)) r.ask = 'where';
+    else if (/policy|refund|deposit|سياسة|استرجاع|عربون/.test(t)) r.ask = 'policy';
+    else if (/what (times|slots)|available|free times|what do you have|شو الاوقات|الاوقات الفاضية|متى فاضين|عندكم وقت|في وقت/.test(t) && !r.tt) r.ask = 'free';
+    else if (/what (services|do you offer)|services|menu|list|شو عندكم|الخدمات|شو تقدمون/.test(t) && !r.o) r.ask = 'services';
+    if (/\bcancel|الغي|الغاء|كنسل/.test(t) && r.ask !== 'policy') r.intent = 'cancel';
+    else if (/reschedule|change my (booking|appointment)|move my|اغير موعدي|اأجل|تأجيل|اغير الموعد/.test(t)) r.intent = 'move';
+    else if (/(talk|speak) to (a |someone|somebody|person|human|staff)|real person|call me|موظف|اكلم احد|اتصلوا/.test(t)) r.intent = 'human';
+    else if (/^\s*(hi|hello|hey|hiya|good (morning|afternoon|evening)|salam|السلام|سلام|مرحبا|هلا|اهلين|صباح الخير|مساء الخير)\b[\s!.,]*$/.test(t)) r.intent = 'hi';
+    else if (/thank|thanks|thx|شكرا|مشكور|يعطيك العافيه|يعطيك العافية|تسلم/.test(t)) r.intent = 'thanks';
     return r;
   }
   function understand(raw) {
@@ -498,7 +578,7 @@
 
     var say = function (html, chips) {
       log.querySelectorAll('.cbc').forEach(function (c) { c.remove(); });
-      var m = document.createElement('div'); m.className = 'cbb'; m.innerHTML = html; log.appendChild(m);
+      var m = document.createElement('div'); m.className = 'cbb'; m.innerHTML = html; log.appendChild(m); H.push({ role: 'assistant', content: m.textContent.slice(0, 400) }); if (H.length > 20) H.splice(0, H.length - 20);
       if (chips && chips.length) {
         var c = document.createElement('div'); c.className = 'cbc';
         c.innerHTML = chips.map(function (x) { return '<button type="button" data-a="' + esc(x[0]) + '"' + (x[2] ? ' class="' + x[2] + '"' : '') + '>' + x[1] + '</button>'; }).join('');
@@ -508,13 +588,23 @@
     };
     var me = function (txt) { var m = document.createElement('div'); m.className = 'cbb me'; m.setAttribute('dir', 'auto'); m.textContent = txt; log.appendChild(m); log.scrollTop = log.scrollHeight; };
     var dayKey = function (d) { return 'd:' + iso(d); };
+    var inPart = function (t) { if (!Q.part) return true; var v = toMin(t); return v >= Q.part[0] && v < Q.part[1]; };
     var svcChips = function () { return svcs.slice(0, 8).map(function (v) { return ['s:' + v.n, '<b>' + esc(v.n) + '</b>' + (v.p ? '<small>' + esc(v.p) + '</small>' : ''), 'card']; }); };
 
     function next() {
       if (!Q.s) {
         Q.stage = 'what';
+        if (Q.greeted) return say(X('What would you like to book?', 'شو تبا تحجز؟'), svcChips());
+        Q.greeted = true;
         return say(X('Hello, I’m the booking assistant for ', 'هلا، أنا مساعد الحجز لـ ') + '<b>' + esc(NAME) + '</b>. ' + X('What would you like to book, and when? Choose one, or tell me in your own words.', 'شو تبا تحجز، ومتى؟ اختار، أو قول لي بكلامك.'),
           svcChips());
+      }
+      if (Q.soon && !Q.d) {
+        Q.soon = false;
+        for (var si = 0, sd = at0(new Date()); si < 60; si++, sd.setDate(sd.getDate() + 1)) {
+          var sl = times(sd).list.filter(inPart);
+          if (sl.length) { Q.d = new Date(sd); if (!Q.t) Q.t = sl[0]; say(X('The soonest free time', 'أقرب وقت فاضي') + (Q.part ? X(' at that time of day', ' في هالوقت من اليوم') : '') + ': <b>' + esc(dayName(Q.d)) + ' · ' + Q.t + '</b>.'); break; }
+        }
       }
       if (!Q.d) {
         Q.stage = 'day';
@@ -532,6 +622,11 @@
         Q.stage = 'time';
         var head = X('Free times on ', 'الأوقات الفاضية يوم ') + '<b>' + esc(dayName(Q.d)) + '</b>:';
         var list = r;
+        if (Q.part && !Q.t) {
+          var pl = r.filter(inPart);
+          if (pl.length) { list = pl; head = X('Free times that suit you on ', 'الأوقات اللي تناسبك يوم ') + '<b>' + esc(dayName(Q.d)) + '</b>:'; }
+          else head = X('Nothing free at that time of day on ', 'ما في وقت فاضي في هالفترة يوم ') + '<b>' + esc(dayName(Q.d)) + '</b>. ' + X('All free times that day:', 'كل الأوقات الفاضية هاليوم:');
+        }
         if (Q.t) {
           var w = toMin(Q.t);
           head = '<b>' + esc(Q.t) + '</b>' + X(' is not free that day. The closest free times:', ' مب فاضي هاليوم. أقرب الأوقات الفاضية:');
@@ -547,7 +642,7 @@
         return say(X('Anything they should know? For example what you need, the area, or your budget. You can skip this.', 'في شي لازم يعرفونه؟ مثلاً شو تحتاج، المنطقة، أو الميزانية. تقدر تتخطاه.'), [['x:', X('No, that’s all', 'لا، بس')]]);
       }
       Q.stage = 'review';
-      say('<b>' + X('Please check:', 'تأكد لو سمحت:') + '</b><ul class="cbr"><li>' + esc(Q.s) + '</li><li>' + esc(dayName(Q.d)) + ' · ' + Q.t + '</li><li dir="auto">' + esc(Q.n) + ' · <span dir="ltr">' + esc(Q.p) + '</span></li>' + (Q.x ? '<li dir="auto">' + esc(Q.x) + '</li>' : '') + '</ul>' +
+      say('<b>' + X('Please check:', 'تأكد لو سمحت:') + '</b><ul class="cbr"><li>' + esc(Q.s) + '</li><li>' + esc(dayName(Q.d)) + ' · ' + Q.t + '</li><li dir="auto">' + esc(Q.n) + ' · <span dir="ltr">' + esc(Q.p) + '</span></li>' + (Q.x ? '<li dir="auto">' + esc(Q.x) + '</li>' : '') + (Q.note ? '<li dir="auto">' + esc(Q.note) + '</li>' : '') + '</ul>' +
         X('This is a request. ' + NAME + ' confirms it with you.', 'هذا طلب، و' + NAME + ' يأكدونه وياك.'),
         [['send', C.phone ? X('Send my request on WhatsApp', 'أرسل طلبي في الواتساب') : X('Send my request', 'أرسل طلبي'), 'go'], ['chg:s', X('Change service', 'غيّر الخدمة')], ['chg:d', X('Change day or time', 'غيّر اليوم أو الوقت')]]);
     }
@@ -582,26 +677,105 @@
       else if (a === 'chg:s') { Q.s = ''; }
       else if (a === 'chg:d') { Q.d = null; Q.t = ''; }
       else if (a === 'send') { return fillAndSend(); }
+      else if (a === 'cx') { var lb = lastBk(); window.open('https://wa.me/' + C.phone + '?text=' + encodeURIComponent(X('Hello ' + (C.name || '') + ', I need to cancel my booking' + (lb ? ': ' + lb.s + ' on ' + lb.d + ' at ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + '. Sorry, and thank you.', 'هلا ' + (C.name || '') + '، أبا ألغي موعدي' + (lb ? ': ' + lb.s + ' يوم ' + lb.d + ' الساعة ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + '. آسف، ومشكورين.')), '_blank'); return say(X('WhatsApp opens with the message. You send it yourself.', 'الواتساب بيفتح والرسالة جاهزة، وأنت ترسلها.')); }
+      else if (a === 'keep') { say(X('No problem, your booking stays as it is.', 'ولا يهمك، موعدك مثل ما هو.')); return; }
+      else if (a === 'wa') { window.open('https://wa.me/' + C.phone, '_blank'); return; }
+      else if (a === 'go') { }
       else if (a === 'close') { close(); var tgt = (ok && ok.classList.contains('show')) ? ok : $('book'); if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       next();
     }
 
-    function hear(text) {
-      text = String(text || '').trim(); if (!text) return; me(text);
-      if (Q.stage === 'name') { Q.n = text.slice(0, 60); return next(); }
-      if (Q.stage === 'phone') {
-        var digits = text.replace(/[٠-٩]/g, function (c) { return AD.indexOf(c); }).replace(/[^\d+]/g, '');
-        if (digits.replace(/\D/g, '').length < 7) return say(X('That doesn’t look like a phone number. Please type it again, e.g. 050 123 4567.', 'هذا مب رقم تلفون. اكتبه مرة ثانية، مثلاً 050 123 4567.'));
-        Q.p = digits.slice(0, 16); return next();
+    // ---- answers from what the page itself says (never invented) ----
+    var hoursText = function () { var c = [].filter.call(document.querySelectorAll('.info .card'), function (x) { return /Opening hours/.test(x.textContent); })[0]; return c ? c.innerText.replace(/Opening hours/, '').replace(/\s*\n\s*/g, ' · ').replace(/^ · /, '').trim() : ''; };
+    var policyText = function () { var p = document.querySelector('.pol p'); return p ? p.textContent.trim() : ''; };
+    var priceOf = function (n) { var v = svcs.filter(function (x) { return x.n === n; })[0]; return v && v.p && !/on request/i.test(v.p) ? v.p : ''; };
+    function answer(r) {
+      if (r.ask === 'price') {
+        var one = (r.o && r.o.text) || Q.s;
+        if (one) { var p = priceOf(one); return '<b>' + esc(one) + '</b>: ' + (p ? esc(p) : X('the price is given on request. ' + NAME + ' will tell you when they confirm.', 'السعر عند الطلب، و' + NAME + ' بيخبرونك لين يأكدون.')); }
+        return X('Here are the prices:', 'هذي الأسعار:') + '<ul class="cbr">' + svcs.map(function (v) { return '<li>' + esc(v.n) + ': ' + esc(priceOf(v.n) || X('on request', 'عند الطلب')) + '</li>'; }).join('') + '</ul>';
       }
-      if (Q.stage === 'extra') { Q.x = /^(no|nope|nothing|that'?s all|لا|ما في|بس)$/i.test(text) ? '' : text.slice(0, 300); return next(); }
-      var r = parseSay(text), got = false;
-      if (r.o) { Q.s = r.o.text; got = true; }
-      if (r.d) { Q.d = r.d; got = true; }
-      if (r.tt && (r.d || Q.d || Q.stage === 'time')) { Q.t = r.tt; got = true; }
-      if (!got && Q.stage === 'what') { Q.note = text.slice(0, 200); return say(X('Thanks, I’ll pass that on to ' + NAME + '. Which of these is closest?', 'شكراً، بوصلها لـ ' + NAME + '. أي وحدة من هذي أقرب لطلبك؟'), svcChips()); }
-      if (!got) return say(X('Sorry, I didn’t catch that. You can tap a choice, or write something like “Thursday at 4 pm”.', 'آسف، ما فهمت عليك. اختار من الخيارات، أو اكتب مثلاً «الخميس الساعة ٤ العصر».'));
-      next();
+      if (r.ask === 'hours') {
+        var h = hoursText(), out = h ? X('Opening hours: ', 'أوقات الدوام: ') + esc(h) + '.' : '';
+        if (r.d) { var l = times(r.d).list; out += ' ' + esc(dayName(r.d)) + ': ' + (l.length ? X('the booking calendar has free times from ', 'في التقويم أوقات فاضية من ') + l[0] + '.' : X('no free times in the booking calendar.', 'ما في أوقات فاضية في التقويم.')); }
+        return out || X('I don’t have their hours here, but I can show you the free times.', 'ما عندي أوقات الدوام، بس أقدر أوريك الأوقات الفاضية.');
+      }
+      if (r.ask === 'where') {
+        var q = encodeURIComponent((C.name || '') + ' ' + (C.city || ''));
+        return X('They are in ', 'موقعهم في ') + '<b>' + esc(C.city || X('the UAE', 'الإمارات')) + '</b>. ' + X('The exact address is shared when they confirm. ', 'العنوان بالضبط يوصلك لين يأكدون. ') + '<a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + X('Open the map', 'افتح الخريطة') + '</a>';
+      }
+      if (r.ask === 'policy') { var pt = policyText(); return pt ? X('Their policy: ', 'سياستهم: ') + esc(pt) : X(NAME + ' will tell you their policy when they confirm.', NAME + ' بيخبرونك بسياستهم لين يأكدون.'); }
+      if (r.ask === 'services') return X('This is what you can book:', 'هذا اللي تقدر تحجزه:') + '<ul class="cbr">' + svcs.map(function (v) { return '<li>' + esc(v.n) + (priceOf(v.n) ? ' · ' + esc(priceOf(v.n)) : '') + '</li>'; }).join('') + '</ul>';
+      return '';
+    }
+    var lastBk = function () { try { return JSON.parse(localStorage.getItem('phxb_last:' + location.pathname + ':' + (C.name || '')) || 'null'); } catch (e) { return null; } };
+    var CHANGE = /\b(change|instead|actually|rather|make it|switch|no,? )|بدال|غير|خله|خليه|لا،? /i;
+
+    // ---- the real AI, when this page can reach PHONIEX (only suggests; the page checks every time is really free) ----
+    var H = [];
+    function freeMap() { var o = {}, d = at0(new Date()); for (var i = 0; i < 21; i++) { var l = times(d).list; if (l.length) o[iso(d)] = l.slice(0, 24); d.setDate(d.getDate() + 1); } return o; }
+    function askAI(text) {
+      if (!C.api || !window.fetch) return Promise.resolve(null);
+      var ctl = window.AbortController ? new AbortController() : null; var to = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
+      return fetch(C.api, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, signal: ctl ? ctl.signal : undefined,
+        body: JSON.stringify({ mode: 'book', message: text, history: H.slice(-8), biz: { name: C.name || '', city: C.city || '', hours: hoursText(), policy: policyText(), services: svcs.map(function (v) { return { name: v.n, price: priceOf(v.n) }; }), free: freeMap() }, state: { service: Q.s, date: Q.d ? iso(Q.d) : '', time: Q.t, name: Q.n, phone: Q.p } }) })
+        .then(function (r) { clearTimeout(to); return r.ok ? r.json() : null; }).catch(function () { clearTimeout(to); return null; });
+    }
+    function useAI(o) {
+      if (!o || typeof o.reply !== 'string') return false;
+      if (typeof o.service === 'string' && svcs.some(function (v) { return v.n === o.service; })) Q.s = o.service;
+      if (typeof o.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.date)) { var p = o.date.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); if (d >= at0(new Date())) { Q.d = d; } }
+      if (typeof o.time === 'string' && /^\d{2}:\d{2}$/.test(o.time)) Q.t = o.time; // next() checks it is free and offers the closest if not
+      if (typeof o.name === 'string' && o.name.trim() && !Q.n) Q.n = o.name.trim().slice(0, 40);
+      if (typeof o.phone === 'string' && o.phone.replace(/\D/g, '').length >= 9 && !Q.p) Q.p = o.phone.replace(/[^\d+]/g, '').slice(0, 16);
+      if (typeof o.note === 'string' && o.note.trim()) Q.note = ((Q.note ? Q.note + ' · ' : '') + o.note.trim()).slice(0, 300);
+      var b = document.createElement('div'); b.className = 'cbb'; b.setAttribute('dir', 'auto'); b.textContent = o.reply.slice(0, 600); log.appendChild(b); H.push({ role: 'assistant', content: o.reply.slice(0, 600) });
+      return true;
+    }
+
+    function hear(text) {
+      text = String(text || '').trim(); if (!text) return; me(text); H.push({ role: 'user', content: text.slice(0, 400) });
+      var r = parseSay(text), used = false, said = false;
+      // cancel / move / a person
+      if (r.intent === 'cancel' || r.intent === 'move') {
+        var lb = lastBk();
+        if (r.intent === 'move' && lb && lb.s) { Q.s = lb.s; Q.d = null; Q.t = ''; Q.note = X('Please move my booking', 'أبا أغير موعدي') + (lb.ref ? ' ' + lb.ref : '') + ' (' + lb.d + ' ' + lb.t + ')'; say(X('Sure. Let’s find a new time for your ', 'أكيد. خلنا نلقى وقت يديد لـ ') + '<b>' + esc(lb.s) + '</b>.'); r.d && (Q.d = r.d); r.tt && (Q.t = r.tt); return next(); }
+        if (!C.phone) return say(X('Please contact ' + NAME + ' directly to ' + (r.intent === 'cancel' ? 'cancel.' : 'change your booking.'), 'تواصل ويا ' + NAME + ' مباشرة عشان ' + (r.intent === 'cancel' ? 'تلغي.' : 'تغير موعدك.')));
+        return say(r.intent === 'cancel' ? X('I can prepare a message to ' + NAME + ' to cancel' + (lb ? ' your ' + esc(lb.s) + ' on ' + esc(lb.d) : '') + '. You send it yourself.', 'أقدر أجهز رسالة لـ ' + NAME + ' عشان تلغي' + (lb ? ' ' + esc(lb.s) + ' يوم ' + esc(lb.d) : '') + '، وأنت اللي ترسلها.') : X('Which booking? Tell me the new day and time, or message them.', 'أي موعد؟ قول لي اليوم والوقت اليديد، أو راسلهم.'),
+          [['cx', X('Prepare the cancel message', 'جهّز رسالة الإلغاء'), 'go'], ['keep', X('Keep my booking', 'خلّ الموعد')]]);
+      }
+      if (r.intent === 'human') return say(C.phone ? X('Of course. You can message ' + NAME + ' directly on WhatsApp.', 'أكيد. تقدر تراسل ' + NAME + ' على الواتساب مباشرة.') : X('Please contact ' + NAME + ' directly.', 'تواصل ويا ' + NAME + ' مباشرة.'), C.phone ? [['wa', X('Open WhatsApp', 'افتح الواتساب'), 'go'], ['go', X('Keep booking here', 'كمّل الحجز هني')]] : null);
+      if (r.intent === 'hi') { if (!Q.s) return say(X('Hello! What would you like to book, and when?', 'هلا والله! شو تبا تحجز، ومتى؟'), svcChips()); say(X('Hello!', 'هلا والله!')); return next(); }
+      if (r.intent === 'thanks' && !r.d && !r.tt && !r.o) { say(X('You’re welcome!', 'العفو، حياك!')); return Q.stage === 'review' || Q.stage === 'done' ? null : next(); }
+      // facts said at any point, including corrections like "actually make it 6 pm"
+      var canSvc = Q.stage === 'what' || Q.stage === 'day' || Q.stage === 'time' || CHANGE.test(text);
+      if (r.o && canSvc && r.ask !== 'price' || (r.o && !Q.s)) { if (Q.s !== r.o.text) { Q.s = r.o.text; } used = true; }
+      if (r.d) { if (!Q.d || iso(Q.d) !== iso(r.d)) { Q.d = r.d; if (!r.tt) Q.t = ''; } used = true; }
+      if (r.tt && (r.d || Q.d || Q.stage === 'time' || CHANGE.test(text))) { Q.t = r.tt; used = true; }
+      if (r.part) { Q.part = r.part; used = true; if (!r.tt && Q.t && (toMin(Q.t) < r.part[0] || toMin(Q.t) >= r.part[1])) Q.t = ''; }
+      if (r.soon) { Q.soon = true; used = true; }
+      if (r.name && !Q.n) { Q.n = r.name; used = true; }
+      if (r.phone) { Q.p = r.phone; used = true; }
+      if (r.ask) { var a = answer(r); if (a) { say(a); said = true; } if (r.ask === 'free' && !Q.s && svcs.length === 1) Q.s = svcs[0].n; used = true; }
+      // what the current question was waiting for
+      if (!used) {
+        if (Q.stage === 'name') { Q.n = text.replace(/^(it'?s|i'?m|this is|انا|اسمي)\s+/i, '').slice(0, 40); used = true; }
+        else if (Q.stage === 'phone') return say(X('That doesn’t look like a phone number. Please type it again, e.g. 050 123 4567.', 'هذا مب رقم تلفون. اكتبه مرة ثانية، مثلاً 050 123 4567.'));
+        else if (Q.stage === 'extra') { Q.x = /^(no|nope|nothing|none|that'?s all|all good|لا|ما في|ماشي|بس|خلاص)\.?$/i.test(text) ? '' : text.slice(0, 300); used = true; }
+      }
+      // a name typed while another question was open, or a worry or need: keep it rather than say "sorry"
+      if (!used && !Q.n && Q.stage !== 'what' && /^[a-z\u0600-\u06FF][a-z\u0600-\u06FF'’ -]{1,30}$/i.test(text) && text.split(/\s+/).length <= 3 && !/^(ok|okay|yes|no|sure|fine|hmm|زين|اوكي|تمام|هيه|لا)$/i.test(text)) { Q.n = text.slice(0, 40); used = true; say(X('Thanks, ', 'مشكور يا ') + esc(Q.n) + '.'); }
+      if (!used && Q.stage !== 'what' && text.split(/\s+/).length >= 4) { Q.note = ((Q.note ? Q.note + ' · ' : '') + text).slice(0, 300); say(X('Thank you for telling me. I’ll pass that on to ' + NAME + '.', 'مشكور إنك خبرتني. بوصلها لـ ' + NAME + '.')); used = true; }
+      if (used) return next();
+      // nothing understood: ask the real AI if this page can reach it, otherwise explain what works
+      var wait = document.createElement('div'); wait.className = 'cbb cbw'; wait.textContent = '…'; wait.setAttribute('aria-label', X('Thinking', 'أفكر')); log.appendChild(wait); log.scrollTop = log.scrollHeight;
+      askAI(text).then(function (o) {
+        wait.remove();
+        if (useAI(o)) return next();
+        if (Q.stage === 'what') { Q.note = text.slice(0, 200); return say(X('Thanks, I’ll pass that on to ' + NAME + '. Which of these is closest?', 'شكراً، بوصلها لـ ' + NAME + '. أي وحدة من هذي أقرب لطلبك؟'), svcChips()); }
+        say(X('Sorry, I didn’t catch that. You can say things like “tomorrow morning”, “Thursday at 4:30”, “the soonest time”, “how much is it?” or “where are you?”', 'آسف، ما فهمت عليك. تقدر تقول مثلاً «باجر الصبح»، «الخميس الساعة ٤ ونص»، «أقرب وقت»، «بكم؟» أو «وينكم؟»'));
+        next();
+      });
     }
 
     function open() {
@@ -625,7 +799,7 @@
     // anything written when no service matched is kept for the business
     form.addEventListener('submit', function () {
       if (!Q.note) return; var nt = $('nt'); if (!nt) return;
-      var orig = nt.value; nt.value = (orig ? orig + '\n' : '') + X('They wrote: ', 'كتبوا: ') + Q.note;
+      var orig = nt.value; nt.value = (orig ? orig + '\n' : '') + X('From the chat: ', 'من الدردشة: ') + Q.note;
       setTimeout(function () { nt.value = orig; }, 0);
     }, true);
   })();

@@ -212,6 +212,38 @@ function jsonIn(text: string): Record<string, unknown> | null {
 
 const TYPES = ["answer", "form", "reminder", "appointment", "note", "renewal", "readycheck", "parked", "hand"];
 const okChat = (o: Record<string, unknown> | null) => !!o && TYPES.includes(o.type as string) && typeof o.reply === "string" && !!(o.reply as string).trim();
+// "Chat to book" on a business's booking page. The AI only reads the message and suggests a service, day and time;
+// the page itself checks that the time is really free before anything is shown as bookable.
+const BOOK = `You are the booking assistant on the online booking page of one business. You help a customer book with that business only.
+Today is {TODAY} (UAE time). Business details and the free times for the next 3 weeks are below, as JSON. They are the only facts you know.
+Rules:
+- Use only the services, prices, hours, policy and free times given. Never invent a price, address, phone number, opening hour, staff name, offer or free time. If asked something you don't know, say the business will answer it when they confirm on WhatsApp.
+- Never say a booking is confirmed. It is a request that the business confirms.
+- Keep replies short and warm: one or two sentences. Ask for one missing thing at a time (service, day, time, name, phone).
+- If the customer asks for a time that is not in the free times, say so and suggest the closest free times.
+- Pick "service" only from the exact service names given. Pick "date" and "time" only from the free times given.
+${LANGUAGE}
+Answer with ONE JSON object and nothing else:
+{"reply":"your message to the customer","service":"exact service name or empty","date":"YYYY-MM-DD or empty","time":"HH:MM or empty","name":"customer's name if they said it, else empty","phone":"their phone if they said it, else empty","note":"anything the business should know (needs, number of people, area), else empty"}`;
+const okBook = (o: Record<string, unknown> | null) => !!o && typeof o.reply === "string" && !!(o.reply as string).trim();
+const str = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : "");
+function bookInfo(b: unknown, st: unknown) {
+  const biz = (b && typeof b === "object" ? b : {}) as Record<string, unknown>;
+  const state = (st && typeof st === "object" ? st : {}) as Record<string, unknown>;
+  const services = Array.isArray(biz.services)
+    ? biz.services.slice(0, 40).map((s) => ({ name: str((s as Record<string, unknown>)?.name, 80), price: str((s as Record<string, unknown>)?.price, 40) })).filter((s) => s.name)
+    : [];
+  const free: Record<string, string[]> = {};
+  if (biz.free && typeof biz.free === "object")
+    for (const [d, list] of Object.entries(biz.free as Record<string, unknown>).slice(0, 21))
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && Array.isArray(list)) free[d] = list.filter((t): t is string => typeof t === "string" && /^\d{2}:\d{2}$/.test(t)).slice(0, 24);
+  return JSON.stringify({
+    business: { name: str(biz.name, 80), city: str(biz.city, 60), hours: str(biz.hours, 200), policy: str(biz.policy, 300), services },
+    free_times: free,
+    so_far: { service: str(state.service, 80), date: str(state.date, 10), time: str(state.time, 5), name: str(state.name, 40), phone: str(state.phone, 20) },
+  });
+}
+
 const okMinutes = (o: Record<string, unknown> | null) => !!o && typeof o.summary === "string" && !!(o.summary as string).trim();
 
 // Runs Qwen first, then Claude. Returns the parsed JSON (checked by `ok`) or the raw text if no JSON came back.
@@ -280,20 +312,27 @@ function cors(req: Request): Record<string, string> {
   };
 }
 
+// Booking pages can be downloaded and put on any website, so the "book" answers carry an open CORS header.
+// The page sends them as text/plain, a simple request, so no preflight is needed.
+function bookRes(data: unknown, status: number) {
+  return Response.json(data, { status, headers: { "Access-Control-Allow-Origin": "*", "x-phx-book": "1" } });
+}
+
 export async function OPTIONS(req: Request) {
   return new Response(null, { status: 204, headers: cors(req) });
 }
 
 export async function POST(req: Request) {
   const res = await handle(req);
+  if (res.headers.get("x-phx-book")) return res;
   for (const [k, v] of Object.entries(cors(req))) res.headers.set(k, v);
   return res;
 }
 
 async function handle(req: Request): Promise<Response> {
-  if (!client() && !process.env.OLLAMA_URL) return Response.json({ error: "ai_off" }, { status: 503 });
+  if (!client() && !process.env.OLLAMA_URL) return Response.json({ error: "ai_off" }, { status: 503, headers: { "Access-Control-Allow-Origin": "*" } });
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-  if (limited(ip)) return Response.json({ error: "slow_down" }, { status: 429 });
+  if (limited(ip)) return Response.json({ error: "slow_down" }, { status: 429, headers: { "Access-Control-Allow-Origin": "*" } });
 
   let body: { message?: unknown; category?: unknown; history?: unknown; mode?: unknown; transcript?: unknown; title?: unknown; image?: unknown; kind?: unknown };
   try {
@@ -316,6 +355,29 @@ async function handle(req: Request): Promise<Response> {
       if ("refusal" in r) return Response.json({ type: "answer", reply: "Sorry, I can't help with that photo. Type the date, time and place, and I'll set it up.", engine: r.engine });
       if ("out" in r) return Response.json({ ...capAlerts(r.out!), engine: r.engine });
       return Response.json({ type: "answer", reply: (r.raw ?? "").trim() || "Sorry, I couldn't read that photo. Type the date, time and place, and I'll set it up.", engine: r.engine });
+    }
+
+    // Chat to book, from a booking page that may live on any website (answered with an open CORS header).
+    if (body.mode === "book") {
+      const b = body as typeof body & { biz?: unknown; state?: unknown };
+      const message = typeof body.message === "string" ? body.message.trim().slice(0, 600) : "";
+      if (!message) return bookRes({ error: "empty" }, 400);
+      const history: Turn[] = Array.isArray(body.history)
+        ? body.history
+            .filter((h): h is { role: string; content: string } => !!h && typeof h === "object" && typeof (h as { content?: unknown }).content === "string" && !!(h as { content: string }).content.trim())
+            .slice(-8)
+            .map((h) => ({ role: h.role === "assistant" ? "assistant" : "user", content: h.content.slice(0, 600) }))
+        : [];
+      while (history.length && history[0].role !== "user") history.shift();
+      const messages: Turn[] = [];
+      for (const t of [...history, { role: "user" as const, content: message }]) {
+        if (messages.length && messages[messages.length - 1].role === t.role) messages[messages.length - 1].content += "\n\n" + t.content;
+        else messages.push({ ...t });
+      }
+      const r = await run(BOOK.replace("{TODAY}", today()) + "\n\n" + bookInfo(b.biz, b.state), messages, okBook, false);
+      if (!r || "refusal" in r) return bookRes({ error: "ai_failed" }, 503);
+      if ("out" in r) return bookRes({ ...r.out, engine: r.engine }, 200);
+      return bookRes({ error: "ai_failed" }, 503);
     }
 
     // Meeting minutes from a recorded transcript.
