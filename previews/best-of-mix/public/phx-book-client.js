@@ -67,6 +67,7 @@
     if (sp) return sp.closed ? { closed: true, note: sp.name } : { o: toMin(sp.open), c: toMin(sp.close), note: sp.name };
     if (g === C.closed) return { closed: true };
     if (g === 5 && C.fri) return { o: toMin(C.fri[0]), c: toMin(C.fri[1]) };
+    if (Array.isArray(C.open) && C.open.length === 7 && !C.open[g]) return { closed: true };
     return { o: toMin((C.hours || [])[0]), c: toMin((C.hours || [])[1]) };
   }
   function times(d) {
@@ -341,8 +342,8 @@
     if (/\bcancel|الغي|الغاء|كنسل/.test(t) && r.ask !== 'policy') r.intent = 'cancel';
     else if (/reschedule|change my (booking|appointment)|move my|اغير موعدي|اأجل|تأجيل|اغير الموعد/.test(t)) r.intent = 'move';
     else if (/(talk|speak) to (a |someone|somebody|person|human|staff)|real person|call me|موظف|اكلم احد|اتصلوا/.test(t)) r.intent = 'human';
-    else if (/^\s*(hi|hello|hey|hiya|good (morning|afternoon|evening)|salam|السلام|سلام|مرحبا|هلا|اهلين|صباح الخير|مساء الخير)\b[\s!.,]*$/.test(t)) r.intent = 'hi';
-    else if (/thank|thanks|thx|شكرا|مشكور|يعطيك العافيه|يعطيك العافية|تسلم/.test(t)) r.intent = 'thanks';
+    else if (/^\s*(hi|hello|hey|hiya|good (morning|afternoon|evening)|salam|salaam|السلام|سلام|مرحبا|مرحبتين|هلا|هلا والله|اهلين|اهلا|صباح الخير|مساء الخير|شحالك|شحالكم)( عليكم| عليكم ورحمة الله| there| all| team| everyone)?[\s!.,؟?]*$/.test(t)) r.intent = 'hi';
+    else if (/thank|thanks|thx|شكرا|مشكور|يعطيك العافيه|يعطيك العافية|تسلم/.test(t) && !/^\s*(no|nope|لا)\b|^\s*لا[ ،,]/.test(t)) r.intent = 'thanks';
     return r;
   }
   function understand(raw) {
@@ -559,26 +560,29 @@
   // It runs on this page only and sends nothing: the visitor taps Send, and WhatsApp opens as usual.
   (function () {
     var sv = $('sv'); if (!sv || typeof window.step !== 'function') return;
-    var NAME = C.name || X('us', 'عندنا');
+    // the chat answers in the language the customer writes in, whatever the page language
+    var CAR = AR, XC = function (en, ar) { return CAR ? ar : en; };
+    var dayNameC = function (d) { return d.toLocaleDateString(CAR ? 'ar-AE' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); };
+    var NAME = C.name || XC('us', 'عندنا');
     var svcs = [].map.call(document.querySelectorAll('.svc'), function (c) { return { n: c.dataset.s, p: ((c.querySelector('span') || {}).textContent || '').trim() }; });
     if (!svcs.length) svcs = [].map.call(sv.options, function (o) { return { n: o.text, p: '' }; });
     var Q = { s: '', d: null, t: '', n: '', p: '', x: null, stage: 'what', want: '' };
 
     var fab = document.createElement('button'); fab.type = 'button'; fab.className = 'cbf';
-    fab.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg><span>' + X('Chat to book', 'احجز بالدردشة') + '</span>';
+    fab.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg><span>' + XC('Chat to book', 'احجز بالدردشة') + '</span>';
     var pn = document.createElement('div'); pn.className = 'cbp'; pn.hidden = true;
-    pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', X('Chat to book', 'احجز بالدردشة'));
-    pn.innerHTML = '<div class="cbh"><div><b>' + esc(C.name || X('Booking', 'الحجز')) + '</b><small>' + X('Booking assistant · nothing is sent until you tap Send', 'مساعد الحجز · ما ينرسل شي إلا لين تضغط إرسال') + '</small></div><button type="button" class="cbx" aria-label="' + X('Close', 'سكّر') + '">✕</button></div>' +
+    pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', XC('Chat to book', 'احجز بالدردشة'));
+    pn.innerHTML = '<div class="cbh"><div><b>' + esc(C.name || XC('Booking', 'الحجز')) + '</b><small>' + XC('Booking assistant · nothing is sent until you tap Send', 'مساعد الحجز · ما ينرسل شي إلا لين تضغط إرسال') + '</small></div><button type="button" class="cbx" aria-label="' + XC('Close', 'سكّر') + '">✕</button></div>' +
       '<div class="cbl" aria-live="polite"></div>' +
-      '<form class="cbi"><input type="text" maxlength="200" dir="auto" aria-label="' + X('Your message', 'رسالتك') + '" placeholder="' + X('Type or tap a choice…', 'اكتب أو اختار…') + '">' +
-      (SR ? '<button type="button" class="cbm" aria-label="' + X('Speak', 'تكلم') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' : '') +
-      '<button type="submit" class="cbs" aria-label="' + X('Send message', 'أرسل') + '">➤</button></form>';
+      '<form class="cbi"><input type="text" maxlength="200" dir="auto" aria-label="' + XC('Your message', 'رسالتك') + '" placeholder="' + XC('Type or tap a choice…', 'اكتب أو اختار…') + '">' +
+      (SR ? '<button type="button" class="cbm" aria-label="' + XC('Speak', 'تكلم') + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' : '') +
+      '<button type="submit" class="cbs" aria-label="' + XC('Send message', 'أرسل') + '">➤</button></form>';
     document.body.appendChild(fab); document.body.appendChild(pn);
     var log = pn.querySelector('.cbl'), inp = pn.querySelector('.cbi input');
 
     var say = function (html, chips) {
       log.querySelectorAll('.cbc').forEach(function (c) { c.remove(); });
-      var m = document.createElement('div'); m.className = 'cbb'; m.innerHTML = html; log.appendChild(m); H.push({ role: 'assistant', content: m.textContent.slice(0, 400) }); if (H.length > 20) H.splice(0, H.length - 20);
+      var m = document.createElement('div'); m.className = 'cbb'; m.setAttribute('dir', CAR ? 'rtl' : 'ltr'); m.innerHTML = html; log.appendChild(m); H.push({ role: 'assistant', content: m.textContent.slice(0, 400) }); if (H.length > 20) H.splice(0, H.length - 20);
       if (chips && chips.length) {
         var c = document.createElement('div'); c.className = 'cbc';
         c.innerHTML = chips.map(function (x) { return '<button type="button" data-a="' + esc(x[0]) + '"' + (x[2] ? ' class="' + x[2] + '"' : '') + '>' + x[1] + '</button>'; }).join('');
@@ -589,62 +593,72 @@
     var me = function (txt) { var m = document.createElement('div'); m.className = 'cbb me'; m.setAttribute('dir', 'auto'); m.textContent = txt; log.appendChild(m); log.scrollTop = log.scrollHeight; };
     var dayKey = function (d) { return 'd:' + iso(d); };
     var inPart = function (t) { if (!Q.part) return true; var v = toMin(t); return v >= Q.part[0] && v < Q.part[1]; };
-    var svcChips = function () { return svcs.slice(0, 8).map(function (v) { return ['s:' + v.n, '<b>' + esc(v.n) + '</b>' + (v.p ? '<small>' + esc(v.p) + '</small>' : ''), 'card']; }); };
+    var svcChips = function () { return svcs.slice(0, 8).map(function (v) { return ['s:' + v.n, '<b>' + esc(v.n) + '</b>' + (v.p ? '<small>' + esc(/on request/i.test(v.p) ? XC(v.p, 'السعر عند الطلب') : v.p) + '</small>' : ''), 'card']; }); };
 
     function next() {
       if (!Q.s) {
         Q.stage = 'what';
-        if (Q.greeted) return say(X('What would you like to book?', 'شو تبا تحجز؟'), svcChips());
+        // a day or time asked about before the service: say straight away if it is free
+        var tk = (Q.d ? iso(Q.d) : '') + '|' + Q.t;
+        if (Q.d && Q.told !== tk) {
+          Q.told = tk; var fl = times(Q.d).list, msg;
+          if (!fl.length) { msg = esc(dayNameC(Q.d)) + XC(' has no free times (closed or fully booked).', ' ما فيه أوقات فاضية (مسكّر أو محجوز بالكامل).'); Q.d = null; Q.t = ''; }
+          else if (Q.t) msg = fl.indexOf(Q.t) >= 0 ? XC('Good news: ', 'بشارة: ') + '<b>' + esc(dayNameC(Q.d)) + ' · ' + Q.t + '</b>' + XC(' is free.', ' فاضي.') : '<b>' + Q.t + '</b>' + XC(' is taken that day, but there are other free times.', ' محجوز هاليوم، بس في أوقات ثانية فاضية.');
+          else msg = '<b>' + esc(dayNameC(Q.d)) + '</b>' + XC(' has free times', ' فيه أوقات فاضية') + (Q.part ? XC(' at that time of day.', ' في هالفترة.') : '.');
+          if (Q.part && fl.length && !Q.t && !fl.filter(inPart).length) msg = '<b>' + esc(dayNameC(Q.d)) + '</b>' + XC(' has no free times at that time of day, but other times are free.', ' ما فيه أوقات فاضية في هالفترة، بس في أوقات ثانية.');
+          say(msg);
+        }
+        if (Q.greeted) return say(XC('What would you like to book?', 'شو تبا تحجز؟'), svcChips());
         Q.greeted = true;
-        return say(X('Hello, I’m the booking assistant for ', 'هلا، أنا مساعد الحجز لـ ') + '<b>' + esc(NAME) + '</b>. ' + X('What would you like to book, and when? Choose one, or tell me in your own words.', 'شو تبا تحجز، ومتى؟ اختار، أو قول لي بكلامك.'),
+        return say(XC('Hello, I’m the booking assistant for ', 'هلا، أنا مساعد الحجز لـ ') + '<b>' + esc(NAME) + '</b>. ' + XC('What would you like to book, and when? Choose one, or tell me in your own words.', 'شو تبا تحجز، ومتى؟ اختار، أو قول لي بكلامك.'),
           svcChips());
       }
       if (Q.soon && !Q.d) {
         Q.soon = false;
         for (var si = 0, sd = at0(new Date()); si < 60; si++, sd.setDate(sd.getDate() + 1)) {
           var sl = times(sd).list.filter(inPart);
-          if (sl.length) { Q.d = new Date(sd); if (!Q.t) Q.t = sl[0]; say(X('The soonest free time', 'أقرب وقت فاضي') + (Q.part ? X(' at that time of day', ' في هالوقت من اليوم') : '') + ': <b>' + esc(dayName(Q.d)) + ' · ' + Q.t + '</b>.'); break; }
+          if (sl.length) { Q.d = new Date(sd); if (!Q.t) Q.t = sl[0]; say(XC('The soonest free time', 'أقرب وقت فاضي') + (Q.part ? XC(' at that time of day', ' في هالوقت من اليوم') : '') + ': <b>' + esc(dayNameC(Q.d)) + ' · ' + Q.t + '</b>.'); break; }
         }
       }
       if (!Q.d) {
         Q.stage = 'day';
         var o = nextOpenings(new Date(), 5);
-        return say(X('Which day suits you? These days have free times:', 'أي يوم يناسبك؟ هذي الأيام فيها أوقات فاضية:'),
-          o.map(function (a) { return [dayKey(a.d), esc(dayName(a.d))]; }).concat([['soon', X('The soonest free time', 'أقرب وقت فاضي')]]));
+        return say(XC('Which day suits you? These days have free times:', 'أي يوم يناسبك؟ هذي الأيام فيها أوقات فاضية:'),
+          o.map(function (a) { return [dayKey(a.d), esc(dayNameC(a.d))]; }).concat([['soon', XC('The soonest free time', 'أقرب وقت فاضي')]]));
       }
       var r = times(Q.d).list;
       if (!r.length) {
         Q.d = null; Q.stage = 'day';
         var alt = nextOpenings(new Date(), 3);
-        return say(X('That day has no free times. These are free instead:', 'هاليوم ما فيه أوقات فاضية. هذي فاضية بدالها:'), alt.map(function (a) { return ['j:' + iso(a.d) + '|' + a.t, esc(dayName(a.d)) + ' · ' + a.t]; }));
+        return say(XC('That day has no free times. These are free instead:', 'هاليوم ما فيه أوقات فاضية. هذي فاضية بدالها:'), alt.map(function (a) { return ['j:' + iso(a.d) + '|' + a.t, esc(dayNameC(a.d)) + ' · ' + a.t]; }));
       }
       if (!Q.t || r.indexOf(Q.t) < 0) {
         Q.stage = 'time';
-        var head = X('Free times on ', 'الأوقات الفاضية يوم ') + '<b>' + esc(dayName(Q.d)) + '</b>:';
+        var head = XC('Free times on ', 'الأوقات الفاضية يوم ') + '<b>' + esc(dayNameC(Q.d)) + '</b>:';
         var list = r;
         if (Q.part && !Q.t) {
           var pl = r.filter(inPart);
-          if (pl.length) { list = pl; head = X('Free times that suit you on ', 'الأوقات اللي تناسبك يوم ') + '<b>' + esc(dayName(Q.d)) + '</b>:'; }
-          else head = X('Nothing free at that time of day on ', 'ما في وقت فاضي في هالفترة يوم ') + '<b>' + esc(dayName(Q.d)) + '</b>. ' + X('All free times that day:', 'كل الأوقات الفاضية هاليوم:');
+          if (pl.length) { list = pl; head = XC('Free times that suit you on ', 'الأوقات اللي تناسبك يوم ') + '<b>' + esc(dayNameC(Q.d)) + '</b>:'; }
+          else head = XC('Nothing free at that time of day on ', 'ما في وقت فاضي في هالفترة يوم ') + '<b>' + esc(dayNameC(Q.d)) + '</b>. ' + XC('All free times that day:', 'كل الأوقات الفاضية هاليوم:');
         }
         if (Q.t) {
           var w = toMin(Q.t);
-          head = '<b>' + esc(Q.t) + '</b>' + X(' is not free that day. The closest free times:', ' مب فاضي هاليوم. أقرب الأوقات الفاضية:');
+          head = '<b>' + esc(Q.t) + '</b>' + XC(' is not free that day. The closest free times:', ' مب فاضي هاليوم. أقرب الأوقات الفاضية:');
           list = r.slice().sort(function (a, b) { return Math.abs(toMin(a) - w) - Math.abs(toMin(b) - w); }).slice(0, 6).sort();
           Q.t = '';
         }
-        return say(head, list.slice(0, 10).map(function (t) { return ['t:' + t, t]; }).concat([['day', X('Another day', 'يوم ثاني')]]));
+        return say(head, list.slice(0, 10).map(function (t) { return ['t:' + t, t]; }).concat([['day', XC('Another day', 'يوم ثاني')]]));
       }
-      if (!Q.n) { Q.stage = 'name'; return say(X('Great: ', 'تمام: ') + '<b>' + esc(Q.s) + ' · ' + esc(dayName(Q.d)) + ' · ' + Q.t + '</b>. ' + X('What name should I put it under?', 'باسم منو أحجز؟')); }
-      if (!Q.p) { Q.stage = 'phone'; return say(X('And your phone number, so ' + NAME + ' can confirm with you?', 'وشو رقمك، عشان ' + NAME + ' يأكدون وياك؟')); }
+      if (!Q.n) { Q.stage = 'name'; return say(XC('Great: ', 'تمام: ') + '<b>' + esc(Q.s) + ' · ' + esc(dayNameC(Q.d)) + ' · ' + Q.t + '</b>. ' + XC('What name should I put it under?', 'باسم منو أحجز؟')); }
+      if (!Q.p) { Q.stage = 'phone'; return say(XC('And your phone number, so ' + NAME + ' can confirm with you?', 'وشو رقمك، عشان ' + NAME + ' يأكدون وياك؟')); }
       if (Q.x === null) {
         Q.stage = 'extra';
-        return say(X('Anything they should know? For example what you need, the area, or your budget. You can skip this.', 'في شي لازم يعرفونه؟ مثلاً شو تحتاج، المنطقة، أو الميزانية. تقدر تتخطاه.'), [['x:', X('No, that’s all', 'لا، بس')]]);
+        return say(XC('Anything they should know? For example what you need, the area, or your budget. You can skip this.', 'في شي لازم يعرفونه؟ مثلاً شو تحتاج، المنطقة، أو الميزانية. تقدر تتخطاه.'), [['x:', XC('No, that’s all', 'لا، بس')]]);
       }
       Q.stage = 'review';
-      say('<b>' + X('Please check:', 'تأكد لو سمحت:') + '</b><ul class="cbr"><li>' + esc(Q.s) + '</li><li>' + esc(dayName(Q.d)) + ' · ' + Q.t + '</li><li dir="auto">' + esc(Q.n) + ' · <span dir="ltr">' + esc(Q.p) + '</span></li>' + (Q.x ? '<li dir="auto">' + esc(Q.x) + '</li>' : '') + (Q.note ? '<li dir="auto">' + esc(Q.note) + '</li>' : '') + '</ul>' +
-        X('This is a request. ' + NAME + ' confirms it with you.', 'هذا طلب، و' + NAME + ' يأكدونه وياك.'),
-        [['send', C.phone ? X('Send my request on WhatsApp', 'أرسل طلبي في الواتساب') : X('Send my request', 'أرسل طلبي'), 'go'], ['chg:s', X('Change service', 'غيّر الخدمة')], ['chg:d', X('Change day or time', 'غيّر اليوم أو الوقت')]]);
+      say('<b>' + XC('Please check:', 'تأكد لو سمحت:') + '</b><ul class="cbr"><li>' + esc(Q.s) + '</li><li>' + esc(dayNameC(Q.d)) + ' · ' + Q.t + '</li><li dir="auto">' + esc(Q.n) + ' · <span dir="ltr">' + esc(Q.p) + '</span></li>' + (Q.x ? '<li dir="auto">' + esc(Q.x) + '</li>' : '') + (Q.note ? '<li dir="auto">' + esc(Q.note) + '</li>' : '') + '</ul>' +
+        XC('This is a request. ' + NAME + ' confirms it with you.', 'هذا طلب، و' + NAME + ' يأكدونه وياك.'),
+        [['send', C.phone ? XC('Send my request on WhatsApp', 'أرسل طلبي في الواتساب') : XC('Send my request', 'أرسل طلبي'), 'go'], ['chg:s', XC('Change service', 'غيّر الخدمة')], ['chg:d', XC('Change day or time', 'غيّر اليوم أو الوقت')]]);
     }
 
     function fillAndSend() {
@@ -656,13 +670,13 @@
       window.step(3);
       var miss = [].filter.call(form.querySelectorAll('.stp[data-st="3"] input,.stp[data-st="3"] select,.stp[data-st="3"] textarea'), function (e) { return !e.checkValidity(); });
       if (miss.length) {
-        say(X('Almost done. I filled in the form for you; please add the last details there and tap the button.', 'باقي شوي. عبّيت لك النموذج، كمّل آخر التفاصيل هناك واضغط الزر.'), [['close', X('Go to the form', 'روح للنموذج'), 'go']]);
+        say(XC('Almost done. I filled in the form for you; please add the last details there and tap the button.', 'باقي شوي. عبّيت لك النموذج، كمّل آخر التفاصيل هناك واضغط الزر.'), [['close', XC('Go to the form', 'روح للنموذج'), 'go']]);
         return;
       }
       if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true }));
       setTimeout(function () {
         var ref = ((ok && ok.querySelector('.cch b')) || {}).textContent || '';
-        say('✓ ' + X('Your request is ready', 'طلبك جاهز') + (ref ? ' (' + esc(ref) + ')' : '') + '. ' + (C.phone ? X('WhatsApp opens so you can send it to ' + NAME + '.', 'الواتساب بيفتح عشان ترسله لـ ' + NAME + '.') : X(NAME + ' will contact you to confirm.', NAME + ' بيتواصلون وياك عشان يأكدون.')), [['close', X('See it on the page', 'شوفه في الصفحة')]]);
+        say('✓ ' + XC('Your request is ready', 'طلبك جاهز') + (ref ? ' (' + esc(ref) + ')' : '') + '. ' + (C.phone ? XC('WhatsApp opens so you can send it to ' + NAME + '.', 'الواتساب بيفتح عشان ترسله لـ ' + NAME + '.') : XC(NAME + ' will contact you to confirm.', NAME + ' بيتواصلون وياك عشان يأكدون.')), [['close', XC('See it on the page', 'شوفه في الصفحة')]]);
       }, 150);
     }
 
@@ -677,8 +691,8 @@
       else if (a === 'chg:s') { Q.s = ''; }
       else if (a === 'chg:d') { Q.d = null; Q.t = ''; }
       else if (a === 'send') { return fillAndSend(); }
-      else if (a === 'cx') { var lb = lastBk(); window.open('https://wa.me/' + C.phone + '?text=' + encodeURIComponent(X('Hello ' + (C.name || '') + ', I need to cancel my booking' + (lb ? ': ' + lb.s + ' on ' + lb.d + ' at ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + '. Sorry, and thank you.', 'هلا ' + (C.name || '') + '، أبا ألغي موعدي' + (lb ? ': ' + lb.s + ' يوم ' + lb.d + ' الساعة ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + '. آسف، ومشكورين.')), '_blank'); return say(X('WhatsApp opens with the message. You send it yourself.', 'الواتساب بيفتح والرسالة جاهزة، وأنت ترسلها.')); }
-      else if (a === 'keep') { say(X('No problem, your booking stays as it is.', 'ولا يهمك، موعدك مثل ما هو.')); return; }
+      else if (a === 'cx') { var lb = lastBk(); window.open('https://wa.me/' + C.phone + '?text=' + encodeURIComponent(XC('Hello ' + (C.name || '') + ', I need to cancel my booking' + (lb ? ': ' + lb.s + ' on ' + lb.d + ' at ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + '. Sorry, and thank you.', 'هلا ' + (C.name || '') + '، أبا ألغي موعدي' + (lb ? ': ' + lb.s + ' يوم ' + lb.d + ' الساعة ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + '. آسف، ومشكورين.')), '_blank'); return say(XC('WhatsApp opens with the message. You send it yourself.', 'الواتساب بيفتح والرسالة جاهزة، وأنت ترسلها.')); }
+      else if (a === 'keep') { say(XC('No problem, your booking stays as it is.', 'ولا يهمك، موعدك مثل ما هو.')); return; }
       else if (a === 'wa') { window.open('https://wa.me/' + C.phone, '_blank'); return; }
       else if (a === 'go') { }
       else if (a === 'close') { close(); var tgt = (ok && ok.classList.contains('show')) ? ok : $('book'); if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
@@ -692,20 +706,20 @@
     function answer(r) {
       if (r.ask === 'price') {
         var one = (r.o && r.o.text) || Q.s;
-        if (one) { var p = priceOf(one); return '<b>' + esc(one) + '</b>: ' + (p ? esc(p) : X('the price is given on request. ' + NAME + ' will tell you when they confirm.', 'السعر عند الطلب، و' + NAME + ' بيخبرونك لين يأكدون.')); }
-        return X('Here are the prices:', 'هذي الأسعار:') + '<ul class="cbr">' + svcs.map(function (v) { return '<li>' + esc(v.n) + ': ' + esc(priceOf(v.n) || X('on request', 'عند الطلب')) + '</li>'; }).join('') + '</ul>';
+        if (one) { var p = priceOf(one); return '<b>' + esc(one) + '</b>: ' + (p ? esc(p) : XC('the price is given on request. ' + NAME + ' will tell you when they confirm.', 'السعر عند الطلب، و' + NAME + ' بيخبرونك لين يأكدون.')); }
+        return XC('Here are the prices:', 'هذي الأسعار:') + '<ul class="cbr">' + svcs.map(function (v) { return '<li>' + esc(v.n) + ': ' + esc(priceOf(v.n) || XC('on request', 'عند الطلب')) + '</li>'; }).join('') + '</ul>';
       }
       if (r.ask === 'hours') {
-        var h = hoursText(), out = h ? X('Opening hours: ', 'أوقات الدوام: ') + esc(h) + '.' : '';
-        if (r.d) { var l = times(r.d).list; out += ' ' + esc(dayName(r.d)) + ': ' + (l.length ? X('the booking calendar has free times from ', 'في التقويم أوقات فاضية من ') + l[0] + '.' : X('no free times in the booking calendar.', 'ما في أوقات فاضية في التقويم.')); }
-        return out || X('I don’t have their hours here, but I can show you the free times.', 'ما عندي أوقات الدوام، بس أقدر أوريك الأوقات الفاضية.');
+        var h = hoursText(), out = h ? XC('Opening hours: ', 'أوقات الدوام: ') + esc(h) + '.' : '';
+        if (r.d) { var l = times(r.d).list; out += ' ' + esc(dayNameC(r.d)) + ': ' + (l.length ? XC('the booking calendar has free times from ', 'في التقويم أوقات فاضية من ') + l[0] + '.' : XC('no free times in the booking calendar.', 'ما في أوقات فاضية في التقويم.')); }
+        return out || XC('I don’t have their hours here, but I can show you the free times.', 'ما عندي أوقات الدوام، بس أقدر أوريك الأوقات الفاضية.');
       }
       if (r.ask === 'where') {
         var q = encodeURIComponent((C.name || '') + ' ' + (C.city || ''));
-        return X('They are in ', 'موقعهم في ') + '<b>' + esc(C.city || X('the UAE', 'الإمارات')) + '</b>. ' + X('The exact address is shared when they confirm. ', 'العنوان بالضبط يوصلك لين يأكدون. ') + '<a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + X('Open the map', 'افتح الخريطة') + '</a>';
+        return XC('They are in ', 'موقعهم في ') + '<b>' + esc(C.city || XC('the UAE', 'الإمارات')) + '</b>. ' + XC('The exact address is shared when they confirm. ', 'العنوان بالضبط يوصلك لين يأكدون. ') + '<a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">' + XC('Open the map', 'افتح الخريطة') + '</a>';
       }
-      if (r.ask === 'policy') { var pt = policyText(); return pt ? X('Their policy: ', 'سياستهم: ') + esc(pt) : X(NAME + ' will tell you their policy when they confirm.', NAME + ' بيخبرونك بسياستهم لين يأكدون.'); }
-      if (r.ask === 'services') return X('This is what you can book:', 'هذا اللي تقدر تحجزه:') + '<ul class="cbr">' + svcs.map(function (v) { return '<li>' + esc(v.n) + (priceOf(v.n) ? ' · ' + esc(priceOf(v.n)) : '') + '</li>'; }).join('') + '</ul>';
+      if (r.ask === 'policy') { var pt = policyText(); return pt ? XC('Their policy: ', 'سياستهم: ') + esc(pt) : XC(NAME + ' will tell you their policy when they confirm.', NAME + ' بيخبرونك بسياستهم لين يأكدون.'); }
+      if (r.ask === 'services') return XC('This is what you can book:', 'هذا اللي تقدر تحجزه:') + '<ul class="cbr">' + svcs.map(function (v) { return '<li>' + esc(v.n) + (priceOf(v.n) ? ' · ' + esc(priceOf(v.n)) : '') + '</li>'; }).join('') + '</ul>';
       return '';
     }
     var lastBk = function () { try { return JSON.parse(localStorage.getItem('phxb_last:' + location.pathname + ':' + (C.name || '')) || 'null'); } catch (e) { return null; } };
@@ -734,19 +748,22 @@
     }
 
     function hear(text) {
-      text = String(text || '').trim(); if (!text) return; me(text); H.push({ role: 'user', content: text.slice(0, 400) });
+      text = String(text || '').trim(); if (!text) return; me(text);
+      if (/[\u0600-\u06FF]/.test(text)) CAR = true; else if (/[a-z]{2}/i.test(text)) CAR = false; H.push({ role: 'user', content: text.slice(0, 400) });
+      if (Q.stage === 'review' && /^(yes|yeah|yep|yup|ok|okay|confirm|send|send it|book it|go ahead|sure|perfect|correct|هيه|ايوه|إيوه|اي|تمام|اوكي|اكد|أكد|ارسل|أرسل|احجز|صح)(?![a-z\u0600-\u06FF])/i.test(text)) return fillAndSend();
+      if (Q.stage === 'extra' && /^(no|nope|nothing|none|no,? thanks?( you)?|nothing else|that'?s all|that is all|all good|yes|ok|okay|لا|لا شكرا|لا مشكور|ما في|ماشي|بس|خلاص|ما في شي|هيه|تمام|اوكي)[.!]?$/i.test(text)) { Q.x = ''; return next(); }
       var r = parseSay(text), used = false, said = false;
       // cancel / move / a person
       if (r.intent === 'cancel' || r.intent === 'move') {
         var lb = lastBk();
-        if (r.intent === 'move' && lb && lb.s) { Q.s = lb.s; Q.d = null; Q.t = ''; Q.note = X('Please move my booking', 'أبا أغير موعدي') + (lb.ref ? ' ' + lb.ref : '') + ' (' + lb.d + ' ' + lb.t + ')'; say(X('Sure. Let’s find a new time for your ', 'أكيد. خلنا نلقى وقت يديد لـ ') + '<b>' + esc(lb.s) + '</b>.'); r.d && (Q.d = r.d); r.tt && (Q.t = r.tt); return next(); }
-        if (!C.phone) return say(X('Please contact ' + NAME + ' directly to ' + (r.intent === 'cancel' ? 'cancel.' : 'change your booking.'), 'تواصل ويا ' + NAME + ' مباشرة عشان ' + (r.intent === 'cancel' ? 'تلغي.' : 'تغير موعدك.')));
-        return say(r.intent === 'cancel' ? X('I can prepare a message to ' + NAME + ' to cancel' + (lb ? ' your ' + esc(lb.s) + ' on ' + esc(lb.d) : '') + '. You send it yourself.', 'أقدر أجهز رسالة لـ ' + NAME + ' عشان تلغي' + (lb ? ' ' + esc(lb.s) + ' يوم ' + esc(lb.d) : '') + '، وأنت اللي ترسلها.') : X('Which booking? Tell me the new day and time, or message them.', 'أي موعد؟ قول لي اليوم والوقت اليديد، أو راسلهم.'),
-          [['cx', X('Prepare the cancel message', 'جهّز رسالة الإلغاء'), 'go'], ['keep', X('Keep my booking', 'خلّ الموعد')]]);
+        if (r.intent === 'move' && lb && lb.s) { Q.s = lb.s; Q.d = null; Q.t = ''; Q.note = XC('Please move my booking', 'أبا أغير موعدي') + (lb.ref ? ' ' + lb.ref : '') + ' (' + lb.d + ' ' + lb.t + ')'; say(XC('Sure. Let’s find a new time for your ', 'أكيد. خلنا نلقى وقت يديد لـ ') + '<b>' + esc(lb.s) + '</b>.'); r.d && (Q.d = r.d); r.tt && (Q.t = r.tt); return next(); }
+        if (!C.phone) return say(XC('Please contact ' + NAME + ' directly to ' + (r.intent === 'cancel' ? 'cancel.' : 'change your booking.'), 'تواصل ويا ' + NAME + ' مباشرة عشان ' + (r.intent === 'cancel' ? 'تلغي.' : 'تغير موعدك.')));
+        return say(r.intent === 'cancel' ? XC('I can prepare a message to ' + NAME + ' to cancel' + (lb ? ' your ' + esc(lb.s) + ' on ' + esc(lb.d) : '') + '. You send it yourself.', 'أقدر أجهز رسالة لـ ' + NAME + ' عشان تلغي' + (lb ? ' ' + esc(lb.s) + ' يوم ' + esc(lb.d) : '') + '، وأنت اللي ترسلها.') : XC('Which booking? Tell me the new day and time, or message them.', 'أي موعد؟ قول لي اليوم والوقت اليديد، أو راسلهم.'),
+          [['cx', XC('Prepare the cancel message', 'جهّز رسالة الإلغاء'), 'go'], ['keep', XC('Keep my booking', 'خلّ الموعد')]]);
       }
-      if (r.intent === 'human') return say(C.phone ? X('Of course. You can message ' + NAME + ' directly on WhatsApp.', 'أكيد. تقدر تراسل ' + NAME + ' على الواتساب مباشرة.') : X('Please contact ' + NAME + ' directly.', 'تواصل ويا ' + NAME + ' مباشرة.'), C.phone ? [['wa', X('Open WhatsApp', 'افتح الواتساب'), 'go'], ['go', X('Keep booking here', 'كمّل الحجز هني')]] : null);
-      if (r.intent === 'hi') { if (!Q.s) return say(X('Hello! What would you like to book, and when?', 'هلا والله! شو تبا تحجز، ومتى؟'), svcChips()); say(X('Hello!', 'هلا والله!')); return next(); }
-      if (r.intent === 'thanks' && !r.d && !r.tt && !r.o) { say(X('You’re welcome!', 'العفو، حياك!')); return Q.stage === 'review' || Q.stage === 'done' ? null : next(); }
+      if (r.intent === 'human') return say(C.phone ? XC('Of course. You can message ' + NAME + ' directly on WhatsApp.', 'أكيد. تقدر تراسل ' + NAME + ' على الواتساب مباشرة.') : XC('Please contact ' + NAME + ' directly.', 'تواصل ويا ' + NAME + ' مباشرة.'), C.phone ? [['wa', XC('Open WhatsApp', 'افتح الواتساب'), 'go'], ['go', XC('Keep booking here', 'كمّل الحجز هني')]] : null);
+      if (r.intent === 'hi') { if (!Q.s) return say(XC('Hello! What would you like to book, and when?', 'هلا والله! شو تبا تحجز، ومتى؟'), svcChips()); say(XC('Hello!', 'هلا والله!')); return next(); }
+      if (r.intent === 'thanks' && !r.d && !r.tt && !r.o) { say(XC('You’re welcome!', 'العفو، حياك!')); return Q.stage === 'review' || Q.stage === 'done' ? null : next(); }
       // facts said at any point, including corrections like "actually make it 6 pm"
       var canSvc = Q.stage === 'what' || Q.stage === 'day' || Q.stage === 'time' || CHANGE.test(text);
       if (r.o && canSvc && r.ask !== 'price' || (r.o && !Q.s)) { if (Q.s !== r.o.text) { Q.s = r.o.text; } used = true; }
@@ -760,20 +777,20 @@
       // what the current question was waiting for
       if (!used) {
         if (Q.stage === 'name') { Q.n = text.replace(/^(it'?s|i'?m|this is|انا|اسمي)\s+/i, '').slice(0, 40); used = true; }
-        else if (Q.stage === 'phone') return say(X('That doesn’t look like a phone number. Please type it again, e.g. 050 123 4567.', 'هذا مب رقم تلفون. اكتبه مرة ثانية، مثلاً 050 123 4567.'));
-        else if (Q.stage === 'extra') { Q.x = /^(no|nope|nothing|none|that'?s all|all good|لا|ما في|ماشي|بس|خلاص)\.?$/i.test(text) ? '' : text.slice(0, 300); used = true; }
+        else if (Q.stage === 'phone') return say(XC('That doesn’t look like a phone number. Please type it again, e.g. 050 123 4567.', 'هذا مب رقم تلفون. اكتبه مرة ثانية، مثلاً 050 123 4567.'));
+        else if (Q.stage === 'extra') { Q.x = /^(no|nope|nothing|none|no,? thanks?( you)?|nothing else|that'?s all|that is all|all good|لا|لا شكرا|لا مشكور|ما في|ماشي|بس|خلاص|ما في شي)[.!]?$/i.test(text) ? '' : text.slice(0, 300); used = true; }
       }
       // a name typed while another question was open, or a worry or need: keep it rather than say "sorry"
-      if (!used && !Q.n && Q.stage !== 'what' && /^[a-z\u0600-\u06FF][a-z\u0600-\u06FF'’ -]{1,30}$/i.test(text) && text.split(/\s+/).length <= 3 && !/^(ok|okay|yes|no|sure|fine|hmm|زين|اوكي|تمام|هيه|لا)$/i.test(text)) { Q.n = text.slice(0, 40); used = true; say(X('Thanks, ', 'مشكور يا ') + esc(Q.n) + '.'); }
-      if (!used && Q.stage !== 'what' && text.split(/\s+/).length >= 4) { Q.note = ((Q.note ? Q.note + ' · ' : '') + text).slice(0, 300); say(X('Thank you for telling me. I’ll pass that on to ' + NAME + '.', 'مشكور إنك خبرتني. بوصلها لـ ' + NAME + '.')); used = true; }
+      if (!used && !Q.n && Q.stage !== 'what' && /^[a-z\u0600-\u06FF][a-z\u0600-\u06FF'’ -]{1,30}$/i.test(text) && text.split(/\s+/).length <= 3 && !/^(ok|okay|yes|no|sure|fine|hmm|زين|اوكي|تمام|هيه|لا)$/i.test(text)) { Q.n = text.slice(0, 40); used = true; say(XC('Thanks, ', 'مشكور يا ') + esc(Q.n) + '.'); }
+      if (!used && Q.stage !== 'what' && text.split(/\s+/).length >= 4) { Q.note = ((Q.note ? Q.note + ' · ' : '') + text).slice(0, 300); say(XC('Thank you for telling me. I’ll pass that on to ' + NAME + '.', 'مشكور إنك خبرتني. بوصلها لـ ' + NAME + '.')); used = true; }
       if (used) return next();
       // nothing understood: ask the real AI if this page can reach it, otherwise explain what works
-      var wait = document.createElement('div'); wait.className = 'cbb cbw'; wait.textContent = '…'; wait.setAttribute('aria-label', X('Thinking', 'أفكر')); log.appendChild(wait); log.scrollTop = log.scrollHeight;
+      var wait = document.createElement('div'); wait.className = 'cbb cbw'; wait.textContent = '…'; wait.setAttribute('aria-label', XC('Thinking', 'أفكر')); log.appendChild(wait); log.scrollTop = log.scrollHeight;
       askAI(text).then(function (o) {
         wait.remove();
         if (useAI(o)) return next();
-        if (Q.stage === 'what') { Q.note = text.slice(0, 200); return say(X('Thanks, I’ll pass that on to ' + NAME + '. Which of these is closest?', 'شكراً، بوصلها لـ ' + NAME + '. أي وحدة من هذي أقرب لطلبك؟'), svcChips()); }
-        say(X('Sorry, I didn’t catch that. You can say things like “tomorrow morning”, “Thursday at 4:30”, “the soonest time”, “how much is it?” or “where are you?”', 'آسف، ما فهمت عليك. تقدر تقول مثلاً «باجر الصبح»، «الخميس الساعة ٤ ونص»، «أقرب وقت»، «بكم؟» أو «وينكم؟»'));
+        if (Q.stage === 'what') { Q.note = text.slice(0, 200); return say(XC('Thanks, I’ll pass that on to ' + NAME + '. Which of these is closest?', 'شكراً، بوصلها لـ ' + NAME + '. أي وحدة من هذي أقرب لطلبك؟'), svcChips()); }
+        say(XC('Sorry, I didn’t catch that. You can say things like “tomorrow morning”, “Thursday at 4:30”, “the soonest time”, “how much is it?” or “where are you?”', 'آسف، ما فهمت عليك. تقدر تقول مثلاً «باجر الصبح»، «الخميس الساعة ٤ ونص»، «أقرب وقت»، «بكم؟» أو «وينكم؟»'));
         next();
       });
     }
@@ -799,7 +816,7 @@
     // anything written when no service matched is kept for the business
     form.addEventListener('submit', function () {
       if (!Q.note) return; var nt = $('nt'); if (!nt) return;
-      var orig = nt.value; nt.value = (orig ? orig + '\n' : '') + X('From the chat: ', 'من الدردشة: ') + Q.note;
+      var orig = nt.value; nt.value = (orig ? orig + '\n' : '') + XC('From the chat: ', 'من الدردشة: ') + Q.note;
       setTimeout(function () { nt.value = orig; }, 0);
     }, true);
   })();
