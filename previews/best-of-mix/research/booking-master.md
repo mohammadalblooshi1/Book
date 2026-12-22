@@ -1,5 +1,5 @@
 # PHONIEX booking research: master list
-Running total of booking websites/apps checked one by one (with a source link each): **about 511**, plus aggregate sources (G2/Capterra category pages, UAE app charts, Sensor Tower UAE travel, award juries).
+Running total of booking websites/apps checked one by one (with a source link each): **about 576**, plus aggregate sources (G2/Capterra category pages, UAE app charts, Sensor Tower UAE travel, award juries).
 Count is honest: each report below says how many it actually checked; overlaps removed by name.
 
 | Date | Report | Products checked | Focus |
@@ -117,3 +117,22 @@ New running total: **about 511** (442 + 69).
 - Living sentence (O1): under the steps, the booking so far as tappable chips (service · day · time · for name), each with a pencil; tap jumps to that step. Replaces the older summary line and its two change buttons (duplicate removed). Hidden on step 1. Hover lift, no motion if reduced-motion is on.
 - Fix: a redraw on blur swallowed the tap after typing a name; now redraws only when something changed.
 Running total unchanged: **about 511**.
+
+## 22 Dec round 3 (20:28 Dubai, research round)
+| Date | Report | Products checked | Focus |
+|---|---|---|---|
+| 22 Dec | sweep-P.md | 22 | fitness, classes, pools, padel and courts (12 UAE/GCC, 10 global), snippet-level |
+| 22 Dec | sweep-Q.md | 20 | events, weddings, venues, entertainers (5 UAE/GCC, 15 global across 9 countries), snippet-level; 33 more looked at, not counted |
+| 22 Dec | sweep-R.md | 23 | booking interface craft: scheduling tools, design systems, WCAG, RTL rules, snippet-level |
+New running total: **about 576** (511 + 65). Note: one search result (an Evite help page) contained hidden instructions for agents; ignored.
+
+### Built 22 Dec (round 3)
+- Labelled hours (P1, from ladies-hours at padel clubs and swim schools, made general): owner names any windows (Ladies only, Families, Kids, Members, Quiet hours) with days and times; customers filter free times by label, each slot shows its label, "next … time" jump when a day has none; the chat answers "do you have ladies/family times?" in EN/AR
+- "Rather talk first? Ask them to call you" (N near-miss, from Orkin): as soon as / morning / afternoon / evening, one WhatsApp asking for a call back
+- Numbers that never scramble (R1): in Arabic WhatsApp messages, times, dates, phones and references are isolated left-to-right
+- Living-sentence fix: shows "time" until a time is chosen (no default 10:00)
+
+### New candidates from 22 Dec round 3
+- Same time every week, owner approves the series once (P2, M) · Your place or ours (P3, M) · These share a space (S) · Need players? share card (S)
+- Headcount that can grow until a cut-off day (Q1, S/M) · Yes / If I must / No group date poll (Q2, M) · Many places, one request (Q3, M) · If we cancel on you promise (S)
+- Undo instead of "Are you sure?" in the builder (R2, S) · "Why is this closed?" in the builder preview (R3, S/M)

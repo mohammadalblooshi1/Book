@@ -117,6 +117,7 @@ summary{cursor:pointer;font-weight:600}
      <label for="bClosed">Closed day</label><select class="inp" id="bClosed"><option value="">None</option><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select>
      <label for="bPolicy">Cancellation policy (optional)</label><input class="inp" id="bPolicy" maxlength="200" dir="auto" placeholder="e.g. Free cancellation up to 24 hours before">
      <label for="bRules">Before you book: rules customers should confirm (optional, one per line)</label><textarea class="inp" id="bRules" rows="3" maxlength="600" dir="auto" placeholder="e.g. Ages 12 and up&#10;Please arrive 10 minutes early&#10;Wear comfortable shoes"></textarea>
+     <label for="bTags">Labelled hours (optional, one per line): any label, then its days and times</label><textarea class="inp" id="bTags" rows="2" maxlength="300" dir="auto" placeholder="e.g. Ladies only: Sun-Thu 10-2&#10;Families: Fri 4pm-10pm&#10;Kids: Sat 9-12"></textarea>
      <label for="bPrep">How to get ready (optional, one per line). Start a line with a service name and a colon if it is only for that service.</label><textarea class="inp" id="bPrep" rows="3" maxlength="700" dir="auto" placeholder="e.g. Blood test: no food for 8 hours before&#10;Facial: no retinol for 3 days before&#10;Please bring your old reports"></textarea>
      <div id="bWtyRow"><label for="bWarranty">Free return visit if the same problem comes back, within how many days? (optional)</label><input class="inp" id="bWarranty" type="number" min="0" max="365" inputmode="numeric" placeholder="e.g. 30 (leave empty if you don’t offer one)"></div>
      <p class="hint">Your page shows it with the line: "If there is a fee, the owner decides it, not the assistant."</p>
@@ -178,15 +179,21 @@ function bookExtras(d,EV,phone,fri,closed){
  // "9-6" means 9 am to 6 pm, not 6 the next morning
  if(m&&!m[6]&&+m[4]<12&&+hours[0].slice(0,2)<12&&hours[1]<=hours[0])hours[1]=hm(+m[4]+12,m[5],'');
  // open days from the hours text: "Mon–Sat", "Sat to Thu", "Sun, Tue, Thu", "السبت - الخميس". Nothing found = every day.
- const openDays=(txt=>{txt=String(txt||'').toLowerCase().replace(/[أإآ]/g,'ا');if(/daily|every ?day|7 days|كل يوم|طول الاسبوع/.test(txt))return null;
+ const daysOf=(txt=>{txt=String(txt||'').toLowerCase().replace(/[أإآ]/g,'ا');if(/daily|every ?day|7 days|كل يوم|طول الاسبوع/.test(txt))return null;
   const D=[['sun','الاحد'],['mon','الاثنين'],['tue','الثلاثاء'],['wed','الاربعاء'],['thu','الخميس'],['fri','الجمعة'],['sat','السبت']];
   const re=new RegExp('('+D.map(x=>x[0]+'[a-z]*|'+x[1]).join('|')+')','g');const idx=w=>D.findIndex(x=>w.startsWith(x[0])||w===x[1]);
   const found=[];let mm;while((mm=re.exec(txt)))found.push({i:idx(mm[1]),at:mm.index,end:re.lastIndex});if(!found.length)return null;
   const open=[0,0,0,0,0,0,0];
   for(let k=0;k<found.length;k++){const a=found[k],b=found[k+1];const between=b?txt.slice(a.end,b.at):'';
    if(b&&/^\s*(-|–|—|to|till|until|through|thru|الى|إلى|لين|ل)\s*$/.test(between)){for(let j=a.i,n=0;n<7;j=(j+1)%7,n++){open[j]=1;if(j===b.i)break}k++}else open[a.i]=1}
-  return open.some(Boolean)?open:null})(d.hours);
- const cfg={hours,open:openDays,prep:String(d.prep||'').split('\n').map(x=>x.trim().slice(0,140)).filter(Boolean).slice(0,8),rules:String(d.rules||'').split('\n').map(x=>x.trim().slice(0,120)).filter(Boolean).slice(0,6),slot:30,breaks:d.breaks||[],special:d.special||[],fri,closed,phone,name:d.name||'',city:d.city||'',ev:EV,api:/(^|\.)phoniexintelligence\.com$|\.vercel\.app$|^localhost:3000$/.test(location.host)?location.origin+'/api/assistant':'',warranty:EV?0:Math.max(0,Math.min(365,parseInt(d.warranty,10)||0)),prefs:!EV&&/salon|spa|beauty|barber|nail|lash|brow|massage|clinic|dental|dentist|doctor|physio|derma|skin|health|hospital|therap|groom|صالون|سبا|تجميل|حلاق|عيادة|أسنان|طبيب|دكتور|مستشفى|علاج/i.test(d.type||'')};
+  return open.some(Boolean)?open:null});
+ const openDays=daysOf(d.hours);
+ // labelled hours: "Ladies only: Sun-Thu 10-2", "Families: Fri 4pm-10pm", "Kids: Sat 9-12" (any label the owner wants)
+ const tags=String(d.tags||'').split('\n').map(l=>{const q=/^([^:：]{2,30})[:：]\s*(.+)$/.exec(l.trim());if(!q)return null;const sp=q[2].replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+  const t=sp.match(/(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\s*(?:-|–|—|to|إلى|الى)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/i);if(!t)return null;
+  const f=hm(t[1],t[2],t[3]);let e=hm(t[4],t[5],t[6]);if(!t[6]&&e<=f&&+t[4]<12)e=hm(+t[4]+12,t[5],'');
+  return {l:q[1].trim().slice(0,30),days:daysOf(sp.replace(t[0],'')),from:f,to:e}}).filter(Boolean).slice(0,4);
+ const cfg={hours,open:openDays,tags,prep:String(d.prep||'').split('\n').map(x=>x.trim().slice(0,140)).filter(Boolean).slice(0,8),rules:String(d.rules||'').split('\n').map(x=>x.trim().slice(0,120)).filter(Boolean).slice(0,6),slot:30,breaks:d.breaks||[],special:d.special||[],fri,closed,phone,name:d.name||'',city:d.city||'',ev:EV,api:/(^|\.)phoniexintelligence\.com$|\.vercel\.app$|^localhost:3000$/.test(location.host)?location.origin+'/api/assistant':'',warranty:EV?0:Math.max(0,Math.min(365,parseInt(d.warranty,10)||0)),prefs:!EV&&/salon|spa|beauty|barber|nail|lash|brow|massage|clinic|dental|dentist|doctor|physio|derma|skin|health|hospital|therap|groom|صالون|سبا|تجميل|حلاق|عيادة|أسنان|طبيب|دكتور|مستشفى|علاج/i.test(d.type||'')};
  if(!window.PHXB_CLIENT)return '';
  return '<script>window.PHXB='+JSON.stringify(cfg).replace(/</g,'\\u003c')+'<\/script><script>'+window.PHXB_CLIENT+'<\/script>'}
 function makePage(d){
@@ -288,14 +295,14 @@ let last=null;const wh=$('wh');if(wh)wh.onchange=()=>{$('hv').hidden=wh.value!==
 $('f').onsubmit=e=>{e.preventDefault();if(!stepOk(3))return;if(!dayCheck()){step(2);$('dt').focus();return}last={s:$('sv').value,d:$('dt').value,t:$('tm').value,n:$('nm').value.trim(),p:$('ph').value.trim(),x:$('nt').value.trim()};const hv=wh&&wh.value==='home';const fam=hv?$('fm').value.split('\\n').map(x=>x.trim()).filter(Boolean):[];const EVX=document.getElementById('gs');last.e=EVX?'\\nGuests: '+$('gs').value+'\\nVenue: '+$('vn').value+($('ea').value.trim()?' · Area: '+$('ea').value.trim():'')+'\\nSeating: '+$('se').value+([...document.querySelectorAll('[name=ex]:checked')].map(x=>x.value).join(', ')?'\\nNeeds: '+[...document.querySelectorAll('[name=ex]:checked')].map(x=>x.value).join(', '):'')+($('bd').value.trim()?'\\nBudget: '+$('bd').value.trim():''):'';last.h=hv?'\\nHome visit'+($('ar').value.trim()?' · Area: '+$('ar').value.trim():'')+'\\nPeople: '+(1+fam.length)+(fam.length?' (you + '+fam.length+' family member'+(fam.length>1?'s':'')+')':''):'';
  const msg='${EV?'New event request for ':'New booking for '}${name.replace(/'/g,"\\'")}\\n${EV?'Occasion':'Service'}: '+last.s+'\\nDate: '+last.d+' at '+last.t+'\\nName: '+last.n+'\\nPhone: '+last.p+last.e+last.h+(last.x?'\\nNotes: '+last.x:'');
  $('okText').textContent=last.s+' on '+last.d+' at '+last.t+'. '+(PHONE?'WhatsApp opens to send your request.':'We will contact you to confirm.');$('ok').classList.add('show');
- if(PHONE)window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank')};
+ if(PHONE)window.open('https://wa.me/'+PHONE+'?text='+(window.PHX_encW||encodeURIComponent)(msg),'_blank')};
 $('ics').onclick=()=>{if(!last)return;const s=new Date(last.d+'T'+last.t+':00+04:00'),e=new Date(s.getTime()+${EV?4:1}*3600e3),f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\\.\\d{3}/,'');
  const b=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PHONIEX//Booking//EN','BEGIN:VEVENT','UID:'+Date.now()+'@phoniexintelligence.com','DTSTAMP:'+f(new Date()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:'+last.s+' - ${name.replace(/'/g,"\\'")}','END:VEVENT','END:VCALENDAR'].join('\\r\\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'text/calendar'}));a.download='booking.ics';a.click()};
 <\/script>${bookExtras(d,EV,phone,fri,closed)}</body></html>`}
 
 /* ---------- state + preview ---------- */
-function details(){return {name:$('bName').value.trim(),type:$('bType').value.trim(),city:$('bCity').value.trim(),services:services($('bServices').value),hours:$('bHours').value.trim(),phone:$('bPhone').value.trim(),about:$('bAbout').value.trim(),home:$('bHome').checked,friFrom:$('bFriFrom').value,friTo:$('bFriTo').value,closed:$('bClosed').value,policy:$('bPolicy').value.trim(),rules:$('bRules').value.trim(),prep:$('bPrep').value.trim(),warranty:Math.max(0,Math.min(365,parseInt($('bWarranty').value,10)||0)),color,...(window.PHXBX?PHXBX.get():{})}}
+function details(){return {name:$('bName').value.trim(),type:$('bType').value.trim(),city:$('bCity').value.trim(),services:services($('bServices').value),hours:$('bHours').value.trim(),phone:$('bPhone').value.trim(),about:$('bAbout').value.trim(),home:$('bHome').checked,friFrom:$('bFriFrom').value,friTo:$('bFriTo').value,closed:$('bClosed').value,policy:$('bPolicy').value.trim(),rules:$('bRules').value.trim(),tags:$('bTags').value.trim(),prep:$('bPrep').value.trim(),warranty:Math.max(0,Math.min(365,parseInt($('bWarranty').value,10)||0)),color,...(window.PHXBX?PHXBX.get():{})}}
 function show(){const has=!!(page&&page.html);$('start').hidden=has;$('chat').hidden=!has;$('compose').hidden=!has;$('emptyPrev').hidden=has;$('frame').hidden=!has;
  if(has){$('frame').srcdoc=page.html;$('pTitle').textContent=page.name||'Your booking page';$('url').textContent=(page.name||'booking').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html · live preview';drawLog()}}
 function drawLog(){$('log').innerHTML=(page.log||[]).map(m=>`<div class="m ${m.r}" dir="auto">${m.busy?'<span class="busy"><i></i><i></i><i></i></span> ':''}${esc(m.t)}</div>`).join('');
@@ -309,7 +316,7 @@ $('newBtn').onclick=()=>{if(page&&!confirm('Start a new page? Your current page 
 
 /* ---------- edit details (rebuild instantly) ---------- */
 $('editBtn').onclick=()=>{const d=page.d||{};
- $('bHome').checked=!!d.home;$('bFriFrom').value=d.friFrom||'';$('bFriTo').value=d.friTo||'';$('bClosed').value=d.closed??'';$('bPolicy').value=d.policy||'';$('bRules').value=d.rules||'';$('bPrep').value=d.prep||'';$('bWarranty').value=d.warranty||'';window.PHXBX&&PHXBX.set(d);['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
+ $('bHome').checked=!!d.home;$('bFriFrom').value=d.friFrom||'';$('bFriTo').value=d.friTo||'';$('bClosed').value=d.closed??'';$('bPolicy').value=d.policy||'';$('bRules').value=d.rules||'';$('bTags').value=d.tags||'';$('bPrep').value=d.prep||'';$('bWarranty').value=d.warranty||'';window.PHXBX&&PHXBX.set(d);['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
  $('bServices').value=(d.services||[]).map(s=>s.name+(s.price?' - '+s.price:'')).join('\n');color=d.color||COLORS[0];markColor();
  typeCheck();$('start').hidden=false;$('chat').hidden=true;$('compose').hidden=true;$('scroll').scrollTop=0};
 
