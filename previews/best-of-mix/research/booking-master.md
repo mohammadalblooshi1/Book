@@ -112,3 +112,8 @@ New running total: **about 511** (442 + 69).
 - Private booking + discreet reminders (M1, S/M) · Say it in a voice note, summary for the owner (M2, M) · Different hands per service (M) · Who you'll meet card (S)
 - Special nights: ticketed seats above normal slots (N2, M) · As soon as you can urgent tiers (N3, M) · Call me at… callback slot (S) · Exact time vs flexible window (S)
 - Living sentence booking header (O1, M, polish) · Honest request status track: Sent → Seen → Accepted (O3, M)
+
+## 22 Dec round 2 (16:28 Dubai, polish round)
+- Living sentence (O1): under the steps, the booking so far as tappable chips (service · day · time · for name), each with a pencil; tap jumps to that step. Replaces the older summary line and its two change buttons (duplicate removed). Hidden on step 1. Hover lift, no motion if reduced-motion is on.
+- Fix: a redraw on blur swallowed the tap after typing a name; now redraws only when something changed.
+Running total unchanged: **about 511**.
