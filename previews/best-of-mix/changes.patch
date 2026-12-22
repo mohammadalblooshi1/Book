@@ -380,7 +380,7 @@ index 818df90..1fc61b1 100644
  </body>
  </html>
 diff --git a/public/builder.html b/public/builder.html
-index 84433d0..23e0d45 100644
+index 84433d0..8eae5b3 100644
 --- a/public/builder.html
 +++ b/public/builder.html
 @@ -1,6 +1,7 @@
@@ -553,7 +553,7 @@ index 84433d0..23e0d45 100644
 +<section id="book"><h2>${EV?'Tell us about your event':'Book an appointment'}</h2><div class="card"><form id="f" novalidate>
 +<ol class="prog" aria-label="Steps"><li class="on" aria-current="step">1 · ${EV?'Occasion':'Service'}</li><li>2 · ${EV?'Date':'Time'}</li><li>3 · ${EV?'Details':'Your details'}</li></ol>
 +<div class="stp" data-st="1"><div class="f"><label for="sv">${EV?'Occasion':'Service'}</label><select id="sv" required>${sv.map(s=>`<option>${esc(s.name)}</option>`).join('')}</select></div><div class="nx"><span></span><button type="button" class="btn" data-next>Next</button></div></div>
-+<div class="stp" data-st="2" hidden><div class="g2"><div class="f"><label for="dt">${EV?'Event date':'Date'}</label><input id="dt" type="date" required></div><div class="f"><label for="tm">${EV?'Start time':'Time'}</label><input id="tm" type="time" required value="${EV?'19:00':'10:00'}"></div></div>
++<div class="stp" data-st="2" hidden><div class="g2"><div class="f"><label for="dt">${EV?'Event date':'Date'}</label><input id="dt" type="date" required></div><div class="f"><label for="tm">${EV?'Start time':'Time'}</label><input id="tm" type="time" required></div></div>
  ${fri||closed>=0?`<p class="note" style="margin:-4px 0 12px;color:var(--mut);font-size:14px">${fri?`Friday hours: ${fri[0]}–${fri[1]}. `:''}${closed>=0?`Closed on ${DAYS[closed]}.`:''}</p>`:''}
 -<p class="warn" id="dayWarn" role="alert" hidden></p>
 -<div class="g2"><div class="f"><label for="nm">Your name</label><input id="nm" required dir="auto" autocomplete="name"></div><div class="f"><label for="ph">Phone</label><input id="ph" type="tel" required autocomplete="tel" placeholder="+971"></div></div>

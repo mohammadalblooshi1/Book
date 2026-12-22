@@ -136,3 +136,9 @@ New running total: **about 576** (511 + 65). Note: one search result (an Evite h
 - Same time every week, owner approves the series once (P2, M) · Your place or ours (P3, M) · These share a space (S) · Need players? share card (S)
 - Headcount that can grow until a cut-off day (Q1, S/M) · Yes / If I must / No group date poll (Q2, M) · Many places, one request (Q3, M) · If we cancel on you promise (S)
 - Undo instead of "Are you sure?" in the builder (R2, S) · "Why is this closed?" in the builder preview (R3, S/M)
+
+## 22 Dec round 4 (00:28 Dubai, polish round)
+- No pre-picked time: booking pages no longer start with 10:00 (or 19:00 for events) selected; the customer chooses, and the one-line summary shows "time" until then
+- Clear "Please choose a time first." message (instead of the browser bubble on a folded field), scrolls to the times
+- "Can't find a time?" row: the two underlined links became one tidy row of two pill buttons (Tell me when one opens · Ask them to call me)
+Running total unchanged: **about 576**.
