@@ -1,5 +1,5 @@
 # PHONIEX booking research: master list
-Running total of booking websites/apps checked one by one (with a source link each): **about 442**, plus aggregate sources (G2/Capterra category pages, UAE app charts, Sensor Tower UAE travel, award juries).
+Running total of booking websites/apps checked one by one (with a source link each): **about 511**, plus aggregate sources (G2/Capterra category pages, UAE app charts, Sensor Tower UAE travel, award juries).
 Count is honest: each report below says how many it actually checked; overlaps removed by name.
 
 | Date | Report | Products checked | Focus |
@@ -92,3 +92,23 @@ New running total: **about 442** (333 + 109).
 
 ### Priority after 21 Dec
 All 10 starting categories now covered at least once. Next rounds: deeper UAE beauty and clinics (highest volume), restaurants follow-up, then global award-winning booking UX and AI booking agents.
+
+## 22 Dec round 1 (12:28 Dubai, research round; rounds now every 4 hours)
+| Date | Report | Products checked | Focus |
+|---|---|---|---|
+| 22 Dec | sweep-M.md | 23 | beauty, salons, clinics, labs, telehealth (15 UAE/GCC, 8 global), snippet-level (page fetches blocked) |
+| 22 Dec | sweep-N.md | 23 | restaurants, car services, home services (9 UAE, 4 GCC, 10 global), snippet-level |
+| 22 Dec | sweep-O.md | 23 | award-recognised booking UX (7) and AI booking agents (16), snippet-level |
+New running total: **about 511** (442 + 69).
+
+### Built 22 Dec (round 1)
+- Also on request 22 Dec: no Emirates ID / passport numbers anywhere (masked in the chat, the booking chat and form notes; ID fields removed from templates; AI told never to ask); "Made in the UAE for the world" removed
+- "On my way, have it ready" (N1, from digital valet ideas): next to I'm here / running late; 5 / 10 / 15 min, one WhatsApp so the car, order, room or person is ready
+- "How to get ready" (M3, from home lab and facial prep notes): owner writes prep per service or for all; shown under the service, on the confirmation card, and answered in the chat (EN/AR)
+- "What I understood" chips (O2, from AI booking agents): under a customer's chat message, the facts taken from it; one tap removes a wrong one and the chat asks again
+- Fix: the late/way choice rows were always visible (CSS overrode hidden)
+
+### New candidates from 22 Dec round 1
+- Private booking + discreet reminders (M1, S/M) · Say it in a voice note, summary for the owner (M2, M) · Different hands per service (M) · Who you'll meet card (S)
+- Special nights: ticketed seats above normal slots (N2, M) · As soon as you can urgent tiers (N3, M) · Call me at… callback slot (S) · Exact time vs flexible window (S)
+- Living sentence booking header (O1, M, polish) · Honest request status track: Sent → Seen → Accepted (O3, M)

@@ -38,7 +38,7 @@
     '.pkt button.on{background:var(--c);border-color:var(--c);color:#fff}' +
     '.pks{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:15px}.pks b{color:var(--ink)}.pks button,.pkgo{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.pkgo{margin-top:8px;background:#fff;color:var(--c);border:1px solid var(--c)}'+
     '.cc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 10px 26px rgba(60,40,20,.08)}.cch{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;color:var(--c)}.cch small{color:var(--mut);font-weight:500}.cch b{color:var(--ink);letter-spacing:.06em}.ccs{margin:10px 0 0;font:700 20px inherit;color:var(--ink)}.cct{margin:2px 0 10px;color:var(--ink);font-size:16px}.ccn{margin:0;padding-inline-start:20px;color:var(--mut);font-size:14px}'+
-    '.pkt .pkgo{margin:0;grid-column:1/-1;text-align:start;padding:11px 14px;font-weight:600}.ccu{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px;font-size:15px}.ccu b{color:var(--ink)}.ccu small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.ccu .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ccu .lt{flex-basis:100%}.ccu .lt small{margin:0}.ccu .r [data-late]{background:#fff;color:var(--c);border:1px solid var(--c)}.rul .rc{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 6px;color:var(--ink);cursor:pointer}.rul .rc input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--c)}.rul .prn{margin:4px 0 0;font-size:13px;color:var(--mut)}.ccu .r button{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.ccu .r .l{background:none;color:var(--mut);padding:8px 4px;text-decoration:underline}.chk{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}.chk button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer;color:var(--c)}.cca{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:14px;color:var(--ink)}.cca a{color:var(--c);font-weight:600}'+
+    '.pkt .pkgo{margin:0;grid-column:1/-1;text-align:start;padding:11px 14px;font-weight:600}.ccu{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px;font-size:15px}.ccu b{color:var(--ink)}.ccu small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.ccu .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ccu .r[hidden]{display:none}.cbu{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;justify-content:flex-end;margin:-2px 0 8px}.cbu small{font-size:12px;color:var(--mut)}.cbu button{border:1px dashed var(--line);background:transparent;border-radius:999px;padding:3px 9px;font-family:inherit;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer}.cbu button span{opacity:.55;margin-inline-start:2px}.cbu button:hover span,.cbu button:focus-visible span{opacity:1}.cbu button.off{text-decoration:line-through;opacity:.5;cursor:default}.prp{margin:8px 0 4px;background:var(--bg);border:1px solid var(--line);border-inline-start:3px solid var(--acc,#B4500F);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink)}.prp[hidden]{display:none}.prp b{display:block;font-size:13px;margin-bottom:4px}.prp ul{margin:0;padding-inline-start:18px}.prp li{margin:2px 0}.ccu .lt{flex-basis:100%}.ccu .lt small{margin:0}.ccu .r [data-late]{background:#fff;color:var(--c);border:1px solid var(--c)}.rul .rc{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 6px;color:var(--ink);cursor:pointer}.rul .rc input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--c)}.rul .prn{margin:4px 0 0;font-size:13px;color:var(--mut)}.ccu .r button{border:0;background:var(--c);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px inherit;cursor:pointer}.ccu .r .l{background:none;color:var(--mut);padding:8px 4px;text-decoration:underline}.chk{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}.chk button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer;color:var(--c)}.cca{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:14px;color:var(--ink)}.cca a{color:var(--c);font-weight:600}'+
     '.cbf{position:fixed;bottom:18px;right:18px;z-index:50;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 18px;background:var(--c);color:#fff;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 10px 28px rgba(40,25,10,.25)}html[dir=rtl] .cbf{right:auto;left:18px}' +
     '.cbp{position:fixed;bottom:84px;right:18px;z-index:51;width:min(380px,calc(100vw - 24px));height:min(580px,calc(100vh - 110px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(40,25,10,.25);overflow:hidden}.cbp[hidden]{display:none}html[dir=rtl] .cbp{right:auto;left:18px}' +
     '.cbh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}.cbh small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4}.cbx{border:0;background:none;font-size:18px;cursor:pointer;color:var(--ink);padding:4px 8px}' +
@@ -242,7 +242,7 @@
   // Returns { o: service option, d: day, tt: 'HH:MM', part: [from,to] minutes, soon, name, phone, ask: question kind, intent }
   var AMON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var EMON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-  var SYN = [[/تنظيف/, 'clean'], [/فحص|كشف/, 'check'], [/قص|قصة|حلاق/, 'cut'], [/صبغ/, 'colo'], [/مساج|تدليك/, 'massage'], [/تبييض/, 'whiten'], [/استشار/, 'consult'], [/أظافر|اظافر|مناكير|بديكير/, 'nail'], [/حنا|حناء/, 'henna'], [/زيارة|زياره/, 'visit'], [/تكييف|مكيف/, 'ac'], [/عرس|زواج/, 'wedding'], [/ميلاد/, 'birthday'], [/رموش/, 'lash'], [/حواجب/, 'brow'], [/علاج طبيعي/, 'physio'], [/درس|دروس|حصة/, 'lesson']];
+  var SYN = [[/تنظيف/, 'clean'], [/فحص|كشف/, 'check'], [/قص|قصة|حلاق/, 'cut'], [/صبغ/, 'colo'], [/مساج|تدليك/, 'massage'], [/تبييض/, 'whiten'], [/استشار/, 'consult'], [/أظافر|اظافر|مناكير|بديكير/, 'nail'], [/حنا|حناء/, 'henna'], [/زيارة|زياره/, 'visit'], [/تكييف|مكيف/, 'ac'], [/عرس|زواج/, 'wedding'], [/ميلاد/, 'birthday'], [/رموش/, 'lash'], [/حواجب/, 'brow'], [/علاج طبيعي/, 'physio'], [/درس|دروس|حصة/, 'lesson'], [/فيشل|فيشيال|تنظيف بشرة|بشرة/, 'facial'], [/تحليل|فحص دم|سحب دم/, 'blood'], [/أسنان|اسنان|ضرس/, 'dent'], [/سشوار|استشوار|بلوشوار/, 'blow'], [/غسيل سيارة|غسيل/, 'wash'], [/تكييف|مكيف/, 'ac'], [/مكياج|ميك اب/, 'makeup'], [/ليزر/, 'laser'], [/تصوير/, 'photo'], [/مدرب|تمرين/, 'train']];
   var stem = function (w) { return w.replace(/(ing|ings|es|s)$/, '').replace(/[^a-z0-9\u0600-\u06FF]/g, ''); };
   var near = function (a, b) { // one letter wrong, missing or extra
     if (Math.abs(a.length - b.length) > 1 || a.length < 5) return false;
@@ -338,6 +338,7 @@
     if (/how much|price|prices|cost|fee|charges?|rate|كم سعر|كم السعر|بكم|السعر|الاسعار|كم يكلف|كم الحساب|التكلفة/.test(t)) r.ask = 'price';
     else if (/what time do you|when do you (open|close)|opening|working hours|\bhours\b|are you open|open on|closed on|دوام|تفتحون|تسكرون|مفتوحين|مسكرين|متى تفتح|اوقات العمل/.test(t)) r.ask = 'hours';
     else if (/where are you|where is|location|address|\bmap\b|directions|parking|وين|الموقع|موقعكم|العنوان|لوكيشن|مواقف/.test(t)) r.ask = 'where';
+    else if (/get ready|prepare|preparation|before (my|the) (visit|appointment|test|session)|what (should|do) i (bring|do before)|fast(ing)?\b|اجهز|أجهز|استعد|أستعد|التجهيز|شو اسوي قبل|شو أسوي قبل|شو اييب|شو أييب|صيام|صايم/.test(t)) r.ask = 'prep';
     else if (/policy|refund|deposit|سياسة|استرجاع|عربون/.test(t)) r.ask = 'policy';
     else if (/what (times|slots)|available|free times|what do you have|شو الاوقات|الاوقات الفاضية|متى فاضين|عندكم وقت|في وقت/.test(t) && !r.tt) r.ask = 'free';
     else if (/what (services|do you offer)|services|menu|list|شو عندكم|الخدمات|شو تقدمون/.test(t) && !r.o) r.ask = 'services';
@@ -483,12 +484,22 @@
     if (!b || !C.phone || b.d !== iso(new Date())) return;
     var hb = document.createElement('div'); hb.className = 'ccu ihr'; hb.setAttribute('role', 'region'); hb.setAttribute('aria-label', X('Check in', 'سجّل وصولك'));
     hb.innerHTML = '<div>' + X('Your booking today: ', 'موعدك اليوم: ') + '<b>' + esc(b.s) + ' · ' + esc(b.t) + '</b><small>' + X('Tell them you have arrived.', 'خبرهم إنك وصلت.') + '</small></div>' +
-      '<div class="r"><button type="button" data-here="in">' + X('I’m here', 'وصلت') + '</button><button type="button" data-here="car">' + X('I’m waiting in my car', 'أنا أنتظر في السيارة') + '</button><button type="button" data-late>' + X('I’m running late', 'بتأخر شوي') + '</button></div>' +
+      '<div class="r"><button type="button" data-here="in">' + X('I’m here', 'وصلت') + '</button><button type="button" data-here="car">' + X('I’m waiting in my car', 'أنا أنتظر في السيارة') + '</button><button type="button" data-way>' + X('On my way, have it ready', 'في الطريق، جهزوه لي') + '</button><button type="button" data-late>' + X('I’m running late', 'بتأخر شوي') + '</button></div>' +
+      '<div class="r wy" hidden><small>' + X('How far are you?', 'كم باقي توصل؟') + '</small><button type="button" data-wm="5">' + X('5 min', '٥ دقايق') + '</button><button type="button" data-wm="10">' + X('10 min', '١٠ دقايق') + '</button><button type="button" data-wm="15">' + X('15 min', 'رُبع ساعة') + '</button></div>' +
       '<div class="r lt" hidden><small>' + X('About how late?', 'كم بتتأخر تقريباً؟') + '</small><button type="button" data-lm="10">' + X('10 min', '١٠ دقايق') + '</button><button type="button" data-lm="20">' + X('20 min', '٢٠ دقيقة') + '</button><button type="button" data-lm="30">' + X('30 min or more', 'نص ساعة أو أكثر') + '</button></div>';
     form.insertBefore(hb, form.firstChild);
     hb.addEventListener('click', function (e) {
       // "late, not lost": say so early, so the place can keep the booking or offer another time
-      if (e.target.closest('[data-late]')) { hb.querySelector('.lt').hidden = false; hb.querySelector('[data-lm]').focus(); return; }
+      if (e.target.closest('[data-late]')) { hb.querySelector('.wy').hidden = true; hb.querySelector('.lt').hidden = false; hb.querySelector('[data-lm]').focus(); return; }
+      // "ready when I walk in": a heads-up so the car, order, room or person is ready on arrival
+      if (e.target.closest('[data-way]')) { hb.querySelector('.lt').hidden = true; hb.querySelector('.wy').hidden = false; hb.querySelector('[data-wm]').focus(); return; }
+      var wm = e.target.closest('[data-wm]');
+      if (wm) {
+        var w = wm.dataset.wm, wmsg = X('Hello ' + (C.name || '') + ', I’m on my way for my ' + b.t + ' ' + b.s + (b.ref ? ' (' + b.ref + ')' : '') + '. I’ll be there in about ' + w + ' minutes. If anything needs to be ready for me, please have it ready. Thank you.',
+          'هلا ' + (C.name || '') + '، أنا في الطريق لموعدي الساعة ' + b.t + ' ' + b.s + (b.ref ? ' (' + b.ref + ')' : '') + '. بوصل بعد حوالي ' + w + ' دقايق. لو في شي لازم يتجهز لي، جهزوه الله يعافيكم. مشكورين.');
+        window.open('https://wa.me/' + C.phone + '?text=' + encodeURIComponent(wmsg), '_blank');
+        wm.textContent = X('Sent ✓', 'انرسل ✓'); return;
+      }
       var lm = e.target.closest('[data-lm]');
       if (lm) {
         var n = lm.dataset.lm, lmsg = X('Hello ' + (C.name || '') + ', I’m running about ' + n + (n === '30' ? '+' : '') + ' minutes late for my ' + b.t + ' ' + b.s + (b.ref ? ' (' + b.ref + ')' : '') + '. Is that still OK, or should I take another time? Sorry about this.',
@@ -569,6 +580,24 @@
   /* ---------- "before you book": the business's own rules, confirmed by the customer ---------- */
   // e.g. age limits, ID to bring, arrive early, health notes. Unticked rules are passed on, never hidden.
   var RULES = Array.isArray(C.rules) ? C.rules.filter(Boolean).slice(0, 6) : [];
+  /* ---------- "how to get ready": the owner's prep notes, per service or for all ---------- */
+  var PREP = (Array.isArray(C.prep) ? C.prep : []).map(function (l) {
+    var m = /^([^:：]{2,40})[:：]\s*(.+)$/.exec(String(l)), sv0 = $('sv'), hit = null;
+    if (m && sv0) [].some.call(sv0.options, function (o) { var a = o.text.toLowerCase(), b2 = m[1].trim().toLowerCase(); if (a.indexOf(b2) === 0 || b2.indexOf(a.split(/\s+[·(–-]/)[0]) === 0) { hit = o.value || o.text; return true; } });
+    return hit ? { s: hit, t: m[2].trim() } : { s: '', t: String(l).trim() };
+  }).filter(function (x) { return x.t; });
+  var prepFor = function (sv) { return PREP.filter(function (x) { return !x.s || x.s === sv; }).map(function (x) { return x.t; }); };
+  var prepHtml = function (sv) { var l = prepFor(sv); return l.length ? '<b>' + X('How to get ready', 'كيف تتجهز') + '</b><ul>' + l.map(function (t) { return '<li dir="auto">' + esc(t) + '</li>'; }).join('') + '</ul>' : ''; };
+  if (PREP.length && $('sv')) (function () {
+    var bx = document.createElement('div'); bx.className = 'prp'; bx.setAttribute('aria-live', 'polite');
+    var sv1 = $('sv'), put = function () { var h = prepHtml(sv1.value); bx.innerHTML = h; bx.hidden = !h; };
+    sv1.parentNode.insertBefore(bx, sv1.nextSibling); sv1.addEventListener('change', put); put();
+  })();
+  if (PREP.length && ok) new MutationObserver(function () {
+    var cc = ok.querySelector('.cc'); if (!cc || cc.querySelector('.prp')) return;
+    var h = prepHtml($('sv') ? $('sv').value : ''); if (!h) return;
+    var bx = document.createElement('div'); bx.className = 'prp'; bx.innerHTML = h; cc.appendChild(bx);
+  }).observe(ok, { childList: true, subtree: true });
   if (RULES.length && $('nt')) (function () {
     var rb = document.createElement('div'); rb.className = 'f rul';
     rb.innerHTML = '<label>' + X('Before you book, please check', 'قبل لا تحجز، تأكد من هذي') + '</label>' +
@@ -747,6 +776,12 @@
         if (one) { var p = priceOf(one); return '<b>' + esc(one) + '</b>: ' + (p ? esc(p) : XC('the price is given on request. ' + NAME + ' will tell you when they confirm.', 'السعر عند الطلب، و' + NAME + ' بيخبرونك لين يأكدون.')); }
         return XC('Here are the prices:', 'هذي الأسعار:') + '<ul class="cbr">' + svcs.map(function (v) { return '<li>' + esc(v.n) + ': ' + esc(priceOf(v.n) || XC('on request', 'عند الطلب')) + '</li>'; }).join('') + '</ul>';
       }
+      if (r.ask === 'prep') {
+        var ps = (r.o && (r.o.value || r.o.text)) || Q.s, pl = prepFor(ps || '');
+        if (!PREP.length) return XC(NAME + ' has not added any special steps. Just come on time; if you are unsure, ask them on WhatsApp.', NAME + ' ما حطوا خطوات خاصة. تعال على الموعد، ولو عندك سؤال اسألهم على الواتساب.');
+        if (!ps && PREP.some(function (x) { return x.s; })) return XC('How to get ready depends on the service:', 'التجهيز يختلف حسب الخدمة:') + '<ul class="cbr">' + PREP.map(function (x) { return '<li dir="auto">' + (x.s ? esc(x.s) + ': ' : '') + esc(x.t) + '</li>'; }).join('') + '</ul>';
+        return pl.length ? XC('How to get ready' + (ps ? ' for ' + esc(ps) : '') + ':', 'كيف تتجهز' + (ps ? ' لـ' + esc(ps) : '') + ':') + '<ul class="cbr">' + pl.map(function (t) { return '<li dir="auto">' + esc(t) + '</li>'; }).join('') + '</ul>' : XC('Nothing special for ' + esc(ps) + '. Just come on time.', 'ما في شي خاص لـ' + esc(ps) + '. بس تعال على الموعد.');
+      }
       if (r.ask === 'hours') {
         var h = hoursText(), out = h ? XC('Opening hours: ', 'أوقات الدوام: ') + esc(h) + '.' : '';
         if (r.d) { var l = times(r.d).list; out += ' ' + esc(dayNameC(r.d)) + ': ' + (l.length ? XC('the booking calendar has free times from ', 'في التقويم أوقات فاضية من ') + l[0] + '.' : XC('no free times in the booking calendar.', 'ما في أوقات فاضية في التقويم.')); }
@@ -793,6 +828,7 @@
       if (Q.stage === 'rules') { if (/^(yes|yeah|yep|ok|okay|fine|sure|all (good|fine)|هيه|ايوه|اي|تمام|اوكي|زين|كله تمام)/i.test(text)) { Q.rules = true; return next(); } if (/^(no|not sure|maybe|لا|مب متأكد|يمكن)/i.test(text)) { Q.rules = false; return next(); } }
       if (Q.stage === 'extra' && /^(no|nope|nothing|none|no,? thanks?( you)?|nothing else|that'?s all|that is all|all good|yes|ok|okay|لا|لا شكرا|لا مشكور|ما في|ماشي|بس|خلاص|ما في شي|هيه|تمام|اوكي)[.!]?$/i.test(text)) { Q.x = ''; return next(); }
       var r = parseSay(text), used = false, said = false;
+      var myB = log.lastElementChild, bef = { s: Q.s, d: Q.d, t: Q.t, n: Q.n, p: Q.p };
       // cancel / move / a person
       if (r.intent === 'cancel' || r.intent === 'move') {
         var lb = lastBk();
@@ -813,6 +849,19 @@
       if (r.soon) { Q.soon = true; used = true; }
       if (r.name && !Q.n) { Q.n = r.name; used = true; }
       if (r.phone) { Q.p = r.phone; used = true; }
+      // "what I understood": show the facts taken from this message, each one tap to undo
+      (function () {
+        var u = [];
+        if (Q.s && Q.s !== bef.s) u.push(['s', Q.s]);
+        if (Q.d && (!bef.d || iso(Q.d) !== iso(bef.d))) u.push(['d', dayNameC(Q.d)]);
+        if (Q.t && Q.t !== bef.t) u.push(['t', Q.t]);
+        if (Q.n && Q.n !== bef.n) u.push(['n', Q.n]);
+        if (Q.p && Q.p !== bef.p) u.push(['p', '•••' + String(Q.p).slice(-3)]);
+        if (u.length < 2 || !myB || !myB.classList.contains('me')) return;
+        var row = document.createElement('div'); row.className = 'cbu'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', XC('What I understood', 'اللي فهمته'));
+        row.innerHTML = '<small>' + XC('I understood:', 'فهمت:') + '</small>' + u.map(function (x) { return '<button type="button" data-u="' + x[0] + '" aria-label="' + esc(XC('Remove ', 'شيل ') + x[1]) + '" dir="auto">' + esc(x[1]) + ' <span aria-hidden="true">✕</span></button>'; }).join('');
+        myB.insertAdjacentElement('afterend', row);
+      })();
       if (r.ask) { var a = answer(r); if (a) { say(a); said = true; } if (r.ask === 'free' && !Q.s && svcs.length === 1) Q.s = svcs[0].n; used = true; }
       // what the current question was waiting for
       if (!used) {
@@ -844,6 +893,12 @@
     fab.addEventListener('click', function () { pn.hidden ? open() : close(); });
     pn.querySelector('.cbx').addEventListener('click', close);
     pn.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    log.addEventListener('click', function (e) {
+      var u = e.target.closest('[data-u]'); if (!u) return;
+      var k = u.dataset.u; if (k === 's') { Q.s = ''; Q.t = ''; } if (k === 'd') { Q.d = null; Q.t = ''; } if (k === 't') Q.t = ''; if (k === 'n') Q.n = ''; if (k === 'p') Q.p = '';
+      u.disabled = true; u.classList.add('off'); if (Q.stage === 'review' || Q.stage === 'done') Q.stage = '';
+      say(XC('OK, I removed that. ', 'تمام، شلته. ')); next();
+    });
     log.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; me(b.textContent.replace(/\s+/g, ' ').trim()); act(b.dataset.a); });
     pn.querySelector('.cbi').addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; hear(v); });
     var mic = pn.querySelector('.cbm');

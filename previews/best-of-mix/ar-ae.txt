@@ -1337,3 +1337,4 @@ Before you book: rules customers should confirm (optional, one per line) || قب
 AI agent · for you and your business || حيّاك الله · وكيلك ووكيل شغلك
 For your privacy I don’t keep ID or passport numbers. The date is enough. || للخصوصية ما أحفظ رقم الهوية أو الجواز. التاريخ يكفي.
 Number removed || حذفت الرقم
+How to get ready (optional, one per line). Start a line with a service name and a colon if it is only for that service. || كيف يتجهز الزبون (اختياري، كل وحدة في سطر). ابدأ السطر باسم الخدمة ونقطتين لو هي لخدمة وحدة بس.
