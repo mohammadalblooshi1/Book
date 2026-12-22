@@ -14,6 +14,8 @@
   var toMin = function (t) { var m = /^(\d{1,2}):(\d{2})$/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
   var toT = function (m) { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
   var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  // privacy: ID and passport numbers are never kept or sent; dates are enough
+  var maskIds = function (t) { return String(t || '').replace(/(?<!\d)784[-\s]?\d{4}[-\s]?\d{7}[-\s]?\d(?!\d)/g, '[ID number removed]').replace(/((?:passport|جواز(?:ي| السفر)?|emirates id|هويتي|الهوية|هوية)\s*(?:no\.?|number|num|رقم|#)?\s*[:：]?\s*)([A-Z]{0,2}\d{6,15})/gi, '$1[number removed]'); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   /* ---------- styles ---------- */
@@ -581,6 +583,8 @@
     }, true);
   })();
 
+  form.addEventListener('submit', function () { var nt = $('nt'); if (nt) nt.value = maskIds(nt.value); }, true);
+
   /* ---------- chat to book: an assistant that talks the visitor through the booking ---------- */
   // For any business: it talks the visitor through the booking, one question at a time:
   // it asks one thing at a time, shows choices and free times inside the chat, and fills the same form.
@@ -782,7 +786,8 @@
     }
 
     function hear(text) {
-      text = String(text || '').trim(); if (!text) return; me(text);
+      text = String(text || '').trim(); if (!text) return;
+      var mk = maskIds(text); if (mk !== text) { text = mk; me(text); say(XC('For your privacy I removed the ID or passport number. It isn’t needed to book.', 'للخصوصية شلت رقم الهوية أو الجواز. ما نحتاجه للحجز.'));  if (text.replace(/\[(ID )?number removed\]|my|is|it|emirates id|passport|number|no\.?|رقم|هويتي|الهوية|هوية|جوازي|جواز السفر|جواز|[\s:#.,،]/gi, '').length < 3) return; } else me(text);
       if (/[\u0600-\u06FF]/.test(text)) CAR = true; else if (/[a-z]{2}/i.test(text)) CAR = false; H.push({ role: 'user', content: text.slice(0, 400) });
       if (Q.stage === 'review' && /^(yes|yeah|yep|yup|ok|okay|confirm|send|send it|book it|go ahead|sure|perfect|correct|هيه|ايوه|إيوه|اي|تمام|اوكي|اكد|أكد|ارسل|أرسل|احجز|صح)(?![a-z\u0600-\u06FF])/i.test(text)) return fillAndSend();
       if (Q.stage === 'rules') { if (/^(yes|yeah|yep|ok|okay|fine|sure|all (good|fine)|هيه|ايوه|اي|تمام|اوكي|زين|كله تمام)/i.test(text)) { Q.rules = true; return next(); } if (/^(no|not sure|maybe|لا|مب متأكد|يمكن)/i.test(text)) { Q.rules = false; return next(); } }

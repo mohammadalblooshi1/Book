@@ -9,7 +9,7 @@
     var n = (name || '').trim().slice(0, 32);
     var g = greet(ar);
     return ar ? [
-      { ch: 'هلا', st: 'hello', say: g + (n ? ' يا ' + n : '') + '! أنا العنقاء، مساعدك الذكي من الإمارات.', card: 'hello' },
+      { ch: 'هلا', st: 'hello', say: g + (n ? ' يا ' + n : '') + '! أنا العنقاء، وكيلك الذكي لكل شي.', card: 'hello' },
       { ch: 'الحجوزات', st: 'speak', say: 'قول لي شو تبا بكلامك، وأنا أجهز لك الحجز وأرسل الطلب. وما أقول مؤكد إلا إذا المكان أكّد.', card: 'book' },
       { ch: 'التذكير', st: 'speak', say: 'أذكرك في الوقت الصح، ثلاث مرات بالكثير. الهوية، الملكية، وكل موعد مهم.', card: 'remind' },
       { ch: 'للأعمال', st: 'speak', say: (n ? 'وحق ' + n + '، ' : 'وللمحلات، ') + 'أسوي لك صفحة حجز بثلاث خطوات، وأخطط بوستات الأسبوع من خدماتك الحقيقية.', card: 'biz' },
@@ -17,7 +17,7 @@
       { ch: 'انت المتحكم', st: 'speak', say: 'وانت دايماً المتحكم: أسألك قبل أي رسالة، والذاكرة مسكّرة إلا إذا شغلتها.', card: 'trust' },
       { ch: 'يلا', st: 'hello', say: 'يلا، كلّمني الحين من موقعنا.', card: 'end' }
     ] : [
-      { ch: 'Hello', st: 'hello', say: g + (n ? ', ' + n : '') + '! I’m PHONIEX, your AI assistant from the UAE.', card: 'hello' },
+      { ch: 'Hello', st: 'hello', say: g + (n ? ', ' + n : '') + '! I’m PHONIEX, your AI agent for everything.', card: 'hello' },
       { ch: 'Bookings', st: 'speak', say: 'Tell me what you need in your own words. I prepare the booking and send the request, and I never call it confirmed until the place confirms.', card: 'book' },
       { ch: 'Reminders', st: 'speak', say: 'I remind you at the right time, three times at most. Emirates ID, car registration, every appointment that matters.', card: 'remind' },
       { ch: 'Business', st: 'speak', say: (n ? 'For ' + n + ', ' : 'For businesses, ') + 'I build a three-step booking page and plan your week of posts from your real services.', card: 'biz' },

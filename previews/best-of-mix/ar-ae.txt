@@ -1334,3 +1334,6 @@ My skills || مهاراتي
 Free return visit if the same problem comes back, within how many days? (optional) || زيارة ثانية مجانية لو رجعت نفس المشكلة، خلال كم يوم؟ (اختياري)
 e.g. 30 (leave empty if you don’t offer one) || مثلاً 30 (خلّها فاضية لو ما تعطي زيارة مجانية)
 Before you book: rules customers should confirm (optional, one per line) || قبل الحجز: شروط لازم العميل يأكدها (اختياري، كل شرط في سطر)
+AI agent · for you and your business || حيّاك الله · وكيلك ووكيل شغلك
+For your privacy I don’t keep ID or passport numbers. The date is enough. || للخصوصية ما أحفظ رقم الهوية أو الجواز. التاريخ يكفي.
+Number removed || حذفت الرقم

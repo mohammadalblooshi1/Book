@@ -336,7 +336,7 @@ const OPTS=[
  [/symptom|أعراض/i,['Fever','Cough','Headache','Pain','Allergy','Other']],
  [/attend|rsvp|coming|حضور/i,['Yes, I will attend','No, I can\'t attend','Maybe']]
 ];
-const EXTRA={education:['Student ID','Teacher name','Due date','Upload file','Parent phone','Comments'],hospital:['Emirates ID','Date of birth','Allergies','Current medication','Emergency contact','Insurance'],business:['Company name','Budget','Preferred contact time','How did you hear about us?','Upload file'],events:['Number of guests','Dietary needs','Phone','T-shirt size'],salon:['Preferred stylist','Allergies','Preferred time slot','Phone'],restaurant:['Number of guests','Dietary needs','Occasion','Phone'],'':['Phone','Email','Date','Comments','Upload file','Rating']};
+const EXTRA={education:['Student ID','Teacher name','Due date','Upload file','Parent phone','Comments'],hospital:['Date of birth','Allergies','Current medication','Emergency contact','Insurance'],business:['Company name','Budget','Preferred contact time','How did you hear about us?','Upload file'],events:['Number of guests','Dietary needs','Phone','T-shirt size'],salon:['Preferred stylist','Allergies','Preferred time slot','Phone'],restaurant:['Number of guests','Dietary needs','Occasion','Phone'],'':['Phone','Email','Date','Comments','Upload file','Rating']};
 
 /* ---------- built-in templates (work without AI) ---------- */
 const F=(label,type='short',required=true,options)=>({label,type,required,...(options?{options}:{})});
@@ -345,7 +345,7 @@ const TPL={
  test:{title:'Test registration',description:'Register for the upcoming test.',fields:[F('Student name'),F('Grade / class','select',true,OPTS[1][1]),F('Subject','select',true,OPTS[0][1]),F('Test date','date'),F('Need extra time or support?','yesno',false),F('Parent phone','phone')]},
  project:{title:'Project proposal',description:'Tell us about your project idea.',fields:[F('Team members','long'),F('Project title'),F('Subject','select',true,OPTS[0][1]),F('What will you build or research?','long'),F('Deadline','date'),F('Upload a sketch or plan','file',false)]},
  attendance:{title:'Class attendance',description:'',fields:[F('Student name'),F('Grade / class','select',true,OPTS[1][1]),F('Date','date'),F('Present?','radio',true,['Present','Absent','Late'])]},
- intake:{title:'Patient intake',description:'Please complete before your visit.',fields:[F('Full name'),F('Date of birth','date'),F('Emirates ID'),F('Phone','phone'),F('Insurance','select',true,OPTS[3][1]),F('Allergies','long',false),F('Current medication','long',false),F('Reason for visit','long')]},
+ intake:{title:'Patient intake',description:'Please complete before your visit.',fields:[F('Full name'),F('Date of birth','date'),F('Phone','phone'),F('Insurance','select',true,OPTS[3][1]),F('Allergies','long',false),F('Current medication','long',false),F('Reason for visit','long')]},
  clinicreq:{title:'Appointment request',description:'Choose a department and a time that suits you.',fields:[F('Full name'),F('Phone','phone'),F('Department','select',true,OPTS[2][1]),F('Preferred date','date'),F('Preferred time slot','radio',true,OPTS[5][1]),F('Insurance','select',false,OPTS[3][1]),F('Reason for visit','long',false)]},
  followup:{title:'Follow-up after your visit',description:'',fields:[F('Patient name'),F('Visit date','date'),F('How do you feel now?','rating'),F('Are you taking your medication?','yesno'),F('Any symptoms?','checkbox',false,OPTS[8][1]),F('Anything else?','long',false)]},
  client:{title:'Client intake',description:'Tell us about you and what you need.',fields:[F('Full name'),F('Company name',undefined,false),F('Email','email'),F('Phone','phone'),F('Emirate','select',false,OPTS[4][1]),F('What do you need?','long'),F('Budget','select',false,['Under AED 5,000','AED 5,000–20,000','AED 20,000–100,000','Over AED 100,000'])]},
@@ -676,7 +676,10 @@ function tileClick(e){const b=e.target.closest('[data-tool]');if(!b)return;const
 document.querySelectorAll('[data-panel]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPanel(a.dataset.panel,a.textContent.trim())}));
 const PANEL_RE=[[/social (media )?(posts?|planner|plan)|(plan|schedule|write).{0,20}(posts?|instagram|tiktok|snapchat)|سوشال ميديا|جدول(ة)? (ال)?(بوستات|منشورات)/i,'social.html','Social posts'],[/(build|make|create).{0,20}booking page|booking page (builder|for my)|(event|wedding) planner page|صفحة (ال)?حجز|سو(ّ)? صفحة/i,'builder.html','Booking page builder'],[/follow-?up agent|وكيل المتابعة/i,'followup.html','Follow-up agent'],[/^(open |show )?(all )?tools$|^الأدوات$/i,null,null]];
 
+/* privacy: ID and passport numbers are never kept or sent; only the document type and dates are needed */
+function maskIds(t){return t.replace(/(?<!\d)784[-\s]?\d{4}[-\s]?\d{7}[-\s]?\d(?!\d)/g,'[ID number removed]').replace(/((?:passport|جواز(?:ي| السفر)?|emirates id|هويتي|الهوية|هوية)\s*(?:no\.?|number|num|رقم|#)?\s*[:：]?\s*)([A-Z]{0,2}\d{6,15})/gi,'$1[number removed]')}
 async function ask(text){text=text.trim();if(!text||busy)return;
+ {const m=maskIds(text);if(m!==text){text=m;toast((window.PHX_LANG||'en')==='ar'?'حذفت الرقم':'Number removed',(window.PHX_LANG||'en')==='ar'?'للخصوصية ما أحفظ رقم الهوية أو الجواز. التاريخ يكفي.':'For your privacy I don’t keep ID or passport numbers. The date is enough.')}}
  for(const [re,src,t] of PANEL_RE)if(re.test(text)){q.value='';grow();sync();if(src)openPanel(src,t);else openSheet();return}
  if(!cur)cur={id:Date.now().toString(36),title:'New chat',msgs:[]};
  if(!chats.includes(cur))chats.unshift(cur);
