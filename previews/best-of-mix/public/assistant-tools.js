@@ -36,7 +36,7 @@ css.textContent = `
 .sw[aria-checked=true]{background:var(--ok,#2E9E5B);border-color:transparent}
 .sw[aria-checked=true]::after{inset-inline-start:21px}
 .mca{width:100%;margin-top:6px}
-.mcp{white-space:pre-wrap;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+.mcl{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(201,107,30,.07);border:1px solid rgba(201,107,30,.22)}.mcl .h4t{margin:0 0 4px}.mcli{margin:8px 0 10px;padding:0;list-style:none;display:grid;gap:6px}.mcli li{padding:8px 12px;border-radius:10px;background:#fff;border:1px solid rgba(201,107,30,.18);color:inherit;font-size:14px}.mcp{white-space:pre-wrap;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
 .tick{width:28px;height:28px;border-radius:8px;border:1.5px solid #5A3A28;background:none;flex:none;display:grid;place-items:center;color:var(--ok);padding:0;font-weight:700}
 .tick[aria-pressed=true]{border-color:var(--ok);background:#12301F}
 .tick[aria-pressed=true]::after{content:'✓'}
@@ -240,6 +240,20 @@ const MC = [
   ['few', 'Invite only the people who decide', 'ادعِ بس اللي يقررون', 0],
   ['turns', 'Everyone gets a turn to speak', 'كل واحد ياخذ دوره في الكلام', 0]
 ];
+// "Since last time": open items from the latest meeting notes (read only), one tap onto the new agenda
+function sinceLast(o) {
+  let ch = []; try { ch = JSON.parse(localStorage.getItem('phx_chats') || '[]') || []; } catch (_) {}
+  const words = String((o.with || '') + ' ' + (o.title || '')).toLowerCase().split(/[\s,،&+]+/).filter(w => w.length > 2 && !/^(meeting|with|the|and|team|اجتماع|ويا|مع|فريق)$/.test(w));
+  let best = null;
+  for (const c of ch) for (const mm of (c.msgs || [])) {
+    if (!mm || !mm.data || !mm.data.reply) continue; const acts = actionsOf(mm.data.reply); if (!acts.length) continue;
+    const t = mm.data._mt || {}, open = acts.filter((x, i) => !t[i]).map(x => x.text);
+    const hit = words.some(w => acts.some(x => (x.who + ' ' + x.text).toLowerCase().includes(w)) || String(c.title || '').toLowerCase().includes(w));
+    const r = { title: c.title || '', total: acts.length, open, hit };
+    if (!best || (hit && !best.hit)) best = r; if (best.hit) break;
+  }
+  return best && best.open.length ? best : null;
+}
 function meetCard(o, m) {
   const el = document.createElement('div'); el.className = 'card';
   o._mc = o._mc && typeof o._mc === 'object' ? o._mc : {};
@@ -257,6 +271,7 @@ function meetCard(o, m) {
     el.innerHTML = `<span class="kind">${L('Meeting checklist', 'قائمة الاجتماع')}</span>
     <p class="d" style="margin-top:6px">${L('Switch on what this meeting needs. ', 'شغّل اللي يحتاجه هالاجتماع. ')}<b>${n}/${MC.length}</b></p>
     ${MC.map(x => `<div class="mcs"><span dir="auto">${L(x[1], x[2])}</span><button type="button" class="sw" role="switch" data-mcs="${x[0]}" aria-checked="${on(x[0])}" aria-label="${esc(L(x[1], x[2]))}"></button></div>` + (x[0] === 'agenda' && on('agenda') ? `<textarea class="mca" rows="3" maxlength="400" dir="auto" data-mcag placeholder="${esc(L('One topic per line (up to 5)', 'كل موضوع في سطر (لين ٥)'))}">${esc(o._ag || '')}</textarea>` : '') + (x[0] === 'few' && on('few') ? `<p class="xmut">${L('Tip: people who only need the result can get the action list afterwards.', 'نصيحة: اللي يحتاجون النتيجة بس، يوصلهم ملخص المهام بعدين.')}</p>` : '')).join('')}
+    ${(() => { const sl = sinceLast(o); if (!sl) return ''; el._sl = sl; const added = sl.open.slice(0, 5).every(x => String(o._ag || '').split('\n').map(y => y.trim()).includes(x)); return `<div class="mcl"><p class="h4t">${L('Since last time', 'من آخر مرة')}</p><p class="xmut" dir="auto">${L('From', 'من')} “${esc(sl.title.slice(0, 48))}”: <b>${sl.open.length}</b> ${L('of', 'من')} ${sl.total} ${L('still open', 'باقية')}</p><ul class="mcli">${sl.open.slice(0, 5).map(x => `<li dir="auto">${esc(x)}</li>`).join('')}</ul><div class="xrow"><button type="button" class="btn ghost sm" data-mcl ${added ? 'disabled' : ''}>${added ? L('On the agenda ✓', 'في جدول الأعمال ✓') : L('Add open items to the agenda', 'حط الباقي في جدول الأعمال')}</button></div></div>`; })()}
     <p class="h4t" style="margin-top:14px">${L('Invite message', 'رسالة الدعوة')}</p><div class="mcp" dir="auto">${esc(inv())}</div>
     <div class="xrow"><button type="button" class="btn ghost sm" data-mcc>${L('Copy', 'انسخ')}</button><button type="button" class="btn ghost sm" data-mcw>${L('Send on WhatsApp', 'أرسل على الواتساب')}</button><button type="button" class="btn sm" data-mcm>${L('After the meeting: notes → action checklist', 'بعد الاجتماع: الملاحظات ← قائمة مهام')}</button></div>
     <p class="xmut">${L('You send the invite yourself. Nothing is recorded without everyone’s OK.', 'إنت اللي ترسل الدعوة. ولا شي يتسجل بدون موافقة الكل.')}</p>`;
@@ -264,6 +279,7 @@ function meetCard(o, m) {
   draw();
   el.addEventListener('click', e => {
     const sw = e.target.closest('[data-mcs]'); if (sw) { o._mc[sw.dataset.mcs] = !on(sw.dataset.mcs); A.save(); draw(); const b = el.querySelector(`[data-mcs="${sw.dataset.mcs}"]`); if (b) b.focus(); return; }
+    if (e.target.closest('[data-mcl]') && el._sl) { const cur = String(o._ag || '').split('\n').map(x => x.trim()).filter(Boolean); el._sl.open.slice(0, 5).forEach(x => { if (!cur.includes(x)) cur.push(x); }); o._ag = cur.slice(0, 5).join('\n').slice(0, 400); o._mc.agenda = true; A.save(); draw(); const b = el.querySelector('[data-mcl]'); if (b) b.focus(); return; }
     if (e.target.closest('[data-mcc]')) { try { navigator.clipboard && navigator.clipboard.writeText(inv()); } catch (_) {} e.target.textContent = L('Copied ✓', 'انسخ ✓'); return; }
     if (e.target.closest('[data-mcw]')) { window.open('https://wa.me/?text=' + encodeURIComponent(inv()), '_blank', 'noopener'); return; }
     if (e.target.closest('[data-mcm]')) { const ib = document.getElementById('ideas'); if (ib) { ib.click(); const k = document.querySelector('#pop [data-pk="minutes"]'); if (k) k.click(); const pp = document.getElementById('pop'); if (pp) pp.classList.remove('show'); const q = document.getElementById('q'); if (q) q.focus(); } }

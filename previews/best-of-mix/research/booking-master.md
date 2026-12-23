@@ -251,3 +251,11 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Suggested for restaurants/cafés, events/venues, hotels/tours, gyms/courts; coworking, meeting rooms, studios and majlis now match the hotels/venues list
 - Fix: page script now added when a page has spaces (before only for dated items)
 - Library: 38 sections. Running total: about 849
+
+## 23 Dec round 19 (22:50 Dubai, research round): 66 products checked
+- sweep-AD.md: 21 AI meeting tools (Granola, Fellow, Hugo, Read.ai, tl;dv, Fathom, Krisp, Avoma, Supernormal, Tactiq, Bluedot, Jamie, Sembly, MeetGeek, Circleback, Notta, Hedy, Spinach, Grain, Plaud NotePin, Claap). Search results only (vendor pages blocked)
+- sweep-AE.md: 24 personal and family organisers (no Arabic-first family organiser found: a gap for PHONIEX)
+- sweep-AF.md: 21 Gulf and MENA booking products (HalalBooking, The Chefz, Darent, Filkhedma, DabaDoc, Rehlat, Biletix, Passo, Tazkarti, Melo, ...)
+- Built: "Since last time" on the meeting checklist: reads the latest meeting notes (prefers the same people), shows "N of M still open", one tap adds the open items to the new agenda and invite (up to 5). Read only, nothing sent.
+- Next candidates: privacy level chips (ladies only / family / shared) on spaces; "too tight" lead-time warning on renewals; "describe it, get options" job card; release windows and pencilled dates; mixed-language minutes; "Later box"
+- Running total: about 915
