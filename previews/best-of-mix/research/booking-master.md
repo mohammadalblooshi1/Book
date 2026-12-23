@@ -282,3 +282,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Gallery upgraded with "Book this look" (sweep-AG Nailie idea, PHONIEX version): a photo line can end with – and one of the owner's services; the photo gets a caption and a button that picks that service in the form (smart match: "Bridal henna" → "Henna"), or adds "Look: …" to the note if no service matches, then scrolls to booking. Only the latest pick is marked.
 - Arabic labels on the page itself for spaces and looks (أبا هذا، احجز هالستايل)
 - Running total: about 983
+
+## 24 Dec round 24 (03:50 Dubai, sections round)
+- New section "Session plans" (kind plans; sweep-AG flowww "plan to bookings", PHONIEX version): one line per plan in the owner's words: name – N sessions – every N days/weeks/months (EN or Arabic, incl. أسبوعين). Card with one dot per session; "See the dates" lists every date from the day picked in the form (or tomorrow), "Ask for the whole plan" puts the plan and dates in the request (replaces an earlier plan line, never duplicates). The business confirms each visit.
+- Suggested for beauty, clinics, gyms and education. Library: 40 sections. Running total: about 983
