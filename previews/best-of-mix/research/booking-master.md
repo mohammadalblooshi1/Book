@@ -176,3 +176,6 @@ New running total: **about 656** (576 + 80).
 - Agent-ready booking pages: schema.org LocalBusiness/EventVenue data from the owner's own details only (name, about, city, phone, services; price only when written like "AED 80"); safe against code in names
 - Add-ons per service: owner lists extras (per service with "Service:"), customer ticks them, they go into the WhatsApp request; "The business confirms add-ons and any price with you."
 - Running total unchanged: about 656 products + 96 in the market list
+
+## 23 Dec round 8 (11:50 Dubai, polish from the market list)
+- Visible "Motion off" switch on every page (phx-motion.js): stills all CSS animation, the phoenix canvas and autoplay video, remembered on this device; tab under the language tab, in the homepage header on computers and in the footer on phones
