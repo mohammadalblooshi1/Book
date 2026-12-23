@@ -1413,3 +1413,5 @@ Urgent help || للحالات المستعجلة
 Say how you handle urgent cases. For emergencies, point people to the local emergency number. || قول كيف تتعامل ويا الحالات المستعجلة. وفي الطوارئ، دلّ الناس على رقم الطوارئ المحلي.
 Best times to visit || أحسن أوقات للزيارة
 Help people pick a calm time. Add a small perk for quiet times if you like. || ساعد الناس يختارون وقت هادي. ولو تبا، حط ميزة بسيطة للأوقات الهادية.
+Spaces to choose || أماكن تختار منها
+One space per line: name – your own photo link (optional) – a short note. Customers can ask for one. || كل مكان في سطر: الاسم – رابط صورتك (اختياري) – ملاحظة قصيرة. والعميل يقدر يطلب واحد منها.

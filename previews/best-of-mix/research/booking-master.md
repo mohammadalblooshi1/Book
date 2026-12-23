@@ -245,3 +245,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 23 Dec, user request: meeting checklist (from a Muse / Fireflies post the user shared)
 - Built: "Meeting checklist" card on every meeting in the assistant: switches (agenda with up to 5 topics, keep it short, PHONIEX takes the notes with everyone's OK, invite only who decides, everyone gets a turn); a ready invite message (copy / WhatsApp); "After the meeting: notes → action checklist" opens the existing minutes mode (which already makes each person's ticked part). Saved per meeting.
 - Fixed while testing: Arabic "اجتماع ..." now makes a meeting (was a form) in the offline demo; sidebar recents always keep room on short screens (menu scrolls); language + motion buttons moved off the sidebar into the top bar (phones: into the side menu footer so the title stays readable)
+
+## 23 Dec round 18 (21:50 Dubai, sections round)
+- New section "Spaces to choose" (kind spaces): one line per space: name – owner's own photo link (optional) – short note. Cards with photo; "Ask for this one" adds "Preferred space: …" to the booking note (once) and scrolls to the form. From sweep-AB (Tixly "see your spot"), PHONIEX version
+- Suggested for restaurants/cafés, events/venues, hotels/tours, gyms/courts; coworking, meeting rooms, studios and majlis now match the hotels/venues list
+- Fix: page script now added when a page has spaces (before only for dated items)
+- Library: 38 sections. Running total: about 849
