@@ -1,5 +1,5 @@
 # PHONIEX booking research: master list
-Running total of booking websites/apps checked one by one (with a source link each): **about 576**, plus aggregate sources (G2/Capterra category pages, UAE app charts, Sensor Tower UAE travel, award juries).
+Running total of booking websites/apps checked one by one (with a source link each): **about 656**, plus aggregate sources (G2/Capterra category pages, UAE app charts, Sensor Tower UAE travel, award juries).
 Count is honest: each report below says how many it actually checked; overlaps removed by name.
 
 | Date | Report | Products checked | Focus |
@@ -142,3 +142,21 @@ New running total: **about 576** (511 + 65). Note: one search result (an Evite h
 - Clear "Please choose a time first." message (instead of the browser bubble on a folded field), scrolls to the times
 - "Can't find a time?" row: the two underlined links became one tidy row of two pill buttons (Tell me when one opens · Ask them to call me)
 Running total unchanged: **about 576**.
+
+## 23 Dec round 5 (04:28 Dubai, research round)
+| Date | Report | Products checked | Focus |
+|---|---|---|---|
+| 23 Dec | sweep-S.md | 22 | restaurants, cafés, bakeries, food trucks (12 UAE/GCC, 10 global), snippet-level |
+| 23 Dec | sweep-T.md | 31 | hotels, stays, boats, tours, museums, theme parks (11 UAE/KSA, 20 global), snippet-level |
+| 23 Dec | sweep-U.md | 27 | professional services: PRO/typing, notary, tax, banks, viewings, vets, tailors, laundry, repairs, driving, kids' activities (9 UAE/GCC, 18 global), snippet-level |
+New running total: **about 656** (576 + 80).
+
+### Built 23 Dec (round 5)
+- "Leave it with us" drop-off (U1): owner sets "ready in about N days"; the page shows a drop-off note with a ready-by day (open days only), the WhatsApp adds it, the confirmation card shows it as a request
+- After-hours honesty (S2 part): a request sent while the business is closed says when they will see it ("when they open: today at 09:00")
+- Builder: "New page" uses an Undo bar (9 s, Ctrl/Cmd+Z) instead of an "Are you sure?" popup (R2)
+
+### New candidates from 23 Dec round 5
+- Nothing to pay until they say yes (S1, S) · First, second, third choice in one request (S2, S/M) · Batch drop with order window (S3, M) · It's ready ping (S)
+- Not this one? Try this, after a failed rule (T1, S) · Need more time? change request in chat (T2, M) · Pick up where you left off (T3, S)
+- After the try: keep going? (U2, S) · Found something else? You decide (U3, S/M)

@@ -1339,3 +1339,6 @@ For your privacy I don’t keep ID or passport numbers. The date is enough. || �
 Number removed || حذفت الرقم
 How to get ready (optional, one per line). Start a line with a service name and a colon if it is only for that service. || كيف يتجهز الزبون (اختياري، كل وحدة في سطر). ابدأ السطر باسم الخدمة ونقطتين لو هي لخدمة وحدة بس.
 Labelled hours (optional, one per line): any label, then its days and times || أوقات لها اسم (اختياري، كل وحدة في سطر): أي اسم، وبعده الأيام والساعات
+Started a new page. || بديت صفحة يديدة.
+Drop-off work (repairs, tailoring, laundry, paperwork): ready in about how many days? (optional) || شغل يتسلّم ويرجع (تصليح، خياطة، غسيل، معاملات): يكون جاهز بعد كم يوم تقريباً؟ (اختياري)
+e.g. 3 (leave empty if customers stay for the service) || مثلاً 3 (خلّه فاضي لو الزبون يقعد وقت الخدمة)
