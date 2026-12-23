@@ -241,3 +241,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Measured home/assistant/builder on a slow 4G profile (all first paint under 0.9 s locally)
 - Home: phoenix video no longer preloads before it plays; with motion off (or reduced motion) it is not downloaded at all, the still picture shows instead (about 414 KB saved); the doors phoenix now uses a 192 px copy (13 KB instead of 85 KB) and loads lazily (not at all on phones, where it is hidden)
 - Running total: about 849
+
+## 23 Dec, user request: meeting checklist (from a Muse / Fireflies post the user shared)
+- Built: "Meeting checklist" card on every meeting in the assistant: switches (agenda with up to 5 topics, keep it short, PHONIEX takes the notes with everyone's OK, invite only who decides, everyone gets a turn); a ready invite message (copy / WhatsApp); "After the meeting: notes → action checklist" opens the existing minutes mode (which already makes each person's ticked part). Saved per meeting.
+- Fixed while testing: Arabic "اجتماع ..." now makes a meeting (was a form) in the offline demo; sidebar recents always keep room on short screens (menu scrolls); language + motion buttons moved off the sidebar into the top bar (phones: into the side menu footer so the title stays readable)

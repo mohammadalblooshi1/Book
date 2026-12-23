@@ -44,7 +44,8 @@
     b.style.cssText = "position:fixed;left:0;top:46%;z-index:9999;border:1px solid #5A3A28;border-left:0;border-radius:0 12px 12px 0;background:#1A1411;color:#FF9F43;font:700 13px Inter,'Noto Kufi Arabic',sans-serif;padding:9px 8px;cursor:pointer;opacity:.9";
     b.onclick = function () { try { localStorage.setItem(KEY, on ? "en" : "ar"); } catch (_) {} location.reload(); };
     var tl = document.querySelector('[data-phx-tools]');
-    if (tl) { b.removeAttribute('style'); b.className = 'round'; b.style.cssText = 'cursor:pointer;font-weight:700;color:inherit'; tl.after(b); }
+    var nw = tl && tl.getAttribute('data-phx-narrow'), nb = nw && innerWidth < 560 && document.querySelector(nw);
+    if (tl) { b.removeAttribute('style'); b.className = 'round'; b.style.cssText = 'cursor:pointer;font-weight:700;color:inherit' + (nb ? ';flex:none' : ''); if (nb) nb.appendChild(b); else tl.after(b); }
     else document.body.appendChild(b);
   }
   function start() {

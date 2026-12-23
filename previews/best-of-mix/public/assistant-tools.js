@@ -29,6 +29,14 @@ css.textContent = `
 .tl>span{flex:1;min-width:0;overflow-wrap:anywhere}
 .tl small{color:var(--dim);font-size:12px;flex:none}
 .tl.done>span{color:var(--dim);text-decoration:line-through}
+.mcs{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.mcs>span{flex:1;min-width:0}
+.sw{width:44px;height:26px;border-radius:99px;border:1px solid var(--line);background:#2A1E17;flex:none;position:relative;padding:0;cursor:pointer;transition:background .2s}
+.sw::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:inset-inline-start .2s}
+.sw[aria-checked=true]{background:var(--ok,#2E9E5B);border-color:transparent}
+.sw[aria-checked=true]::after{inset-inline-start:21px}
+.mca{width:100%;margin-top:6px}
+.mcp{white-space:pre-wrap;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
 .tick{width:28px;height:28px;border-radius:8px;border:1.5px solid #5A3A28;background:none;flex:none;display:grid;place-items:center;color:var(--ok);padding:0;font-weight:700}
 .tick[aria-pressed=true]{border-color:var(--ok);background:#12301F}
 .tick[aria-pressed=true]::after{content:'✓'}
@@ -220,6 +228,47 @@ function rcCard(o, m) {
   const draw = () => { el.innerHTML = `<span class="kind">${L('Ready-check', 'قبل لا نبدأ')}</span>` + rcHtml(o.key, true); };
   if (!RC[o.key]) o.key = 'other';
   draw(); bindRC(el, () => o.key, k => { o.key = RC[k] ? k : 'other'; draw(); A.save(); });
+  return el;
+}
+
+/* ---------- meeting checklist: switches before, action checklist after ---------- */
+const MEET_RE = /\b(meeting|meet|call|zoom|teams|google meet|interview|standup|stand-up|review|workshop|catch.?up)\b|اجتماع|ميتنج|ميتينغ|مكالمة|مقابلة|لقاء/i;
+const MC = [
+  ['agenda', 'Agenda for the meeting', 'جدول أعمال للاجتماع', 1],
+  ['short', 'Keep it short', 'خله قصير', 0],
+  ['notes', 'PHONIEX takes the notes (with everyone’s OK)', 'العنقاء ياخذ الملاحظات (بموافقة الكل)', 1],
+  ['few', 'Invite only the people who decide', 'ادعِ بس اللي يقررون', 0],
+  ['turns', 'Everyone gets a turn to speak', 'كل واحد ياخذ دوره في الكلام', 0]
+];
+function meetCard(o, m) {
+  const el = document.createElement('div'); el.className = 'card';
+  o._mc = o._mc && typeof o._mc === 'object' ? o._mc : {};
+  const on = k => (k in o._mc ? !!o._mc[k] : !!(MC.find(x => x[0] === k) || [])[3]);
+  const inv = () => {
+    const ln = [L('Meeting: ', 'اجتماع: ') + (o.title || L('Meeting', 'اجتماع')) + (o.date || o.time ? ' · \u2066' + [o.date, o.time].filter(Boolean).join(' ') + '\u2069' : '')];
+    if (on('agenda')) { const t = String(o._ag || '').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 5); ln.push(L('Agenda:', 'جدول الأعمال:') + (t.length ? '\n' + t.map((x, i) => (i + 1) + '. ' + x).join('\n') : ' ' + L('to follow', 'بيوصلكم'))); }
+    if (on('short')) ln.push(L('We will keep it to ' + (+o.minutes || 30) + ' minutes.', 'بنخليه ' + (+o.minutes || 30) + ' دقيقة بس.'));
+    if (on('turns')) ln.push(L('Everyone gets a turn to speak.', 'كل واحد بياخذ دوره في الكلام.'));
+    if (on('notes')) ln.push(L('PHONIEX AI will take the notes only if everyone agrees. Reply if you prefer no notes.', 'العنقاء (ذكاء اصطناعي) بياخذ الملاحظات بس إذا الكل وافق. رد علي لو ما تبا ملاحظات.'));
+    return ln.join('\n\n');
+  };
+  const draw = () => {
+    const n = MC.filter(x => on(x[0])).length;
+    el.innerHTML = `<span class="kind">${L('Meeting checklist', 'قائمة الاجتماع')}</span>
+    <p class="d" style="margin-top:6px">${L('Switch on what this meeting needs. ', 'شغّل اللي يحتاجه هالاجتماع. ')}<b>${n}/${MC.length}</b></p>
+    ${MC.map(x => `<div class="mcs"><span dir="auto">${L(x[1], x[2])}</span><button type="button" class="sw" role="switch" data-mcs="${x[0]}" aria-checked="${on(x[0])}" aria-label="${esc(L(x[1], x[2]))}"></button></div>` + (x[0] === 'agenda' && on('agenda') ? `<textarea class="mca" rows="3" maxlength="400" dir="auto" data-mcag placeholder="${esc(L('One topic per line (up to 5)', 'كل موضوع في سطر (لين ٥)'))}">${esc(o._ag || '')}</textarea>` : '') + (x[0] === 'few' && on('few') ? `<p class="xmut">${L('Tip: people who only need the result can get the action list afterwards.', 'نصيحة: اللي يحتاجون النتيجة بس، يوصلهم ملخص المهام بعدين.')}</p>` : '')).join('')}
+    <p class="h4t" style="margin-top:14px">${L('Invite message', 'رسالة الدعوة')}</p><div class="mcp" dir="auto">${esc(inv())}</div>
+    <div class="xrow"><button type="button" class="btn ghost sm" data-mcc>${L('Copy', 'انسخ')}</button><button type="button" class="btn ghost sm" data-mcw>${L('Send on WhatsApp', 'أرسل على الواتساب')}</button><button type="button" class="btn sm" data-mcm>${L('After the meeting: notes → action checklist', 'بعد الاجتماع: الملاحظات ← قائمة مهام')}</button></div>
+    <p class="xmut">${L('You send the invite yourself. Nothing is recorded without everyone’s OK.', 'إنت اللي ترسل الدعوة. ولا شي يتسجل بدون موافقة الكل.')}</p>`;
+  };
+  draw();
+  el.addEventListener('click', e => {
+    const sw = e.target.closest('[data-mcs]'); if (sw) { o._mc[sw.dataset.mcs] = !on(sw.dataset.mcs); A.save(); draw(); const b = el.querySelector(`[data-mcs="${sw.dataset.mcs}"]`); if (b) b.focus(); return; }
+    if (e.target.closest('[data-mcc]')) { try { navigator.clipboard && navigator.clipboard.writeText(inv()); } catch (_) {} e.target.textContent = L('Copied ✓', 'انسخ ✓'); return; }
+    if (e.target.closest('[data-mcw]')) { window.open('https://wa.me/?text=' + encodeURIComponent(inv()), '_blank', 'noopener'); return; }
+    if (e.target.closest('[data-mcm]')) { const ib = document.getElementById('ideas'); if (ib) { ib.click(); const k = document.querySelector('#pop [data-pk="minutes"]'); if (k) k.click(); const pp = document.getElementById('pop'); if (pp) pp.classList.remove('show'); const q = document.getElementById('q'); if (q) q.focus(); } }
+  });
+  el.addEventListener('input', e => { if (e.target.matches('[data-mcag]')) { o._ag = e.target.value.slice(0, 400); A.save(); const p = el.querySelector('.mcp'); if (p) p.textContent = inv(); } });
   return el;
 }
 
@@ -722,6 +771,7 @@ window.PHX_msg = function (body, m) {
   if (r.type === 'parked' && r.parked) body.append(parkCard(r.parked, m));
   if (r.type === 'hand' && r.hand) body.append(handCard(r.hand, m));
   if (r.type === 'answer' && r.reply) minutesPart(body, m);
+  if (r.type === 'appointment' && r.appointment && MEET_RE.test(norm((r.appointment.title || '') + ' ' + (r.appointment.with || '') + ' ' + (r.appointment.note || '')))) body.append(meetCard(r.appointment, m));
   if (Array.isArray(r._mem) && r._mem.length && MEM.on) {
     const box = document.createElement('div'); box.className = 'xnote';
     box.innerHTML = `<b>${L('Shall I remember this?', 'أتذكر هذا؟')}</b>` + r._mem.map((c, i) => `<div class="xrow"><span dir="auto" style="flex:1 1 150px">${esc(c.text)}</span><button type="button" class="btn sm" data-mk="${i}">${L('Remember', 'تذكّر')}</button><button type="button" class="btn ghost sm" data-mn="${i}">${L('No', 'لا')}</button></div>`).join('');

@@ -23,7 +23,7 @@
     b.onclick = function () { try { localStorage.setItem(K, off ? 'on' : 'off'); } catch (_) {} location.reload(); };
     var hb = document.getElementById('lang2');
     var tl = document.querySelector('[data-phx-tools]');
-    if (tl) { b.removeAttribute('style'); b.className = 'round'; b.style.cssText = 'cursor:pointer;color:inherit;padding:0 12px'; var lg = document.getElementById('phxLang'); (lg && lg.parentNode === tl.parentNode ? lg : tl).after(b); }
+    if (tl) { b.removeAttribute('style'); b.className = 'round'; b.style.cssText = 'cursor:pointer;color:inherit;padding:0 12px'; var nw = tl.getAttribute('data-phx-narrow'), nb = nw && innerWidth < 560 && document.querySelector(nw); if (nb) { b.style.cssText = 'cursor:pointer;color:inherit;padding:0 12px;flex:none'; nb.appendChild(b); } else { var lg = document.getElementById('phxLang'); (lg && lg.parentNode === tl.parentNode ? lg : tl).after(b); } }
     var fc = tl ? null : document.querySelector('footer .in > div:last-child');
     if (tl) {}
     else if (hb && fc && innerWidth < 560) { b.removeAttribute('style'); b.style.cssText = 'display:flex;gap:6px;align-items:center;background:none;border:0;padding:6px 0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px'; b.insertAdjacentHTML('beforeend', '<span>' + (off ? (ar ? 'شغّل الحركة' : 'Motion on') : (ar ? 'وقّف الحركة' : 'Motion off')) + '</span>'); fc.appendChild(b); }
