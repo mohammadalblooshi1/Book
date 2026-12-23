@@ -236,3 +236,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: urgent exit in the booking chat. Emergency words (EN/AR) stop the booking: "call your local emergency number now (UAE: 999 police, 998 ambulance, 997 fire)", WhatsApp the business, or "not an emergency, continue". Urgent words show the owner's own "Urgent help" lines, look for the soonest free time, mark the request "Urgent", and give a WhatsApp link with the message filled in. From sweep-Z (Hyro) and sweep-X (Vetstoria)
 - New candidates (priority): AA1 spend cap + approve-in-chat (garages, repairs); AA2 eligibility window + before-expiry guard (dates only); AA3 hold until cleared ("needs our check first"); AB1 editable plan ("start from this, change it"); AB3 "see your spot" owner photo; AC2 count back from the big day (personal agent); AC3 trust tiers (regulars confirm instantly); AC1 snap to book (photo → service)
 - Running total: about 849
+
+## 23 Dec round 17 (20:50 Dubai, polish round: speed)
+- Measured home/assistant/builder on a slow 4G profile (all first paint under 0.9 s locally)
+- Home: phoenix video no longer preloads before it plays; with motion off (or reduced motion) it is not downloaded at all, the still picture shows instead (about 414 KB saved); the doors phoenix now uses a 192 px copy (13 KB instead of 85 KB) and loads lazily (not at all on phones, where it is hidden)
+- Running total: about 849

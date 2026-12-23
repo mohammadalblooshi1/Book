@@ -1114,7 +1114,7 @@ index 9cc0c60..373f4af 100644
    b.append(h('div',{class:'item'},h('span',{class:'note'},c.label),v&&v.url&&/^https:\/\//.test(v.url)?h('a',{href:v.url,target:'_blank',rel:'noopener',style:'display:block'},'Open '+v.name):h('p',{dir:'auto',style:'margin:2px 0 0;white-space:pre-wrap'},show(v)||'—')))})});
   $('rdlg').showModal()});
 diff --git a/public/home.html b/public/home.html
-index fd357f6..071b722 100644
+index fd357f6..77f7814 100644
 --- a/public/home.html
 +++ b/public/home.html
 @@ -2,8 +2,100 @@
@@ -1399,7 +1399,7 @@ index fd357f6..071b722 100644
 +      <div class="ctas"><a class="cta" href="/assistant.html" data-en="Try the assistant">كلّم المساعد</a><a class="cta" href="#h-all" style="background:none;border:1px solid var(--line);color:var(--ink)" data-en="Why it’s different">ليش هو مختلف</a></div>
      </div>
      <div class="askwrap">
-+      <div class="fly" id="fly"><video id="flyV" muted playsinline preload="auto" poster="/phoenix-fly.webp" aria-label="العنقاء طاير يسلّم عليك" data-aria-en="The PHONIEX phoenix flying in to greet you"><source src="/phoenix-fly.webm" type="video/webm"><source src="/phoenix-fly.mp4" type="video/mp4"></video><button type="button" class="again" id="flyAgain" aria-label="شوف مرة ثانية" data-aria-en="Watch again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
++      <div class="fly" id="fly"><video id="flyV" muted playsinline preload="none" poster="/phoenix-fly.webp" aria-label="العنقاء طاير يسلّم عليك" data-aria-en="The PHONIEX phoenix flying in to greet you"><source src="/phoenix-fly.webm" type="video/webm"><source src="/phoenix-fly.mp4" type="video/mp4"></video><button type="button" class="again" id="flyAgain" aria-label="شوف مرة ثانية" data-aria-en="Watch again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
        <div class="ask" aria-live="polite">
          <div class="who"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg><span data-en="PHONIEX assistant">مساعد العنقاء</span><em data-en="AI">ذكاء اصطناعي</em></div>
 -        <div class="bub" data-en="Good afternoon. What would you like to arrange? Choose an occasion or type your request.">هلا والله! شو نرتّب اليوم؟ اختر مناسبة، أو اكتبها على كيفك.</div>
@@ -1441,7 +1441,7 @@ index fd357f6..071b722 100644
 +  <h2 data-en="Who is PHONIEX for?">العنقاء لمن؟</h2>
 +  <p class="lead" data-en="For you and your family, and for any business. Choose your door.">لك ولأهلك، ولأي محل أو شركة. اختر بابك.</p>
 +  <div class="dd" id="dd">
-+    <img class="dphx" id="dphx" src="/phoenix-cut.webp" alt="" width="860" height="650" aria-hidden="true">
++    <img class="dphx" id="dphx" src="/phoenix-cut-192.webp" alt="" width="192" height="145" aria-hidden="true" loading="lazy" decoding="async">
 +    <div class="door" data-door="me" tabindex="-1">
 +      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
 +      <h3 data-en="For me and my family">لي ولأهلي</h3>
@@ -1890,7 +1890,7 @@ index fd357f6..071b722 100644
 +function go(){f.classList.remove('done');try{v.currentTime=0}catch(e){}var p=v.play();if(p&&p.catch)p.catch(done)}
 +v.addEventListener('ended',done);
 +b.addEventListener('click',go);
-+if(still){v.addEventListener('loadeddata',function(){try{v.currentTime=v.duration-0.05}catch(e){}done()},{once:true});v.load()}
++if(still){done()}
 +else if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}});io.observe(f)}else go();
 +})();
 +</script>
