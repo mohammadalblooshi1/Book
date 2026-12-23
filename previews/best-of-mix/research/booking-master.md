@@ -1,5 +1,5 @@
 # PHONIEX booking research: master list
-Running total of booking websites/apps checked one by one (with a source link each): **about 656**, plus aggregate sources (G2/Capterra category pages, UAE app charts, Sensor Tower UAE travel, award juries).
+Running total of booking websites/apps checked one by one (with a source link each): **about 705**, plus aggregate sources (G2/Capterra category pages, UAE app charts, Sensor Tower UAE travel, award juries).
 Count is honest: each report below says how many it actually checked; overlaps removed by name.
 
 | Date | Report | Products checked | Focus |
@@ -184,3 +184,17 @@ New running total: **about 656** (576 + 80).
 - 6 more sections (34 in all): Programme, Why choose us, Licences and awards (real only), Brands we use, News (newest first), Video tour (YouTube/Vimeo, privacy-friendly player)
 - New "rows" layout for price list, menu, products, timetable, branches and programme: name left, price/time right, dashed dividers
 - Suggestions per business type extended (salon: brands, video; clinic: licences, highlights; events: programme, video; education: programme, news, licences)
+
+## 23 Dec round 10 (13:50 Dubai, research round)
+| Date | Report | Products checked | Focus |
+|---|---|---|---|
+| 23 Dec | sweep-V.md | 25 | fitness, studios, courts, golf, climbing, kids' sports (8 UAE/KSA, 17 global), snippet-level |
+| 23 Dec | sweep-W.md | 24 | car wash, garages, tyres, inspection, EV charging, chauffeur, tint (8 UAE/GCC, 16 global), snippet-level |
+New running total: **about 705** (656 + 49), plus 96 in the market list.
+
+### Built 23 Dec (round 10)
+- "Change the time instead" offered first when a customer asks the chat to cancel (improves the existing cancel flow; market list item)
+- "Due again" reminder (W1): owner sets days per service ("Haircut: 28"); the confirmation card offers "Remind me then", a calendar reminder kept on the customer's own phone
+
+### New candidates (round 10)
+- Choose your size, picture tiles (W2, M) · Not on the list? "needs a look" row (W3, S) · Transfer proof the owner ticks (V1, S/M) · Fair draw for busy times (V2, M) · Notice time-stamped (V3, S)

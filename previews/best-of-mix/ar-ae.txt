@@ -1400,3 +1400,4 @@ Only real licences and awards you hold. || بس التراخيص والجوائ�
 Start each line with the date (2027-01-05). Newest shows first. || ابدأ كل سطر بالتاريخ (2027-01-05). الأحدث يطلع أول.
 One YouTube or Vimeo link. || رابط واحد من يوتيوب أو فيميو.
 Paste a YouTube or Vimeo link. || حط رابط يوتيوب أو فيميو.
+Repeat reminder (optional): after how many days should a customer come again? A number for all services, or one line per service like "Car wash: 30". || تذكير بالرجعة (اختياري): بعد كم يوم المفروض يرجع الزبون؟ رقم واحد لكل الخدمات، أو سطر لكل خدمة مثل "غسيل سيارة: 30".
