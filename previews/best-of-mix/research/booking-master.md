@@ -160,3 +160,9 @@ New running total: **about 656** (576 + 80).
 - Nothing to pay until they say yes (S1, S) · First, second, third choice in one request (S2, S/M) · Batch drop with order window (S3, M) · It's ready ping (S)
 - Not this one? Try this, after a failed rule (T1, S) · Need more time? change request in chat (T2, M) · Pick up where you left off (T3, S)
 - After the try: keep going? (U2, S) · Found something else? You decide (U3, S/M)
+
+## 23 Dec round 6 (08:28 Dubai, polish round)
+- Confirmation card: "Ready by about" moved right under the date, smaller heading, "They confirm the exact day." line
+- Drop-off businesses: "Drop it off at 09:00" instead of "Arrive 10 minutes early"
+- Closed-now note: calm side-bar style; stray full stop before "Open the map" removed
+- Running total unchanged: about 656
