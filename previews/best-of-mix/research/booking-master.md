@@ -259,3 +259,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Since last time" on the meeting checklist: reads the latest meeting notes (prefers the same people), shows "N of M still open", one tap adds the open items to the new agenda and invite (up to 5). Read only, nothing sent.
 - Next candidates: privacy level chips (ladies only / family / shared) on spaces; "too tight" lead-time warning on renewals; "describe it, get options" job card; release windows and pencilled dates; mixed-language minutes; "Later box"
 - Running total: about 915
+
+## 23 Dec round 20 (23:50 Dubai, polish round)
+- Spaces to choose: words like Ladies only, Family, Private, Shared, Kids, Quiet, Accessible (EN and Emirati Arabic: للحريم، عائلي، خاص، مشترك ...) now show as tags on each space, and go with the request ("Preferred space: Majlis corner (Family, Private)"). From sweep-AF HalalBooking, PHONIEX version; owner's own words only
+- Running total: about 915
