@@ -267,3 +267,13 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 24 Dec round 21 (00:50 Dubai, sections round)
 - New section "Booking opens" (kind opens): one line per date: the day bookings open – what opens. Before: "Opens in N days" + "Add a reminder" (calendar file with an alert the evening before). From the day: "Open now · book below" + "Book now" for two weeks, then it hides. Dubai time. From sweep-AF Passo / Dar Al Munasbat release windows, PHONIEX version
 - Suggested for education, events and venues, gyms and courts, hotels and tours. Library: 39 sections. Running total: about 915
+
+## 24 Dec round 22 (01:50 Dubai, research round): 68 products checked
+- sweep-AG.md: 20 beauty/wellness (Minimo, Nailie, Nailbook, Rakuten Beauty Agent, OZmall, Gangnam Unni, YeoTi, Babitalk, Meituan medical beauty, Yes Madam, Vanitee, BEWE, Koibox, flowww, Glowday, Consentz, Clinicminds, Zoyya, TIMIFY, Beauty Date)
+- sweep-AH.md: 25 car and home services (WhoCanFixMyCar, YourMechanic, AutoVitals, Shop-Ware, Autoflow, CarAdvise, Bosch Car Service, FIXD, Zapmap, PlugShare, EverWash, myTVS, ResponsiBid, Muval, Dolly, HireAHelper, Homeaglow, eMop, Molly Maid, FieldRoutes, Neighborly, Hipages, MyBuilder, Fixly, Housejoy)
+- sweep-AI.md: 23 education, government and queues (TutorBird, Pearson VUE, Prometric, ProctorU, Concept3D, YouVisit, Kryterion, Symplicity, Ellucian, PTCFast, ParentSquare, Penji, TutorTrac, Upswing, Queue-it, Queue-Fair, Ombori, LobbyCentral, ServiceOntario, QueueBee, HK Immigration, Eltropy, WaitWell)
+- All from search results (vendor pages blocked); unverified rows marked in each file
+- Built: renewal "pace" line (from sweep-AE Motion idea): things still to get ready on the ready-check vs weeks left → "Tight · start this week" / "On track" / "Everything ticked". Only the user's own ticks and the date.
+- Polish: assistant cards' dark rows, inputs and white status text now readable in Desert Dawn (renewals, meeting notes, ready-check)
+- Next candidates: approve extra work mid-job (keep my original); "one trip" family bundle; book this look (photo tiles); instant quote from a few questions; owed-time credits; plan to bookings
+- Running total: about 983

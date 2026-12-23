@@ -205,3 +205,10 @@ html[lang=ar] body .hero h1{font-size:clamp(1.9em,4.2vw,2.8em);line-height:1.4}
 html[lang=ar] body .hero h1 .h1alt{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-size:.42em;line-height:1.5}
 /* phone: the live-sky label sits under the hero instead of over the text */
 @media (max-width:600px){html body .skytag{position:static;display:flex;width:max-content;max-width:calc(100% - 32px);margin:14px auto 0}}
+/* assistant cards: rows, inputs and status lines that were made for the dark theme */
+html body .card .tl,html body .xin{background:#FBF5EC;color:var(--ink)}
+html body .card .tl.done>span{color:#9A8573}
+html body .card p.d[style*="color:#fff"]{color:var(--ink)!important}
+html body .card .pace{background:#F6EEE3;border-color:#E9DCCB;color:var(--ink)}
+html body .card .pace.tight{background:#FCE6D2;border-color:#F0B98A;color:#7A3A0C}
+html body .card .pace.ok{background:#EAF4E6;border-color:#C8E0BF;color:#2F5A26}
