@@ -22,8 +22,11 @@
     b.style.cssText = 'position:fixed;left:0;top:calc(46% + 44px);z-index:9999;border:1px solid #E2C9A8;border-left:0;border-radius:0 12px 12px 0;background:#FFF8EE;color:#B4500A;padding:8px 9px;cursor:pointer;line-height:0;opacity:.92';
     b.onclick = function () { try { localStorage.setItem(K, off ? 'on' : 'off'); } catch (_) {} location.reload(); };
     var hb = document.getElementById('lang2');
-    var fc = document.querySelector('footer .in > div:last-child');
-    if (hb && fc && innerWidth < 560) { b.removeAttribute('style'); b.style.cssText = 'display:flex;gap:6px;align-items:center;background:none;border:0;padding:6px 0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px'; b.insertAdjacentHTML('beforeend', '<span>' + (off ? (ar ? 'شغّل الحركة' : 'Motion on') : (ar ? 'وقّف الحركة' : 'Motion off')) + '</span>'); fc.appendChild(b); }
+    var tl = document.querySelector('[data-phx-tools]');
+    if (tl) { b.removeAttribute('style'); b.className = 'round'; b.style.cssText = 'cursor:pointer;color:inherit;padding:0 12px'; var lg = document.getElementById('phxLang'); (lg && lg.parentNode === tl.parentNode ? lg : tl).after(b); }
+    var fc = tl ? null : document.querySelector('footer .in > div:last-child');
+    if (tl) {}
+    else if (hb && fc && innerWidth < 560) { b.removeAttribute('style'); b.style.cssText = 'display:flex;gap:6px;align-items:center;background:none;border:0;padding:6px 0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px'; b.insertAdjacentHTML('beforeend', '<span>' + (off ? (ar ? 'شغّل الحركة' : 'Motion on') : (ar ? 'وقّف الحركة' : 'Motion off')) + '</span>'); fc.appendChild(b); }
     else if (hb && hb.parentNode) { b.removeAttribute('style'); b.className = hb.className; b.style.cssText = 'display:inline-grid;place-items:center;line-height:0'; hb.parentNode.insertBefore(b, hb); }
     else document.body.appendChild(b);
     if (off) [].forEach.call(document.querySelectorAll('video[autoplay]'), function (v) { try { v.pause(); } catch (_) {} });

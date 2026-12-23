@@ -89,6 +89,7 @@ summary{cursor:pointer;font-weight:600}
 }
 .secs{margin:14px 0 0;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card,#fff)}.secs h3{margin:0 0 4px;font-size:16px}.shint{margin:8px 0 6px;font-size:13px;color:var(--mut)}.sopts{display:flex;flex-wrap:wrap;gap:6px}.sopt{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer;color:inherit}.sopt:hover{border-color:var(--or)}.sopt.has{background:rgba(226,120,40,.14);border-color:var(--or)}.smore{margin-top:8px}.smore summary{cursor:pointer;font-size:14px;color:var(--or);font-weight:600;padding:6px 0}.srow{display:flex;gap:4px;align-items:center;margin-bottom:4px}.sname{flex:1;text-align:start;border:1px solid var(--line);background:transparent;border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer;color:inherit}.sic{width:34px;height:34px;border:1px solid var(--line);background:transparent;border-radius:10px;cursor:pointer;font:inherit;color:inherit}.sic:disabled{opacity:.35;cursor:default}.sform{margin-top:10px}.sform .inp{margin-bottom:8px}.sErr{color:#B3261E}
 .undo{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;z-index:60;display:flex;align-items:center;gap:14px;background:#2A1A10;color:#FBF6EE;border-radius:999px;padding:10px 10px 10px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px;max-width:calc(100vw - 32px)}.undo[hidden]{display:none}.undo span{white-space:nowrap}.undo button{border:0;background:#E2A64B;color:#2A1A10;font:inherit;font-weight:700;border-radius:999px;padding:8px 16px;cursor:pointer}
+.more{border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin:6px 0 14px}.more[open]{padding-bottom:12px}.more>summary{cursor:pointer;list-style:none;padding:10px 0;font-weight:600;display:flex;gap:8px;align-items:center}.more>summary::-webkit-details-marker{display:none}.more>summary:before{content:'+';display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-weight:700}.more[open]>summary:before{content:'–'}.more>summary small{color:var(--mut);font-weight:400}
 </style>
 <link rel="stylesheet" href="/phx-dawn.css">
 <link rel="canonical" href="https://phoniexintelligence.com/builder.html"><link rel="icon" href="/icon.svg">
@@ -98,7 +99,7 @@ summary{cursor:pointer;font-weight:600}
 <div class="app">
  <div class="top">
   <a class="brand" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX</a><span class="tag">Builder</span>
-  <span class="sp"></span>
+  <span class="sp" data-phx-tools></span>
   <a class="round" href="assistant.html" aria-label="Assistant"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="lbl">PHONIEX AI</span></a>
   <button class="round" id="newBtn" type="button" aria-label="New page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">New page</span></button>
  </div>
@@ -118,6 +119,8 @@ summary{cursor:pointer;font-weight:600}
      <label for="bFriFrom">Friday hours (optional)</label><div class="g2"><input class="inp" id="bFriFrom" type="time" aria-label="Friday opens at"><input class="inp" id="bFriTo" type="time" aria-label="Friday closes at"></div>
      <p class="hint">Many places open later on Friday. Leave empty if Friday is like other days.</p>
      <label for="bClosed">Closed day</label><select class="inp" id="bClosed"><option value="">None</option><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select>
+     <label for="bAbout">About you (optional)</label><textarea class="inp" id="bAbout" dir="auto" placeholder="A short welcome for your clients" style="min-height:60px"></textarea>
+     <details class="more" id="bMore"><summary><span>More options</span> <small id="bMoreN"></small></summary><p class="hint" style="margin-top:0">All optional. Add only what fits your business.</p>
      <label for="bPolicy">Cancellation policy (optional)</label><input class="inp" id="bPolicy" maxlength="200" dir="auto" placeholder="e.g. Free cancellation up to 24 hours before">
      <label for="bRules">Before you book: rules customers should confirm (optional, one per line)</label><textarea class="inp" id="bRules" rows="3" maxlength="600" dir="auto" placeholder="e.g. Ages 12 and up&#10;Please arrive 10 minutes early&#10;Wear comfortable shoes"></textarea>
      <label for="bTags">Labelled hours (optional, one per line): any label, then its days and times</label><textarea class="inp" id="bTags" rows="2" maxlength="300" dir="auto" placeholder="e.g. Ladies only: Sun-Thu 10-2&#10;Families: Fri 4pm-10pm&#10;Kids: Sat 9-12"></textarea>
@@ -128,7 +131,7 @@ summary{cursor:pointer;font-weight:600}
      <div id="bWtyRow"><label for="bWarranty">Free return visit if the same problem comes back, within how many days? (optional)</label><input class="inp" id="bWarranty" type="number" min="0" max="365" inputmode="numeric" placeholder="e.g. 30 (leave empty if you don’t offer one)"></div>
      <p class="hint">Your page shows it with the line: "If there is a fee, the owner decides it, not the assistant."</p>
      <label id="bHomeRow" style="display:flex;gap:8px;align-items:center;margin:4px 0 10px;cursor:pointer"><input type="checkbox" id="bHome" style="width:18px;height:18px;accent-color:var(--or)"> Offer home visits (clients can add family members)</label>
-     <label for="bAbout">About you (optional)</label><textarea class="inp" id="bAbout" dir="auto" placeholder="A short welcome for your clients" style="min-height:60px"></textarea>
+     </details>
      <label>Colour</label><div class="colors" id="colors"></div>
      <div class="row"><button class="btn" id="buildBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.6L12 15.8 7.1 18.3l.9-5.6-4-3.9 5.6-.8z"/></svg>Build my page</button></div>
      <p class="note">Your page is ready in a second. Then change anything by chatting below.</p>
@@ -393,6 +396,8 @@ $('ics').onclick=()=>{if(!last)return;const s=new Date(last.d+'T'+last.t+':00+04
 <\/script>${bookExtras(d,EV,phone,fri,closed)}</body></html>`}
 
 /* ---------- state + preview ---------- */
+function moreCount(){const ids=['bPolicy','bRules','bTags','bPrep','bAddons','bDue','bReady','bWarranty'];let n=ids.filter(i=>$(i)&&$(i).value.trim()).length+($('bHome')&&$('bHome').checked?1:0);$('bMoreN').textContent=n?'· '+n+' '+(window.PHX_t?PHX_t('set'):'set'):''}
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#bMore'))moreCount()});document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#bMore'))moreCount()});
 function details(){return {name:$('bName').value.trim(),type:$('bType').value.trim(),city:$('bCity').value.trim(),services:services($('bServices').value),hours:$('bHours').value.trim(),phone:$('bPhone').value.trim(),about:$('bAbout').value.trim(),home:$('bHome').checked,friFrom:$('bFriFrom').value,friTo:$('bFriTo').value,closed:$('bClosed').value,policy:$('bPolicy').value.trim(),rules:$('bRules').value.trim(),addons:$('bAddons').value.trim(),due:$('bDue').value.trim(),ready:$('bReady').value.trim(),tags:$('bTags').value.trim(),prep:$('bPrep').value.trim(),warranty:Math.max(0,Math.min(365,parseInt($('bWarranty').value,10)||0)),color,...(window.PHXBX?PHXBX.get():{})}}
 function show(){const has=!!(page&&page.html);$('start').hidden=has;$('chat').hidden=!has;$('compose').hidden=!has;$('emptyPrev').hidden=has;$('frame').hidden=!has;
  if(has){$('frame').srcdoc=page.html;$('pTitle').textContent=page.name||'Your booking page';$('url').textContent=(page.name||'booking').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html · live preview';drawLog();drawSecs()}}
@@ -437,7 +442,7 @@ $('newBtn').onclick=()=>{const old=page;page=null;LS.set('phx_builder',null);sho
 
 /* ---------- edit details (rebuild instantly) ---------- */
 $('editBtn').onclick=()=>{const d=page.d||{};
- $('bHome').checked=!!d.home;$('bFriFrom').value=d.friFrom||'';$('bFriTo').value=d.friTo||'';$('bClosed').value=d.closed??'';$('bPolicy').value=d.policy||'';$('bRules').value=d.rules||'';$('bAddons').value=d.addons||'';$('bDue').value=d.due||'';$('bReady').value=d.ready||'';$('bTags').value=d.tags||'';$('bPrep').value=d.prep||'';$('bWarranty').value=d.warranty||'';window.PHXBX&&PHXBX.set(d);['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
+ $('bHome').checked=!!d.home;$('bFriFrom').value=d.friFrom||'';$('bFriTo').value=d.friTo||'';$('bClosed').value=d.closed??'';$('bPolicy').value=d.policy||'';$('bRules').value=d.rules||'';$('bAddons').value=d.addons||'';$('bDue').value=d.due||'';moreCount();$('bReady').value=d.ready||'';$('bTags').value=d.tags||'';$('bPrep').value=d.prep||'';$('bWarranty').value=d.warranty||'';window.PHXBX&&PHXBX.set(d);['bName','bType','bCity','bHours','bPhone','bAbout'].forEach(k=>{const key={bName:'name',bType:'type',bCity:'city',bHours:'hours',bPhone:'phone',bAbout:'about'}[k];$(k).value=d[key]||''});
  $('bServices').value=(d.services||[]).map(s=>s.name+(s.price?' - '+s.price:'')).join('\n');color=d.color||COLORS[0];markColor();
  typeCheck();$('start').hidden=false;$('chat').hidden=true;$('compose').hidden=true;$('scroll').scrollTop=0};
 

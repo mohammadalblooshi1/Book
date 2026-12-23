@@ -198,3 +198,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 
 ### New candidates (round 10)
 - Choose your size, picture tiles (W2, M) · Not on the list? "needs a look" row (W3, S) · Transfer proof the owner ticks (V1, S/M) · Fair draw for busy times (V2, M) · Notice time-stamped (V3, S)
+
+## 23 Dec round 11 (14:50 Dubai, polish round)
+- Builder form: the 9 optional extras (policy, rules, labelled hours, how to get ready, add-ons, repeat reminder, drop-off, return visit, home visits) now fold into one "More options" group with a "· N set" count; basics stay visible
+- Language and Motion buttons moved into the builder's top bar (they covered form labels); pages can now choose the spot with data-phx-tools

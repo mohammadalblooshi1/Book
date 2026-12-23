@@ -43,7 +43,9 @@
     b.setAttribute("aria-label", b.title);
     b.style.cssText = "position:fixed;left:0;top:46%;z-index:9999;border:1px solid #5A3A28;border-left:0;border-radius:0 12px 12px 0;background:#1A1411;color:#FF9F43;font:700 13px Inter,'Noto Kufi Arabic',sans-serif;padding:9px 8px;cursor:pointer;opacity:.9";
     b.onclick = function () { try { localStorage.setItem(KEY, on ? "en" : "ar"); } catch (_) {} location.reload(); };
-    document.body.appendChild(b);
+    var tl = document.querySelector('[data-phx-tools]');
+    if (tl) { b.removeAttribute('style'); b.className = 'round'; b.style.cssText = 'cursor:pointer;font-weight:700;color:inherit'; tl.after(b); }
+    else document.body.appendChild(b);
   }
   function start() {
     if (on) {
