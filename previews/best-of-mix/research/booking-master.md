@@ -219,3 +219,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Not sure what to book?" helper (owner's own up-to-3 questions; each answer can lead to a service; answers go into the request; chip "Not sure? Help me choose" in the booking chat). From market-features "Add" #8 (Calendly/Cal.com routing), PHONIEX version in chat
 - New candidates (priority): X1 urgent lane with held slots; X3 "I'm late" with a fix; Z1 rehearsal mode (owner watches PHONIEX answer tricky sample customers, marks gaps); Z4 "This can't wait" urgent exit (urgent line + 999/998); Y2 honest reply-time promise; Y3 know-the-total estimate card; Z3 paste their booking link (personal agent); X-next insurance accepted list (owner's list), private booking mode with neutral reminders; Y1 quiet-hour perk
 - Running total: about 776
+
+## 23 Dec round 14 (17:50 Dubai, polish round: accessibility)
+- Full WCAG 2 A/AA scan (axe-core) of home (EN+AR), assistant (empty and in a chat), builder, and a generated booking page with its chat open, at 390 and 1280
+- Fixed: builder Build/Preview tabs now proper tabs (role=tab, aria-selected follows); assistant recents list reachable by keyboard and named. Result: 0 violations on all 10 checks
+- Running total: about 776

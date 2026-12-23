@@ -162,7 +162,7 @@ index f1e27a6..2c1bad4 100644
    if (e.undone || !e.itemId) return false;
    const has = A.items.some(x => x.id === e.itemId);
 diff --git a/public/assistant.html b/public/assistant.html
-index 818df90..834e329 100644
+index 818df90..84dad90 100644
 --- a/public/assistant.html
 +++ b/public/assistant.html
 @@ -2,17 +2,20 @@
@@ -271,7 +271,7 @@ index 818df90..834e329 100644
  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
  <div class="app">
  <aside class="side" id="side" aria-label="PHONIEX menu">
-@@ -199,21 +206,26 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
+@@ -199,26 +206,31 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
   </div>
   <input id="search" placeholder="Search your chats and items" hidden style="margin:0 6px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px">
   <nav class="nav">
@@ -306,6 +306,12 @@ index 818df90..834e329 100644
   </nav>
   <button class="sec" id="pinT" aria-expanded="true">Pinned<svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 15 6-6 6 6"/></svg></button>
   <div class="list" id="pinned" style="flex:none;max-height:30vh"></div>
+  <div class="sec" style="cursor:default" id="recT">Recents</div>
+- <div class="list" id="recents"></div>
++ <div class="list" id="recents" tabindex="0" role="region" aria-label="Recents"></div>
+  <div class="sfoot"><div class="me" id="meIni" title="You">P</div><button class="newchat" id="newChat"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New chat</button></div>
+ </aside>
+ <div class="shade" id="shade"></div>
 @@ -237,6 +249,7 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
      <button class="kind-btn" id="lang" aria-label="Voice language">EN</button>
      <input type="file" id="photoIn" accept="image/*" hidden>
@@ -451,7 +457,7 @@ index 818df90..834e329 100644
  </body>
  </html>
 diff --git a/public/builder.html b/public/builder.html
-index 84433d0..85c65fe 100644
+index 84433d0..41aef37 100644
 --- a/public/builder.html
 +++ b/public/builder.html
 @@ -1,8 +1,10 @@
@@ -499,7 +505,7 @@ index 84433d0..85c65fe 100644
  .sub{color:var(--mut);margin:0 0 14px}
  label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
  .inp{width:100%;background:#120D0A;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-@@ -85,14 +87,19 @@ summary{cursor:pointer;font-weight:600}
+@@ -85,18 +87,23 @@ summary{cursor:pointer;font-weight:600}
   .body.show-edit .left,.body.show-preview .right{display:flex}
   .round .lbl{display:none}
  }
@@ -521,6 +527,11 @@ index 84433d0..85c65fe 100644
    <a class="round" href="assistant.html" aria-label="Assistant"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="lbl">PHONIEX AI</span></a>
    <button class="round" id="newBtn" type="button" aria-label="New page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">New page</span></button>
   </div>
+- <div class="tabs" role="tablist"><button id="tEdit" class="on">Build</button><button id="tPrev">Preview</button></div>
++ <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" id="tEdit" class="on">Build</button><button type="button" role="tab" aria-selected="false" id="tPrev">Preview</button></div>
+  <div class="body show-edit" id="body">
+   <section class="left" aria-label="Build your booking page">
+    <div class="scroll" id="scroll">
 @@ -104,7 +111,7 @@ summary{cursor:pointer;font-weight:600}
       <h1>Build your booking page</h1>
       <p class="sub">Tell us about your business. Your page appears on the right, and clients book you on WhatsApp.</p>
@@ -850,7 +861,15 @@ index 84433d0..85c65fe 100644
   $('bServices').value=(d.services||[]).map(s=>s.name+(s.price?' - '+s.price:'')).join('\n');color=d.color||COLORS[0];markColor();
   typeCheck();$('start').hidden=false;$('chat').hidden=true;$('compose').hidden=true;$('scroll').scrollTop=0};
  
-@@ -312,5 +484,6 @@ $('dDesk').onclick=()=>dev(false);$('dPhone').onclick=()=>dev(true);
+@@ -305,12 +477,13 @@ $('share').onclick=async()=>{const f=new File([page.html],(page.name||'booking')
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:page.name})}catch(_){}}else $('dl').click()};
+ 
+ /* ---------- layout ---------- */
+-function tab(t){$('body').className='body '+(t==='prev'?'show-preview':'show-edit');$('tEdit').classList.toggle('on',t!=='prev');$('tPrev').classList.toggle('on',t==='prev')}
++function tab(t){$('body').className='body '+(t==='prev'?'show-preview':'show-edit');$('tEdit').classList.toggle('on',t!=='prev');$('tPrev').classList.toggle('on',t==='prev');$('tEdit').setAttribute('aria-selected',t!=='prev');$('tPrev').setAttribute('aria-selected',t==='prev')}
+ $('tEdit').onclick=()=>tab('edit');$('tPrev').onclick=()=>tab('prev');
+ const dev=ph=>{$('stage').classList.toggle('phone',ph);$('dPhone').classList.toggle('on',ph);$('dDesk').classList.toggle('on',!ph);$('dPhone').setAttribute('aria-pressed',ph);$('dDesk').setAttribute('aria-pressed',!ph)};
+ $('dDesk').onclick=()=>dev(false);$('dPhone').onclick=()=>dev(true);
  show();
  }
  </script>
