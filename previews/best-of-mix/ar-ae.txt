@@ -1418,3 +1418,7 @@ One space per line: name – your own photo link (optional) – a short note. Wo
 Booking opens || الحجز يفتح
 Start each line with the day bookings open. Before it, customers see the days left and can add a reminder; after it, the line says “Open now” for two weeks. || ابدا كل سطر باليوم اللي يفتح فيه الحجز. قبله العميل يشوف كم يوم باقي ويقدر يضيف تذكير، وبعده يطلع “مفتوح الحين” لمدة أسبوعين.
 Add a reminder || أضف تذكير
+One photo link per line. Add – and one of your services to let customers tap “Book this look”. || كل رابط صورة في سطر. زيد – وحدة من خدماتك عشان العميل يضغط “احجز هالستايل”.
+Book this look || احجز هالستايل
+Ask for this one || أبا هذا
+Added to your request ✓ || انضاف لطلبك ✓

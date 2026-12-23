@@ -277,3 +277,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Polish: assistant cards' dark rows, inputs and white status text now readable in Desert Dawn (renewals, meeting notes, ready-check)
 - Next candidates: approve extra work mid-job (keep my original); "one trip" family bundle; book this look (photo tiles); instant quote from a few questions; owed-time credits; plan to bookings
 - Running total: about 983
+
+## 24 Dec round 23 (02:50 Dubai, polish round)
+- Gallery upgraded with "Book this look" (sweep-AG Nailie idea, PHONIEX version): a photo line can end with – and one of the owner's services; the photo gets a caption and a button that picks that service in the form (smart match: "Bridal henna" → "Henna"), or adds "Look: …" to the note if no service matches, then scrolls to booking. Only the latest pick is marked.
+- Arabic labels on the page itself for spaces and looks (أبا هذا، احجز هالستايل)
+- Running total: about 983
