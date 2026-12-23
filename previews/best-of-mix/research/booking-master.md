@@ -179,3 +179,8 @@ New running total: **about 656** (576 + 80).
 
 ## 23 Dec round 8 (11:50 Dubai, polish from the market list)
 - Visible "Motion off" switch on every page (phx-motion.js): stills all CSS animation, the phoenix canvas and autoplay video, remembered on this device; tab under the language tab, in the homepage header on computers and in the footer on phones
+
+## 23 Dec round 9 (12:50 Dubai, sections round)
+- 6 more sections (34 in all): Programme, Why choose us, Licences and awards (real only), Brands we use, News (newest first), Video tour (YouTube/Vimeo, privacy-friendly player)
+- New "rows" layout for price list, menu, products, timetable, branches and programme: name left, price/time right, dashed dividers
+- Suggestions per business type extended (salon: brands, video; clinic: licences, highlights; events: programme, video; education: programme, news, licences)

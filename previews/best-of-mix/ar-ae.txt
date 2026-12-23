@@ -1390,3 +1390,13 @@ Customers ask about products on WhatsApp. No online cart. || الزباين يس
 Start a line with a date like 2027-01-15. || ابدأ السطر بتاريخ مثل 2027-01-15.
 Add a link that starts with https:// || حط رابط يبدأ بـ https://
 Add-ons customers can tick (optional, one per line, with a price if you like). Start a line with a service name and a colon if it is only for that service. || إضافات يختارها الزبون (اختياري، كل وحدة في سطر، وحط السعر لو تبي). ابدأ السطر باسم الخدمة ونقطتين لو هي حق خدمة وحدة بس.
+Programme || البرنامج
+Why choose us || ليش تختارنا
+Licences and awards || التراخيص والجوائز
+Brands we use || الماركات اللي نستخدمها
+News || الأخبار
+Video tour || جولة بالفيديو
+Only real licences and awards you hold. || بس التراخيص والجوائز الحقيقية اللي عندك.
+Start each line with the date (2027-01-05). Newest shows first. || ابدأ كل سطر بالتاريخ (2027-01-05). الأحدث يطلع أول.
+One YouTube or Vimeo link. || رابط واحد من يوتيوب أو فيميو.
+Paste a YouTube or Vimeo link. || حط رابط يوتيوب أو فيميو.
