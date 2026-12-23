@@ -1404,3 +1404,5 @@ Repeat reminder (optional): after how many days should a customer come again? A 
 More options || خيارات زيادة
 All optional. Add only what fits your business. || كلها اختيارية. ضيف بس اللي يناسب شغلك.
 set || معبّأة
+Hide for now || خفّه الحين
+Show on page || راويه في الصفحة

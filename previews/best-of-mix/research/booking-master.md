@@ -202,3 +202,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 23 Dec round 11 (14:50 Dubai, polish round)
 - Builder form: the 9 optional extras (policy, rules, labelled hours, how to get ready, add-ons, repeat reminder, drop-off, return visit, home visits) now fold into one "More options" group with a "· N set" count; basics stay visible
 - Language and Motion buttons moved into the builder's top bar (they covered form labels); pages can now choose the spot with data-phx-tools
+
+## 23 Dec round 12 (15:50 Dubai, sections round)
+- "On this page" menu: when a booking page has 3+ sections, a sticky row of jump links (Services, Book, each section, Visit us) sits under the hero; smooth scroll, no sideways scroll on phones
+- "Hide for now" per section in the builder (kept, not shown; greyed in the list), hidden sections leave the menu too
+- Fix: sections always stay above "Visit us" after repeated saves
