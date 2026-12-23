@@ -224,3 +224,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Full WCAG 2 A/AA scan (axe-core) of home (EN+AR), assistant (empty and in a chat), builder, and a generated booking page with its chat open, at 390 and 1280
 - Fixed: builder Build/Preview tabs now proper tabs (role=tab, aria-selected follows); assistant recents list reachable by keyboard and named. Result: 0 violations on all 10 checks
 - Running total: about 776
+
+## 23 Dec round 15 (18:50 Dubai, sections round)
+- 3 new sections from today's research (owner's own words only): "Insurance we accept" (pills; note: only confirmed plans), "Urgent help" (list with an attention style: accent bar and dot; note points to local emergency number), "Best times to visit" (rows; quiet times, optional perk)
+- Added to fit lists: clinics (+vets, pharmacies) get insurance/urgent/best times; home services and car get urgent + best times; salons, cafés, gyms/courts, government/company, hotels/tours get best times
+- Fix: the "On this page" link to the first section now jumps correctly
+- Library: 37 sections. Running total: about 776
