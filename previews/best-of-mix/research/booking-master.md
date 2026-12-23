@@ -263,3 +263,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 23 Dec round 20 (23:50 Dubai, polish round)
 - Spaces to choose: words like Ladies only, Family, Private, Shared, Kids, Quiet, Accessible (EN and Emirati Arabic: للحريم، عائلي، خاص، مشترك ...) now show as tags on each space, and go with the request ("Preferred space: Majlis corner (Family, Private)"). From sweep-AF HalalBooking, PHONIEX version; owner's own words only
 - Running total: about 915
+
+## 24 Dec round 21 (00:50 Dubai, sections round)
+- New section "Booking opens" (kind opens): one line per date: the day bookings open – what opens. Before: "Opens in N days" + "Add a reminder" (calendar file with an alert the evening before). From the day: "Open now · book below" + "Book now" for two weeks, then it hides. Dubai time. From sweep-AF Passo / Dar Al Munasbat release windows, PHONIEX version
+- Suggested for education, events and venues, gyms and courts, hotels and tours. Library: 39 sections. Running total: about 915

@@ -1415,3 +1415,6 @@ Best times to visit || أحسن أوقات للزيارة
 Help people pick a calm time. Add a small perk for quiet times if you like. || ساعد الناس يختارون وقت هادي. ولو تبا، حط ميزة بسيطة للأوقات الهادية.
 Spaces to choose || أماكن تختار منها
 One space per line: name – your own photo link (optional) – a short note. Words like Ladies only, Family, Private or Shared show as tags. Customers can ask for one. || كل مكان في سطر: الاسم – رابط صورتك (اختياري) – ملاحظة قصيرة. كلمات مثل للحريم، عائلي، خاص أو مشترك تطلع كوسوم. والعميل يقدر يطلب واحد منها.
+Booking opens || الحجز يفتح
+Start each line with the day bookings open. Before it, customers see the days left and can add a reminder; after it, the line says “Open now” for two weeks. || ابدا كل سطر باليوم اللي يفتح فيه الحجز. قبله العميل يشوف كم يوم باقي ويقدر يضيف تذكير، وبعده يطلع “مفتوح الحين” لمدة أسبوعين.
+Add a reminder || أضف تذكير
