@@ -1342,3 +1342,37 @@ Labelled hours (optional, one per line): any label, then its days and times || �
 Started a new page. || بديت صفحة يديدة.
 Drop-off work (repairs, tailoring, laundry, paperwork): ready in about how many days? (optional) || شغل يتسلّم ويرجع (تصليح، خياطة، غسيل، معاملات): يكون جاهز بعد كم يوم تقريباً؟ (اختياري)
 e.g. 3 (leave empty if customers stay for the service) || مثلاً 3 (خلّه فاضي لو الزبون يقعد وقت الخدمة)
+Suggested for your business || مقترحة لشغلك
+Suggested for || مقترحة لـ
+All sections || كل الأقسام
+On your page || في صفحتك
+Move down || نزّله تحت
+Remove || شيل
+Your text, one item per line || كلامك، كل شي في سطر
+Save section || احفظ القسم
+Add to my page || ضيفه لصفحتي
+Please write at least one line. || اكتب سطر واحد على الأقل.
+Paste at least one photo link that starts with https:// || حط رابط صورة واحد على الأقل يبدأ بـ https://
+Section removed. || انشال القسم.
+Added || انضاف
+Updated || تحدّث
+Gallery || الصور
+Price list || الأسعار
+Packages || الباقات
+Class timetable || جدول الحصص
+Courses and term dates || الدورات ومواعيد الفصول
+How it works || كيف نشتغل
+Areas we cover || المناطق اللي نغطيها
+Before you come || قبل لا تيي
+What to bring || شو تييب وياك
+Questions || أسئلة
+Getting here || كيف توصل لنا
+Our policies || سياستنا
+Facilities || المرافق
+Languages we speak || اللغات اللي نتكلمها
+Kids and families || الأطفال والعائلات
+Gift a booking || أهدِ حجز
+What clients say || شو يقولون زباينّا
+Your own section || قسمك الخاص
+Write document types only. Never ask people to type ID or passport numbers. || اكتب نوع المستند بس. لا تطلب من حد يكتب رقم الهوية أو الجواز.
+Only real words from real clients, with their permission. || بس كلام حقيقي من زباين حقيقيين، وبموافقتهم.

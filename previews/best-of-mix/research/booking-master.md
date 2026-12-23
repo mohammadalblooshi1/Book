@@ -166,3 +166,8 @@ New running total: **about 656** (576 + 80).
 - Drop-off businesses: "Drop it off at 09:00" instead of "Arrive 10 minutes early"
 - Closed-now note: calm side-bar style; stray full stop before "Open the map" removed
 - Running total unchanged: about 656
+
+## 23 Dec (user request): section library in the builder
+- 20 sections owners fill with their own words (team, gallery, prices, packages, menu, class timetable, courses/term dates, how it works, areas covered, before you come, what to bring [document types only], questions, getting here, policies, facilities, languages, kids & families, gift a booking, what clients say [real words only], own section)
+- "Suggested for <business type>" first (10 business families), "All sections" below; add, edit, reorder, remove (with Undo); kept when the page is rebuilt; works without AI
+- Scheduled task now hourly (user: "make it 24 hors without stoping"), rotating research / polish / sections
