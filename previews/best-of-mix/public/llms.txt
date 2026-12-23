@@ -1,0 +1,26 @@
+# PHONIEX Intelligence
+
+> PHONIEX is one AI agent for bookings, reminders and meetings, in English and Arabic, for people, families and any business. No app to download.
+
+PHONIEX (phoniexintelligence.com) is an AI assistant you talk to in your own words. It is in preview.
+
+## For people and families
+- Renewal reminders before documents expire, family occasions, clinic visits and meetings.
+- Booking requests in plain words ("Dinner for six on Thursday"), for a clinic, a salon, a class, a restaurant or a meeting room.
+- A request reads "Request sent" until the place confirms. Only then is it a booking, and only then do reminders start. Three reminders at most.
+- Only document type and dates are kept. ID and passport numbers are never asked for or stored.
+
+## For any business
+- A booking page in minutes, where clients book on WhatsApp.
+- Sections chosen for the business type, written in the owner's own words.
+- Reminders for customers, follow-ups the owner approves, and planned social posts.
+
+## How it behaves
+- Nothing is booked or sent without your OK. During the preview, you approve and send every message yourself.
+- Every action is recorded in your activity log. Memory stays off unless you turn it on.
+
+## Pages
+- [Home](https://phoniexintelligence.com/): what PHONIEX does
+- [Assistant](https://phoniexintelligence.com/assistant.html): talk to PHONIEX
+- [Booking page builder](https://phoniexintelligence.com/builder.html): make a booking page for a business
+- [Privacy](https://phoniexintelligence.com/privacy.html)

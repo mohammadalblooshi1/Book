@@ -728,8 +728,15 @@ h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-weight:
   <svg class="big" viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>
   <h2 data-en="Tell PHONIEX what you need. It handles the rest.">قول لي شو نرتّب، والباقي عليّ</h2>
   <p class="lead" style="margin-inline:auto" data-en="In English and Arabic, for you, your family or your business. No app to download.">بالعربي أو بالإنجليزي، لك أو لعيلتك أو لشغلك. بدون تطبيق تنزّله.</p>
-  <div class="ctas"><a class="cta" href="/assistant.html" data-en="Try the assistant">كلّم المساعد</a></div>
+  <form class="wish" id="wish" action="/assistant.html" method="get" role="search">
+    <label for="wishIn" class="wl" data-en="What do you wish PHONIEX did for you?">شو تتمنى PHONIEX يسوي لك؟</label>
+    <div class="wb"><input id="wishIn" name="q" maxlength="300" dir="auto" autocomplete="off" data-ph-ar="مثلاً: ذكّرني أجدد رخصة السيارة قبل شهر" data-ph-en="e.g. Remind me to renew my car registration a month before" placeholder="مثلاً: ذكّرني أجدد رخصة السيارة قبل شهر"><button class="cta" type="submit" data-en="Ask PHONIEX">اسأل PHONIEX</button></div>
+    <p class="wn" data-en="Your wish opens the chat, and PHONIEX answers right away. Nothing is booked or sent without your OK.">أمنيتك تفتح المحادثة، وPHONIEX يرد عليك على طول. ولا شي ينحجز أو ينرسل بدون موافقتك.</p>
+  </form>
 </div></section>
+<style>.wish{max-width:640px;margin:22px auto 0;text-align:start}.wish .wl{display:block;font-weight:600;margin:0 0 8px;text-align:center}.wish .wb{display:flex;gap:8px;background:var(--card,#fff);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(107,70,40,.08)}.wish input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;padding:10px 14px;color:inherit;outline:0}.wish .wb:focus-within{border-color:var(--or,#B4500A);box-shadow:0 0 0 3px rgba(226,120,40,.18)}.wish .cta{white-space:nowrap;margin:0}.wish .wn{font-size:13px;color:var(--mut);text-align:center;margin:10px 0 0}@media(max-width:520px){.wish .wb{flex-direction:column;border-radius:20px}.wish .cta{width:100%}}</style>
+<script>(function(){var i=document.getElementById('wishIn'),f=document.getElementById('wish');if(!i||!f)return;var put=function(){i.placeholder=document.documentElement.lang==='en'?i.dataset.phEn:i.dataset.phAr};new MutationObserver(put).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});put();
+f.addEventListener('submit',function(e){if(!i.value.trim()){e.preventDefault();location.href='/assistant.html';}});})();</script>
 <div class="trust g"><div class="in">
   <!-- Owner to add: the name of who runs PHONIEX and the company licence number go here, once given. -->
   <p><b>PHONIEX Intelligence</b></p>

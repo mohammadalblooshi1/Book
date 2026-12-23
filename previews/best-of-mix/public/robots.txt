@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /workforce.html
+Disallow: /inbox.html
+Disallow: /forms.html
+
+Sitemap: https://phoniexintelligence.com/sitemap.xml
+# Plain-language summary for AI assistants: https://phoniexintelligence.com/llms.txt

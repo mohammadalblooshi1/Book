@@ -1084,7 +1084,7 @@ index 9cc0c60..373f4af 100644
    b.append(h('div',{class:'item'},h('span',{class:'note'},c.label),v&&v.url&&/^https:\/\//.test(v.url)?h('a',{href:v.url,target:'_blank',rel:'noopener',style:'display:block'},'Open '+v.name):h('p',{dir:'auto',style:'margin:2px 0 0;white-space:pre-wrap'},show(v)||'—')))})});
   $('rdlg').showModal()});
 diff --git a/public/home.html b/public/home.html
-index fd357f6..9f24b1e 100644
+index fd357f6..071b722 100644
 --- a/public/home.html
 +++ b/public/home.html
 @@ -2,8 +2,100 @@
@@ -1523,7 +1523,7 @@ index fd357f6..9f24b1e 100644
        <li class="st" data-s="2"><h3 data-en="The place confirms">المكان يأكّد</h3><p data-en="Only now does it become a booking, and only now do reminders start.">الحين بس يصير حجز، والحين بس تبدا التذكيرات.</p></li>
        <li class="st" data-s="3"><h3 data-en="One evening message">رسالة وحدة في الليل</h3><p data-en="Wednesday night, one short message about tomorrow, instead of many alerts.">ليلة الأربعاء، رسالة قصيرة وحدة عن باچر، بدال تنبيهات واجد.</p></li>
        <li class="st" data-s="4"><h3 data-en="One reminder, then quiet">تذكير واحد، وبعدها هدوء</h3><p data-en="An hour before, with where to go. After that, nothing more about it. Three reminders at most, ever.">قبل بساعة، ويّا وين تروح. وبعدها ولا شي. ثلاث تذكيرات بالكثير، دوم.</p></li>
-@@ -471,132 +706,33 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
+@@ -471,132 +706,40 @@ h1,h2,h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;font-weight:6
        <div class="scr" id="scr"></div>
      </div></div>
    </div>
@@ -1657,9 +1657,17 @@ index fd357f6..9f24b1e 100644
    <svg class="big" viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>
    <h2 data-en="Tell PHONIEX what you need. It handles the rest.">قول لي شو نرتّب، والباقي عليّ</h2>
 -  <p class="lead" style="margin-inline:auto" data-en="Available in English and Emirati Arabic. No app required.">بالإماراتي أو بالإنجليزي. بدون تطبيق تنزّله.</p>
+-  <div class="ctas"><a class="cta" href="/assistant.html" data-en="Try the assistant">كلّم المساعد</a></div>
 +  <p class="lead" style="margin-inline:auto" data-en="In English and Arabic, for you, your family or your business. No app to download.">بالعربي أو بالإنجليزي، لك أو لعيلتك أو لشغلك. بدون تطبيق تنزّله.</p>
-   <div class="ctas"><a class="cta" href="/assistant.html" data-en="Try the assistant">كلّم المساعد</a></div>
++  <form class="wish" id="wish" action="/assistant.html" method="get" role="search">
++    <label for="wishIn" class="wl" data-en="What do you wish PHONIEX did for you?">شو تتمنى PHONIEX يسوي لك؟</label>
++    <div class="wb"><input id="wishIn" name="q" maxlength="300" dir="auto" autocomplete="off" data-ph-ar="مثلاً: ذكّرني أجدد رخصة السيارة قبل شهر" data-ph-en="e.g. Remind me to renew my car registration a month before" placeholder="مثلاً: ذكّرني أجدد رخصة السيارة قبل شهر"><button class="cta" type="submit" data-en="Ask PHONIEX">اسأل PHONIEX</button></div>
++    <p class="wn" data-en="Your wish opens the chat, and PHONIEX answers right away. Nothing is booked or sent without your OK.">أمنيتك تفتح المحادثة، وPHONIEX يرد عليك على طول. ولا شي ينحجز أو ينرسل بدون موافقتك.</p>
++  </form>
  </div></section>
++<style>.wish{max-width:640px;margin:22px auto 0;text-align:start}.wish .wl{display:block;font-weight:600;margin:0 0 8px;text-align:center}.wish .wb{display:flex;gap:8px;background:var(--card,#fff);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(107,70,40,.08)}.wish input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;padding:10px 14px;color:inherit;outline:0}.wish .wb:focus-within{border-color:var(--or,#B4500A);box-shadow:0 0 0 3px rgba(226,120,40,.18)}.wish .cta{white-space:nowrap;margin:0}.wish .wn{font-size:13px;color:var(--mut);text-align:center;margin:10px 0 0}@media(max-width:520px){.wish .wb{flex-direction:column;border-radius:20px}.wish .cta{width:100%}}</style>
++<script>(function(){var i=document.getElementById('wishIn'),f=document.getElementById('wish');if(!i||!f)return;var put=function(){i.placeholder=document.documentElement.lang==='en'?i.dataset.phEn:i.dataset.phAr};new MutationObserver(put).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});put();
++f.addEventListener('submit',function(e){if(!i.value.trim()){e.preventDefault();location.href='/assistant.html';}});})();</script>
  <div class="trust g"><div class="in">
    <!-- Owner to add: the name of who runs PHONIEX and the company licence number go here, once given. -->
 -  <p><b>PHONIEX Intelligence</b> · <span data-en="from the UAE">من الإمارات</span></p>
@@ -1668,7 +1676,7 @@ index fd357f6..9f24b1e 100644
  </div></div>
  <div class="sadu thin"></div>
  <footer class="foot g"><div class="in">
-@@ -630,60 +766,25 @@ const t=(ar,e)=>en?e:ar;
+@@ -630,60 +773,25 @@ const t=(ar,e)=>en?e:ar;
  
  
  /* big text */
@@ -1739,7 +1747,7 @@ index fd357f6..9f24b1e 100644
  const lerp=(a,b,f)=>a+(b-a)*f;
  const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
  const mix=(a,b,f)=>{const A=hx(a),B=hx(b);return '#'+A.map((v,i)=>Math.round(lerp(v,B[i],f)).toString(16).padStart(2,'0')).join('')};
-@@ -693,14 +794,24 @@ const PH=[ // [name ar, name en, k1,k2,k3]
+@@ -693,14 +801,24 @@ const PH=[ // [name ar, name en, k1,k2,k3]
   ['النهار','Day','#10273F','#2F5878','#C9A57A'],
   ['العصر','Afternoon','#1A2436','#6A4A33','#D88A3E'],
   ['المغرب','Maghrib','#1E1026','#5A1E1A','#F26B1D']];
@@ -1770,7 +1778,7 @@ index fd357f6..9f24b1e 100644
   let a,b,f,label;
   const R=st.rise,S=st.set;
   if(m<R-70||m>S+75){a=b=PH[0];f=0;label=0}
-@@ -718,7 +829,7 @@ function sky(){const n=dubai(),st=sunTimes(n.doy),m=n.m;
+@@ -718,7 +836,7 @@ function sky(){const n=dubai(),st=sunTimes(n.doy),m=n.m;
   $('#stars').style.opacity=label===0?1:(label===4&&m>S+20?.6:0);
   $('#wins').style.opacity=label===0||m>S-10?.9:0;
   const tt=new Date(0,0,0,n.h,n.mi).toLocaleTimeString(en?'en-US':'ar-AE',{hour:'numeric',minute:'2-digit'});
@@ -1779,7 +1787,7 @@ index fd357f6..9f24b1e 100644
  }
  sky();setInterval(sky,60000);
  
-@@ -729,24 +840,21 @@ function speak(text,btn){if(!canSpeak)return;speechSynthesis.cancel();const u=ne
+@@ -729,24 +847,21 @@ function speak(text,btn){if(!canSpeak)return;speechSynthesis.cancel();const u=ne
   if(btn){btn.setAttribute('aria-pressed','true');u.onend=u.onerror=()=>btn.setAttribute('aria-pressed','false')}speechSynthesis.speak(u)}
  $('#listen').addEventListener('click',e=>{const b=e.currentTarget;if(b.getAttribute('aria-pressed')==='true'){speechSynthesis.cancel();b.setAttribute('aria-pressed','false');return}
   const txt=[...document.querySelectorAll('.ask .bub')].filter(x=>!x.hidden).map(x=>x.textContent).join('. ');speak(txt,b)});
@@ -1811,7 +1819,7 @@ index fd357f6..9f24b1e 100644
  
  
  let saved='en';try{if(localStorage.getItem('phx_lang_v')!=='2'){localStorage.setItem('phx_lang','en');localStorage.setItem('phx_lang_v','2')}saved=localStorage.getItem('phx_lang')||'en';if(localStorage.getItem('phx_big'))setBig(true)}catch(_){}
-@@ -755,5 +863,47 @@ setLang(saved==='en');
+@@ -755,5 +870,47 @@ setLang(saved==='en');
  document.documentElement.classList.remove('phx-pre');
  }
  </script>
@@ -2083,6 +2091,15 @@ index 901e186..6ccd622 100644
  <div class="wrap">
  <nav class="top"><a href="/">PHONIEX Intelligence</a><a href="/assistant.html">PHONIEX AI</a></nav>
  
+diff --git a/public/robots.txt b/public/robots.txt
+index 3248eb9..4863e16 100644
+--- a/public/robots.txt
++++ b/public/robots.txt
+@@ -5,3 +5,4 @@ Disallow: /inbox.html
+ Disallow: /forms.html
+ 
+ Sitemap: https://phoniexintelligence.com/sitemap.xml
++# Plain-language summary for AI assistants: https://phoniexintelligence.com/llms.txt
 diff --git a/public/room.html b/public/room.html
 index 37bf1f2..abafcff 100644
 --- a/public/room.html

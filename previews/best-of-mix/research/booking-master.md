@@ -207,3 +207,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - "On this page" menu: when a booking page has 3+ sections, a sticky row of jump links (Services, Book, each section, Visit us) sits under the hero; smooth scroll, no sideways scroll on phones
 - "Hide for now" per section in the builder (kept, not shown; greyed in the list), hidden sections leave the menu too
 - Fix: sections always stay above "Visit us" after repeated saves
+
+## 23 Dec, user request: ideas from metafor.io (checked 1 product: Metafor, UAE AI data engineer, https://metafor.io/)
+- Their best ideas: "What data wishes do you have?" free-text box; /llms.txt plain summary for AI assistants; "The plain truth: no hype, no made-up numbers"; light frosted-glass cards; serif accent word in headlines; "Missing yours? Tell us"
+- PHONIEX own versions built: (1) homepage closing "wish box": "What do you wish PHONIEX did for you?" typed wish opens the AI chat with it already asked (replaces the plain button, no duplicate); (2) /llms.txt plain-language summary, only facts already on the site, linked from robots.txt
+- Already had: honest wording rule (never invented numbers); JSON-LD on booking pages. Not taken: their cool blue-grey glass look (kept Desert Dawn)
+- Running total: about 706
