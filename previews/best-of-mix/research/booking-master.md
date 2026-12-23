@@ -171,3 +171,8 @@ New running total: **about 656** (576 + 80).
 - 20 sections owners fill with their own words (team, gallery, prices, packages, menu, class timetable, courses/term dates, how it works, areas covered, before you come, what to bring [document types only], questions, getting here, policies, facilities, languages, kids & families, gift a booking, what clients say [real words only], own section)
 - "Suggested for <business type>" first (10 business families), "All sections" below; add, edit, reorder, remove (with Undo); kept when the page is rebuilt; works without AI
 - Scheduled task now hourly (user: "make it 24 hors without stoping"), rotating research / polish / sections
+
+## 23 Dec round 7 (10:50 Dubai, from the market list)
+- Agent-ready booking pages: schema.org LocalBusiness/EventVenue data from the owner's own details only (name, about, city, phone, services; price only when written like "AED 80"); safe against code in names
+- Add-ons per service: owner lists extras (per service with "Service:"), customer ticks them, they go into the WhatsApp request; "The business confirms add-ons and any price with you."
+- Running total unchanged: about 656 products + 96 in the market list

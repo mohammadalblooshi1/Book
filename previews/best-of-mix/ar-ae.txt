@@ -1389,3 +1389,4 @@ Start each line with the last day of the offer. It hides by itself after that da
 Customers ask about products on WhatsApp. No online cart. || الزباين يسألون عن المنتجات في الواتساب. ما في سلة شراء.
 Start a line with a date like 2027-01-15. || ابدأ السطر بتاريخ مثل 2027-01-15.
 Add a link that starts with https:// || حط رابط يبدأ بـ https://
+Add-ons customers can tick (optional, one per line, with a price if you like). Start a line with a service name and a colon if it is only for that service. || إضافات يختارها الزبون (اختياري، كل وحدة في سطر، وحط السعر لو تبي). ابدأ السطر باسم الخدمة ونقطتين لو هي حق خدمة وحدة بس.
