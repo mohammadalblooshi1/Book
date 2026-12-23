@@ -46,6 +46,7 @@
     '.cbp{position:fixed;bottom:84px;right:18px;z-index:51;width:min(380px,calc(100vw - 24px));height:min(580px,calc(100vh - 110px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(40,25,10,.25);overflow:hidden}.cbp[hidden]{display:none}html[dir=rtl] .cbp{right:auto;left:18px}' +
     '.cbh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}.cbh small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4}.cbx{border:0;background:none;font-size:18px;cursor:pointer;color:var(--ink);padding:4px 8px}' +
     '.cbl{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}.cbb{max-width:88%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:15px;line-height:1.5}.cbb.me{align-self:flex-end;background:var(--c);border-color:var(--c);color:#fff}' +
+    '.cbb .urg-wa{display:inline-block;margin-top:8px;font-weight:700;color:var(--c);text-decoration:underline;text-underline-offset:3px}' +
     '.cbr{margin:6px 0;padding-inline-start:18px}.cbc{display:flex;flex-wrap:wrap;gap:6px}.cbc button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink);text-align:start}.cbc button:hover{border-color:var(--c)}' +
     '.cbc button.card{border-radius:14px;display:grid;gap:2px;flex:1 1 140px}.cbc button.card small{color:var(--c);font-weight:600}.cbc button.go{background:var(--c);border-color:var(--c);color:#fff}' +
     '.cbi{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);background:#fff}.cbi input{flex:1;min-width:0;padding:11px 12px}.cbi button{border:1px solid var(--line);background:#fff;border-radius:12px;width:44px;cursor:pointer;color:var(--ink);font:inherit}.cbi .cbs{background:var(--c);border-color:var(--c);color:#fff}.cbi .cbm.on{background:#FDE8D7}' +
@@ -997,6 +998,21 @@
       if (Q.stage === 'review' && /^(yes|yeah|yep|yup|ok|okay|confirm|send|send it|book it|go ahead|sure|perfect|correct|هيه|ايوه|إيوه|اي|تمام|اوكي|اكد|أكد|ارسل|أرسل|احجز|صح)(?![a-z\u0600-\u06FF])/i.test(text)) return fillAndSend();
       if (Q.stage === 'rules') { if (/^(yes|yeah|yep|ok|okay|fine|sure|all (good|fine)|هيه|ايوه|اي|تمام|اوكي|زين|كله تمام)/i.test(text)) { Q.rules = true; return next(); } if (/^(no|not sure|maybe|لا|مب متأكد|يمكن)/i.test(text)) { Q.rules = false; return next(); } }
       if (Q.stage === 'extra' && /^(no|nope|nothing|none|no,? thanks?( you)?|nothing else|that'?s all|that is all|all good|yes|ok|okay|لا|لا شكرا|لا مشكور|ما في|ماشي|بس|خلاص|ما في شي|هيه|تمام|اوكي)[.!]?$/i.test(text)) { Q.x = ''; return next(); }
+      // emergencies stop the booking; urgent needs get the owner's own urgent words and the soonest time
+      var EMG = /(can'?t|cannot|not able to) breathe|not breathing|chest pain|heart attack|stroke|unconscious|passed out|fainted|seizure|heavy bleeding|bleeding (a lot|heavily|badly)|overdose|poison(ed|ing)|suicid|kill myself|gas leak|smell(s|ing)? gas|(there'?s a|on) fire|car (crash|accident)|(had|in) an accident|emergency|طوارئ|ما (اقدر|أقدر|قادر) (اتنفس|أتنفس)|ما يتنفس|الم في الصدر|ألم في الصدر|نوبة قلبية|جلطة|مغمى عليه|اغمى عليه|أغمى عليه|نزيف|تسمم|انتحار|تسرب غاز|ريحة غاز|حريق|حادث/i;
+      var URG = /\burgent(ly)?\b|\basap\b|as soon as possible|right now|in (a lot of )?pain|it hurts|toothache|tooth ache|swollen|leak(ing)?|flood(ed|ing)|no water|no power|(ac|a\/c|aircon|air con) (is )?(not working|stopped|broken)|broke down|broken down|locked out|مستعجل|ضروري|بسرعة|الحين الحين|يعورني|توجعني|الم|ألم|منتفخ|تسريب|تسرب|غرقان|ما فيه ماي|ما فيه كهربا|المكيف (خربان|عطلان|واقف)|السيارة (خربت|عطلت|واقفة)|مقفل علي/i;
+      if (EMG.test(text) && !Q.emg) {
+        Q.emg = true;
+        return say('<b>' + XC('If this is an emergency, call your local emergency number now.', 'إذا الحالة طارئة، اتصل برقم الطوارئ المحلي الحين.') + '</b> ' + XC('In the UAE: 999 police, 998 ambulance, 997 fire. This booking chat cannot help in an emergency.', 'في الإمارات: ٩٩٩ الشرطة، ٩٩٨ الإسعاف، ٩٩٧ الدفاع المدني. محادثة الحجز ما تقدر تساعد في الطوارئ.'),
+          (C.phone ? [['wa', XC('Message ' + NAME + ' now', 'راسل ' + NAME + ' الحين'), 'go']] : []).concat([['go', XC('It is not an emergency, continue', 'مب طارئة، كمّل')]]));
+      }
+      if (URG.test(text) && !Q.urg) {
+        Q.urg = true; Q.soon = !Q.d;
+        var ul = [].map.call(document.querySelectorAll('.xs-urgent li'), function (x) { return x.textContent.trim(); }).filter(Boolean).slice(0, 4);
+        Q.note = ((Q.note ? Q.note + ' · ' : '') + XC('Urgent', 'مستعجل')).slice(0, 300);
+        say(XC('I understand it is urgent. ', 'فاهم إنه مستعجل. ') + (ul.length ? XC('From ' + NAME + ':', 'من ' + NAME + ':') + '<ul class="cbr">' + ul.map(function (t) { return '<li dir="auto">' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+          XC('I will look for the soonest free time.', 'بدوّر لك أقرب وقت فاضي.') + (C.phone ? ' <a class="urg-wa" href="https://wa.me/' + esc(C.phone) + '?text=' + encW(XC('Hello ' + (C.name || '') + ', it is urgent: ', 'هلا ' + (C.name || '') + '، الموضوع مستعجل: ') + text.slice(0, 200)) + '" target="_blank" rel="noopener">' + XC('Or message ' + NAME + ' now', 'أو راسل ' + NAME + ' الحين') + '</a>' : ''));
+      }
       var r = parseSay(text), used = false, said = false;
       var myB = log.lastElementChild, bef = { s: Q.s, d: Q.d, t: Q.t, n: Q.n, p: Q.p };
       // cancel / move / a person

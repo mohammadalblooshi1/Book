@@ -230,3 +230,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Added to fit lists: clinics (+vets, pharmacies) get insurance/urgent/best times; home services and car get urgent + best times; salons, cafés, gyms/courts, government/company, hotels/tours get best times
 - Fix: the "On this page" link to the first section now jumps correctly
 - Library: 37 sections. Running total: about 776
+
+## 23 Dec round 16 (19:50 Dubai, research round)
+- Checked 73 new products (search results; vendor pages blocked, sources in files): sweep-AA.md car + government/company 24, sweep-AB.md hotels/attractions/tours 23, sweep-AC.md events/weddings/education + design galleries 26
+- Built: urgent exit in the booking chat. Emergency words (EN/AR) stop the booking: "call your local emergency number now (UAE: 999 police, 998 ambulance, 997 fire)", WhatsApp the business, or "not an emergency, continue". Urgent words show the owner's own "Urgent help" lines, look for the soonest free time, mark the request "Urgent", and give a WhatsApp link with the message filled in. From sweep-Z (Hyro) and sweep-X (Vetstoria)
+- New candidates (priority): AA1 spend cap + approve-in-chat (garages, repairs); AA2 eligibility window + before-expiry guard (dates only); AA3 hold until cleared ("needs our check first"); AB1 editable plan ("start from this, change it"); AB3 "see your spot" owner photo; AC2 count back from the big day (personal agent); AC3 trust tiers (regulars confirm instantly); AC1 snap to book (photo → service)
+- Running total: about 849
