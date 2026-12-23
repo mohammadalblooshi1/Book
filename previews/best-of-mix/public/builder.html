@@ -221,19 +221,27 @@ const SECS=[
  {id:'families',t:'Kids and families',k:'list',ph:'Baby changing room\nKids corner'},
  {id:'gift',t:'Gift a booking',k:'text',ph:'How someone can gift a visit to a friend or family member'},
  {id:'words',t:'What clients say',k:'quotes',ph:'Real words from real clients, with their permission – Name',note:'Only real words from real clients, with their permission.'},
+ {id:'events',t:'Upcoming events',k:'dated',ph:'2027-01-15 – Ladies night, 7pm\n2027-02-01 – Open day for families',note:'Start each line with the date (2027-01-15). Past dates hide by themselves.'},
+ {id:'offers',t:'Offers',k:'dated',ph:'2027-01-31 – 20% off the first visit\n2027-02-14 – Couples package',note:'Start each line with the last day of the offer. It hides by itself after that day.'},
+ {id:'pay',t:'Ways to pay',k:'pills',ph:'Cash\nCard\nApple Pay\nBank transfer\nPay in instalments'},
+ {id:'branches',t:'Our branches',k:'pairs',ph:'Al Barsha – Sat-Thu 9-9\nKhalifa City – Sun-Thu 10-8'},
+ {id:'groups',t:'Groups and private bookings',k:'list',ph:'Birthday groups of up to 10\nWhole place for private events'},
+ {id:'loyalty',t:'Memberships and loyalty',k:'list',ph:'Every 6th visit is on us\nMonthly membership: ask us'},
+ {id:'products',t:'Products we sell',k:'pairs',ph:'Hair oil – AED …\nGift box – AED …',note:'Customers ask about products on WhatsApp. No online cart.'},
+ {id:'online',t:'Find us online',k:'links',ph:'Instagram – https://instagram.com/yourname\nGoogle reviews – https://g.page/…'},
  {id:'custom',t:'Your own section',k:'text',ph:'Anything else you want to tell your clients'}];
 const SEC_FIT=[
- [/salon|beauty|spa|barber|nail|hair|makeup|lash|brow|صالون|تجميل|حلاق|سبا|مكياج/i,['team','gallery','prices','packages','before','policies','gift']],
- [/clinic|dental|dentist|doctor|health|lab|physio|hospital|therap|medical|عيادة|اسنان|أسنان|طبيب|مستشفى|مختبر/i,['team','before','documents','faq','getting','languages','facilities']],
- [/restaurant|cafe|café|coffee|bakery|kitchen|food|grill|brunch|مطعم|كافيه|قهوة|مخبز/i,['menu','gallery','packages','getting','facilities','faq']],
- [/clean|repair|maint|plumb|electric|ac\b|tailor|laundry|pest|mover|handyman|تنظيف|صيانة|خياط|مصبغة|تصليح/i,['process','areas','prices','faq','policies']],
- [/gym|fitness|yoga|pilates|sport|court|padel|tennis|football|swim|martial|coach|نادي|رياضة|يوغا|بادل|سباحة/i,['schedule','team','packages','before','facilities','faq']],
- [/event|wedding|party|planner|venue|occasion|hall|حفل|عرس|اعراس|أعراس|مناسب|قاعة/i,['packages','gallery','process','faq','team','words']],
- [/school|tutor|universit|college|nursery|course|academy|class|training|مدرسة|جامعة|حضانة|دورة|أكاديمية|معهد/i,['courses','team','schedule','faq','documents','getting','families']],
- [/car|auto|garage|tyre|tire|detailing|سيارة|سيارات|كراج|ورشة/i,['prices','process','areas','faq','getting']],
- [/government|office|company|legal|law|notary|typing|pro\b|visa|bank|account|tax|محامي|طباعة|معاملات|بنك|شركة|حكوم/i,['documents','process','faq','languages','getting']],
- [/hotel|tour|travel|safari|yacht|boat|attraction|museum|park|stay|فندق|رحلة|سفاري|يخت|متحف/i,['gallery','packages','faq','getting','policies','languages']]];
-const secFit=type=>{for(const [re,ids] of SEC_FIT)if(re.test(type||''))return ids;return ['faq','gallery','team','getting','process']};
+ [/salon|beauty|spa|barber|nail|hair|makeup|lash|brow|صالون|تجميل|حلاق|سبا|مكياج/i,['team','gallery','prices','packages','offers','before','policies','gift','loyalty','products','online']],
+ [/clinic|dental|dentist|doctor|health|lab|physio|hospital|therap|medical|عيادة|اسنان|أسنان|طبيب|مستشفى|مختبر/i,['team','before','documents','faq','getting','languages','facilities','branches','pay']],
+ [/restaurant|cafe|café|coffee|bakery|kitchen|food|grill|brunch|مطعم|كافيه|قهوة|مخبز/i,['menu','gallery','offers','events','groups','packages','getting','facilities','online']],
+ [/clean|repair|maint|plumb|electric|ac\b|tailor|laundry|pest|mover|handyman|تنظيف|صيانة|خياط|مصبغة|تصليح/i,['process','areas','prices','offers','faq','policies','pay']],
+ [/gym|fitness|yoga|pilates|sport|court|padel|tennis|football|swim|martial|coach|نادي|رياضة|يوغا|بادل|سباحة/i,['schedule','team','packages','loyalty','events','before','facilities','faq']],
+ [/event|wedding|party|planner|venue|occasion|hall|حفل|عرس|اعراس|أعراس|مناسب|قاعة/i,['packages','gallery','process','groups','faq','team','pay','words']],
+ [/school|tutor|universit|college|nursery|course|academy|class|training|مدرسة|جامعة|حضانة|دورة|أكاديمية|معهد/i,['courses','events','team','schedule','faq','documents','getting','families','branches']],
+ [/car|auto|garage|tyre|tire|detailing|سيارة|سيارات|كراج|ورشة/i,['prices','process','offers','areas','branches','faq','getting']],
+ [/government|office|company|legal|law|notary|typing|pro\b|visa|bank|account|tax|محامي|طباعة|معاملات|بنك|شركة|حكوم/i,['documents','process','faq','languages','branches','getting','pay']],
+ [/hotel|tour|travel|safari|yacht|boat|attraction|museum|park|stay|فندق|رحلة|سفاري|يخت|متحف/i,['gallery','packages','events','groups','offers','faq','getting','policies','languages']]];
+const secFit=type=>{for(const [re,ids] of SEC_FIT)if(re.test(type||''))return ids;return ['faq','gallery','team','offers','getting','process','online']};
 const unId=x=>String(x).replace(/\b784[-\s]?\d{4}[-\s]?\d{7}[-\s]?\d\b/g,'[ID number removed]');
 function secHtml(x){const def=SECS.find(z=>z.id===x.id)||SECS[SECS.length-1];
  const L=unId(x.body||'').split('\n').map(l=>l.trim()).filter(Boolean).slice(0,24);if(!L.length)return '';
@@ -244,14 +252,19 @@ function secHtml(x){const def=SECS.find(z=>z.id===x.id)||SECS[SECS.length-1];
  else if(def.k==='list')b='<ul class="plist">'+L.map(l=>`<li dir="auto">${esc(l)}</li>`).join('')+'</ul>';
  else if(def.k==='faq')b=L.map(l=>{const i=l.search(/[?؟]/);return i>0?`<details class="pfaq"><summary dir="auto">${esc(l.slice(0,i+1))}</summary><p dir="auto">${esc(l.slice(i+1).trim())}</p></details>`:`<details class="pfaq"><summary dir="auto">${esc(l)}</summary></details>`}).join('');
  else if(def.k==='imgs'){const u=L.filter(l=>/^https:\/\/[^\s"'<>]+$/i.test(l)).slice(0,12);if(!u.length)return '';b='<div class="pgal">'+u.map(l=>`<img src="${esc(l)}" alt="" loading="lazy">`).join('')+'</div>'}
+ else if(def.k==='dated'){const it=L.map(l=>{const m=l.match(/^(\d{4}-\d{2}-\d{2})\s*[–—-]?\s*(.*)$/);return m?{d:m[1],t:m[2]||''}:null}).filter(Boolean);if(!it.length)return '';
+  b='<div class="grid">'+it.map(o=>`<div class="card pdat" data-end="${o.d}" style="padding:18px"><small style="color:var(--c);font-weight:700">${esc(new Date(o.d+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))}</small><p dir="auto" style="margin:6px 0 0">${esc(o.t)}</p></div>`).join('')+'</div>'}
+ else if(def.k==='links'){const it=L.map(l=>{const [a,c]=sp(l);return /^https:\/\/[^\s"'<>]+$/i.test(c||'')?{a,c}:(/^https:\/\//i.test(a)?{a:a.replace(/^https:\/\/(www\.)?/,'').split('/')[0],c:a}:null)}).filter(Boolean).slice(0,8);if(!it.length)return '';
+  b='<div class="pills">'+it.map(o=>`<a href="${esc(o.c)}" target="_blank" rel="noopener" style="background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;color:var(--c);font-weight:600;text-decoration:none" dir="auto">${esc(o.a)} ↗</a>`).join('')+'</div>'}
  else if(def.k==='quotes')b='<div class="grid">'+L.map(l=>{const [a,c]=sp(l);return `<blockquote class="card" style="margin:0;padding:18px"><p dir="auto" style="margin:0">“${esc(a)}”</p>${c?`<small dir="auto" style="color:var(--mut)">${esc(c)}</small>`:''}</blockquote>`}).join('')+'</div>';
  else b='<div class="card">'+L.map(l=>`<p dir="auto" style="margin:0 0 8px">${esc(l)}</p>`).join('')+'</div>';
  return `<!--sec:${x.id}--><section class="xsec"><h2 dir="auto">${esc((x.title||def.t).slice(0,60))}</h2>${b}</section><!--/sec-->`}
 const SEC_CSS='<style id="xsecCss">.psteps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}.psteps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 56px;position:relative}.psteps li:before{content:counter(s);position:absolute;inset-inline-start:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700}[dir=rtl] .psteps li{padding:14px 56px 14px 16px}.plist{margin:0;padding-inline-start:20px;display:grid;gap:6px}.pfaq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:8px}.pfaq summary{cursor:pointer;font-weight:600}.pfaq p{margin:8px 0 0;color:var(--mut)}.pgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.pgal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid var(--line)}</style>';
-function applySecs(html,list){html=html.replace(/<!--sec:[^>]*-->[\s\S]*?<!--\/sec-->/g,'').replace(/<style id="xsecCss">[\s\S]*?<\/style>/,'');
+const SEC_JS='<script id="xsecJs">(function(){var n=new Date();document.querySelectorAll("[data-end]").forEach(function(e){if(new Date(e.dataset.end+"T23:59:59")<n)e.remove()});document.querySelectorAll(".xsec").forEach(function(s){if(s.querySelector(".grid")&&!s.querySelector(".grid").children.length)s.remove()})})()<\/script>';
+function applySecs(html,list){html=html.replace(/<!--sec:[^>]*-->[\s\S]*?<!--\/sec-->/g,'').replace(/<style id="xsecCss">[\s\S]*?<\/style>/,'').replace(/<script id="xsecJs">[\s\S]*?<\/script>/,'');
  const out=(list||[]).map(secHtml).join('');if(!out)return html;
  const at=html.indexOf('<section><h2>Visit us</h2>');const pos=at>=0?at:(html.lastIndexOf('<footer')>=0?html.lastIndexOf('<footer'):html.lastIndexOf('</body>'));
- html=html.slice(0,pos)+out+html.slice(pos);return html.replace('</head>',SEC_CSS+'</head>')}
+ html=html.slice(0,pos)+out+html.slice(pos);html=html.replace('</head>',SEC_CSS+'</head>');return /data-end=/.test(out)?html.replace(/<\/body>(?![\s\S]*<\/body>)/,SEC_JS+'</body>'):html}
 const makePage=d=>applySecs(makePage0(d),d.sections);
 function makePage0(d){
  const EV=EVENT_RE.test(d.type||'');
@@ -380,7 +393,7 @@ function secForm(id,idx){const def=SECS.find(z=>z.id===id);const cur=idx!=null?p
  $('sBody').focus();f.scrollIntoView({block:'nearest',behavior:'smooth'});
  $('sNo').onclick=()=>{f.hidden=true};
  $('sOk').onclick=()=>{const x={id,title:$('sTitle').value.trim()||Tt(def.t),body:$('sBody').value.trim()};
-  if(!secHtml(x)){$('sErr').hidden=false;$('sErr').textContent=Tt(def.k==='imgs'?'Paste at least one photo link that starts with https://':'Please write at least one line.');return}
+  if(!secHtml(x)){$('sErr').hidden=false;$('sErr').textContent=Tt(def.k==='imgs'?'Paste at least one photo link that starts with https://':def.k==='dated'?'Start a line with a date like 2027-01-15.':def.k==='links'?'Add a link that starts with https://':'Please write at least one line.');return}
   if(cur)page.d.sections[idx]=x;else page.d.sections.push(x);f.hidden=true;secSave();
   page.log.push({r:'a',t:(cur?Tt('Updated'):Tt('Added'))+': '+x.title});drawLog()}}
 $('secs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!page)return;const on=page.d.sections;

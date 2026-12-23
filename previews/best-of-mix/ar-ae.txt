@@ -1376,3 +1376,16 @@ What clients say || شو يقولون زباينّا
 Your own section || قسمك الخاص
 Write document types only. Never ask people to type ID or passport numbers. || اكتب نوع المستند بس. لا تطلب من حد يكتب رقم الهوية أو الجواز.
 Only real words from real clients, with their permission. || بس كلام حقيقي من زباين حقيقيين، وبموافقتهم.
+Upcoming events || الفعاليات الياية
+Offers || العروض
+Ways to pay || طرق الدفع
+Our branches || فروعنا
+Groups and private bookings || المجموعات والحجز الخاص
+Memberships and loyalty || العضويات والمكافآت
+Products we sell || منتجات نبيعها
+Find us online || لقانا أونلاين
+Start each line with the date (2027-01-15). Past dates hide by themselves. || ابدأ كل سطر بالتاريخ (2027-01-15). التواريخ اللي فاتت تختفي بروحها.
+Start each line with the last day of the offer. It hides by itself after that day. || ابدأ كل سطر بآخر يوم للعرض. يختفي بروحه بعد هاليوم.
+Customers ask about products on WhatsApp. No online cart. || الزباين يسألون عن المنتجات في الواتساب. ما في سلة شراء.
+Start a line with a date like 2027-01-15. || ابدأ السطر بتاريخ مثل 2027-01-15.
+Add a link that starts with https:// || حط رابط يبدأ بـ https://
