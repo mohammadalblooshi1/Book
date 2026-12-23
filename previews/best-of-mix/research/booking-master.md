@@ -213,3 +213,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - PHONIEX own versions built: (1) homepage closing "wish box": "What do you wish PHONIEX did for you?" typed wish opens the AI chat with it already asked (replaces the plain button, no duplicate); (2) /llms.txt plain-language summary, only facts already on the site, linked from robots.txt
 - Already had: honest wording rule (never invented numbers); JSON-LD on booking pages. Not taken: their cool blue-grey glass look (kept Desert Dawn)
 - Running total: about 706
+
+## 23 Dec round 13 (16:50 Dubai, research round)
+- Checked 70 new products (from search results; vendor pages blocked by network, sources in sweep files): sweep-X.md beauty & health 22, sweep-Y.md restaurants/home/fitness 21, sweep-Z.md AI agents/scheduling UX/events/education 27
+- Built: "Not sure what to book?" helper (owner's own up-to-3 questions; each answer can lead to a service; answers go into the request; chip "Not sure? Help me choose" in the booking chat). From market-features "Add" #8 (Calendly/Cal.com routing), PHONIEX version in chat
+- New candidates (priority): X1 urgent lane with held slots; X3 "I'm late" with a fix; Z1 rehearsal mode (owner watches PHONIEX answer tricky sample customers, marks gaps); Z4 "This can't wait" urgent exit (urgent line + 999/998); Y2 honest reply-time promise; Y3 know-the-total estimate card; Z3 paste their booking link (personal agent); X-next insurance accepted list (owner's list), private booking mode with neutral reminders; Y1 quiet-hour perk
+- Running total: about 776

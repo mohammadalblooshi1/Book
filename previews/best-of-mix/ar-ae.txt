@@ -1406,3 +1406,4 @@ All optional. Add only what fits your business. || كلها اختيارية. ض
 set || معبّأة
 Hide for now || خفّه الحين
 Show on page || راويه في الصفحة
+“Not sure what to book?” questions (optional, up to 3). One question per line, then each answer with → and the service it leads to. || أسئلة "مب متأكد شو تحجز؟" (اختياري، لين ٣). كل سؤال في سطر، وبعده كل جواب مع ← والخدمة اللي يوصل لها.

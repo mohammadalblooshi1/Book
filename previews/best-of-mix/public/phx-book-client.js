@@ -725,6 +725,12 @@
   }).observe(ok, { childList: true, subtree: true });
 
   /* ---------- add-ons the customer can tick (owner's list, per service) ---------- */
+  // "Not sure what to book?": the owner's own questions; each answer may lead to one of the services
+  var GUIDE = (Array.isArray(C.guide) ? C.guide : []).map(function (l) {
+    var m = String(l).match(/^([^?؟]+[?؟])([\s\S]*)$/), qs = m ? m[1] : '', rest = m ? m[2] : String(l);
+    var ans = rest.split('|').map(function (x) { var y = x.split(/→|->/); return { a: (y[0] || '').trim().slice(0, 40), s: (y[1] || '').trim() }; }).filter(function (o) { return o.a; }).slice(0, 4);
+    return { q: qs.trim(), ans: ans };
+  }).filter(function (g) { return g.q && g.ans.length >= 2; });
   var ADD = (Array.isArray(C.addons) ? C.addons : []).map(function (l) {
     var m = /^([^:：]{2,40})[:：]\s*(.+)$/.exec(String(l)), sv0 = $('sv'), hit = null;
     if (m && sv0) [].some.call(sv0.options, function (o) { var a = o.text.toLowerCase(), b2 = m[1].trim().toLowerCase(); if (a.indexOf(b2) === 0 || b2.indexOf(a.split(/\s+[·(–-]/)[0]) === 0) { hit = o.value || o.text; return true; } });
@@ -796,7 +802,15 @@
     var me = function (txt) { var m = document.createElement('div'); m.className = 'cbb me'; m.setAttribute('dir', 'auto'); m.textContent = txt; log.appendChild(m); log.scrollTop = log.scrollHeight; };
     var dayKey = function (d) { return 'd:' + iso(d); };
     var inPart = function (t) { if (!Q.part) return true; var v = toMin(t); return v >= Q.part[0] && v < Q.part[1]; };
-    var svcChips = function () { return svcs.slice(0, 8).map(function (v) { return ['s:' + v.n, '<b>' + esc(v.n) + '</b>' + (v.p ? '<small>' + esc(/on request/i.test(v.p) ? XC(v.p, 'السعر عند الطلب') : v.p) + '</small>' : ''), 'card']; }); };
+    var svcChips0 = function () { return svcs.slice(0, 8).map(function (v) { return ['s:' + v.n, '<b>' + esc(v.n) + '</b>' + (v.p ? '<small>' + esc(/on request/i.test(v.p) ? XC(v.p, 'السعر عند الطلب') : v.p) + '</small>' : ''), 'card']; }); };
+    var svcChips = function () { var c = svcChips0(); if (GUIDE.length) c.push(['gd:0', XC('Not sure? Help me choose', 'مب متأكد؟ ساعدني أختار')]); return c; };
+    var svcByName = function (n) { n = String(n || '').toLowerCase().trim(); if (!n) return null; return svcs.filter(function (v) { return v.n.toLowerCase() === n; })[0] || svcs.filter(function (v) { var m = v.n.toLowerCase(); return m.indexOf(n) >= 0 || n.indexOf(m) >= 0; })[0] || null; };
+    function guideAsk(i) {
+      var g = GUIDE[i];
+      if (!g) return say(XC('Thanks. Pick the closest one below, and ' + NAME + ' will make sure it fits when they confirm.', 'مشكور. اختار الأقرب من تحت، و' + NAME + ' بيتأكدون إنه يناسبك لين يأكدون.'), svcChips0());
+      Q.stage = 'what';
+      say((i ? '' : XC('Happy to help. ', 'من عيوني. ')) + '<span dir="auto">' + esc(g.q) + '</span>', g.ans.map(function (o, k) { return ['ga:' + i + ':' + k, '<span dir="auto">' + esc(o.a) + '</span>']; }));
+    }
 
     function next() {
       if (!Q.s) {
@@ -903,6 +917,15 @@
       else if (a === 'send') { return fillAndSend(); }
       else if (a === 'cx') { var lb = lastBk(); window.open('https://wa.me/' + C.phone + '?text=' + encW(XC('Hello ' + (C.name || '') + ', I need to cancel my booking' + (lb ? ': ' + lb.s + ' on ' + lb.d + ' at ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + '. Sorry, and thank you.', 'هلا ' + (C.name || '') + '، أبا ألغي موعدي' + (lb ? ': ' + lb.s + ' يوم ' + lb.d + ' الساعة ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + '. آسف، ومشكورين.')), '_blank'); return say(XC('WhatsApp opens with the message. You send it yourself.', 'الواتساب بيفتح والرسالة جاهزة، وأنت ترسلها.')); }
       else if (a === 'mv') { var lm = lastBk(); if (lm && lm.s) { Q.s = lm.s; Q.d = null; Q.t = ''; Q.note = XC('Please move my booking', 'أبا أغير موعدي') + (lm.ref ? ' ' + lm.ref : '') + ' (' + lm.d + ' ' + lm.t + ')'; say(XC('Good choice. Let’s find a new time for your ', 'زين. خلنا نلقى وقت يديد لـ ') + '<b>' + esc(lm.s) + '</b>.'); return next(); } }
+      else if (a.indexOf('gd:') === 0) { return guideAsk(+a.slice(3) || 0); }
+      else if (a.indexOf('ga:') === 0) {
+        var gp = a.slice(3).split(':'), gq = GUIDE[+gp[0]], go = gq && gq.ans[+gp[1]];
+        if (!go) return guideAsk(0);
+        Q.note = ((Q.note ? Q.note + ' · ' : '') + gq.q + ' ' + go.a).slice(0, 300);
+        var gs = svcByName(go.s);
+        if (!gs) return guideAsk(+gp[0] + 1);
+        Q.s = gs.n; say(XC('Then ', 'إذن ') + '<b>' + esc(gs.n) + '</b>' + XC(' is the best fit.', ' هو الأنسب لك.'));
+      }
       else if (a === 'keep') { say(XC('No problem, your booking stays as it is.', 'ولا يهمك، موعدك مثل ما هو.')); return; }
       else if (a === 'wa') { window.open('https://wa.me/' + C.phone, '_blank'); return; }
       else if (a === 'go') { }
