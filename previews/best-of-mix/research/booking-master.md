@@ -324,3 +324,13 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 24 Dec round 30 (09:50 Dubai, sections round)
 - New section "Levels" (sweep-AO MyStudio/Spark idea, PHONIEX version): up to 8 levels in the owner's words (belts, swim levels, course grades, any skill), numbered ladder; "This is my level" / "Not sure of my level" puts one Level line in the request (replaces the earlier pick). Suggested for fitness/sports/swim and education. EN/AR.
 - Library: 42 sections. Running total: about 1117
+
+## 24 Dec round 31 (10:50 Dubai, research round): 68 products checked
+- sweep-AP.md: 21 beauty/spa/aesthetics (Spabreaks, Timma, Planway, Optios, Versum, Blushington, MassageBook, ClinicSense, Moxie, Aesthetic Record, salonMonster, Bookedin, Gendo, GoWabi, EPARK Relax, Soyoung, BeautyBuddy, BB App, Tor4You, Beauty Butler, Blys)
+- sweep-AQ.md: 23 restaurants/cafés (Tabling, TabSquare, QueQ, EZTABLE, Burpple Beyond, Weeloy, me&u, Obee, Dish Cult, Allset, Best Food Trucks, StreetStop, CookinGenie, ChefXchange, ReserveOut, Zabatnee, Dinesurf, La Belle Assiette, WaiterAid/BokaBord, DinnerBooking, Flipdish, Reservándonos, Reservatos)
+- sweep-AR.md: 24 home services (bTaskee, CaSy, Wecasa, Parafuzo, Zolvers, Homage, Groomit, LawnStarter, Skimmer, GreenPal, Kurashino Market, Miso, Builderscrack, Aliada, Eden Life, Yoojo, Werkspot, Jaga-Me, Sheba.xyz, Hogaru, Oneflare, Portea, GoGoX, Helpio)
+- All from search results (vendor pages blocked); unverified rows marked
+- Built: "Occasion brief" in the booking chat (sweep-AP Blushington idea, PHONIEX version): for makeup/hair/henna/lash services (not planning packages) one tap — Wedding, Henna night, Eid, Graduation, Party, Photo shoot, or typed, or Skip — goes into the request as "Occasion: …". EN/AR.
+- Also: accessibility test now covers Levels and Good to know (0 violations)
+- Next candidates: safety check before confirm (per-service yes/no, never refuses); "can't find it? ask"; just describe it matcher; count-it unit services; on my tab (host pays); order from the queue; fair-share offer; hold this date; squad roll-call
+- Running total: about 1185

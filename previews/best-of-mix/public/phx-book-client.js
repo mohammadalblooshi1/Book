@@ -839,6 +839,12 @@
           if (sl.length) { Q.d = new Date(sd); if (!Q.t) Q.t = sl[0]; say(XC('The soonest free time', 'أقرب وقت فاضي') + (Q.part ? XC(' at that time of day', ' في هالوقت من اليوم') : '') + ': <b>' + esc(dayNameC(Q.d)) + ' · ' + Q.t + '</b>.'); break; }
         }
       }
+      // occasion brief: one quick tap for looks (makeup, hair, henna, bridal); goes to the team with the request
+      if (!Q.occ && /make ?up|hair ?(do|style|up)|blow ?dry|styling|updo|henna|lash|glam|مكياج|ميك اب|تسريحة|سشوار|حنا|حناء|رموش/i.test(Q.s) && !/package|planning|planner|night|party|venue|decor|hall|catering|باقة|تنظيم|حفلة|ليلة|قاعة|ديكور|ضيافة/i.test(Q.s)) {
+        Q.occ = true; Q.stage = 'occ';
+        return say(XC('What is the occasion? It helps the team plan your look.', 'شو المناسبة؟ تساعد الفريق يجهزون اللوك.'),
+          [['oc:Wedding', XC('Wedding', 'عرس')], ['oc:Henna night', XC('Henna night', 'ليلة الحنا')], ['oc:Eid', XC('Eid', 'العيد')], ['oc:Graduation', XC('Graduation', 'تخرج')], ['oc:Party', XC('Party', 'حفلة')], ['oc:Photo shoot', XC('Photo shoot', 'تصوير')], ['oc:', XC('Skip', 'تخطي')]]);
+      }
       if (!Q.d) {
         Q.stage = 'day';
         var o = nextOpenings(new Date(), 5);
@@ -915,7 +921,8 @@
     }
 
     function act(a) {
-      if (a.indexOf('s:') === 0) { Q.s = a.slice(2); }
+      if (a.indexOf('oc:') === 0) { var ov = a.slice(3); if (ov) Q.note = ((Q.note ? Q.note + ' · ' : '') + XC('Occasion: ', 'المناسبة: ') + XC(ov, ({ 'Wedding': 'عرس', 'Henna night': 'ليلة الحنا', 'Eid': 'العيد', 'Graduation': 'تخرج', 'Party': 'حفلة', 'Photo shoot': 'تصوير' })[ov] || ov)).slice(0, 300); }
+      else if (a.indexOf('s:') === 0) { Q.s = a.slice(2); }
       else if (a.indexOf('d:') === 0) { var p = a.slice(2).split('-'); Q.d = new Date(+p[0], +p[1] - 1, +p[2]); Q.t = ''; }
       else if (a.indexOf('j:') === 0) { var b = a.slice(2).split('|'), q = b[0].split('-'); Q.d = new Date(+q[0], +q[1] - 1, +q[2]); Q.t = b[1]; }
       else if (a === 'soon') { var o = nextOpening(new Date()); if (o) { Q.d = o.d; Q.t = o.t; } }
@@ -1010,6 +1017,7 @@
       if (/[\u0600-\u06FF]/.test(text)) CAR = true; else if (/[a-z]{2}/i.test(text)) CAR = false; H.push({ role: 'user', content: text.slice(0, 400) });
       if (Q.stage === 'review' && /^(yes|yeah|yep|yup|ok|okay|confirm|send|send it|book it|go ahead|sure|perfect|correct|هيه|ايوه|إيوه|اي|تمام|اوكي|اكد|أكد|ارسل|أرسل|احجز|صح)(?![a-z\u0600-\u06FF])/i.test(text)) return fillAndSend();
       if (Q.stage === 'rules') { if (/^(yes|yeah|yep|ok|okay|fine|sure|all (good|fine)|هيه|ايوه|اي|تمام|اوكي|زين|كله تمام)/i.test(text)) { Q.rules = true; return next(); } if (/^(no|not sure|maybe|لا|مب متأكد|يمكن)/i.test(text)) { Q.rules = false; return next(); } }
+      if (Q.stage === 'occ' && text.length <= 60 && !/\d{1,2}[:.]\d{2}|tomorrow|today|بكرة|باجر|اليوم/i.test(text)) { Q.stage = ''; if (!/^(skip|no|none|لا|تخطي|ما في)$/i.test(text)) Q.note = ((Q.note ? Q.note + ' · ' : '') + XC('Occasion: ', 'المناسبة: ') + text).slice(0, 300); return next(); }
       if (Q.stage === 'extra' && /^(no|nope|nothing|none|no,? thanks?( you)?|nothing else|that'?s all|that is all|all good|yes|ok|okay|لا|لا شكرا|لا مشكور|ما في|ماشي|بس|خلاص|ما في شي|هيه|تمام|اوكي)[.!]?$/i.test(text)) { Q.x = ''; return next(); }
       // emergencies stop the booking; urgent needs get the owner's own urgent words and the soonest time
       var EMG = /(can'?t|cannot|not able to) breathe|not breathing|chest pain|heart attack|stroke|unconscious|passed out|fainted|seizure|heavy bleeding|bleeding (a lot|heavily|badly)|overdose|poison(ed|ing)|suicid|kill myself|gas leak|smell(s|ing)? gas|(there'?s a|on) fire|car (crash|accident)|(had|in) an accident|emergency|طوارئ|ما (اقدر|أقدر|قادر) (اتنفس|أتنفس)|ما يتنفس|الم في الصدر|ألم في الصدر|نوبة قلبية|جلطة|مغمى عليه|اغمى عليه|أغمى عليه|نزيف|تسمم|انتحار|تسرب غاز|ريحة غاز|حريق|حادث/i;
