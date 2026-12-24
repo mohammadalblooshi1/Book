@@ -359,3 +359,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 24 Dec round 35 (14:50 Dubai, polish round)
 - Booking pages: "عربي / English" switch (top corner). Arabic mode sets lang/dir before anything draws (head script), translates the page's own labels, buttons, placeholders, "On this page" links and all 45 default section titles (123 phrases, Emirati), footer line; chat and section buttons follow. Owner's own words untouched. Choice kept per page on the device. 0 axe violations.
 - Running total: about 1261
+
+## 24 Dec round 36 (15:50 Dubai, sections round)
+- New section "How many?" (sweep-AR Parafuzo/bTaskee "count it" idea, PHONIEX version): up to 6 countable things in the owner's words with optional time each (min/hours, EN/AR incl. ساعة); +/− steppers (0–20), live total "about 3 h" (Arabic grammar: ساعة/ساعتين/ساعات), "or more" when an item has no time; one "Count: …" line in the request. Suggested for home services and car services. 0 axe violations.
+- Polish: fixed 11 invalid CSS font shorthands (font:600 14px inherit) in booking-page buttons, so they now use the page font and intended size
+- Library: 46 sections. Running total: about 1261

@@ -1436,3 +1436,5 @@ After your visit || بعد زيارتك
 Up to 6 steps in your own words, so people know what to expect after the visit. || لين ٦ خطوات بكلامك، عشان الناس يعرفون شو يتوقعون بعد الزيارة.
 Who needs to come || منو لازم يحضر
 Up to 5 lines: who – what they need to do. Helps families know who must be there before they book. || لين ٥ أسطر: منو – شو لازم يسوي. يساعد العايلة يعرفون منو لازم يكون موجود قبل الحجز.
+How many? || كم عدد؟
+Up to 6 things people can count: name – time each (optional). People tap + or − and see the total time; the counts go with their request. || لين ٦ أشياء ينحسب عددها: الاسم – الوقت لكل وحدة (اختياري). الناس يضغطون + أو − ويشوفون الوقت الكلي، والعدد ينضاف لطلبهم.
