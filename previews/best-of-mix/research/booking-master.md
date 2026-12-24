@@ -437,3 +437,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Regression: 23 tests incl. all section tests, a11y-secs 0 violations, dawn 4x sx 0, err: all pass
 - Next polish candidate: same idea for SEC_JS (11.6 KB) — split handlers by data-attribute
 - Running total: about 1562
+
+## 25 Dec round 48 (03:50 Dubai, sections round)
+- Skipped "Been to us before?" — already built as the booking guide's first-visit question (bGuide).
+- Built: "What we bring, what we leave" (sweep-BF Romoni / Cut Egypt / TEAM NABILA idea, own version): owner writes groups, a line ending in ":" starts a group in their words (we bring / we leave / please have ready), up to 3 groups × 5 lines, shown as side-by-side cards (1 column on phones). Static, no script. Suggested for home services and salons (at-home visits). 0 axe violations, styles pruned when unused.
+- Library: 53 sections. Running total: about 1562
