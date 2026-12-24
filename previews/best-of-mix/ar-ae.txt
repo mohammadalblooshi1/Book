@@ -1446,3 +1446,6 @@ Help at your visit || مساعدة في زيارتك
 Up to 6 kinds of help you really offer: name – a short note. People can tick more than one and it goes with their request. If someone needs help you do not list, they can say it in the note. || لين 6 أنواع مساعدة تقدمها فعلاً: الاسم – ملاحظة قصيرة. الناس يقدرون يختارون أكثر من وحدة وتنضاف لطلبهم. لو حد يحتاج مساعدة مب مذكورة، يكتبها في الملاحظة.
 You may not need a visit || يمكن ما تحتاج زيارة
 Up to 5 lines: what someone only needs – what to do instead. Saves people a trip and frees your times for visits that need them. || لين 5 سطور: اللي يحتاجه الشخص بس – وشو يسوي بداله. يوفر عليهم المشوار ويفضي أوقاتك للزيارات اللي تحتاجها.
+Find a section || دوّر على قسم
+Find a section: prices, parking, levels… || دوّر على قسم: الأسعار، المواقف، المستويات…
+No section matches. Use “Your own section” and write it in your words. || ما في قسم يطابق. استخدم «قسمك الخاص» واكتبه بكلامك.

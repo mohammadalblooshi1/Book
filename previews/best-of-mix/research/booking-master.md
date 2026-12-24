@@ -411,3 +411,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: section "You may not need a visit" (sweep-BA Migri/HDB idea, PHONIEX version): up to 5 owner lines "only need X → do this instead" as dashed cards with a direction-aware arrow (→ / ← in Arabic, follows page direction not text direction); unId removes ID numbers. Suggested for government/banks/companies and education/universities. 0 axe violations.
 - Next candidates: must have / please avoid (DJ/caterer/florist); can it be driven to us? (Caliber); suits ages per service (Activity Japan); I missed a class make-up (Class Manager/Water Babies); first time? try one; keep it longer (Times Car); ask about a few; pick up where you left off; count me in open game
 - Library: 50 sections. Running total: about 1481
+
+## 24 Dec round 44 (23:50 Dubai, polish round)
+- Builder: "Find a section" search box above the section lists (50 sections was a long scroll). Searches section names, notes and examples in English and Emirati Arabic, light Arabic normalisation (drops ال, unifies أإآ/ة/ى, strips diacritics), opens "All sections" while searching, keeps "Your own section" always visible, shows "No section matches. Use “Your own section” and write it in your words." when nothing fits; Escape clears. Visually-hidden label for screen readers. 0 axe violations.
+- Checked AR queries: الأسعار/اسعار→prices, المستوى/مستويات→levels, ندخل→access, الفترة→shifts, الدفع→pay, مساعدة→help, عرض→offers
+- Regression: find, bk, bk2, secs 1-4, novisit, help, pgl, nav, cg, a11y-secs, dawn 4x sx 0, err: all pass
+- Running total: about 1481
