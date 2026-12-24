@@ -417,3 +417,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Checked AR queries: الأسعار/اسعار→prices, المستوى/مستويات→levels, ندخل→access, الفترة→shifts, الدفع→pay, مساعدة→help, عرض→offers
 - Regression: find, bk, bk2, secs 1-4, novisit, help, pgl, nav, cg, a11y-secs, dawn 4x sx 0, err: all pass
 - Running total: about 1481
+
+## 25 Dec round 45 (00:50 Dubai, sections round)
+- New section "Must have, please avoid" (sweep-BC Vibo/DJ Intelligence/EMP DJ idea, PHONIEX version for any business): owner's first line names what people list in their own words (songs, dishes, flowers, looks, colours), optional second line a note; two boxes "Must have · Songs" / "Please avoid · Songs" (AR لازم يكون / لا تحطون); up to 3 per box, one per line (no comma splitting, so titles with commas survive); items joined with " · "; long digit runs (phones/IDs) removed; lines update live in the request and disappear when a box is emptied. Suggested for events/weddings/DJs/planners and beauty/makeup. 0 axe violations.
+- Fix during build: SEC_JS lives in a quoted string, so regex backslashes must be doubled (checked by evaluating the string and compiling the runtime script)
+- Library: 51 sections. Running total: about 1481
