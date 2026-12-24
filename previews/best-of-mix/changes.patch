@@ -613,7 +613,7 @@ index 818df90..b75c052 100644
  </body>
  </html>
 diff --git a/public/builder.html b/public/builder.html
-index 84433d0..56659c0 100644
+index 84433d0..8a9b3ed 100644
 --- a/public/builder.html
 +++ b/public/builder.html
 @@ -1,8 +1,10 @@
@@ -913,7 +913,7 @@ index 84433d0..56659c0 100644
  section{padding:34px 0}
  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
  .svc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:border-color .2s}
-@@ -214,24 +358,26 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 40px}
+@@ -214,29 +358,31 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 40px}
  <div class="hero"><small>${type} · ${city}</small><h1>${name}</h1><p>${esc(d.about||(EV?'Tell us about your occasion: the date, the guests and what you need. We plan it with you and confirm every detail on WhatsApp.':'Book your appointment online in under a minute. Pick a service and a time, and we confirm on WhatsApp.'))}</p><a class="btn" href="#book">${EV?'Plan your event':'Book an appointment'}</a>
  <div class="pills">${d.hours?`<span>🕘 ${esc(d.hours)}</span>`:''}<span>📍 ${city}</span>${phone?`<span>💬 WhatsApp</span>`:''}</div></div>
  <section id="services"><h2>${EV?'Occasions we plan':'Services'}</h2><div class="grid">${sv.map(s=>`<div class="svc" data-s="${esc(s.name)}" tabindex="0" role="button" aria-label="Book ${esc(s.name)}"><b dir="auto">${esc(s.name)}</b><span dir="auto">${esc(s.price||'Price on request')}</span></div>`).join('')}</div></section>
@@ -948,6 +948,13 @@ index 84433d0..56659c0 100644
  ${EV?'<p style="margin:10px 0 0;color:var(--mut);font-size:14px">This is a request. The date is held only after we confirm it with you.</p>':''}
  ${policy?`<div class="pol"><b>Cancellation policy</b><p style="margin:4px 0" dir="auto">${policy}</p><small>If there is a fee, the owner decides it, not the assistant.</small></div>`:''}
  <div class="ok" id="ok" role="status"><b>${EV?'Thank you! Your event request is ready.':'Thank you! Your request is ready.'}</b><span id="okText"></span><p style="margin:12px 0 0"><button class="btn" type="button" id="ics">Add to calendar</button></p></div></div></section>
+-<section><h2>Visit us</h2><div class="info">${d.hours||fri||closed>=0?`<div class="card"><b>Opening hours</b>${d.hours?`<p style="margin:6px 0 0;color:var(--mut)">${esc(d.hours)}</p>`:''}${fri?`<p style="margin:6px 0 0;color:var(--mut)">Friday: ${fri[0]}–${fri[1]}</p>`:''}${closed>=0?`<p style="margin:6px 0 0;color:var(--mut)">Closed on ${DAYS[closed]}</p>`:''}</div>`:''}<div class="card"><b>Location</b><p style="margin:6px 0 0;color:var(--mut)">${city}</p></div>${phone?`<div class="card"><b>WhatsApp</b><p style="margin:6px 0 0"><a href="https://wa.me/${phone}" style="color:var(--c)">+${phone}</a></p></div>`:''}</div></section>
+-<footer>© ${new Date().getFullYear()} ${name} · Booking page made with PHONIEX Intelligence</footer>
++<section><h2>Visit us</h2><div class="info">${d.hours||fri||closed>=0?`<div class="card"><b>Opening hours</b>${d.hours?`<p style="margin:6px 0 0;color:var(--mut)">${esc(d.hours)}</p>`:''}${fri?`<p style="margin:6px 0 0;color:var(--mut)">Friday: ${fri[0]}–${fri[1]}</p>`:''}${closed>=0?`<p style="margin:6px 0 0;color:var(--mut)">Closed on ${DAYS[closed]}</p>`:''}</div>`:''}<div class="card"><b>Location</b><p style="margin:6px 0 0;color:var(--mut)">${city}</p></div>${phone?`<div class="card"><b>WhatsApp</b><p style="margin:6px 0 0"><a href="https://wa.me/${phone}" dir="ltr" style="color:var(--c);unicode-bidi:isolate">+${phone}</a></p></div>`:''}</div></section>
++<footer dir="auto">© ${new Date().getFullYear()} ${name} · Booking page made with PHONIEX Intelligence</footer>
+ </div>
+ <script>
+ const $=i=>document.getElementById(i);const PHONE='${phone}';
 @@ -248,33 +394,71 @@ function dayCheck(){const w=$('dayWarn'),v=$('dt').value,t=$('tm').value;let m='
   w.textContent=m;w.hidden=!m;$('dt').setCustomValidity(block?m:'');return !block}
  $('dt').addEventListener('change',dayCheck);$('tm').addEventListener('change',dayCheck);

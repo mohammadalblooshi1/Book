@@ -315,3 +315,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Start from your budget" in the booking chat (sweep-AN Yhangry idea, PHONIEX version): "my budget is 4000 for 30 guests" / "ميزانيتي في حدود ٢٠٠٠" / "under 500" → the owner's own services within that price (closest first), priced-on-request ones, "See everything"; budget and guest count go into the note; says the business confirms the total for N people. Arabic digits understood. Nothing invented.
 - Next candidates: hold this date for the family (timed hold); squad roll-call with lock time; fair draw for sold-out slots; progress ladder (levels); swap team member; say hello first; two-place linked visit
 - Running total: about 1117
+
+## 24 Dec round 29 (08:50 Dubai, polish round)
+- Booking pages: room at the bottom so the floating "Book by chat" button never covers the footer (also respects the iPhone home bar)
+- Arabic pages: footer line and WhatsApp number now read in the right order (were scrambled: "971…+", "2026 © Intelligence")
+- Running total: about 1117
