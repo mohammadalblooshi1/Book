@@ -373,3 +373,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Sky glyphs" (sweep-AV Tripsy idea, PHONIEX version): every free time in the booking page and booking chat shows a small sun/moon by time of day in Desert Dawn colours; spoken label "afternoon، 16:00" EN/AR; white on the selected time. 0 axe violations.
 - Next candidates: reminder-reply reader (تمام/👍/inshallah → ask once); which booking?; handoff preview; we collect and return; arrival card on a timer; arrival board (living status); busy-hands owner view
 - Running total: about 1328
+
+## 24 Dec round 38 (17:50 Dubai, polish round)
+- Fixed 6 more invalid CSS font shorthands ("font:600 13px inherit") in phx-approve.js, phx-book-builder.js, phx-brief.js, phx-live-tasks.js: those buttons now use the page font at the intended size. Site-wide check: 0 left.
+- Removed stray public/undefined/ folder (9 test screenshots saved there by mistake, 1 MB) so they can never go live; moved to scratchpad/stray-undefined/
+- Regression: bk, bk2, rdy, smart, smart2, skills, card (needs _bk-test-ar.html), undo, meet, dawn 4x sx 0, err: all pass
+- Running total: about 1328

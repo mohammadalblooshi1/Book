@@ -25,11 +25,11 @@
     '@keyframes ltIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}' +
     '.ltc .t{flex:1;min-width:0;font-size:15px;color:var(--ink,#2B1A0E)}' +
     '.ltc small{display:block;color:var(--mut,#6B5545);font-size:13px;margin-top:2px}' +
-    '.ltc button{flex:none;border:1px solid var(--or,#B4500A);background:var(--or,#B4500A);color:#fff;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer}' +
+    '.ltc button{flex:none;border:1px solid var(--or,#B4500A);background:var(--or,#B4500A);color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer}' +
     '.ltc button.no{background:transparent;color:var(--mut,#6B5545);border-color:var(--line2,#D8C3A5)}' +
     '.ltc.ok{background:#EEF6F0;border-color:#BFDCC9}.ltc.ok button{background:var(--ok,#23784A);border-color:var(--ok,#23784A)}' +
     '.ltask .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}' +
-    '.ltask .acts a,.ltask .acts button{border:1px solid var(--line2,#D8C3A5);background:#fff;color:var(--or2,#9D420E);border-radius:999px;padding:6px 12px;font:600 13px inherit;text-decoration:none;cursor:pointer}';
+    '.ltask .acts a,.ltask .acts button{border:1px solid var(--line2,#D8C3A5);background:#fff;color:var(--or2,#9D420E);border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;font-family:inherit;text-decoration:none;cursor:pointer}';
   document.head.appendChild(css);
 
   var wrap = document.createElement('div');

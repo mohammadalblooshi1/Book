@@ -18,7 +18,7 @@
     '.apv textarea{font:inherit;font-size:15px;color:var(--ink,#16120F);border:1px solid var(--line2,#D8C3A5);border-radius:12px;padding:10px 12px;min-height:110px;max-height:40vh;resize:vertical;background:#fff}' +
     '.apv textarea:focus-visible,.apv button:focus-visible{outline:3px solid var(--or,#D97706);outline-offset:2px}' +
     '.apv .nt{margin:0;font-size:13.5px;color:var(--mut,#6B5A4B)}.apv .bt{display:flex;gap:10px;flex-wrap:wrap}' +
-    '.apv .bt button{flex:1 1 160px;border-radius:999px;padding:12px 16px;font:600 15px inherit;cursor:pointer;border:1px solid var(--line2,#D8C3A5);background:#fff;color:var(--ink,#16120F)}' +
+    '.apv .bt button{flex:1 1 160px;border-radius:999px;padding:12px 16px;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer;border:1px solid var(--line2,#D8C3A5);background:#fff;color:var(--ink,#16120F)}' +
     '.apv .bt .go{background:var(--or2,#B54708);border-color:var(--or2,#B54708);color:#fff}';
   document.head.appendChild(st);
 
