@@ -320,3 +320,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Booking pages: room at the bottom so the floating "Book by chat" button never covers the footer (also respects the iPhone home bar)
 - Arabic pages: footer line and WhatsApp number now read in the right order (were scrambled: "971…+", "2026 © Intelligence")
 - Running total: about 1117
+
+## 24 Dec round 30 (09:50 Dubai, sections round)
+- New section "Levels" (sweep-AO MyStudio/Spark idea, PHONIEX version): up to 8 levels in the owner's words (belts, swim levels, course grades, any skill), numbered ladder; "This is my level" / "Not sure of my level" puts one Level line in the request (replaces the earlier pick). Suggested for fitness/sports/swim and education. EN/AR.
+- Library: 42 sections. Running total: about 1117
