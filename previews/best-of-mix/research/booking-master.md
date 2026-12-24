@@ -431,3 +431,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: section "How is it now?" (sweep-BD Caliber "safe to drive?" idea, generalised): up to 4 owner states from fine to serious with a green→red dot (text carries the meaning, dot is extra), single choice via the shared tap handler → "Condition: …" / "الحالة: …". Suggested for car services (first), home services and phone/device repair (added phone|mobile|device|جوال|هاتف). 0 axe violations.
 - Next candidates: say it your way (homepage, real Emirati phrases → chips); things PHONIEX won't do card; been to us before? (first/returning); I need it done by…; have a referral letter? (type + date only); your hair today chips with minutes; how you can pay pills (check vs built Ways to pay); what we bring and leave
 - Library: 52 sections. Running total: about 1562
+
+## 25 Dec round 47 (02:50 Dubai, polish round: speed)
+- Booking pages now carry only the section styles they use: pruneCss() keeps a CSS rule only if a class in its selector appears on the page (plus runtime classes on/pnote/pos/phx-still), walks @media blocks. Sample page with 3 sections: 9.8 KB → 2.6 KB of section CSS. Verified computed styles of all section elements + "On this page" menu identical to full CSS (231 elements, 22 section kinds, after taps).
+- Regression: 23 tests incl. all section tests, a11y-secs 0 violations, dawn 4x sx 0, err: all pass
+- Next polish candidate: same idea for SEC_JS (11.6 KB) — split handlers by data-attribute
+- Running total: about 1562
