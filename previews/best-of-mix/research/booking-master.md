@@ -364,3 +364,12 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - New section "How many?" (sweep-AR Parafuzo/bTaskee "count it" idea, PHONIEX version): up to 6 countable things in the owner's words with optional time each (min/hours, EN/AR incl. ساعة); +/− steppers (0–20), live total "about 3 h" (Arabic grammar: ساعة/ساعتين/ساعات), "or more" when an item has no time; one "Count: …" line in the request. Suggested for home services and car services. 0 axe violations.
 - Polish: fixed 11 invalid CSS font shorthands (font:600 14px inherit) in booking-page buttons, so they now use the page font and intended size
 - Library: 46 sections. Running total: about 1261
+
+## 24 Dec round 37 (16:50 Dubai, research round): 67 products checked
+- sweep-AV.md: 24 award-recognised booking/travel/restaurant products (Flighty, Things 3, Crouton, Tripsy, Finnair app, Suntours, Cytric Easy, ivie, Völlerei, Tengile Malamala, Dining in Dubrovnik, THE CULT, Sans Cravate, My Delhi, Vita Lenta; second table: Quay, Jamavar, Schlosshotel Kitzbühel, Grand Hotel Central, Hotel Jägerhof, Flavori, 1NUL8, Copa Airlines, Kentucky Bourbon Trail)
+- sweep-AW.md: 21 AI booking agents (Kommo, Happoin, ChatPlace, Jelou, Aunoa, SleekFlow AgentFlow, Qiscus, Sarvam AI, CallMissed, Awaaz Desk, Pluxo, MursalAI, eGrow, Dealism, Aurora Inbox, Mercately MIA, Zoho Bookings, Wably, Jotform AI Agents, TuoTempo, LetsBot)
+- sweep-AX.md: 22 Gulf/MENA/Turkey/South & Central Asia (GharPar, Mahir Company, Sehat Kahani, Jabama, Jajiga, Paziresh24, Nobat.ir, MHRS, Doktortakvimi, Salonora, Rezer, Q-Tickets, Halageen, Pawly Care, Petbook, mw3di, Kashtah, Tamarran, Mabet, Ticketon, Yandex Maps booking, Jedo)
+- All from search results (vendor pages blocked, incl. awwwards.com); unverified rows marked
+- Built: "Sky glyphs" (sweep-AV Tripsy idea, PHONIEX version): every free time in the booking page and booking chat shows a small sun/moon by time of day in Desert Dawn colours; spoken label "afternoon، 16:00" EN/AR; white on the selected time. 0 axe violations.
+- Next candidates: reminder-reply reader (تمام/👍/inshallah → ask once); which booking?; handoff preview; we collect and return; arrival card on a timer; arrival board (living status); busy-hands owner view
+- Running total: about 1328
