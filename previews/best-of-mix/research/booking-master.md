@@ -346,3 +346,12 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - New section "After your visit" (sweep-AP Soyoung healing-timeline idea, PHONIEX version): up to 6 aftercare steps in the owner's words. Suggested for beauty and clinics.
 - a11y-secs now covers good to know, spaces, opens, plans, levels, where, after, gallery: 0 violations EN 390 / AR 1280
 - Library: 44 sections. Running total: about 1185
+
+## 24 Dec round 34 (13:50 Dubai, research round): 77 products checked
+- sweep-AS.md: 25 education (Pronote, Native Camp, DMM Eikaiwa, Lingoda, Groupcall Parents' Evenings, SchoolInterviews.com.au, Sentral, Classter, Ornikar, Stych, Galadari Motor Driving Centre, DVSA test booking, Goethe-Institut exams, Tuteria, Teach Me 2, Ringle, Cluey, Apprentus, Lessonface, Vedantu, VisitDays, Mathnasium, Studienkreis, Orcas, Brain Prep UCMAS)
+- sweep-AT.md: 27 car services (iDGARAGES, Carglass, France Pare-Brise, Electra, A-Katsastus, Motointegrator, Oponeo, Mekonomen, Otoklix, AutoApp SG, GOO-PIT, AutoServed, B-Quik, Tiger Wheel & Tyre, Autochek, UrDrive, Lube Mobile, myKaarma, HONK, Ziebart, VTV, Kavak, Minha Revisão, Webmotors Serviços, Carefer, Ejaro, Carwah)
+- sweep-AU.md: 25 government/company + hotels/attractions (HiKorea, SA Home Affairs BABS, DVSA, Huduma Kenya, notarity, NDLS, Prenot@Mi, Bank of America, ChileAtiende, Australia Post, Alhambra, Ghibli Museum, Machu Picchu, Cenacolo Vinciano, Tokyo Disney Premier Access, Recreation.gov, SANParks, Hobbiton, KUMANO TRAVEL, Robben Island, Mandai, Sheikh Zayed Grand Mosque Centre, Xcaret, Selina, Jordan Pass)
+- All from search results (vendor pages blocked); unverified rows marked. (DVSA appears in two sweeps; counted once → 76 unique)
+- Built: new section "Who needs to come" (sweep-AU Australian passport attendance idea, PHONIEX version): up to 5 lines "who – what they need to do"; ID numbers stripped automatically (unId). Suggested for government/company, clinics, education. 0 axe violations EN/AR 390/1280.
+- Next candidates: your part or ours (car parts lead time); home visit check (one yes/no rules out home visit); changes left; keep my place reconfirm; ranked wishes parents' evening; free-now strip; good-fit swap
+- Library: 45 sections. Running total: about 1261
