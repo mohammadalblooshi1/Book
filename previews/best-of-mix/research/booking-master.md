@@ -334,3 +334,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Also: accessibility test now covers Levels and Good to know (0 violations)
 - Next candidates: safety check before confirm (per-service yes/no, never refuses); "can't find it? ask"; just describe it matcher; count-it unit services; on my tab (host pays); order from the queue; fair-share offer; hold this date; squad roll-call
 - Running total: about 1185
+
+## 24 Dec round 32 (11:50 Dubai, polish round)
+- Booking chat buttons: service name and price now have a clear gap ("Haircut   80 AED", was "Haircut80 AED"), and prices read the right way in Arabic chats (was "AED 80")
+- When a button is tapped, the chat echoes only the service name (was name + price run together)
+- Running total: about 1185
