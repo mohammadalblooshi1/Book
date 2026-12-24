@@ -398,3 +398,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Radio circle on choice cards darkened (25%→75% brand mix, 45%→75%) so the empty control is easier to see (WCAG 1.4.11 non-text contrast)
 - Regression: where, shifts, access, levels, units, bk, bk2, secs 1-4, pgl, nav, mask, cg, a11y-secs 0 violations, dawn 4x sx 0, err: all pass
 - Running total: about 1400
+
+## 24 Dec round 42 (21:50 Dubai, sections round)
+- New section "Help at your visit" (sweep-BA Services Australia/ServiceSG idea, PHONIEX version): up to 6 kinds of help the owner really offers (interpreter, sign language, step-free, quiet room, help with forms, help joining a video call); MULTI-select square tick boxes (distinct from single-choice circles); one "Help at the visit: a, b" / "مساعدة في الزيارة: …" line in the request, removed when all are unticked; hint "Tick all you need. If you need anything else, write it in the note." (EN/AR); unId removes ID numbers. Suggested for clinics/hospitals, education/universities, government/banks/companies. 0 axe violations.
+- Library: 49 sections. Running total: about 1400
