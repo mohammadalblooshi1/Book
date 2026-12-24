@@ -286,3 +286,13 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 24 Dec round 24 (03:50 Dubai, sections round)
 - New section "Session plans" (kind plans; sweep-AG flowww "plan to bookings", PHONIEX version): one line per plan in the owner's words: name – N sessions – every N days/weeks/months (EN or Arabic, incl. أسبوعين). Card with one dot per session; "See the dates" lists every date from the day picked in the form (or tomorrow), "Ask for the whole plan" puts the plan and dates in the request (replaces an earlier plan line, never duplicates). The business confirms each visit.
 - Suggested for beauty, clinics, gyms and education. Library: 40 sections. Running total: about 983
+
+## 24 Dec round 25 (04:50 Dubai, research round): 66 products checked
+- sweep-AJ.md: 23 restaurants, bars, supper clubs (Tablelist, Access Collins, Discotech, Eatwith, Traveling Spoon, Cozymeal, Pocket Concierge, TABLEALL, Ontopo, Dianping, DiningCity, Dinlr, Woki, Tagme, Mesa 24/7, Meitre, Libro, Now Book It, aleno, Guestplan, Mozrest, Tableo, Carbonara)
+- sweep-AK.md: 23 hotels, holiday homes, tours (Beds24, Sirvoy, Smoobu, Uplisting, OwnerRez, RoomRaccoon, Amenitiz, Bookeo, TicketingHub, Resova, Flybook, Campspot, Plum Guide, Zizoo, HotelTonight, Chekin, ThinkReservations, Agoda, Trip.com, Traveloka Xperience, bookingkit, Sailo, onefinestay)
+- sweep-AL.md: 20 AI receptionists and chat agents (Numa, Bookline, Sonant, Popmenu, ConverseNow, Hello Patient, RingCentral AIR, Dialpad, Aircall, CallRail, Tidio Lyro, Wati, Yellow.ai, Vapi, Wittify, Podium, Verloop, AInora, Birdeye Myna, JustCall)
+- All from search results (vendor pages blocked); unverified rows marked
+- Built: booking chat read-back (sweep-AL Vapi/Verloop idea, PHONIEX version): the final check shows the name in bold and the phone in easy chunks (+971 · 50 · 123 · 4567; 050 · 123 · 4567; international grouped from the end), with one-tap "Fix name" / "Fix number"
+- Note: cg.js now fails only because "tomorrow" is a Friday and the test clinic is closed Fridays (date-dependent test, not a bug)
+- Next candidates: "Good to know before you book" honest points; "bring your circle" group link; "tipping point" minimum seats; per-head price ladder; drive yourself or with crew; bookable by AI per service; PHONIEX paused after staff joins
+- Running total: about 1049
