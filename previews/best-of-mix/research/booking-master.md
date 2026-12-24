@@ -355,3 +355,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: new section "Who needs to come" (sweep-AU Australian passport attendance idea, PHONIEX version): up to 5 lines "who – what they need to do"; ID numbers stripped automatically (unId). Suggested for government/company, clinics, education. 0 axe violations EN/AR 390/1280.
 - Next candidates: your part or ours (car parts lead time); home visit check (one yes/no rules out home visit); changes left; keep my place reconfirm; ranked wishes parents' evening; free-now strip; good-fit swap
 - Library: 45 sections. Running total: about 1261
+
+## 24 Dec round 35 (14:50 Dubai, polish round)
+- Booking pages: "عربي / English" switch (top corner). Arabic mode sets lang/dir before anything draws (head script), translates the page's own labels, buttons, placeholders, "On this page" links and all 45 default section titles (123 phrases, Emirati), footer line; chat and section buttons follow. Owner's own words untouched. Choice kept per page on the device. 0 axe violations.
+- Running total: about 1261

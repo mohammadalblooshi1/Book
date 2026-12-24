@@ -621,7 +621,7 @@ index 818df90..b75c052 100644
  </body>
  </html>
 diff --git a/public/builder.html b/public/builder.html
-index 84433d0..fe0aa1d 100644
+index 84433d0..2cec068 100644
 --- a/public/builder.html
 +++ b/public/builder.html
 @@ -1,8 +1,10 @@
@@ -902,9 +902,12 @@ index 84433d0..fe0aa1d 100644
   if(EV)d={...d,home:false};
   const phone=(d.phone||'').replace(/[^\d]/g,'');
   const name=esc(d.name||'Your business'),type=esc(d.type||'Business'),city=esc(d.city||'UAE');
-@@ -176,19 +326,20 @@ function makePage(d){
+@@ -174,21 +324,22 @@ function makePage(d){
+  const fri=closed!==5&&tOk(d.friFrom)&&tOk(d.friTo)?[d.friFrom,d.friTo]:null;
+  const policy=esc(d.policy||'');
   return `<!DOCTYPE html>
- <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<html lang="en"><head><meta charset="utf-8"><script>try{var pl=localStorage.getItem("phx_pl:"+location.pathname);if(pl==="ar"||pl==="en"){document.documentElement.lang=pl;document.documentElement.dir=pl==="ar"?"rtl":"ltr"}}catch(e){}<\/script><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${name} · Book online</title>
 -<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
 +<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
