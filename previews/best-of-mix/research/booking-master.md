@@ -392,3 +392,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: section "How we get in" (sweep-AZ ZenMaid/BookingKoala/Mr Jeff idea, PHONIEX version): up to 5 owner ways in for home visits; tap → one "Access: …" / "الدخول: …" line; privacy line "Never type a door code or ID number here. Send any code on WhatsApp on the day." (EN/AR); ID numbers in owner text removed by unId. Suggested for home services. 0 axe violations.
 - Next candidates: answer promise on confirmation (SeriousMD); help at your visit (Services Australia/ServiceSG); "you don't need a visit for this" (Migri/HDB); step 2 booked with step 1 (Trafikverket); visit first, then price (NoBroker); guest card (Eat Out); book a time or join today's line (Caloo/Cutters); owner "running behind" message (NowServing); reminder-reply reader
 - Library: 48 sections. Running total: about 1400
+
+## 24 Dec round 41 (20:50 Dubai, polish round)
+- Merged the three identical tap handlers (where / part of the day / how we get in) into one shared handler: about 1.4 KB smaller on every booking page using them, same behaviour (where, shifts, access tests unchanged)
+- Radio circle on choice cards darkened (25%→75% brand mix, 45%→75%) so the empty control is easier to see (WCAG 1.4.11 non-text contrast)
+- Regression: where, shifts, access, levels, units, bk, bk2, secs 1-4, pgl, nav, mask, cg, a11y-secs 0 violations, dawn 4x sx 0, err: all pass
+- Running total: about 1400
