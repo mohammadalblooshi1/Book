@@ -941,6 +941,7 @@
       }
       else if (a === 'keep') { say(XC('No problem, your booking stays as it is.', 'ولا يهمك، موعدك مثل ما هو.')); return; }
       else if (a === 'wa') { window.open('https://wa.me/' + C.phone, '_blank'); return; }
+      else if (a === 'allsv') { return say(XC('Everything ' + NAME + ' offers:', 'كل خدمات ' + NAME + ':'), svcChips0()); }
       else if (a === 'go') { }
       else if (a === 'close') { close(); var tgt = (ok && ok.classList.contains('show')) ? ok : $('book'); if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       next();
@@ -1024,6 +1025,19 @@
         Q.note = ((Q.note ? Q.note + ' · ' : '') + XC('Urgent', 'مستعجل')).slice(0, 300);
         say(XC('I understand it is urgent. ', 'فاهم إنه مستعجل. ') + (ul.length ? XC('From ' + NAME + ':', 'من ' + NAME + ':') + '<ul class="cbr">' + ul.map(function (t) { return '<li dir="auto">' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
           XC('I will look for the soonest free time.', 'بدوّر لك أقرب وقت فاضي.') + (C.phone ? ' <a class="urg-wa" href="https://wa.me/' + esc(C.phone) + '?text=' + encW(XC('Hello ' + (C.name || '') + ', it is urgent: ', 'هلا ' + (C.name || '') + '، الموضوع مستعجل: ') + text.slice(0, 200)) + '" target="_blank" rel="noopener">' + XC('Or message ' + NAME + ' now', 'أو راسل ' + NAME + ' الحين') + '</a>' : ''));
+      }
+      // "start from your budget": the owner's own prices only; nothing is invented
+      var BG = /(?:budget|under|below|less than|up to|max(?:imum)?|within|no more than|ميزانيت?ي|الميزانية|ميزانية|حدود|في حدود|أقل من|اقل من|تحت|ما يزيد عن)\s*(?:of|is|:|around|about|تقريبا|تقريباً)?\s*(?:aed|dhs?|dirhams?|درهم)?\s*([\d٠-٩][\d٠-٩,]*)/i;
+      var bm = !Q.s && Q.stage !== 'phone' && Q.stage !== 'name' && BG.exec(text.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }));
+      if (bm) {
+        var bud = +bm[1].replace(/,/g, ''), num = function (v) { var m = String(v.p || '').replace(/,/g, '').match(/(\d+(?:\.\d+)?)/); return m ? +m[1] : null; };
+        var fit = svcs.filter(function (v) { var n = num(v); return n !== null && n <= bud; }).sort(function (a, b) { return num(b) - num(a); }).slice(0, 4);
+        var ask = svcs.filter(function (v) { return num(v) === null; }).slice(0, 2), ppl = (text.match(/(\d{1,3})\s*(people|persons?|guests?|pax|kids|نفر|أشخاص|اشخاص|شخص|ضيف|ضيوف)/i) || [])[1];
+        if (bud > 0 && (fit.length || ask.length)) {
+          Q.note = ((Q.note ? Q.note + ' · ' : '') + XC('Budget about ', 'الميزانية حوالي ') + bud + (ppl ? XC(' for ' + ppl + ' people', ' حق ' + ppl + ' أشخاص') : '')).slice(0, 300);
+          return say((fit.length ? XC('Within about ' + bud + ', from ' + NAME + '’s own prices:', 'في حدود ' + bud + '، من أسعار ' + NAME + ':') : XC('Nothing has a listed price within ' + bud + '. These are priced on request:', 'ما في سعر مكتوب في حدود ' + bud + '. هذي سعرها عند الطلب:')) + (ppl ? ' <small>' + XC('Prices may be per person or per booking; ' + NAME + ' confirms the total for ' + ppl + '.', 'السعر ممكن يكون للشخص أو للحجز؛ ' + NAME + ' يأكدون المجموع حق ' + ppl + '.') + '</small>' : ''),
+            fit.concat(ask).map(function (v) { return ['s:' + v.n, '<b>' + esc(v.n) + '</b>' + (v.p ? '<small>' + esc(/on request/i.test(v.p) ? XC(v.p, 'السعر عند الطلب') : v.p) + '</small>' : '')]; }).concat([['allsv', XC('See everything', 'شوف كل شي')]]));
+        }
       }
       var r = parseSay(text), used = false, said = false;
       var myB = log.lastElementChild, bef = { s: Q.s, d: Q.d, t: Q.t, n: Q.n, p: Q.p };

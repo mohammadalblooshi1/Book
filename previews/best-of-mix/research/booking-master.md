@@ -306,3 +306,12 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 24 Dec round 27 (06:50 Dubai, sections round)
 - New section "Good to know before you book" (sweep-AK Plum Guide "home truths", PHONIEX version): up to 4 honest points in the owner's words, placed right above the booking form (not at the bottom), listed before "Book" in "On this page". Suggested for restaurants, gyms/courts, events/venues, hotels/tours, clinics.
 - Library: 41 sections. Running total: about 1049
+
+## 24 Dec round 28 (07:50 Dubai, research round): 68 products checked
+- sweep-AM.md: 27 clinics and health (Doctena, Keldoc, Maiia, doctoranytime, FirstVet, Joii, PetsApp, Lybrate, Redcliffe Labs, Thyrocare, Tata 1mg, Pawp, SonderMind, Talkiatry, CVS MinuteClinic, Walgreens, Sesame, Vetco, Lighthouse 360, Clic Santé, dr.consulta, InstantScripts, Marham, oladoc, Doctor Anywhere, DocTime, Ubie)
+- sweep-AN.md: 20 events, weddings, venues (Momentus, Ticket Tailor, iVvy, Yhangry, Honeyfund, 17hats, Prismm, Event Temple, Total Party Planner, Better Cater, Eventective, Venue Report, Riley & Grey, Punchbowl, Appy Couple, Carats & Cake, Bizzabo, Zoho Backstage, Whova, Wedy)
+- sweep-AO.md: 21 fitness and courts (RecTrac, MyStudio, Spark Membership, Kicksite, TeamSnap, Holdsport, Exercise.com, GotCourts, Sweetspot, Chronogolf, Club Locker, SportsEngine, SwimTopia, TrueCoach, Everfit, SugarWOD, WodBoard, ActivityHero, PadelOS, Courtsite, Fitssey)
+- All from search results (vendor pages blocked); unverified rows marked
+- Built: "Start from your budget" in the booking chat (sweep-AN Yhangry idea, PHONIEX version): "my budget is 4000 for 30 guests" / "ميزانيتي في حدود ٢٠٠٠" / "under 500" → the owner's own services within that price (closest first), priced-on-request ones, "See everything"; budget and guest count go into the note; says the business confirms the total for N people. Arabic digits understood. Nothing invented.
+- Next candidates: hold this date for the family (timed hold); squad roll-call with lock time; fair draw for sold-out slots; progress ladder (levels); swap team member; say hello first; two-place linked visit
+- Running total: about 1117
