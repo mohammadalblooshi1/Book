@@ -1451,3 +1451,5 @@ Find a section: prices, parking, levels… || دوّر على قسم: الأسع
 No section matches. Use “Your own section” and write it in your words. || ما في قسم يطابق. استخدم «قسمك الخاص» واكتبه بكلامك.
 Must have, please avoid || لازم يكون، ولا تحطون
 First line: what people list, in your words (songs, dishes, flowers, looks, colours). Second line (optional): a short note. People write up to 3 must-haves and 3 things to avoid, and both go with their request. || السطر الأول: الشي اللي يكتبونه الناس بكلامك (أغاني، أطباق، ورد، لوك، ألوان). السطر الثاني (اختياري): ملاحظة قصيرة. الناس يكتبون لين 3 لازم يكون و3 لا تحطون، وينضافون لطلبهم.
+How is it now? || شو حالته الحين؟
+Up to 4 states from fine to serious (the dot goes green to red), name – what happens next, in your words (car, phone, AC, appliance). People tap one and it goes with their request, so you know before they arrive. || لين 4 حالات من زين لين خطير (النقطة من أخضر لين أحمر)، الاسم – شو يصير بعدها، بكلامك (سيارة، جوال، مكيف، جهاز). الناس يختارون وحدة وتنضاف لطلبهم، فتعرف قبل لا يوصلون.
