@@ -339,3 +339,4 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Booking chat buttons: service name and price now have a clear gap ("Haircut   80 AED", was "Haircut80 AED"), and prices read the right way in Arabic chats (was "AED 80")
 - When a button is tapped, the chat echoes only the service name (was name + price run together)
 - Running total: about 1185
+- Test fix: bk.js opens the collapsed options panel before adding breaks (the panel is by design); bk and bk2 pass
