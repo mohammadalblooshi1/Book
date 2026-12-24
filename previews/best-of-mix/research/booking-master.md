@@ -379,3 +379,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Removed stray public/undefined/ folder (9 test screenshots saved there by mistake, 1 MB) so they can never go live; moved to scratchpad/stray-undefined/
 - Regression: bk, bk2, rdy, smart, smart2, skills, card (needs _bk-test-ar.html), undo, meet, dawn 4x sx 0, err: all pass
 - Running total: about 1328
+
+## 24 Dec round 39 (18:50 Dubai, sections round)
+- New section "Book by part of the day" (sweep-AX Kashtah/Mabet session idea, PHONIEX version): up to 4 owner parts of the day (name – hours – note), each with a small 24-hour bar drawn from the owner's own hours (reads 8am - 5pm, 6pm to 2am overnight, 08:00-02:00, Arabic من 4 م الى 11 م, Arabic digits); runs right-to-left in Arabic; tap one → one "Part of day: Night (6pm to 2am)" / "الفترة: …" line in the request. Suggested for chalets, farms, camps, tents, venues/halls, courts, hotels/boats (added chalet|farm|camp|tent|شاليه|استراحة|مزرعة|مخيم|كشتة to the fit list). 0 axe violations.
+- Library: 47 sections. Running total: about 1328

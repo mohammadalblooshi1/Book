@@ -1438,3 +1438,5 @@ Who needs to come || منو لازم يحضر
 Up to 5 lines: who – what they need to do. Helps families know who must be there before they book. || لين ٥ أسطر: منو – شو لازم يسوي. يساعد العايلة يعرفون منو لازم يكون موجود قبل الحجز.
 How many? || كم عدد؟
 Up to 6 things people can count: name – time each (optional). People tap + or − and see the total time; the counts go with their request. || لين ٦ أشياء ينحسب عددها: الاسم – الوقت لكل وحدة (اختياري). الناس يضغطون + أو − ويشوفون الوقت الكلي، والعدد ينضاف لطلبهم.
+Book by part of the day || احجز حسب الفترة
+Up to 4 parts of the day you rent out: name – hours – a short note (price only if you want). A small 24-hour bar shows each one. People tap one and it goes with their request. || لين 4 فترات تأجرها في اليوم: الاسم – الساعات – ملاحظة قصيرة (السعر بس إذا تبا). شريط صغير لـ24 ساعة يبين كل فترة. الناس يختارون وحدة وتنضاف لطلبهم.
