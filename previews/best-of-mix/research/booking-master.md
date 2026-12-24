@@ -296,3 +296,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Note: cg.js now fails only because "tomorrow" is a Friday and the test clinic is closed Fridays (date-dependent test, not a bug)
 - Next candidates: "Good to know before you book" honest points; "bring your circle" group link; "tipping point" minimum seats; per-head price ladder; drive yourself or with crew; bookable by AI per service; PHONIEX paused after staff joins
 - Running total: about 1049
+
+## 24 Dec round 26 (05:50 Dubai, polish round)
+- Accessibility for the new sections: Spaces and Book-this-look buttons say aria-pressed (screen readers hear which is chosen); Booking-opens status is a live status; Session-plan dates announce politely; smooth scrolling turns off with reduced motion or PHONIEX motion off
+- Space tags: contrast fixed (axe found 2 colour-contrast issues; now 0 on EN 390 and AR 1280)
+- Test cg.js no longer depends on tomorrow's weekday (books Monday); passes again
+- Running total: about 1049
