@@ -340,3 +340,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - When a button is tapped, the chat echoes only the service name (was name + price run together)
 - Running total: about 1185
 - Test fix: bk.js opens the collapsed options panel before adding breaks (the panel is by design); bk and bk2 pass
+
+## 24 Dec round 33 (12:50 Dubai, sections round)
+- New section "Where you would like it" (sweep-AR Groomit runner-up, PHONIEX version): up to 4 ways in the owner's words (at our place / at your home / online / any), radio-style cards; one tap puts one "Where: …" line in the request (replaces earlier pick). Suggested for beauty, clinics, fitness, education, car services.
+- New section "After your visit" (sweep-AP Soyoung healing-timeline idea, PHONIEX version): up to 6 aftercare steps in the owner's words. Suggested for beauty and clinics.
+- a11y-secs now covers good to know, spaces, opens, plans, levels, where, after, gallery: 0 violations EN 390 / AR 1280
+- Library: 44 sections. Running total: about 1185

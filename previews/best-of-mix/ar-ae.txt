@@ -1430,3 +1430,7 @@ Good to know before you book || شي لازم تعرفه قبل الحجز
 Up to 4 honest points about your place. They show just above the booking form, so people book with no surprises. || لين ٤ نقاط صريحة عن مكانك. تطلع فوق نموذج الحجز على طول، عشان الناس يحجزون بدون مفاجآت.
 Levels || المستويات
 Up to 8 levels, first to last: name – what someone at that level can do. People tap their level and it goes with their request. || لين ٨ مستويات، من الأول للأخير: الاسم – شو يقدر يسوي اللي في هالمستوى. الناس يضغطون على مستواهم وينضاف لطلبهم.
+Where you would like it || وين تبا الخدمة
+Up to 4 ways you serve people: name – a short note. People tap one and it goes with their request. || لين ٤ طرق تخدم فيها الناس: الاسم – ملاحظة قصيرة. الناس يختارون وحدة وتنضاف لطلبهم.
+After your visit || بعد زيارتك
+Up to 6 steps in your own words, so people know what to expect after the visit. || لين ٦ خطوات بكلامك، عشان الناس يعرفون شو يتوقعون بعد الزيارة.
