@@ -302,3 +302,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Space tags: contrast fixed (axe found 2 colour-contrast issues; now 0 on EN 390 and AR 1280)
 - Test cg.js no longer depends on tomorrow's weekday (books Monday); passes again
 - Running total: about 1049
+
+## 24 Dec round 27 (06:50 Dubai, sections round)
+- New section "Good to know before you book" (sweep-AK Plum Guide "home truths", PHONIEX version): up to 4 honest points in the owner's words, placed right above the booking form (not at the bottom), listed before "Book" in "On this page". Suggested for restaurants, gyms/courts, events/venues, hotels/tours, clinics.
+- Library: 41 sections. Running total: about 1049

@@ -1426,3 +1426,5 @@ Session plans || خطط الجلسات
 One plan per line: name – number of sessions – every N days or weeks. Customers see the dates from the day they pick and can ask for the whole plan. || كل خطة في سطر: الاسم – عدد الجلسات – كل كم يوم أو أسبوع. العميل يشوف التواريخ من اليوم اللي يختاره ويقدر يطلب الخطة كاملة.
 Write e.g. Laser course – 6 sessions – every 4 weeks. || اكتب مثلاً: ليزر – 6 جلسات – كل 4 أسابيع.
 See the dates || شوف التواريخ
+Good to know before you book || شي لازم تعرفه قبل الحجز
+Up to 4 honest points about your place. They show just above the booking form, so people book with no surprises. || لين ٤ نقاط صريحة عن مكانك. تطلع فوق نموذج الحجز على طول، عشان الناس يحجزون بدون مفاجآت.
