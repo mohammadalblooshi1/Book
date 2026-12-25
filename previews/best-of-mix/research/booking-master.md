@@ -495,3 +495,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 25 Dec round 56 (11:50 Dubai, polish round: day picker)
 - Day picker now shows how open each day is, from the real free times only (sweep-BO Timepage/Fandango idea, own version): week view replaces the month word with "Few times" / "أوقات قليلة" (1–2 times) or "None left" / "ما في أوقات" (open but none left, still tappable so the alternatives show); month view adds a small dot and the same words in the button label for screen readers (next ~2 months). Honest wording: says few times, not "filling up", since the page doesn't see other bookings. EN/AR 390/1280, axe 0; regression 14 tests + dawn + err pass.
 - Running total: about 1763
+
+## 25 Dec round 57 (12:50 Dubai, sections round)
+- Built: "Your idea, in one card" (sweep-BN Tattoodo/GoTattoo/Tattoomorrow idea, own version): owner writes up to 3 lists "name: a, b, c" (Arabic comma too); people write their idea in a few words (digit runs removed) and tap one chip per list (tap again to clear) → one line "Idea: … · Area: arm · Style: …" / "الفكرة: …". Own small handler (no scroll jump). Pictures go on WhatsApp. Suggested for beauty incl. new tattoo/piercing/henna/حناء/تاتو/وشم words.
+- Built: "Walk in or book?" (sweep-BN KOM/Queda + sweep-BM Public Service Hall idea): up to 4 owner lines, when/who – how it works, as a tidy list. Suggested for beauty and government/company services.
+- 0 axe violations, EN/AR 390/1280. Library: 59 sections. Regression 24 tests + dawn + err pass.
+- Running total: about 1763
