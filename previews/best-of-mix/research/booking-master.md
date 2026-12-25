@@ -476,3 +476,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 25 Dec round 53 (08:50 Dubai, polish round: calendar file)
 - "Add to calendar" file used a fixed 1 hour (4 for events) and had no reminder although the card says "so you get a reminder". Now: end time from the owner's own service length (same parser as the card's 09:00–09:45; falls back to 1 h / 4 h), and a reminder 2 hours before (VALARM). Checked download in EN/AR at 390/1280; regression 15 tests + a11y 0 + dawn + err pass.
 - Running total: about 1696
+
+## 25 Dec round 54 (09:50 Dubai, sections round)
+- Built: "If we find something else" (sweep-BL Ultra Tune / FairGarage idea, own version): up to 4 owner choices, choice – what you do; tap one → "Extra work: …" / "أعمال إضافية: …". Suggested for car services and home services/repairs.
+- Built: "Our promise" (sweep-BM Arctic Adventures / Elding idea): up to 3 owner promises, if this happens – what you do, shown as cards with a brand edge; note tells the owner to write only what they really do. Suggested for tours/hotels and home services.
+- Both 0 axe violations, EN/AR 390/1280. Library: 57 sections.
+- Running total: about 1696
