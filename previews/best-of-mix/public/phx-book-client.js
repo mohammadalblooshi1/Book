@@ -301,6 +301,20 @@
     if (/قبل\s*(ب?يوم|اليوم)/.test(t)) return 24;
     return 0;
   }
+  /* length only from the owner's own service text: "45 min", "1 hour", "1.5 hrs", "90 دقيقة", "ساعة", "ساعتين" */
+  function minsOf(t) {
+    t = String(t || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }); var m, h = 0, n = 0;
+    if ((m = /(\d+(?:[.,]\d+)?)\s*(h|hr|hrs|hour|hours)\b/i.exec(t))) h = parseFloat(m[1].replace(',', '.'));
+    else if (/\b(an?|one) hour\b/i.test(t)) h = 1;
+    if ((m = /(\d{1,3})\s*(m|min|mins|minutes?)\b/i.exec(t))) n = +m[1];
+    if (!h && !n) { if ((m = /(\d{1,3})\s*دقي?قة|(\d{1,3})\s*دقايق/.exec(t))) n = +(m[1] || m[2]); if ((m = /(\d+(?:[.,]\d+)?)\s*ساع/.exec(t))) h = parseFloat(m[1].replace(',', '.')); else if (/ساعتين/.test(t)) h = 2; else if (/(^|\s)ساعة(\s|$|و)/.test(t)) h = 1; if (/ونص/.test(t) && h) h += .5; }
+    var v = Math.round(h * 60 + n); return v >= 5 && v <= 720 ? v : 0;
+  }
+  function endOf(svName, tm) {
+    if (!/^\d{1,2}:\d{2}/.test(tm || '')) return ''; var c = [].filter.call(document.querySelectorAll('.svc'), function (e) { return e.dataset.s === svName; })[0];
+    var mm = minsOf(svName) || (c ? minsOf((c.querySelector('span') || {}).textContent) : 0); if (!mm) return '';
+    var t = +tm.split(':')[0] * 60 + +tm.split(':')[1] + mm; t = t % 1440; return ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + t % 60).slice(-2);
+  }
   function untilLine(d, tm) {
     var pe = document.querySelector('.pol p'), h = noticeH(pe ? pe.textContent : ''); if (!h || !d || !/^\d{1,2}:\d{2}/.test(tm || '')) return '';
     var at = new Date(d.getTime()); at.setHours(+tm.split(':')[0], +tm.split(':')[1], 0, 0); var u = new Date(at.getTime() - h * 3600e3);
@@ -318,7 +332,7 @@
     var d = $('dt').value ? new Date($('dt').value + 'T00:00') : null;
     var cc = document.createElement('div'); cc.className = 'cc';
     cc.innerHTML = '<div class="cch"><span>' + esc(C.name || '') + '</span><small>' + X('Reference', 'رقم المرجع') + ' <b>' + ref + '</b></small></div>' +
-      '<p class="ccs">' + esc($('sv') ? $('sv').value : '') + '</p><p class="cct">' + (d ? esc(dayName(d)) : '') + ' · ' + esc($('tm').value) + '</p>' +
+      '<p class="ccs">' + esc($('sv') ? $('sv').value : '') + '</p><p class="cct">' + (d ? esc(dayName(d)) : '') + ' · <bdi dir="ltr">' + esc($('tm').value) + (function (e) { return e ? '–' + e : ''; })(endOf($('sv') ? $('sv').value : '', $('tm').value)) + '</bdi></p>' +
       '<ol class="ccn"><li>' + X('Your request goes to ' + (C.name || 'the business') + '.', 'طلبك يوصل لـ ' + (C.name || 'المكان') + '.') + '</li><li>' + X('They confirm it with you. Until then it is a request, not a booking.', 'يأكدونه وياك. لين ذاك الوقت هو طلب، مب حجز.') + '</li>' + untilLine(d, $('tm').value) + '<li>' + X('Add it to your calendar so you get a reminder.', 'ضيفه لتقويمك عشان يوصلك تذكير.') + '</li></ol>';
     ok.insertBefore(cc, ok.querySelector('p') || null);
   }).observe(ok, { attributes: true, attributeFilter: ['class'] });

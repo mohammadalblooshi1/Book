@@ -463,3 +463,12 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Where should we set it up?" (sweep-BJ Party Rental Ltd / Al Mumtaz Tents idea): up to 5 owner set-up places, place – what to know → "Set-up: …" / "مكان التركيب: …". Suggested for events; event fit regex now also matches tent/rental/خيام/خيمة/تأجير.
 - Both reuse the shared one-tap card handler (no new script), ID masking on, 0 axe violations. Library: 55 sections.
 - Running total: about 1626
+
+## 25 Dec round 52 (07:50 Dubai, research round): 70 products checked
+- sweep-BK.md: 22 education (ASIMUT, Info-Car, AmazingTalker, Leap Scholar, RED Driving School, Kumon, Kids Planet, Goodstart, GEMS World Academy, AUC tours, ICBC, Ajovarma, Varsity Tutors, Tutor Doctor, Berlitz, Wall Street English, 4Fahrt, Autoescola Piloto, Soomgo, LTO, YBM TOEIC, Dallah)
+- sweep-BL.md: 22 car services (Lemon Squad, FairGarage, Dealer-FX, Otoklix, Ultra Tune, Q Service Castrol, YallaMotor, Auto2000, Tyroola, Tyres.co.za, TÜV SÜD, TÜVTÜRK, Verificentros, CARPUT, LLumar, Pod Point, Ather, Royal Enfield, BMW Motorrad, Harley-Davidson, Dockwa, Snag-A-Slip)
+- sweep-BM.md: 26 hotels/tours/government (Sky Lagoon, Arctic Adventures, Elding, teamLab Planets, Imperial Palace, Jalan, Public Service Hall GE, Chreli Abano, hhticket.gr, myKEPlive, DOC Great Walks, Las Torres, Tu Boleto, KWS eCitizen, Giraffe Manor, ROH Muscat, Khasab dhow, ICA Singapore, Jardin Majorelle, Feynan, Espaço Cidadão, Iglupark, Similan e-ticket, Qatar Museums, Ferrari World, Hostelworld)
+- All from search results (vendor pages blocked)
+- Built: end time on the request card ("09:00–09:45"), from the length the owner wrote on the service only (EN min/hour/hrs/2h 30m; AR دقيقة/ساعة/ساعتين/ساعة ونص; Arabic digits). Shown left-to-right in Arabic too. Nothing shown if no length (sweep-BH easyTable idea, own version).
+- Next candidates: if we find something else (extra work rule); your entry window; walk in or book tag; your time and ours (time zones); fair share rule; the one choice that matters; if it doesn't happen, come again promise; join a game or whole court; diet counts
+- Running total: about 1696
