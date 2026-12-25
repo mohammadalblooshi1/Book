@@ -527,3 +527,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 25 Dec round 62 (17:50 Dubai, polish round: day picker)
 - When today is past the owner's same-day cutoff, the Today button now says why ("Closed 12:00" / "سكّر 12:00", spoken label "Today, same-day booking closed at 12:00"); labels on days you can't pick are muted grey, not amber. EN/AR 390/1280; regression 15 tests + dawn + err pass.
 - Running total: about 1907
+
+## 25 Dec round 63 (18:50 Dubai, sections round)
+- Built: "Where we meet you" (sweep-BU Guide to Iceland / Desert Nights Camp idea, own version): up to 5 owner meeting or pick-up points, place – how to find it; one tap adds "Meeting point: …". Suggested for tours/stays/safaris and events.
+- Built: "Not included" (sweep-BQ Bumrungrad/HDmall + sweep-BU BookRetreats idea, own version): up to 6 things the price doesn't cover, as a calm list with a dash mark; things only, no prices. Suggested for clinics, events, education, tours.
+- EN/AR 390/1280, axe 0. Library: 63 sections. Regression 28 tests + dawn + err pass.
+- Running total: about 1907
