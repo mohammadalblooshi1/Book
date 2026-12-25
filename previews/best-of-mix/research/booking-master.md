@@ -545,3 +545,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 25 Dec round 65 (20:50 Dubai, polish round: request card)
 - Request card: numbered steps are back to 3 (goes to them, they confirm, add to calendar); the owner's rules (minimum group, deposit, free to change until) now sit in one calm "By their policy" / "حسب سياستهم" box under the steps, shown only when the policy says something. Shorter wording ("Deposit: send it by …", "Free to change until …"). EN/AR 390/1280; regression 15 tests + until + dawn + err pass.
 - Running total: about 1976
+
+## 25 Dec round 66 (21:50 Dubai, sections round)
+- Built: "Whole or part" (sweep-BW UDST Sport idea, own version): up to 4 sizes of one space, size – good for; one tap adds "Size: …". Suggested for fitness/courts and venues.
+- Built: "In person, phone or video" (sweep-BY Qiwa/Santander/Kela/e-Notariado idea, own version): up to 3 ways the owner really offers, way – how it works; one tap adds "Way: …". Suggested for clinics, education, offices.
+- EN/AR 390/1280, axe 0. Library: 65 sections. Regression 30 tests + dawn + err pass.
+- Running total: about 1976
