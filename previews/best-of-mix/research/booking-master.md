@@ -567,3 +567,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "During your visit" (sweep-CA Taronga/Safari World idea, own version): up to 6 daily fixed-time moments, sorted by time (Arabic digits read), shown as a small timeline; times stay left-to-right in Arabic. Suggested for hotels/tours/attractions.
 - EN/AR 390/1280, axe 0. Library: 67 sections. Regression 32 tests + dawn + err pass.
 - Running total: about 2048
+
+## 26 Dec round 70 (01:50 Dubai, research round)
+- Checked 70 new products/sources (search results only; pages not opened; unverified marked): sweep-CC (25, clinics/labs/therapy/eye/hearing), sweep-CD (23, Gulf/Arab/Asian events & weddings), sweep-CE (22, AI-agent homepages 2025-26).
+- Built: month grid now marks future closed days (struck through, spoken "1 January, closed" / "1 يناير، مسكّر"), not grey only (sweep-CB B.C./Alberta/Axess idea). EN/AR 390/1280, axe 0; regression 16 tests + dawn + err pass.
+- Priority queue adds: How we're running today (CC), What a course looks like (CC), Ask for someone else (CC), Bringing your own suppliers (CD), Before your day timeline (CD), Name or words with letter limit (CD), Code-switch proof line (CE homepage), Ask the page chips (CE homepage), When PHONIEX isn't sure moment (CE homepage).
+- Running total: about 2118
