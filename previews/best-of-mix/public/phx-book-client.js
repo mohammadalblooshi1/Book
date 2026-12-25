@@ -287,6 +287,27 @@
 
   /* ---------- confirmation card people can screenshot ---------- */
   var ok = $('ok');
+  /* notice period read only from the owner's own policy words, e.g. "24 hours before", "a day before", "قبل 48 ساعة", "قبل بيوم" */
+  function noticeH(t) {
+    t = String(t || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); });
+    var W = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, twelve: 12, twenty: 20 }, m;
+    if ((m = /\b(\d{1,3}|an?|one|two|three|four|five|six|twelve|twenty)[\s-]*(hours?|hrs?|h)\b[^.]{0,25}?\b(before|ahead|in advance|notice)/i.exec(t))) return +(W[m[1].toLowerCase()] || m[1]);
+    if ((m = /\b(\d{1,2}|an?|one|two|three|four|five|six|seven)[\s-]*(days?)\b[^.]{0,25}?\b(before|ahead|in advance|notice)/i.exec(t))) return 24 * +(W[m[1].toLowerCase()] || m[1]);
+    if (/\b(the )?day before\b/i.test(t)) return 24;
+    if ((m = /قبل\s*(\d{1,3})\s*ساع/.exec(t)) || (m = /(\d{1,3})\s*ساع[^.]{0,12}قبل/.exec(t))) return +m[1];
+    if (/قبل\s*(ب?ساعة|ساعه)/.test(t)) return 1;
+    if (/قبل\s*(ب?يومين)/.test(t)) return 48;
+    if ((m = /قبل\s*(\d{1,2})\s*(يوم|ايام|أيام)/.exec(t))) return 24 * +m[1];
+    if (/قبل\s*(ب?يوم|اليوم)/.test(t)) return 24;
+    return 0;
+  }
+  function untilLine(d, tm) {
+    var pe = document.querySelector('.pol p'), h = noticeH(pe ? pe.textContent : ''); if (!h || !d || !/^\d{1,2}:\d{2}/.test(tm || '')) return '';
+    var at = new Date(d.getTime()); at.setHours(+tm.split(':')[0], +tm.split(':')[1], 0, 0); var u = new Date(at.getTime() - h * 3600e3);
+    var hm = ('0' + u.getHours()).slice(-2) + ':' + ('0' + u.getMinutes()).slice(-2);
+    if (u <= new Date()) return '<li class="ccchg">' + X('Their change window has already passed, so message them about any change.', 'وقت التغيير عندهم راح، فراسلهم لو تبا تغيّر شي.') + '</li>';
+    return '<li class="ccchg">' + X('Free to change until ' + esc(dayName(u)) + ', ' + hm + ', by their own policy.', 'تقدر تغيّر لين ' + esc(dayName(u)) + '، ' + hm + '، حسب سياستهم.') + '</li>';
+  }
   if (ok) new MutationObserver(function () {
     if (!ok.classList.contains('show') || ok.querySelector('.cc')) return;
     var otx = $('okText'), om = otx && /(\d{4})-(\d{2})-(\d{2})/.exec(otx.textContent);
@@ -296,7 +317,7 @@
     var cc = document.createElement('div'); cc.className = 'cc';
     cc.innerHTML = '<div class="cch"><span>' + esc(C.name || '') + '</span><small>' + X('Reference', 'رقم المرجع') + ' <b>' + ref + '</b></small></div>' +
       '<p class="ccs">' + esc($('sv') ? $('sv').value : '') + '</p><p class="cct">' + (d ? esc(dayName(d)) : '') + ' · ' + esc($('tm').value) + '</p>' +
-      '<ol class="ccn"><li>' + X('Your request goes to ' + (C.name || 'the business') + '.', 'طلبك يوصل لـ ' + (C.name || 'المكان') + '.') + '</li><li>' + X('They confirm it with you. Until then it is a request, not a booking.', 'يأكدونه وياك. لين ذاك الوقت هو طلب، مب حجز.') + '</li><li>' + X('Add it to your calendar so you get a reminder.', 'ضيفه لتقويمك عشان يوصلك تذكير.') + '</li></ol>';
+      '<ol class="ccn"><li>' + X('Your request goes to ' + (C.name || 'the business') + '.', 'طلبك يوصل لـ ' + (C.name || 'المكان') + '.') + '</li><li>' + X('They confirm it with you. Until then it is a request, not a booking.', 'يأكدونه وياك. لين ذاك الوقت هو طلب، مب حجز.') + '</li>' + untilLine(d, $('tm').value) + '<li>' + X('Add it to your calendar so you get a reminder.', 'ضيفه لتقويمك عشان يوصلك تذكير.') + '</li></ol>';
     ok.insertBefore(cc, ok.querySelector('p') || null);
   }).observe(ok, { attributes: true, attributeFilter: ['class'] });
 

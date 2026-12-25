@@ -442,3 +442,14 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Skipped "Been to us before?" — already built as the booking guide's first-visit question (bGuide).
 - Built: "What we bring, what we leave" (sweep-BF Romoni / Cut Egypt / TEAM NABILA idea, own version): owner writes groups, a line ending in ":" starts a group in their words (we bring / we leave / please have ready), up to 3 groups × 5 lines, shown as side-by-side cards (1 column on phones). Static, no script. Suggested for home services and salons (at-home visits). 0 axe violations, styles pruned when unused.
 - Library: 53 sections. Running total: about 1562
+
+## 25 Dec round 49 (04:50 Dubai, research round): 64 products checked
+- sweep-BH.md: 20 restaurants (ebica, Savor Japan, easyTable, Munu, Tuxedo Receptionist, Lugmety, Tarabezah, Dinesty, Rezervem, Mekan Sepeti, BooWe, Reztoran, Duo Gourmet, Mi Mesa, MojStolik, UpMenu, CaterSpot, PlateCulture, Cookly, TableManager)
+- sweep-BI.md: 24 fitness & courts (ReservaDeportes, AimHarder, WodBuster, CrossHero, AirCourts, Sportclubby, ATC Sports, EVO, Zoezi, SportAdmin, LaBOLA, Tennis Bear, hacomono, STORES予約, Fitpass, North Hobart CC, Western Sports Centre, SwimDesk, Swimscan, Capitan, EquiLesson, Teesnap, Supreme Golf, Classcard)
+- sweep-BJ.md: 20 events (StarClinch, Sulekha, Add to Event, Eventsense, Kactus, 1001salles, ABC Salles, Weddyplace, Gigstarter, Sky Zone, Urban Air, ShootProof, Bloom.io, Party Rental Ltd, Al Mumtaz Tents, OgaVenue, Naboo, Spacebook, WEDDnGO, Eventory)
+- All from search results (vendor pages blocked)
+- Skipped as duplicates: "Things PHONIEX won't do" (homepage promises list); "Been to us before" (booking guide).
+- Built: "Free to change until …" line on the request card: notice period read only from the owner's own cancellation policy words (EN hours/days before|ahead|notice, a day before; AR قبل N ساعة/يوم، قبل بيوم/يومين; Arabic digits) → exact last day and time as step 3 of "what happens next"; if passed, says message them; nothing when no notice period.
+- Note: undo.js sandbox localStorage messages come from the builder preview frame; same with the previous client.
+- Next candidates: join a game or book the whole court; who's eating diet counts; your table end time; ages coming; where should we set it up; how flexible is your date; back safely
+- Running total: about 1626
