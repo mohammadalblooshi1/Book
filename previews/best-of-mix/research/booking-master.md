@@ -533,3 +533,11 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Not included" (sweep-BQ Bumrungrad/HDmall + sweep-BU BookRetreats idea, own version): up to 6 things the price doesn't cover, as a calm list with a dash mark; things only, no prices. Suggested for clinics, events, education, tours.
 - EN/AR 390/1280, axe 0. Library: 63 sections. Regression 28 tests + dawn + err pass.
 - Running total: about 1907
+
+## 25 Dec round 64 (19:50 Dubai, research round)
+- Checked 69 new products counted from the tables (sources from search results; pages not opened; unverified marked): sweep-BW (25 in table + 5 too thin, not counted; gyms/studios/courts), sweep-BX (21, education), sweep-BY (23 in table + 10 left out, not counted; car + government services).
+- Built: "Runs with at least N people" line on the request card (sweep-BU Bookmundi/Much Better Adventures idea): only from the owner's policy words (EN/AR, Arabic digits), with "they tell you by <day, time>" when the policy says "we confirm N days/hours / the day before" / "نأكد قبل يومين"; never shows how many booked. "Minimum N guests" alone (venue size rule) does not trigger it.
+- Fixed: "Free to change until" no longer reads sentences about confirming, deposits or same-day booking as the change rule.
+- Regression 15 tests + until + cut + dawn + err pass.
+- Priority queue adds: Whole or part (BW), Comes in two parts (BX), Book at least … ahead window (BX), We hold your time until (BY), In person / phone / video per service (BY), Call me at … callback (BY), Intro first (BW/BS).
+- Running total: about 1976
