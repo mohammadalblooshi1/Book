@@ -511,3 +511,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 25 Dec round 59 (14:50 Dubai, polish round: request card)
 - Deadlines on the card (deposit, free to change until) now in a small bold inline style so the time stands out (was picking up the card's big heading style); service time range no longer breaks across lines; page gets 84px of room at the end so the floating "Chat to book" button never covers "Add to calendar". EN/AR 390/1280; regression 15 tests + dawn + err pass.
 - Running total: about 1835
+
+## 25 Dec round 60 (15:50 Dubai, sections round)
+- Built: "While you wait" (sweep-BS KidZania/Little Kickers/Little Gym idea, own version): up to 4 owner choices for people who come along or wait; one tap adds "While waiting: …". Suggested for salons, clinics, fitness, education, cars, offices.
+- Built: "Papers you may need after" (sweep-BQ Physio Inq idea, own version): up to 5 paper kinds the owner really gives; one tap adds "Papers needed: …"; kind of paper only, never ID/policy/member numbers (unId). Suggested for clinics, education, offices.
+- EN/AR 390/1280, axe 0. Library: 61 sections. Regression 26 tests + dawn + err pass.
+- Running total: about 1835
