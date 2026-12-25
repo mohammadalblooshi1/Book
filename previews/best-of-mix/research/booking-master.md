@@ -557,3 +557,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "They hold your time until HH:MM. Running late? Message them." in the request card's policy box (sweep-BY Banorte idea): only from the owner's words ("we wait 10 minutes", "more than 15 minutes late", "hold your table for 20 minutes", "ننتظر ١٠ دقايق", "التأخير أكثر من 15 دقيقة"); "come 10 minutes early" does not trigger it. EN/AR; regression 15 tests + until + dawn + err pass.
 - Priority queue adds: Spoken "Chosen: …" line (CB, polish), closed/full days say why in month grid (CB, polish), always-visible human route (CB), Count back from the big day (BZ), How you like it scale (BZ), Who can do which option fit check (CA), Entry window (CA), During your visit moments (CA).
 - Running total: about 2048
+
+## 25 Dec round 68 (23:50 Dubai, polish round: day/time picker)
+- "Chosen: Sunday 27 December · 09:00–09:45" / "اخترت: …" line under the times (sweep-CB DayPicker/Semrush/Maersk/National Archives idea): same order every time (day, time–end), role=status so screen readers announce each change, hidden until a time is picked, follows day changes truthfully (the chosen time stays chosen). EN/AR 390/1280, axe 0; regression 15 tests + dawn + err pass.
+- Running total: about 2048
