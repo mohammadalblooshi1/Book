@@ -1455,3 +1455,7 @@ How is it now? || شو حالته الحين؟
 Up to 4 states from fine to serious (the dot goes green to red), name – what happens next, in your words (car, phone, AC, appliance). People tap one and it goes with their request, so you know before they arrive. || لين 4 حالات من زين لين خطير (النقطة من أخضر لين أحمر)، الاسم – شو يصير بعدها، بكلامك (سيارة، جوال، مكيف، جهاز). الناس يختارون وحدة وتنضاف لطلبهم، فتعرف قبل لا يوصلون.
 What we bring, what we leave || شو نجيب وشو نخلي
 For visits at the customer's place. A line ending in “:” starts a group in your words (we bring, we leave, please have ready). Up to 3 groups, 5 lines each. || للزيارات في مكان الزبون. السطر اللي ينتهي بـ “:” يبدأ مجموعة بكلامك (نجيب معنا، نخلي، جهّز لنا). لين 3 مجموعات، 5 أسطر لكل وحدة.
+Ages it suits || الأعمار المناسبة
+Where should we set it up? || وين نركّبها؟
+Up to 5 age groups, ages – what fits them, in your words (parties, classes, sports, camps). People tap the group that is coming and it goes with their request. || لين 5 فئات عمرية، العمر – شو يناسبهم، بكلامك (حفلات، دروس، رياضة، مخيمات). الناس يختارون الفئة اللي بتحضر وتنضاف لطلبهم.
+Up to 5 places you can set up, place – what you need to know, in your words (tents, majlis, stage, rentals). People tap one and it goes with their request. || لين 5 أماكن تقدر تركّب فيها، المكان – شو لازم تعرف، بكلامك (خيام، مجالس، مسرح، تأجير). الناس يختارون واحد وينضاف لطلبهم.

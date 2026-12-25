@@ -457,3 +457,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 25 Dec round 50 (05:50 Dubai, polish round: wording)
 - "Thank you" line above the request card was always English and repeated service/day/time shown on the card. Now it says only the next step in the page language: "WhatsApp opens so you can send it." / "الواتساب بيفتح عشان ترسله." (or "<name> will contact you to confirm."). Checked EN/AR 390/1280; regression 13 tests + a11y 0 + dawn + err pass.
 - Running total: about 1626
+
+## 25 Dec round 51 (06:50 Dubai, sections round)
+- Built: "Ages it suits" (sweep-BJ Eventsense idea, own version): up to 5 owner age groups, age – what fits, tap one → "Ages: …" / "الأعمار: …". Suggested for events/kids' parties, fitness and education.
+- Built: "Where should we set it up?" (sweep-BJ Party Rental Ltd / Al Mumtaz Tents idea): up to 5 owner set-up places, place – what to know → "Set-up: …" / "مكان التركيب: …". Suggested for events; event fit regex now also matches tent/rental/خيام/خيمة/تأجير.
+- Both reuse the shared one-tap card handler (no new script), ID masking on, 0 axe violations. Library: 55 sections.
+- Running total: about 1626
