@@ -1479,3 +1479,7 @@ Whole or part || كامل ولا جزء
 In person, phone or video || حضوري، مكالمة ولا فيديو
 Up to 4 sizes, size – good for, in your words, when one space can be split (pitches, courts, halls, pools, lanes, rooms). People pick a size before a time and it goes with their request. || لين 4 أحجام، الحجم – يناسب شو، بكلامك، لو المكان يتقسم (ملاعب، كورتات، قاعات، مسابح، مسارات، غرف). الناس يختارون الحجم قبل الوقت وينضاف لطلبهم.
 Up to 3 ways, only the ones you really offer, way – how it works, in your words (offices, clinics, coaches, tutors, advisers). People pick one and it goes with their request. || لين 3 طرق، بس اللي تقدمونها فعلاً، الطريقة – كيف تمشي، بكلامك (مكاتب، عيادات، مدربين، مدرسين، مستشارين). الناس يختارون وحدة وتنضاف لطلبهم.
+How you like it || شو تحب
+During your visit || خلال زيارتك
+Up to 4 steps of one scale, step – what it means, in your words (massage pressure, fade height, glam level, hammam heat, spice level). People pick one and it goes with their request. || لين 4 درجات لمقياس واحد، الدرجة – شو معناها، بكلامك (ضغط المساج، طول التدريج، قوة المكياج، حرارة الحمام، درجة الحرارة في الأكل). الناس يختارون وحدة وتنضاف لطلبهم.
+Up to 6 things that happen every day at a set time, time – what happens, in your words (zoos, parks, museums, farms, camps, resorts). Shown in time order so people can plan their visit. || لين 6 أشياء تصير كل يوم في وقت ثابت، الوقت – شو يصير، بكلامك (حدائق حيوانات، منتزهات، متاحف، مزارع، مخيمات، منتجعات). تطلع بترتيب الوقت عشان الناس يرتبون زيارتهم.

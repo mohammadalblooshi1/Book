@@ -561,3 +561,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 25 Dec round 68 (23:50 Dubai, polish round: day/time picker)
 - "Chosen: Sunday 27 December · 09:00–09:45" / "اخترت: …" line under the times (sweep-CB DayPicker/Semrush/Maersk/National Archives idea): same order every time (day, time–end), role=status so screen readers announce each change, hidden until a time is picked, follows day changes truthfully (the chosen time stays chosen). EN/AR 390/1280, axe 0; regression 15 tests + dawn + err pass.
 - Running total: about 2048
+
+## 26 Dec round 69 (00:50 Dubai, sections round)
+- Built: "How you like it" (sweep-BZ Pinhome idea, own version): one owner scale of up to 4 steps (massage pressure, fade height, glam level, hammam heat, spice level); one tap adds "Preference: …". Suggested for beauty and restaurants.
+- Built: "During your visit" (sweep-CA Taronga/Safari World idea, own version): up to 6 daily fixed-time moments, sorted by time (Arabic digits read), shown as a small timeline; times stay left-to-right in Arabic. Suggested for hotels/tours/attractions.
+- EN/AR 390/1280, axe 0. Library: 67 sections. Regression 32 tests + dawn + err pass.
+- Running total: about 2048
