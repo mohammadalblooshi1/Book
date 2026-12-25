@@ -312,6 +312,8 @@
     if (!ok.classList.contains('show') || ok.querySelector('.cc')) return;
     var otx = $('okText'), om = otx && /(\d{4})-(\d{2})-(\d{2})/.exec(otx.textContent);
     if (om) otx.textContent = otx.textContent.replace(om[0], dayName(new Date(+om[1], +om[2] - 1, +om[3])));
+    /* the card below already shows service, day and time: keep only the next step, in the page language */
+    if (otx) otx.textContent = C.phone ? X('WhatsApp opens so you can send it.', 'الواتساب بيفتح عشان ترسله.') : X((C.name || 'They') + ' will contact you to confirm.', (C.name || 'المكان') + ' بيتواصلون وياك عشان يأكدون.');
     var ref = 'PX-' + Math.random().toString(36).slice(2, 7).toUpperCase();
     var d = $('dt').value ? new Date($('dt').value + 'T00:00') : null;
     var cc = document.createElement('div'); cc.className = 'cc';
