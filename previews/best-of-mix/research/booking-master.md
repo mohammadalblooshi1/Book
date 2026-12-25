@@ -551,3 +551,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "In person, phone or video" (sweep-BY Qiwa/Santander/Kela/e-Notariado idea, own version): up to 3 ways the owner really offers, way – how it works; one tap adds "Way: …". Suggested for clinics, education, offices.
 - EN/AR 390/1280, axe 0. Library: 65 sections. Regression 30 tests + dawn + err pass.
 - Running total: about 1976
+
+## 25 Dec round 67 (22:50 Dubai, research round)
+- Checked 72 new products/sources (search results only; pages not opened; unverified marked): sweep-BZ (24, beauty/spa/barbers; 9 nothing new), sweep-CA (26, attractions & timed tickets), sweep-CB (22, booking-UX design systems and studies).
+- Built: "They hold your time until HH:MM. Running late? Message them." in the request card's policy box (sweep-BY Banorte idea): only from the owner's words ("we wait 10 minutes", "more than 15 minutes late", "hold your table for 20 minutes", "ننتظر ١٠ دقايق", "التأخير أكثر من 15 دقيقة"); "come 10 minutes early" does not trigger it. EN/AR; regression 15 tests + until + dawn + err pass.
+- Priority queue adds: Spoken "Chosen: …" line (CB, polish), closed/full days say why in month grid (CB, polish), always-visible human route (CB), Count back from the big day (BZ), How you like it scale (BZ), Who can do which option fit check (CA), Entry window (CA), During your visit moments (CA).
+- Running total: about 2048

@@ -388,6 +388,22 @@
     return '<li class="ccchg">' + X('It runs with at least ' + g.n + ' people' + (when ? '; they tell you by <strong>' + esc(dayName(when.d)) + ', ' + when.t + '</strong> if it goes ahead.' : '; they tell you if it goes ahead.'),
       'يمشي بحد أدنى ' + g.n + ' أشخاص' + (when ? '، ويبلغونك قبل <strong>' + esc(dayName(when.d)) + '، ' + when.t + '</strong> إذا بيمشي.' : '، ويبلغونك إذا بيمشي.')) + '</li>';
   }
+  /* how long they wait for late arrivals, only from the owner's words: "we wait 10 minutes", "more than 15 minutes late", "ننتظر 10 دقايق" */
+  function graceM(t) {
+    t = String(t || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); });
+    var m = /(?:we\s+(?:can\s+)?(?:wait|hold\s+(?:your|the)\s+(?:time|slot|table|booking))(?:\s+for)?(?:\s+up\s+to)?)\s*(\d{1,2})\s*(?:min|minutes|mins)\b/i.exec(t) ||
+      /(?:more\s+than|over)\s*(\d{1,2})\s*(?:min|minutes|mins)\s+late/i.exec(t) ||
+      /late\s+by\s+(?:more\s+than\s+)?(\d{1,2})\s*(?:min|minutes|mins)/i.exec(t) ||
+      /(\d{1,2})\s*(?:min|minutes|mins)\s+(?:grace|late)/i.exec(t) ||
+      /ننتظر\S*\s*(?:لين\s*|حتى\s*)?(\d{1,2})\s*(?:دقيقة|دقايق|دقائق|دقيقه)/.exec(t) ||
+      /(?:تأخير|تأخرت|التأخير|تأخر)\s*(?:أكثر\s*من|اكثر\s*من|فوق)\s*(\d{1,2})\s*(?:دقيقة|دقايق|دقائق|دقيقه)/.exec(t);
+    var n = m ? +m[1] : 0; return n >= 3 && n <= 60 ? n : 0;
+  }
+  function holdLine(d, tm) {
+    var pe = document.querySelector('.pol p'), g = graceM(pe ? pe.textContent : ''); if (!g || !/^\d{1,2}:\d{2}/.test(tm || '')) return '';
+    var m = (+tm.split(':')[0]) * 60 + (+tm.split(':')[1]) + g, hm = ('0' + (Math.floor(m / 60) % 24)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
+    return '<li class="ccchg">' + X('They hold your time until <strong>' + hm + '</strong>. Running late? Message them.', 'يمسكون موعدك لين <strong>' + hm + '</strong>. بتتأخر؟ راسلهم.') + '</li>';
+  }
   function untilLine(d, tm) {
     /* sentences about the business confirming, a deposit or same-day booking are not the change rule */
     var pe = document.querySelector('.pol p'), pt = String(pe ? pe.textContent : '').split(/(?<=[.!?؟\n])\s*/).filter(function (x) { return !/confirm|نأكد|نبلغ|deposit|عربون|same[\s-]*day|نفس اليوم/i.test(x); }).join(' '), h = noticeH(pt); if (!h || !d || !/^\d{1,2}:\d{2}/.test(tm || '')) return '';
@@ -408,7 +424,7 @@
     cc.innerHTML = '<div class="cch"><span>' + esc(C.name || '') + '</span><small>' + X('Reference', 'رقم المرجع') + ' <b>' + ref + '</b></small></div>' +
       '<p class="ccs">' + esc($('sv') ? $('sv').value : '') + '</p><p class="cct">' + (d ? esc(dayName(d)) : '') + ' · <bdi dir="ltr">' + esc($('tm').value) + (function (e) { return e ? '–' + e : ''; })(endOf($('sv') ? $('sv').value : '', $('tm').value)) + '</bdi>' + yourTime(d, $('tm').value) + '</p>' +
       '<ol class="ccn"><li>' + X('Your request goes to ' + (C.name || 'the business') + '.', 'طلبك يوصل لـ ' + (C.name || 'المكان') + '.') + '</li><li>' + X('They confirm it with you. Until then it is a request, not a booking.', 'يأكدونه وياك. لين ذاك الوقت هو طلب، مب حجز.') + '</li>' + '<li>' + X('Add it to your calendar so you get a reminder.', 'ضيفه لتقويمك عشان يوصلك تذكير.') + '</li></ol>' +
-      (function (pl) { return pl ? '<div class="ccpb"><b>' + X('By their policy', 'حسب سياستهم') + '</b><ul class="ccpl">' + pl + '</ul></div>' : ''; })(minLine(d, $('tm').value) + depositLine(d, $('tm').value) + untilLine(d, $('tm').value));
+      (function (pl) { return pl ? '<div class="ccpb"><b>' + X('By their policy', 'حسب سياستهم') + '</b><ul class="ccpl">' + pl + '</ul></div>' : ''; })(minLine(d, $('tm').value) + holdLine(d, $('tm').value) + depositLine(d, $('tm').value) + untilLine(d, $('tm').value));
     ok.insertBefore(cc, ok.querySelector('p') || null);
   }).observe(ok, { attributes: true, attributeFilter: ['class'] });
 
