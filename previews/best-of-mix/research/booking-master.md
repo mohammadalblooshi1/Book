@@ -491,3 +491,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "your clock" line on the request card: booking pages run on UAE time (+04:00); when the visitor's device is in another time zone the card adds "That is 05:00 on your clock" / "يعني 05:00 بتوقيت جهازك" (with the day if it changes). Nothing shown in the UAE. (sweep-BK AmazingTalker idea, own version)
 - Next candidates: day openness tint (few times left) in the day picker; I don't know that yet + questions people asked; hand-off note on every exit; your idea in one card (tattoo/nail art/henna brief); hold your slot until (deposit words); walk in or book; book this again
 - Running total: about 1763
+
+## 25 Dec round 56 (11:50 Dubai, polish round: day picker)
+- Day picker now shows how open each day is, from the real free times only (sweep-BO Timepage/Fandango idea, own version): week view replaces the month word with "Few times" / "أوقات قليلة" (1–2 times) or "None left" / "ما في أوقات" (open but none left, still tappable so the alternatives show); month view adds a small dot and the same words in the button label for screen readers (next ~2 months). Honest wording: says few times, not "filling up", since the page doesn't see other bookings. EN/AR 390/1280, axe 0; regression 14 tests + dawn + err pass.
+- Running total: about 1763
