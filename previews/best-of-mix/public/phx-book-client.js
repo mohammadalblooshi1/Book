@@ -328,6 +328,27 @@
     var hm = ('0' + at.getHours()).slice(-2) + ':' + ('0' + at.getMinutes()).slice(-2), sameDay = at.getDate() === d.getDate();
     return '<small class="cctz">' + X('That is ', 'يعني ') + '<bdi dir="ltr">' + hm + '</bdi>' + (sameDay ? '' : ' ' + esc(dayName(at))) + X(' on your clock', ' بتوقيت جهازك') + '</small>';
   }
+  /* deposit deadline only from the owner's own words, e.g. "deposit within 24 hours", "العربون خلال يوم" */
+  function depositH(t) {
+    t = String(t || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); });
+    if (!/deposit|advance payment|pay in advance|عربون|دفعة مقدمة/i.test(t)) return 0;
+    var W = { a: 1, an: 1, one: 1, two: 2, three: 3, twelve: 12, twenty: 20 }, m;
+    if ((m = /within\s+(\d{1,3}|an?|one|two|three|twelve|twenty)[\s-]*(hours?|hrs?|h)\b/i.exec(t))) return +(W[m[1].toLowerCase()] || m[1]);
+    if ((m = /within\s+(\d{1,2}|an?|one|two|three)[\s-]*days?\b/i.exec(t))) return 24 * +(W[m[1].toLowerCase()] || m[1]);
+    if ((m = /خلال\s*(\d{1,3})\s*ساع/.exec(t))) return +m[1];
+    if (/خلال\s*(ساعة|ساعه)/.test(t)) return 1;
+    if (/خلال\s*يومين/.test(t)) return 48;
+    if ((m = /خلال\s*(\d{1,2})\s*(يوم|ايام|أيام)/.exec(t))) return 24 * +m[1];
+    if (/خلال\s*(يوم|اليوم)/.test(t)) return 24;
+    return 0;
+  }
+  function depositLine(d, tm) {
+    var pe = document.querySelector('.pol p'), h = depositH(pe ? pe.textContent : ''); if (!h) return '';
+    var u = new Date(Date.now() + h * 3600e3);
+    if (d && /^\d{1,2}:\d{2}/.test(tm || '')) { var at = new Date(d.getTime()); at.setHours(+tm.split(':')[0], +tm.split(':')[1], 0, 0); if (at < u) u = at; }
+    var hm = ('0' + u.getHours()).slice(-2) + ':' + ('0' + u.getMinutes()).slice(-2);
+    return '<li class="ccchg">' + X('Their policy asks for a deposit: send it by ' + esc(dayName(u)) + ', ' + hm + ', or the time may go back to others.', 'سياستهم تطلب عربون: أرسله قبل ' + esc(dayName(u)) + '، ' + hm + '، ولا ممكن يرجع الوقت لغيرك.') + '</li>';
+  }
   function untilLine(d, tm) {
     var pe = document.querySelector('.pol p'), h = noticeH(pe ? pe.textContent : ''); if (!h || !d || !/^\d{1,2}:\d{2}/.test(tm || '')) return '';
     var at = new Date(d.getTime()); at.setHours(+tm.split(':')[0], +tm.split(':')[1], 0, 0); var u = new Date(at.getTime() - h * 3600e3);
@@ -346,7 +367,7 @@
     var cc = document.createElement('div'); cc.className = 'cc';
     cc.innerHTML = '<div class="cch"><span>' + esc(C.name || '') + '</span><small>' + X('Reference', 'رقم المرجع') + ' <b>' + ref + '</b></small></div>' +
       '<p class="ccs">' + esc($('sv') ? $('sv').value : '') + '</p><p class="cct">' + (d ? esc(dayName(d)) : '') + ' · <bdi dir="ltr">' + esc($('tm').value) + (function (e) { return e ? '–' + e : ''; })(endOf($('sv') ? $('sv').value : '', $('tm').value)) + '</bdi>' + yourTime(d, $('tm').value) + '</p>' +
-      '<ol class="ccn"><li>' + X('Your request goes to ' + (C.name || 'the business') + '.', 'طلبك يوصل لـ ' + (C.name || 'المكان') + '.') + '</li><li>' + X('They confirm it with you. Until then it is a request, not a booking.', 'يأكدونه وياك. لين ذاك الوقت هو طلب، مب حجز.') + '</li>' + untilLine(d, $('tm').value) + '<li>' + X('Add it to your calendar so you get a reminder.', 'ضيفه لتقويمك عشان يوصلك تذكير.') + '</li></ol>';
+      '<ol class="ccn"><li>' + X('Your request goes to ' + (C.name || 'the business') + '.', 'طلبك يوصل لـ ' + (C.name || 'المكان') + '.') + '</li><li>' + X('They confirm it with you. Until then it is a request, not a booking.', 'يأكدونه وياك. لين ذاك الوقت هو طلب، مب حجز.') + '</li>' + depositLine(d, $('tm').value) + untilLine(d, $('tm').value) + '<li>' + X('Add it to your calendar so you get a reminder.', 'ضيفه لتقويمك عشان يوصلك تذكير.') + '</li></ol>';
     ok.insertBefore(cc, ok.querySelector('p') || null);
   }).observe(ok, { attributes: true, attributeFilter: ['class'] });
 

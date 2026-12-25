@@ -501,3 +501,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Walk in or book?" (sweep-BN KOM/Queda + sweep-BM Public Service Hall idea): up to 4 owner lines, when/who – how it works, as a tidy list. Suggested for beauty and government/company services.
 - 0 axe violations, EN/AR 390/1280. Library: 59 sections. Regression 24 tests + dawn + err pass.
 - Running total: about 1763
+
+## 25 Dec round 58 (13:50 Dubai, research round)
+- Checked 72 new products (sources seen in search results, pages not opened; unverified marked): sweep-BQ (21, aesthetics/dental/IVF/physio/home health), sweep-BR (22, home services worldwide), sweep-BS (29, pets & kids activities).
+- Built: "Hold your slot until" deposit line on the request card: only when the owner's own policy mentions a deposit/عربون/دفعة مقدمة with "within N hours/days" (EN + Arabic, Arabic digits); shows the exact deadline (never later than the visit). No deposit amount ever shown or invented. EN/AR 390/1280; regression 15 tests + until + dawn + err pass.
+- Priority queue added from this round: Try it first intro step (BS), Book by … for today cutoff (BR), How it's charged tag (BR), Anyone else at home to be seen (BQ), While you wait section (BS), Paperwork you'll need after (BQ), Pickup then return (BR).
+- Running total: about 1835
