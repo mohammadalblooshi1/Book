@@ -573,3 +573,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: month grid now marks future closed days (struck through, spoken "1 January, closed" / "1 يناير، مسكّر"), not grey only (sweep-CB B.C./Alberta/Axess idea). EN/AR 390/1280, axe 0; regression 16 tests + dawn + err pass.
 - Priority queue adds: How we're running today (CC), What a course looks like (CC), Ask for someone else (CC), Bringing your own suppliers (CD), Before your day timeline (CD), Name or words with letter limit (CD), Code-switch proof line (CE homepage), Ask the page chips (CE homepage), When PHONIEX isn't sure moment (CE homepage).
 - Running total: about 2118
+
+## 26 Dec round 71 (02:50 Dubai, polish round: homepage leads into the agent)
+- Built: "Ask PHONIEX: …" chip at the end of three homepage sections (sweep-CE Blackbook idea, own version): Meet → "What can you do for me?" / "شو تقدر تسوي لي؟"; Why different → "How would a booking page work for my business?" / "كيف بتشتغل صفحة الحجز لمحلي؟"; How it works → "Book dinner for six on Thursday" / "احجز عشا لستة يوم الخميس". Tap opens the chat with the question in the page language already asked. 44px targets, axe 0, EN/AR 390/1280.
+- Assistant understanding: Emirati "شو تقدر تسوي لي / شو تسوي / شو الفرق فيك / منو انت" now gets the introduction (was a generic reply); "booking page … for my business / I want a booking page" now opens the booking page builder (was making an appointment).
+- Regression: smart, smart2, skills, voice, rl, cg, mask, rdy, undo (known sandbox notes only), bk, nav, find, askp, dawn 4, err pass.
+- Running total: about 2118

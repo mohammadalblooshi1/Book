@@ -95,6 +95,7 @@
 @media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b-bk{grid-row:span 1}}
 @media(max-width:560px){.bento{grid-template-columns:1fr}.b-talk,.b-soc,.b-book,.b-meet{grid-column:auto}.b-talk{grid-row:auto}.bguide{display:none}}
 @media(prefers-reduced-motion:reduce){.tphx,.bar2 i,.wave i,.sg i,.st3 li,.calp,.bguide img{animation:none!important}.bguide{transition:none}}
+.askp{margin:28px 0 0;text-align:center}.askp a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line,#e8dccb);background:rgba(255,255,255,.7);color:inherit;text-decoration:none;font-size:15px;transition:background .2s,border-color .2s,transform .2s}.askp a:hover{border-color:currentColor;background:#fff}.askp a:active{transform:scale(.98)}.askp a:focus-visible{outline:2px solid var(--brand,#c2541b);outline-offset:3px}.askp svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}@media (prefers-reduced-motion:reduce){.askp a{transition:none}}
 </style>
 <script>(function(){var h=document.documentElement;h.classList.add("phx-pre");setTimeout(function(){h.classList.remove("phx-pre")},1500)})()</script>
 <title>PHONIEX Intelligence · AI assistant for bookings, renewals and meetings</title>
@@ -635,6 +636,8 @@ h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-weight:
   </div>
   <div class="vopts" role="group" aria-label="Layout options (preview)" data-aria-en="Layout options (preview)"><span data-en="Layout options for your review:">خيارات التصميم للمراجعة:</span>
     <button type="button" data-lay="cinema" aria-pressed="true" data-en="A · Cinema">أ · سينما</button><button type="button" data-lay="side" aria-pressed="false" data-en="B · Side by side">ب · جنب بجنب</button><button type="button" data-lay="stage" aria-pressed="false" data-en="C · Phoenix stage">ج · مسرح العنقاء</button></div>
+
+  <p class="askp"><a href="/assistant.html" data-q-en="What can you do for me?" data-q-ar="شو تقدر تسوي لي؟"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-en="Ask PHONIEX: What can you do for me?">اسأل العنقاء: شو تقدر تسوي لي؟</span></a></p>
 </div></section>
 
 
@@ -681,6 +684,8 @@ h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-weight:
       </div>
   </div>
   <p class="bcta"><a class="cta" href="/assistant.html" data-en="Open the assistant">افتح المساعد</a></p>
+
+  <p class="askp"><a href="/assistant.html" data-q-en="How would a booking page work for my business?" data-q-ar="كيف بتشتغل صفحة الحجز لمحلي؟"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-en="Ask PHONIEX: How would a booking page work for my business?">اسأل العنقاء: كيف بتشتغل صفحة الحجز لمحلي؟</span></a></p>
 </div></section>
 
 
@@ -711,6 +716,8 @@ h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-weight:
     <p data-en="During the preview, you approve and send every message yourself. Automatic sending arrives with accounts.">حالياً أجهّز الرسالة وانت تضغط إرسال. الإرسال التلقائي ييي ويّا الحسابات.</p>
     <p data-en="Every action is recorded in your activity log, and memory stays off unless you turn it on.">كل خطوة تلقاها في سجل العنقاء. وما أتذكر شي عنك إلا إذا شغّلت الذاكرة.</p>
   </div>
+
+  <p class="askp"><a href="/assistant.html" data-q-en="Book dinner for six on Thursday" data-q-ar="احجز عشا لستة يوم الخميس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-en="Ask PHONIEX: Book dinner for six on Thursday">اسأل العنقاء: احجز عشا لستة يوم الخميس</span></a></p>
 </div></section>
 
 
@@ -912,5 +919,6 @@ else if('IntersectionObserver' in window){var io=new IntersectionObserver(functi
 })();
 </script>
 <script src="/phx-biz.js"></script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.askp a');if(!a)return;var en=document.documentElement.lang==='en',q=a.getAttribute(en?'data-q-en':'data-q-ar');if(!q)return;e.preventDefault();location.href='/assistant.html?q='+encodeURIComponent(q)});</script>
 </body>
 </html>
