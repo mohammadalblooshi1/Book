@@ -107,8 +107,21 @@
     if (Array.isArray(C.open) && C.open.length === 7 && !C.open[g]) return { closed: true };
     return { o: toMin((C.hours || [])[0]), c: toMin((C.hours || [])[1]) };
   }
+  /* same-day cutoff only from the owner's own policy words, e.g. "same-day bookings before 12:00", "حجز نفس اليوم قبل الساعة 12" */
+  var CUT;
+  function sameDayCut() {
+    if (CUT !== undefined) return CUT; CUT = null;
+    var pe = document.querySelector('.pol p'), t = String(pe ? pe.textContent : '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }), m;
+    var hm = function (H, M, ap) { H = +H; M = +(M || 0); if (/pm|م|مساء/i.test(ap || '') && H < 12) H += 12; if (/am/i.test(ap || '') && H === 12) H = 0; return H < 24 && M < 60 ? H * 60 + M : null; };
+    if ((m = /same[\s-]*day[^.!?\n]{0,40}?\b(?:before|by|until|till)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/i.exec(t)) ||
+        (m = /\b(?:before|by)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\s*(?:to|for)\s*(?:come\s*|book\s*)?(?:the\s*)?(?:same[\s-]*day|today)/i.exec(t)) ||
+        (m = /نفس\s*اليوم[^.!؟\n]{0,30}?(?:قبل|لين|حتى)\s*(?:الساعة\s*)?(\d{1,2})(?:[:.](\d{2}))?\s*(مساء|صباحا|صباحاً|م|ص)?/.exec(t))) CUT = hm(m[1], m[2], m[3]);
+    return CUT;
+  }
+  function cutPassed(d) { var c = sameDayCut(), n = new Date(); return c != null && iso(d) === iso(n) && n.getHours() * 60 + n.getMinutes() >= c; }
   function times(d) {
     var h = hoursFor(d);
+    if (!h.closed && cutPassed(d)) return { list: [], h: h, cut: true };
     if (h.closed || h.o == null || h.c == null) return { list: [], h: h };
     var c = h.c <= h.o ? h.c + 1440 : h.c, out = [];
     var now = new Date(), today = iso(d) === iso(now), nowM = now.getHours() * 60 + now.getMinutes() + 30;
@@ -175,7 +188,7 @@
     var note = r.h.note ? ' · <b>' + esc(r.h.note) + (r.h.closed ? '' : X(' hours', ' (مواعيد خاصة)')) + '</b>' : '';
     if (r.h.closed || !r.list.length) {
       var nx = new Date(sel); nx.setDate(nx.getDate() + 1); var no = nextOpening(nx);
-      H.innerHTML = esc(label) + ' · ' + (r.h.closed ? X('Closed', 'مسكّر') : X('No free times left', 'ما في أوقات فاضية')) + note;
+      H.innerHTML = esc(label) + ' · ' + (r.h.closed ? X('Closed', 'مسكّر') : r.cut ? X('Same-day booking closed at ' + toT(sameDayCut()) + ' by their policy', 'حجز نفس اليوم سكّر الساعة ' + toT(sameDayCut()) + ' حسب سياستهم') : X('No free times left', 'ما في أوقات فاضية')) + note;
       var alts = nextOpenings(nx, 3);
       T.innerHTML = alts.length ? '<p class="pkn" style="grid-column:1/-1;margin:0">' + X('These are free instead:', 'هذي الأوقات فاضية بدالها:') + '</p>' + alts.map(function (a) { return '<button type="button" class="pkgo" data-jump="' + iso(a.d) + '|' + a.t + '">' + esc(dayName(a.d)) + ' · ' + a.t + '</button>'; }).join('') : '';
       return;
@@ -190,7 +203,8 @@
         return;
       }
     }
-    H.innerHTML = esc(label) + ' · ' + r.list.length + (r.list.length === 1 ? X(' free time', ' وقت فاضي') : X(' free times', ' وقت فاضي')) + note;
+    var cutN = sameDayCut() != null && iso(sel) === iso(new Date()) ? ' · ' + X('book before ' + toT(sameDayCut()) + ' for today', 'احجز قبل ' + toT(sameDayCut()) + ' عشان اليوم') : '';
+    H.innerHTML = esc(label) + ' · ' + r.list.length + (r.list.length === 1 ? X(' free time', ' وقت فاضي') : X(' free times', ' وقت فاضي')) + cutN + note;
     T.innerHTML = r.list.map(function (t) { var tg = TAG ? [] : tagsAt(sel, t); return '<button type="button" data-t="' + t + '" aria-label="' + skyName(t) + X(', ', '، ') + t + (tg.length ? X(', ', '، ') + esc(tg.join(' · ')) : '') + '"' + ($('tm').value === t ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + skySvg(t) + t + (tg.length ? '<small class="tg">' + esc(tg.join(' · ')) + '</small>' : '') + '</button>'; }).join('');
   }
   // sky glyphs: a small sun (or moon) shows the time of day on each free time; the button keeps a spoken label

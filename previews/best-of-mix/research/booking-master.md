@@ -517,3 +517,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Papers you may need after" (sweep-BQ Physio Inq idea, own version): up to 5 paper kinds the owner really gives; one tap adds "Papers needed: …"; kind of paper only, never ID/policy/member numbers (unId). Suggested for clinics, education, offices.
 - EN/AR 390/1280, axe 0. Library: 61 sections. Regression 26 tests + dawn + err pass.
 - Running total: about 1835
+
+## 25 Dec round 61 (16:50 Dubai, research round)
+- Checked 72 new products (sources from search results; pages not opened; unverified marked): sweep-BT (23, restaurants/cafés/private chefs/catering), sweep-BU (25, venues, wedding suppliers, stays, tours), sweep-BV (24, AI booking agents/receptionists 2025–26; no new award-winning booking flow found).
+- Built: same-day cutoff from the owner's own policy words (sweep-BR GoodWork.ph idea): "same-day bookings before 12:00", "book by 2pm to come the same day", "حجز نفس اليوم قبل الساعة ١٢", "نفس اليوم لين 4 مساء". Before the cutoff today's header says "book before HH:MM for today"; after it, today is no longer offered and the header says "Same-day booking closed at HH:MM by their policy". EN/AR; regression 15 tests + until + dawn + err pass.
+- Priority queue adds: This is for someone else (BV), Questions I couldn't answer this week (BV), Paste what you already wrote (BV), Kitchen pace (BT), Runs with at least … (BU), Where we meet you (BU), Our day in order (BU).
+- Running total: about 1907
