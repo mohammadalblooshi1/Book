@@ -59,7 +59,7 @@
     '.pkv button{border:0;background:none;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;font-family:inherit;color:var(--mut);cursor:pointer}.pkv button[aria-selected=true]{background:var(--c);color:#fff}' +
     '.pkd{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}' +
     '.pkd button{flex:none;min-width:64px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 10px;font:inherit;cursor:pointer;text-align:center;line-height:1.25;color:var(--ink)}' +
-    '.pkd button small{display:block;color:var(--mut);font-size:12px}.pkd button b{font-size:17px}.pkd .pkf{font-weight:600;color:#9a5a12}.pkd .f-full .pkf{color:var(--mut)}.pkd button.f-full b{color:var(--mut)}.pkm .gr button.f-few,.pkm .gr button.f-full{position:relative}.pkm .gr button.f-few:after,.pkm .gr button.f-full:after{content:"";position:absolute;inset-inline-start:50%;bottom:3px;width:5px;height:5px;border-radius:50%;margin-inline-start:-2.5px;background:#d9a21f}.pkm .gr button.f-full:after{background:var(--mut)}.pkm .gr button.f-full{color:var(--mut)}' +
+    '.pkd button small{display:block;color:var(--mut);font-size:12px}.pkd button b{font-size:17px}.pkd .pkf{font-weight:600;color:#9a5a12}.pkd .f-full .pkf,.pkd button:disabled .pkf{color:var(--mut);font-weight:400}.pkd button.f-full b{color:var(--mut)}.pkm .gr button.f-few,.pkm .gr button.f-full{position:relative}.pkm .gr button.f-few:after,.pkm .gr button.f-full:after{content:"";position:absolute;inset-inline-start:50%;bottom:3px;width:5px;height:5px;border-radius:50%;margin-inline-start:-2.5px;background:#d9a21f}.pkm .gr button.f-full:after{background:var(--mut)}.pkm .gr button.f-full{color:var(--mut)}' +
     '.pkd button.on{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}.pkd button:disabled{opacity:.45;cursor:not-allowed}' +
     '.pkm{border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}.pkm .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:600}' +
     '.pkm .hd button{border:1px solid var(--line);background:#fff;border-radius:10px;width:34px;height:34px;cursor:pointer;font:inherit;color:var(--ink)}' +
@@ -222,10 +222,10 @@
     var out = '', d0 = new Date(); d0.setHours(0, 0, 0, 0);
     for (var i = 0; i < 14; i++) {
       var d = new Date(d0); d.setDate(d0.getDate() + i);
-      var ok = openDay(d), on = iso(d) === iso(sel), f = ok ? fill(d) : '';
-      out += '<button type="button" data-d="' + iso(d) + '"' + (on || f ? ' class="' + (on ? 'on ' : '') + (f ? 'f-' + f : '') + '"' : '') + (ok ? '' : ' disabled') + '><small>' +
+      var ok = openDay(d), on = iso(d) === iso(sel), f = ok ? fill(d) : '', cx = !ok && i === 0 && times(d).cut;
+      out += '<button type="button" data-d="' + iso(d) + '"' + (on || f ? ' class="' + (on ? 'on ' : '') + (f ? 'f-' + f : '') + '"' : '') + (ok ? '' : ' disabled') + (cx ? ' aria-label="' + X('Today, same-day booking closed at ' + toT(sameDayCut()), 'اليوم، حجز نفس اليوم سكّر الساعة ' + toT(sameDayCut())) + '"' : '') + '><small>' +
         (i === 0 ? X('Today', 'اليوم') : i === 1 ? X('Tomorrow', 'باجر') : d.toLocaleDateString(LOC, { weekday: 'short' })) +
-        '</small><b>' + d.getDate() + '</b><small>' + (f ? '<span class="pkf">' + fillTxt(f) + '</span>' : d.toLocaleDateString(LOC, { month: 'short' })) + '</small></button>';
+        '</small><b>' + d.getDate() + '</b><small>' + (f ? '<span class="pkf">' + fillTxt(f) + '</span>' : cx ? '<span class="pkf">' + X('Closed ' + toT(sameDayCut()), 'سكّر ' + toT(sameDayCut())) + '</span>' : d.toLocaleDateString(LOC, { month: 'short' })) + '</small></button>';
     }
     D.innerHTML = out;
   }
