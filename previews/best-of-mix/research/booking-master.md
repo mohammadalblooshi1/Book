@@ -541,3 +541,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Regression 15 tests + until + cut + dawn + err pass.
 - Priority queue adds: Whole or part (BW), Comes in two parts (BX), Book at least … ahead window (BX), We hold your time until (BY), In person / phone / video per service (BY), Call me at … callback (BY), Intro first (BW/BS).
 - Running total: about 1976
+
+## 25 Dec round 65 (20:50 Dubai, polish round: request card)
+- Request card: numbered steps are back to 3 (goes to them, they confirm, add to calendar); the owner's rules (minimum group, deposit, free to change until) now sit in one calm "By their policy" / "حسب سياستهم" box under the steps, shown only when the policy says something. Shorter wording ("Deposit: send it by …", "Free to change until …"). EN/AR 390/1280; regression 15 tests + until + dawn + err pass.
+- Running total: about 1976
