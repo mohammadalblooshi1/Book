@@ -472,3 +472,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: end time on the request card ("09:00–09:45"), from the length the owner wrote on the service only (EN min/hour/hrs/2h 30m; AR دقيقة/ساعة/ساعتين/ساعة ونص; Arabic digits). Shown left-to-right in Arabic too. Nothing shown if no length (sweep-BH easyTable idea, own version).
 - Next candidates: if we find something else (extra work rule); your entry window; walk in or book tag; your time and ours (time zones); fair share rule; the one choice that matters; if it doesn't happen, come again promise; join a game or whole court; diet counts
 - Running total: about 1696
+
+## 25 Dec round 53 (08:50 Dubai, polish round: calendar file)
+- "Add to calendar" file used a fixed 1 hour (4 for events) and had no reminder although the card says "so you get a reminder". Now: end time from the owner's own service length (same parser as the card's 09:00–09:45; falls back to 1 h / 4 h), and a reminder 2 hours before (VALARM). Checked download in EN/AR at 390/1280; regression 15 tests + a11y 0 + dawn + err pass.
+- Running total: about 1696

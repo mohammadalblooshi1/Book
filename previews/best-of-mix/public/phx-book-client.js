@@ -315,6 +315,7 @@
     var mm = minsOf(svName) || (c ? minsOf((c.querySelector('span') || {}).textContent) : 0); if (!mm) return '';
     var t = +tm.split(':')[0] * 60 + +tm.split(':')[1] + mm; t = t % 1440; return ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + t % 60).slice(-2);
   }
+  window.PHX_mins = function (svName) { var c = [].filter.call(document.querySelectorAll('.svc'), function (e) { return e.dataset.s === svName; })[0]; return minsOf(svName) || (c ? minsOf((c.querySelector('span') || {}).textContent) : 0); };
   function untilLine(d, tm) {
     var pe = document.querySelector('.pol p'), h = noticeH(pe ? pe.textContent : ''); if (!h || !d || !/^\d{1,2}:\d{2}/.test(tm || '')) return '';
     var at = new Date(d.getTime()); at.setHours(+tm.split(':')[0], +tm.split(':')[1], 0, 0); var u = new Date(at.getTime() - h * 3600e3);

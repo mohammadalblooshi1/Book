@@ -435,8 +435,8 @@ $('f').onsubmit=e=>{e.preventDefault();if(!stepOk(3))return;if(!dayCheck()){step
  const msg='${EV?'New event request for ':'New booking for '}${name.replace(/'/g,"\\'")}\\n${EV?'Occasion':'Service'}: '+last.s+'\\nDate: '+last.d+' at '+last.t+'\\nName: '+last.n+'\\nPhone: '+last.p+last.e+last.h+(last.x?'\\nNotes: '+last.x:'');
  $('okText').textContent=last.s+' on '+last.d+' at '+last.t+'. '+(PHONE?'WhatsApp opens to send your request.':'We will contact you to confirm.');$('ok').classList.add('show');
  if(PHONE)window.open('https://wa.me/'+PHONE+'?text='+(window.PHX_encW||encodeURIComponent)(msg),'_blank')};
-$('ics').onclick=()=>{if(!last)return;const s=new Date(last.d+'T'+last.t+':00+04:00'),e=new Date(s.getTime()+${EV?4:1}*3600e3),f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\\.\\d{3}/,'');
- const b=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PHONIEX//Booking//EN','BEGIN:VEVENT','UID:'+Date.now()+'@phoniexintelligence.com','DTSTAMP:'+f(new Date()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:'+last.s+' - ${name.replace(/'/g,"\\'")}','END:VEVENT','END:VCALENDAR'].join('\\r\\n');
+$('ics').onclick=()=>{if(!last)return;const s=new Date(last.d+'T'+last.t+':00+04:00'),e=new Date(s.getTime()+(((window.PHX_mins&&window.PHX_mins(last.s))||${EV?240:60})*60e3)),f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\\.\\d{3}/,'');
+ const b=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PHONIEX//Booking//EN','BEGIN:VEVENT','UID:'+Date.now()+'@phoniexintelligence.com','DTSTAMP:'+f(new Date()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:'+last.s+' - ${name.replace(/'/g,"\\'")}','BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:'+last.s,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\\r\\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'text/calendar'}));a.download='booking.ics';a.click()};
 <\/script>${bookExtras(d,EV,phone,fri,closed)}</body></html>`}
 
