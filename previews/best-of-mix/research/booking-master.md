@@ -482,3 +482,12 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Our promise" (sweep-BM Arctic Adventures / Elding idea): up to 3 owner promises, if this happens – what you do, shown as cards with a brand edge; note tells the owner to write only what they really do. Suggested for tours/hotels and home services.
 - Both 0 axe violations, EN/AR 390/1280. Library: 57 sections.
 - Running total: about 1696
+
+## 25 Dec round 55 (10:50 Dubai, research round): 67 products checked
+- sweep-BN.md: 26 beauty/tattoo Europe & LatAm (Tattoodo, GoTattoo, Tattoomorrow, TattooGenda, Calenso, EasyPractice, TimeCenter, Cliento, SalonLife, TimeTailor, BeWelly, WeGest, Nubimed, Estetical, Bookup.gr, ebarber, Belasis, Salão99, Clinicorp, WeiBook, Glitzi, Pedí Tu Turno, Lupe, Ameiz, Be Pretty, KOM/Queda)
+- sweep-BO.md: 19 award/gallery booking interfaces (SBB Mobile, Everland Smart Queue, Fandango, redBus, Desky, Evoko Liso, Evoko Kleeo, JR Central, citizenM, Four Seasons Chat, Hilton, Booxpace, Flexopus, Timepage, Guruwalk, Hacon, The Other House, Socca, SeatGeek)
+- sweep-BP.md: 22 AI receptionists (IVRy, LINE AiCall, CLOVA AiCall, KT AI, Bot Express, Hamsa, Intella, ZIWO, Unifonic, Aaron.ai, Sophiie, Syllable, Peerlogic, Emitrr, Ringly.io, Zenvia, Treble, Haptik, Interakt, AiSensy, Mekari Qontak, Kata.ai)
+- All from search results (vendor pages blocked)
+- Built: "your clock" line on the request card: booking pages run on UAE time (+04:00); when the visitor's device is in another time zone the card adds "That is 05:00 on your clock" / "يعني 05:00 بتوقيت جهازك" (with the day if it changes). Nothing shown in the UAE. (sweep-BK AmazingTalker idea, own version)
+- Next candidates: day openness tint (few times left) in the day picker; I don't know that yet + questions people asked; hand-off note on every exit; your idea in one card (tattoo/nail art/henna brief); hold your slot until (deposit words); walk in or book; book this again
+- Running total: about 1763
