@@ -507,3 +507,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Hold your slot until" deposit line on the request card: only when the owner's own policy mentions a deposit/عربون/دفعة مقدمة with "within N hours/days" (EN + Arabic, Arabic digits); shows the exact deadline (never later than the visit). No deposit amount ever shown or invented. EN/AR 390/1280; regression 15 tests + until + dawn + err pass.
 - Priority queue added from this round: Try it first intro step (BS), Book by … for today cutoff (BR), How it's charged tag (BR), Anyone else at home to be seen (BQ), While you wait section (BS), Paperwork you'll need after (BQ), Pickup then return (BR).
 - Running total: about 1835
+
+## 25 Dec round 59 (14:50 Dubai, polish round: request card)
+- Deadlines on the card (deposit, free to change until) now in a small bold inline style so the time stands out (was picking up the card's big heading style); service time range no longer breaks across lines; page gets 84px of room at the end so the floating "Chat to book" button never covers "Add to calendar". EN/AR 390/1280; regression 15 tests + dawn + err pass.
+- Running total: about 1835
