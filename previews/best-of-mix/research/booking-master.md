@@ -679,3 +679,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "How many of each?" builder section (sweep-CT queue item, own version): owner lists up to 8 hire items "name – up to N"; customer sets a count with −/+ (steps scale with the max) or types it (Arabic digits read); never goes above the owner's number; request gets "Hire: 20 × Chairs · 12 × Round tables" / "الإيجار: …"; "No prices here. They confirm the numbers with you." Suggested for events. Library now 76 sections. t-hire, t-langs, t-serves, smoke pass; axe 0.
 - Priority queue adds: Who is the visit for (CZ, = BV/CC "for someone else"), Do you come to my area check (CZ + CJ), Free group talk first (CZ), Test first by… date (CX, = CS "need this first"), Which level is right for you (CX), Back-to-back for the family (CX), Your call in writing after voice (CY), Price check with owner's OK (CY), Reply 1·2·3 reminders (CY).
 - Running total: about 2607
+
+## 26 Dec round 92 (23:50 Dubai, polish round)
+- Polished "How many of each?": − is off at 0 and + is off at the owner's maximum; a row with a count gets the brand border; native number spinners hidden (our −/+ are 44px targets).
+- Polished "Show at the desk": the screen stays awake while it is open (Wake Lock where the phone supports it, released on close), a short rise-in that is skipped for reduced motion, focus returns to the button on any close.
+- Tests t-hire2, t-bk, t-desk, t-langs, smoke pass; axe 0.
+- Running total: about 2607
