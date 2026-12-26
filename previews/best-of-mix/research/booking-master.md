@@ -655,3 +655,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 26 Dec round 86 (17:50 Dubai, polish round)
 - Polished/built: "Visit words" (sweep-CR AmanFix idea, own version): for a visit at the customer's home (Where line says home, or the page has a "How we get in" section, or the home option is chosen), the request gets two plain words picked at random (e.g. "Blue palm" / "نخلة زرقا", Arabic adjective agrees with the noun); the request card shows them with "The person who comes to you will say these two words at the door."; the words also go in the WhatsApp request so the business has them. No numbers, no codes. Not shown for visits at the business. Tests t-vw (8 runs), t-bk, t-bkcard, t-fresh, more, smoke pass; axe 0.
 - Running total: about 2459
+
+## 26 Dec round 87 (18:50 Dubai, sections round)
+- Built: "Will it work at your place?" (sweep-CT bouncy-castle hire idea, own version): owner lists up to 5 setup needs "need – what we do if not"; customer answers Yes / No / Not sure (إيه / لا / مب متأكد) on each; No shows the owner's own fallback; request gets "Your place: Grass yes · Socket no · …" / "المكان عندك: …". Checks the place, not the person (differs from "Does this fit you?"). Suggested for events/party rental and home services. Fixed stacked buttons (flex direction). EN/AR 390/1280, axe 0. Library 75 sections. t-site, t-serves, t-lead, t-limits, t-vw, smoke pass.
+- Running total: about 2459
