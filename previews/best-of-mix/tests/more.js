@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const errs=[];
+const p=await b.newPage({viewport:{width:1280,height:900}});await p.goto('http://localhost:3330/builder.html');await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(1000);
+await p.fill('#bName','Glow Salon');await p.fill('#bType','Beauty salon');await p.fill('#bServices','Haircut - 45 min');await p.fill('#bHours',process.argv[3]||'Daily 9:00–21:00');await p.fill('#bPhone','+971500000000');
+await p.click('#buildBtn');await p.waitForTimeout(2000);const html=await p.evaluate(()=>document.getElementById('frame').srcdoc);
+fs.writeFileSync('/home/user/phoniexintelligence/public/_bk-test.html',html);fs.writeFileSync('/home/user/phoniexintelligence/public/_bk-test-ar.html',html.replace(/<html[^>]*>/,'<html lang="ar" dir="rtl">'));
+const AX=fs.readFileSync(process.argv[2]+'/axe/node_modules/axe-core/axe.min.js','utf8');
+for(const l of ['en','ar'])for(const w of [390,1280]){const ctx=await b.newContext({viewport:{width:w,height:900},timezoneId:'Asia/Dubai'});
+await ctx.addInitScript(l=>{try{localStorage.setItem('phx_lang',l);localStorage.setItem('phx_lang_v','2')}catch(e){}},l);
+const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto('http://localhost:3330/_bk-test'+(l==='ar'?'-ar':'')+'.html');await q.waitForTimeout(500);
+await q.click('.stp[data-st="1"] [data-next]');await q.waitForTimeout(300);
+await q.locator('.pkd [data-d]:not([disabled])').nth(1).click();await q.waitForTimeout(200);
+const n0=await q.$$eval('.pkt [data-t]',x=>x.length);const mb=await q.$eval('.pkt [data-more]',e=>e.textContent).catch(()=>'-');
+if(w===390)await q.locator('.pk').screenshot({path:process.argv[2]+'/more-'+l+'.png'});
+await q.click('.pkt [data-more]').catch(()=>{});await q.waitForTimeout(200);const n1=await q.$$eval('.pkt [data-t]',x=>x.length);const foc=await q.evaluate(()=>document.activeElement&&document.activeElement.dataset.t);
+await q.locator('.pkt [data-t]').nth(20).click();await q.waitForTimeout(150);const sel=await q.$eval('#pkSel',e=>e.textContent);
+await q.locator('.pkd [data-d]:not([disabled])').nth(2).click();await q.waitForTimeout(150);const n2=await q.$$eval('.pkt [data-t]',x=>x.length);
+await q.locator('.pkd [data-d]:not([disabled])').nth(1).click();await q.waitForTimeout(150);const n3=await q.$$eval('.pkt [data-t]',x=>x.length);
+const sx=await q.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+await q.addScriptTag({content:AX});const v=await q.evaluate(async()=>(await axe.run('.pk',{runOnly:['wcag2a','wcag2aa']})).violations.map(x=>x.id));
+console.log(l,w,'first',n0,'btn',JSON.stringify(mb),'after',n1,'focus',foc,'|',sel,'| other day',n2,'| back',n3,'sx',sx,'axe',v.length?v:'none');await ctx.close()}
+console.log('errors',errs);await b.close()})();

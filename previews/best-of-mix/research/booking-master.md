@@ -590,3 +590,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Words on it" section (sweep-CD CherishX/W Doha idea, own version): owner lists up to 4 things with their own letter limit (cake, balloon, banner, embroidery, engraving); customer types with a live count that counts Arabic letters correctly (Intl.Segmenter), digits removed (no numbers/IDs), stops at the limit, "That is the most: 6 letters" / "وصلت الحد: 6 حروف"; request gets "Words on Cake: MARYAM". Suggested for events and restaurants/bakeries. EN/AR 390/1280, axe 0. Library 69 sections. Regression 35 tests + dawn + err pass.
 - Priority queue adds: Does this fit you? limits check (CH), Shortest booking from policy (CH), Start with the place or the time (CH), Needs ordering ahead dishes (CF), Fresh out at tag (CF), Ready when you sit down (CF), Fill your hour (CG), Visit word (CG), Who's home that day (CG).
 - Running total: about 2181
+
+## 26 Dec round 74 (05:50 Dubai, polish round)
+- Container was replaced at the start of this round; preview restored from the Book backup (changes.patch + untracked files), every referenced file checked present.
+- Polished: long days in the time picker show the first 12 times, then one dashed button "Show 6 more times, until 17:30" / "شوف 6 أوقات زيادة، لين 17:30" (sweep-CB VA.gov idea; Arabic counts 3–10 take أوقات). Opening the rest moves focus to the first new time; a chosen time past the first 12 keeps the whole list open. Lists of 14 or fewer are unchanged.
+- Tests rebuilt (old scratchpad lost): more.js (EN/AR 390/1280, axe 0, sx 0) and smoke.js (11 pages EN/AR with no errors or sideways scroll, full booking flow to the request card, axe 0 on the whole booking page). Saved to the Book branch under tests/.
+- Running total: about 2181
