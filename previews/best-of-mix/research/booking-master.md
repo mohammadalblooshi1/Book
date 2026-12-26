@@ -695,3 +695,10 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Who is it for?" on every booking page (sweep-CZ Sidra / Mouwasat / Fakeeh idea, own version; = queued BV/CC "for someone else"): Me / My child / My mother or father / Someone else; if not me, first name (digits removed) and age group (Child, Teen, Adult, 60+); request gets "For: My mother or father (Ahmed), 60+ · I am the contact" / "الموعد حق: …"; "You stay the contact. First name only, no ID or date of birth." Tests t-for, t-bk, t-vw, t-desk, t-fresh, t-bkcard, smoke, more pass; axe 0.
 - Priority queue adds: Bigger group? Ask them (DA), Who's eating what diet counts (DA), Last order on the card (DA), When you'll hear back (DC), Final numbers by… (DC), See it first viewing (DC), Short a player? (DB), Pick several days (DB), From here to there two places (DB).
 - Running total: about 2678
+
+## 27 Dec round 95 (02:50 Dubai, polish round)
+- Polished "Who is it for?": shows on the request card and in the Show at the desk view. Pages with their own "Languages we speak" taps no longer ask for the language again in the preferences box. Tests pass; axe 0.
+
+## 27 Dec round 96 (03:50 Dubai, sections round)
+- New section "Who is eating what?" (sweep-DA Restaurant Gaa / SÉZANNE / Atoma idea, own version): owner lists up to 6 needs the kitchen can look after, "need – honest note"; guests set how many people need each with −/+ or typing; request gets "Diet: 2 Vegetarian · 1 No nuts" / "الأكل: …"; "Tell them about any allergy in your notes too. They confirm what they can do." Suggested for restaurants. Library now 77 sections. t-diet, t-hire2, t-serves, t-team, smoke pass; axe 0.
+- Running total: about 2678

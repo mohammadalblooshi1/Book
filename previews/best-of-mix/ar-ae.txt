@@ -1503,3 +1503,5 @@ Up to 5 languages your team really speaks, language – how many of you, in your
 How many of each? || كم تبا من كل شي؟
 Up to 8 things people can hire, name – up to N per booking, in your words. People set how many of each; it never goes above your number. No prices are shown. || لين 8 أشياء يقدر الناس يستأجرونها، الاسم – لين كذا في الحجز، بكلامك. الناس يحددون كم يبون من كل وحدة؛ وما يزيد عن رقمك أبد. ما نعرض أسعار.
 Up to 8 people: name – role and what they are best at, in your words. People can ask for someone, or tap Anyone good is fine. || لين 8 أشخاص: الاسم – الدور وشو أحسن شي يسوونه، بكلامك. الناس يقدرون يطلبون حد معين، أو يختارون أي أحد زين.
+Who is eating what? || منو ياكل شو؟
+Up to 6 needs your kitchen can look after, need – your honest note, in your words. Guests set how many people need each one, and it goes with their request. || لين 6 احتياجات يقدر مطبخك يهتم فيها، الاحتياج – ملاحظتك بصراحة، بكلامك. الضيوف يحددون كم واحد يحتاج كل وحدة، وتوصل ويا طلبهم.
