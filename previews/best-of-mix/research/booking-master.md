@@ -685,3 +685,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Polished "Show at the desk": the screen stays awake while it is open (Wake Lock where the phone supports it, released on close), a short rise-in that is skipped for reduced motion, focus returns to the button on any close.
 - Tests t-hire2, t-bk, t-desk, t-langs, smoke pass; axe 0.
 - Running total: about 2607
+
+## 27 Dec round 93 (00:50 Dubai, sections round)
+- Improved (not a new section): "Our team" went from a static name list to tap-to-ask (sweep-CX Headmasters/levels idea, own version; avoids a second "levels" section since "Levels" already means the customer's own level). Owner writes "name – role and what they are best at"; customer taps a person or "Anyone good is fine · Whoever is free at your time" (dashed card); request gets "Ask for: Sara" / "مع: …"; "They confirm who will be there." Existing pages upgrade automatically. t-team, t-langs, t-hire2, t-site, smoke pass; axe 0. Library stays 76.
+- Running total: about 2607
