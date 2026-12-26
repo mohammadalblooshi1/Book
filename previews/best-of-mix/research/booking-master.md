@@ -636,3 +636,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Only in town for a few days?" (sweep-CM GlamAfric idea, own version) on every booking page: visitor sets "I am here until" a date; later days are not offered (calendar says "after you leave"), a later chosen day moves to the first free day before; if none, a kind "Message them" line; note gets "Visiting, here until Tuesday 29 December" / "زاير، موجود لين …"; Clear removes it. Never asks for flight, passport or ID. EN/AR 390/1280, axe 0. Tests t-until, t-bk, more, t-lead, smoke pass.
 - Priority queue adds: At home or come in (CO), Returning patients only (CO), Kept for urgent cases band (CO), How much should I order (CP), Eid day 1/2/3 pickup (CP), Who collects it (CP), Shape of the day in day strip (CQ), Times checked at HH:MM (CQ), Change not cancel (CQ).
 - Running total: about 2389
+
+## 26 Dec round 83 (14:50 Dubai, polish round)
+- Polished: "Shape of the day" in the week strip (sweep-CQ Ground News idea, own version): three tiny bars under each open day (morning / afternoon / evening) filled only where real free times remain; no counts; mirrors in Arabic; screen readers hear "free in the afternoon, evening" / "فاضي العصر، المسا". Fixed a sideways scroll from the hidden label. Tests t-shape, t-bk, more, t-until, smoke pass; axe 0.
+- Running total: about 2389
