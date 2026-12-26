@@ -630,3 +630,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 26 Dec round 81 (12:50 Dubai, sections round)
 - Built: "Who is in charge on the day?" (sweep-CN Le Boat idea, own version): owner writes one line on what that person does; customer types one name and an optional backup name (digits removed, 40 letters max); request gets "In charge on the day: Sara; backup: Omar" / "المسؤول في اليوم: سارة؛ البديل: Omar"; "Names only. No ID or passport number is needed." Suggested for events/venues and hotels/tours/chalets/boats/camps. EN/AR 390/1280, axe 0. Library 73 sections. t-lead, t-veh, t-limits, t-bk, smoke pass.
 - Running total: about 2320
+
+## 26 Dec round 82 (13:50 Dubai, research round)
+- Checked 69 new products (search results only; pages not opened; unverified marked): sweep-CO (22, clinics & health in Sri Lanka, Malaysia, Argentina, Switzerland, Belgium, Nordics, Pakistan, Bangladesh, Ukraine, Romania, Turkey, Tunisia, Thailand, NL, Kazakhstan), sweep-CP (25, restaurants/cafés/bakeries/catering in 14 countries), sweep-CQ (22, Apple Design Award, Red Dot, Webby, Core77, Fast Company, Awwwards winners with booking/scheduling UX).
+- Built: "Only in town for a few days?" (sweep-CM GlamAfric idea, own version) on every booking page: visitor sets "I am here until" a date; later days are not offered (calendar says "after you leave"), a later chosen day moves to the first free day before; if none, a kind "Message them" line; note gets "Visiting, here until Tuesday 29 December" / "زاير، موجود لين …"; Clear removes it. Never asks for flight, passport or ID. EN/AR 390/1280, axe 0. Tests t-until, t-bk, more, t-lead, smoke pass.
+- Priority queue adds: At home or come in (CO), Returning patients only (CO), Kept for urgent cases band (CO), How much should I order (CP), Eid day 1/2/3 pickup (CP), Who collects it (CP), Shape of the day in day strip (CQ), Times checked at HH:MM (CQ), Change not cancel (CQ).
+- Running total: about 2389

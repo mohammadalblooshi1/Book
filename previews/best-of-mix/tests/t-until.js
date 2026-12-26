@@ -1,0 +1,20 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const errs=[];
+const AX=fs.readFileSync(process.argv[2]+'/axe/node_modules/axe-core/axe.min.js','utf8');
+for(const l of ['en','ar'])for(const w of [390,1280]){const ctx=await b.newContext({viewport:{width:w,height:900},timezoneId:'Asia/Dubai'});
+const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto('http://localhost:3330/_bk-test'+(l==='ar'?'-ar':'')+'.html');await q.waitForTimeout(500);
+await q.click('.stp[data-st="1"] [data-next]');await q.waitForTimeout(250);
+const hid=await q.$eval('#pkUnBox',e=>e.hidden);await q.click('[data-unt]');await q.waitForTimeout(100);
+const until=await q.evaluate(()=>{const d=new Date();d.setDate(d.getDate()+3);return d.toISOString().slice(0,10)});
+await q.locator('.pkv [data-v="week"]').click();await q.waitForTimeout(100);
+const pickLate=await q.evaluate(()=>{const b=[...document.querySelectorAll('.pkd [data-d]:not([disabled])')].pop();b.click();return b.dataset.d});await q.waitForTimeout(150);
+await q.fill('#pkUnD',until);await q.dispatchEvent('#pkUnD','change');await q.waitForTimeout(200);
+const st=await q.$eval('#pkUnS',e=>e.textContent);const dt=await q.$eval('#dt',e=>e.value);
+const en=await q.$$eval('.pkd [data-d]',x=>x.filter(e=>!e.disabled).map(e=>e.dataset.d));
+await q.locator('.pkv [data-v="cal"]').click();await q.waitForTimeout(150);const lab=await q.$$eval('.pkm .f-shut',x=>x.slice(0,1).map(e=>e.getAttribute('aria-label')));
+const nt=await q.$eval('#nt',e=>e.value);
+if(w===390)await q.locator('.pk').screenshot({path:process.argv[2]+'/until-'+l+'.png'});
+await q.click('[data-untx]');await q.waitForTimeout(150);const nt2=await q.$eval('#nt',e=>e.value);await q.locator('.pkv [data-v="week"]').click();await q.waitForTimeout(100);const en2=await q.$$eval('.pkd [data-d]:not([disabled])',x=>x.length);
+await q.addScriptTag({content:AX});const v=await q.evaluate(async()=>(await axe.run({include:[['.pk']]},{runOnly:['wcag2a','wcag2aa']})).violations.map(x=>x.id));
+const sx=await q.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+console.log(l,w,'boxHidden',hid,'until',until,'lateWas',pickLate,'| dt now',dt,'| status',st,'| enabled',en.join(','),'| cal',JSON.stringify(lab),'| note',JSON.stringify(nt),'| cleared',JSON.stringify(nt2),'enabledAfter',en2,'sx',sx,'axe',v.length?v:'none');await ctx.close()}
+console.log('errors',JSON.stringify(errs));await b.close()})();
