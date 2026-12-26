@@ -665,3 +665,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Change, not cancel" on the request card (sweep-CQ On the dot idea, own version): when the business has WhatsApp, the card ends with "Need another time? · Ask to move it" which opens a ready message with the reference and the time it was for ("Hello, please move my request PX-… (Sunday 27 December 11:30) to another time. Which times are free?" / Arabic). No cancel button is pushed. Tests t-move, t-bk, t-vw, t-fresh, more, smoke pass; axe 0. Smoke test now fixes its clock to the morning so late-evening runs do not fail.
 - Priority queue adds: Opens for booking on… with reminder (CW), Add the next part linked services (CW), Language of the session (CW), They check first then you pick (CV), Room door card with QR per space (CV), These are all the times (CV), What should the lessons get you to (CU), When can I start by level (CU), Just us please private group (CU).
 - Running total: about 2530
+
+## 26 Dec round 89 (20:50 Dubai, polish round)
+- Polished: "Show at the desk" on the request card (sweep-CW Sigiriya / sweep-CK desk card idea, own version): opens a calm full-screen dialog with the business name, a big reference, service, day and time (and visit words when there are any) and "A request, waiting for their confirmation." / "طلب، ينتظر تأكيدهم."; focus moves to Close, Esc closes and focus returns. Tests t-desk, t-bk, t-vw, t-fresh, t-bkcard, smoke pass; axe 0.
+- Running total: about 2530
