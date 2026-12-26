@@ -607,3 +607,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Does this fit you?" section (sweep-CH Equestrian Systems idea, own version): owner lists up to 4 limits (age, weight, swimming, experience); customer only taps "Yes, this fits us" / "Not sure, ask them first" ("إيه، يناسبنا" / "مب متأكد، اسألوهم أول") and never types weight or age; request gets "Limits: Fits us" / "Limits: Wants to check first". Suggested for fitness/sports, events and tours/attractions. EN/AR 390/1280, axe 0. Library 71 sections. Tests t-limits, t-ready, more, smoke pass.
 - Priority queue adds: Several in one visit back to back (CI), Start → finish date for courses (CI), Your second choice backup times (CI), Which parts of the car tap map (CJ), Which car is it fit check (CJ), Do you come to my area (CJ), How many of you time grows (CK), Show this at the desk card (CK), Doors vs desk hours (CK).
 - Running total: about 2251
+
+## 26 Dec round 77 (08:50 Dubai, polish round)
+- Polished: the "Chosen:" line says Today / Tomorrow when it is ("Chosen: Tomorrow, Sunday 27 December · 19:00–19:45" / "اخترت: باجر الأحد، 27 ديسمبر …"), always with the full date too (sweep-CB Red Hat idea: never the relative word alone). The request card keeps the plain date so a saved card never goes stale.
+- Tests more, smoke (11 pages EN/AR, booking flow), t-limits pass; axe 0.
+- Running total: about 2251

@@ -297,7 +297,8 @@
     var el = $('pkSel'), t = $('tm').value; if (!el) return;
     if (!t || !$('dt').value || $('dt').value !== iso(sel)) { el.hidden = true; el.textContent = ''; return; }
     var e = typeof endOf === 'function' ? endOf($('sv') ? $('sv').value : '', t) : '';
-    el.innerHTML = '<span>' + X('Chosen: ', 'اخترت: ') + '</span><b>' + esc(dayName(sel)) + ' · <bdi dir="ltr">' + t + (e ? '–' + e : '') + '</bdi></b>';
+    var t0 = new Date(); t0.setHours(0, 0, 0, 0); var dd = Math.round((new Date(sel.getFullYear(), sel.getMonth(), sel.getDate()) - t0) / 864e5), rel = dd === 0 ? X('Today, ', 'اليوم ') : dd === 1 ? X('Tomorrow, ', 'باجر ') : '';
+    el.innerHTML = '<span>' + X('Chosen: ', 'اخترت: ') + '</span><b>' + rel + esc(dayName(sel)) + ' · <bdi dir="ltr">' + t + (e ? '–' + e : '') + '</bdi></b>';
     el.hidden = false;
   }
   pk.addEventListener('click', function () { setTimeout(showSel, 0); });
