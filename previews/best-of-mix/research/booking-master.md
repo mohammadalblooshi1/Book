@@ -689,3 +689,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 27 Dec round 93 (00:50 Dubai, sections round)
 - Improved (not a new section): "Our team" went from a static name list to tap-to-ask (sweep-CX Headmasters/levels idea, own version; avoids a second "levels" section since "Levels" already means the customer's own level). Owner writes "name – role and what they are best at"; customer taps a person or "Anyone good is fine · Whoever is free at your time" (dashed card); request gets "Ask for: Sara" / "مع: …"; "They confirm who will be there." Existing pages upgrade automatically. t-team, t-langs, t-hire2, t-site, smoke pass; axe 0. Library stays 76.
 - Running total: about 2607
+
+## 27 Dec round 94 (01:50 Dubai, research round)
+- Checked 71 new products (search results only; pages could not be opened; all marked unverified): sweep-DA restaurants & cafés (26: groups, omakase/tasting counters, café pre-order), sweep-DB home services & sports courts (22: Gulf 6, India, Turkey, US, UK, Germany, Brazil, Australia), sweep-DC weddings, events & venues (23: Gulf 8, Egypt, UK/Ireland, US, Greece/Cyprus, Mexico, Australia).
+- Built: "Who is it for?" on every booking page (sweep-CZ Sidra / Mouwasat / Fakeeh idea, own version; = queued BV/CC "for someone else"): Me / My child / My mother or father / Someone else; if not me, first name (digits removed) and age group (Child, Teen, Adult, 60+); request gets "For: My mother or father (Ahmed), 60+ · I am the contact" / "الموعد حق: …"; "You stay the contact. First name only, no ID or date of birth." Tests t-for, t-bk, t-vw, t-desk, t-fresh, t-bkcard, smoke, more pass; axe 0.
+- Priority queue adds: Bigger group? Ask them (DA), Who's eating what diet counts (DA), Last order on the card (DA), When you'll hear back (DC), Final numbers by… (DC), See it first viewing (DC), Short a player? (DB), Pick several days (DB), From here to there two places (DB).
+- Running total: about 2678
