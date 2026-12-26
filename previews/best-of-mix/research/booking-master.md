@@ -640,3 +640,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 26 Dec round 83 (14:50 Dubai, polish round)
 - Polished: "Shape of the day" in the week strip (sweep-CQ Ground News idea, own version): three tiny bars under each open day (morning / afternoon / evening) filled only where real free times remain; no counts; mirrors in Arabic; screen readers hear "free in the afternoon, evening" / "فاضي العصر، المسا". Fixed a sideways scroll from the hidden label. Tests t-shape, t-bk, more, t-until, smoke pass; axe 0.
 - Running total: about 2389
+
+## 26 Dec round 84 (15:50 Dubai, sections round)
+- Built: "How much should I order?" (sweep-CP Daig.com.pk / FoodTray2Go idea, own version): owner lists up to 6 dishes "name – serves N (or N to M)" (Arabic digits read); customer types how many guests and ticks dishes; each shows "About: 4" from the owner's own lower number, rounded up; no number → "Ask them how much"; request gets "Order for 25 guests: Lamb ouzi tray ×4, …" / "الطلب لـ 25 ضيف: …" (ضيوف for 3–10); "They confirm the final amount." Suggested for restaurants/cafés/bakeries/catering. EN/AR 390/1280, axe 0. Library 74 sections. t-serves, t-lead, t-veh, t-ready, smoke pass.
+- Considered "At home or come in?" (CO): overlaps the built "Where you would like it" section, so not added as a second version.
+- Running total: about 2389
