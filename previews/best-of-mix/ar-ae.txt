@@ -1500,3 +1500,5 @@ Up to 6 dishes or boxes, name – serves N (or N to M), in your words. People ty
 Will it work at your place? || بيمشي الحال عندك؟
 Up to 5 things your setup needs at the customer's place, need – what you do if not, in your words. People answer Yes / No / Not sure for each; No shows your own answer. || لين 5 أشياء يحتاجها شغلك في مكان الزبون، الشي – شو تسوون لو ما توفر، بكلامك. الناس يجاوبون إيه / لا / مب متأكد على كل وحدة؛ ولو قالوا لا يطلع لهم جوابك.
 Up to 5 languages your team really speaks, language – how many of you, in your words. People tap the one they want and it goes with their request. || لين 5 لغات يتكلمها فريقك صدق، اللغة – كم واحد منكم، بكلامك. الناس يختارون اللي يبونها وتوصل ويا طلبهم.
+How many of each? || كم تبا من كل شي؟
+Up to 8 things people can hire, name – up to N per booking, in your words. People set how many of each; it never goes above your number. No prices are shown. || لين 8 أشياء يقدر الناس يستأجرونها، الاسم – لين كذا في الحجز، بكلامك. الناس يحددون كم يبون من كل وحدة؛ وما يزيد عن رقمك أبد. ما نعرض أسعار.

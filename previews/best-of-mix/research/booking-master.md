@@ -673,3 +673,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 26 Dec round 90 (21:50 Dubai, sections round)
 - Improved (not a second version): "Languages we speak" went from a static list to a tap-to-choose section (sweep-CR Temiz Olsun idea, own version): owner writes "language – how many of you" (e.g. "Tagalog – some, we will try"); customer taps one, request gets "Language: Tagalog" / "اللغة: …". Now also suggested for home services. EN/AR 390/1280, axe 0. Library stays 75 sections. t-langs, t-site, t-serves, t-veh, t-desk, smoke pass.
 - Running total: about 2530
+
+## 26 Dec round 91 (22:50 Dubai, research round)
+- Checked 77 new products (search results only; pages could not be opened; unverified marked): sweep-CX beauty (24: US, UK, Australia, Canada, France, India, UAE), sweep-CY AI voice / WhatsApp agents (24: Turkey, Saudi/UAE, Indonesia, Brazil, Mexico, Australia/NZ, UK, Germany, US), sweep-CZ clinics (29: GCC 13, UK, US, Canada, Italy, Spain, Australia, India).
+- Built: "How many of each?" builder section (sweep-CT queue item, own version): owner lists up to 8 hire items "name – up to N"; customer sets a count with −/+ (steps scale with the max) or types it (Arabic digits read); never goes above the owner's number; request gets "Hire: 20 × Chairs · 12 × Round tables" / "الإيجار: …"; "No prices here. They confirm the numbers with you." Suggested for events. Library now 76 sections. t-hire, t-langs, t-serves, smoke pass; axe 0.
+- Priority queue adds: Who is the visit for (CZ, = BV/CC "for someone else"), Do you come to my area check (CZ + CJ), Free group talk first (CZ), Test first by… date (CX, = CS "need this first"), Which level is right for you (CX), Back-to-back for the family (CX), Your call in writing after voice (CY), Price check with owner's OK (CY), Reply 1·2·3 reminders (CY).
+- Running total: about 2607
