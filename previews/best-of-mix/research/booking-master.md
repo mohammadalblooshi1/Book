@@ -601,3 +601,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Ready when you arrive" (sweep-CF Jahezzli/HookahMap idea, own version): owner lists up to 5 things they can have ready (karak, lit shisha, high chair, quiet corner, cake at a set time); customers tick several (square tick boxes), request gets "Ready on arrival: …" / "جاهز لين نوصل: …". Suggested for restaurants/cafés and hotels/stays. Shares one multi-pick handler with "Bringing your own?" (both tested together on one page).
 - EN/AR 390/1280, axe 0; more.js and smoke.js (11 pages EN/AR, booking flow) pass. Library 70 sections. t-ready.js saved to tests/.
 - Running total: about 2181
+
+## 26 Dec round 76 (07:50 Dubai, research round)
+- Checked 70 new products in tables (search results only; pages not opened; unverified marked): sweep-CI (22, education & universities), sweep-CJ (19 in table, car services; 6 more looked at, not counted), sweep-CK (29, government, banks, telecom, courts, company desks).
+- Built: "Does this fit you?" section (sweep-CH Equestrian Systems idea, own version): owner lists up to 4 limits (age, weight, swimming, experience); customer only taps "Yes, this fits us" / "Not sure, ask them first" ("إيه، يناسبنا" / "مب متأكد، اسألوهم أول") and never types weight or age; request gets "Limits: Fits us" / "Limits: Wants to check first". Suggested for fitness/sports, events and tours/attractions. EN/AR 390/1280, axe 0. Library 71 sections. Tests t-limits, t-ready, more, smoke pass.
+- Priority queue adds: Several in one visit back to back (CI), Start → finish date for courses (CI), Your second choice backup times (CI), Which parts of the car tap map (CJ), Which car is it fit check (CJ), Do you come to my area (CJ), How many of you time grows (CK), Show this at the desk card (CK), Doors vs desk hours (CK).
+- Running total: about 2251
