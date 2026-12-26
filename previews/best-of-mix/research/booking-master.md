@@ -584,3 +584,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Bringing your own?" (sweep-CD Kew/Royal Museums Greenwich supplier-rule idea, own version): owner writes up to 6 lines "thing – your rule" (welcome / from our list only / ask us first); customers tick several (square tick boxes, not radio), request gets "Bringing our own: Photographer, Kosha" / "نجيب معنا: …"; untick removes it. Suggested for events, weddings & venues. EN/AR 390/1280, axe 0.
 - Library: 68 sections. Regression 34 tests + dawn + err pass.
 - Running total: about 2118
+
+## 26 Dec round 73 (04:50 Dubai, research round)
+- Checked 63 new products (search results only; pages not opened; unverified marked): sweep-CF (22, restaurants/cafés/bakeries/shisha), sweep-CG (20, home services; 18 more looked at, no feature, not counted), sweep-CH (21, sports courts & fitness).
+- Built: "Words on it" section (sweep-CD CherishX/W Doha idea, own version): owner lists up to 4 things with their own letter limit (cake, balloon, banner, embroidery, engraving); customer types with a live count that counts Arabic letters correctly (Intl.Segmenter), digits removed (no numbers/IDs), stops at the limit, "That is the most: 6 letters" / "وصلت الحد: 6 حروف"; request gets "Words on Cake: MARYAM". Suggested for events and restaurants/bakeries. EN/AR 390/1280, axe 0. Library 69 sections. Regression 35 tests + dawn + err pass.
+- Priority queue adds: Does this fit you? limits check (CH), Shortest booking from policy (CH), Start with the place or the time (CH), Needs ordering ahead dishes (CF), Fresh out at tag (CF), Ready when you sit down (CF), Fill your hour (CG), Visit word (CG), Who's home that day (CG).
+- Running total: about 2181
