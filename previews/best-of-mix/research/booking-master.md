@@ -596,3 +596,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Polished: long days in the time picker show the first 12 times, then one dashed button "Show 6 more times, until 17:30" / "شوف 6 أوقات زيادة، لين 17:30" (sweep-CB VA.gov idea; Arabic counts 3–10 take أوقات). Opening the rest moves focus to the first new time; a chosen time past the first 12 keeps the whole list open. Lists of 14 or fewer are unchanged.
 - Tests rebuilt (old scratchpad lost): more.js (EN/AR 390/1280, axe 0, sx 0) and smoke.js (11 pages EN/AR with no errors or sideways scroll, full booking flow to the request card, axe 0 on the whole booking page). Saved to the Book branch under tests/.
 - Running total: about 2181
+
+## 26 Dec round 75 (06:50 Dubai, sections round)
+- Built: "Ready when you arrive" (sweep-CF Jahezzli/HookahMap idea, own version): owner lists up to 5 things they can have ready (karak, lit shisha, high chair, quiet corner, cake at a set time); customers tick several (square tick boxes), request gets "Ready on arrival: …" / "جاهز لين نوصل: …". Suggested for restaurants/cafés and hotels/stays. Shares one multi-pick handler with "Bringing your own?" (both tested together on one page).
+- EN/AR 390/1280, axe 0; more.js and smoke.js (11 pages EN/AR, booking flow) pass. Library 70 sections. t-ready.js saved to tests/.
+- Running total: about 2181
