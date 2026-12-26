@@ -579,3 +579,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Assistant understanding: Emirati "شو تقدر تسوي لي / شو تسوي / شو الفرق فيك / منو انت" now gets the introduction (was a generic reply); "booking page … for my business / I want a booking page" now opens the booking page builder (was making an appointment).
 - Regression: smart, smart2, skills, voice, rl, cg, mask, rdy, undo (known sandbox notes only), bk, nav, find, askp, dawn 4, err pass.
 - Running total: about 2118
+
+## 26 Dec round 72 (03:50 Dubai, sections round)
+- Built: "Bringing your own?" (sweep-CD Kew/Royal Museums Greenwich supplier-rule idea, own version): owner writes up to 6 lines "thing – your rule" (welcome / from our list only / ask us first); customers tick several (square tick boxes, not radio), request gets "Bringing our own: Photographer, Kosha" / "نجيب معنا: …"; untick removes it. Suggested for events, weddings & venues. EN/AR 390/1280, axe 0.
+- Library: 68 sections. Regression 34 tests + dawn + err pass.
+- Running total: about 2118
