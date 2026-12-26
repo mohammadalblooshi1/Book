@@ -622,3 +622,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Your second choice" backup times (sweep-CI queue): after picking a time, "Add a backup time" lets the customer tap up to 2 ranked backups on any day (same as main or duplicates ignored); listed 1), 2) with remove buttons; request note gets "Backup times: 1) Sunday 27 December 11:30; 2) …" / "أوقات بديلة: …". EN/AR 390/1280, axe 0. Tests t-bk, more, t-veh, smoke pass.
 - Priority queue adds: Handover that loses nothing (CL), Two-language request card (CL), Split a mixed message (CL), What fits in my time (CM), Where they work this week (CM), I'm in town until (CM), Arrive by line (CN), Area only until confirmed (CN), Who's in charge on the day (CN).
 - Running total: about 2320
+
+## 26 Dec round 80 (11:50 Dubai, polish round)
+- Polished: the request card now also shows the backup times the customer added ("If that is taken: 1) Saturday 26 December · 15:30" / "لو مب فاضي: …"), so the business sees them on the card, not only in the note. Tests t-bk, t-bkcard, more, smoke pass; axe 0.
+- Running total: about 2320
