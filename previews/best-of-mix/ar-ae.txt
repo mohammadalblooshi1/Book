@@ -1493,3 +1493,5 @@ Does this fit you? || يناسبك؟
 Up to 4 limits, in your words (age, height, weight, swimming, fitness, experience). People only tap "Yes, this fits us" or "Not sure, ask them first": they never type their weight or age. || لين 4 شروط، بكلامك (العمر، الطول، الوزن، السباحة، اللياقة، الخبرة). الناس يضغطون بس «إيه، يناسبنا» أو «مب متأكد، اسألوهم أول»: ما يكتبون وزنهم ولا عمرهم.
 Which vehicle is it? || شو نوع مركبتك؟
 Up to 6 kinds of vehicle, kind – we do / ask us first / we don't, in your words. People tap theirs before booking; only the kind is asked, never a plate or chassis number. || لين 6 أنواع مركبات، النوع – نشتغل عليه / اسألونا أول / ما نشتغل عليه، بكلامك. الناس يختارون نوعهم قبل الحجز؛ نسأل عن النوع بس، مب رقم اللوحة ولا رقم الشاصي.
+Who is in charge on the day? || منو المسؤول في اليوم؟
+One line in your words on what the person in charge does (receives the keys, meets the crew, signs for the boat). People type one name and an optional backup name; names only, never ID numbers. || سطر واحد بكلامك عن شغل الشخص المسؤول (يستلم المفاتيح، يقابل الفريق، يوقّع على القارب). الناس يكتبون اسم واحد واسم بديل لو يبون؛ أسماء بس، أبد مب أرقام هوية.

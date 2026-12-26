@@ -626,3 +626,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 26 Dec round 80 (11:50 Dubai, polish round)
 - Polished: the request card now also shows the backup times the customer added ("If that is taken: 1) Saturday 26 December · 15:30" / "لو مب فاضي: …"), so the business sees them on the card, not only in the note. Tests t-bk, t-bkcard, more, smoke pass; axe 0.
 - Running total: about 2320
+
+## 26 Dec round 81 (12:50 Dubai, sections round)
+- Built: "Who is in charge on the day?" (sweep-CN Le Boat idea, own version): owner writes one line on what that person does; customer types one name and an optional backup name (digits removed, 40 letters max); request gets "In charge on the day: Sara; backup: Omar" / "المسؤول في اليوم: سارة؛ البديل: Omar"; "Names only. No ID or passport number is needed." Suggested for events/venues and hotels/tours/chalets/boats/camps. EN/AR 390/1280, axe 0. Library 73 sections. t-lead, t-veh, t-limits, t-bk, smoke pass.
+- Running total: about 2320
