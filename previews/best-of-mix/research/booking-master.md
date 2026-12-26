@@ -669,3 +669,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 26 Dec round 89 (20:50 Dubai, polish round)
 - Polished: "Show at the desk" on the request card (sweep-CW Sigiriya / sweep-CK desk card idea, own version): opens a calm full-screen dialog with the business name, a big reference, service, day and time (and visit words when there are any) and "A request, waiting for their confirmation." / "طلب، ينتظر تأكيدهم."; focus moves to Close, Esc closes and focus returns. Tests t-desk, t-bk, t-vw, t-fresh, t-bkcard, smoke pass; axe 0.
 - Running total: about 2530
+
+## 26 Dec round 90 (21:50 Dubai, sections round)
+- Improved (not a second version): "Languages we speak" went from a static list to a tap-to-choose section (sweep-CR Temiz Olsun idea, own version): owner writes "language – how many of you" (e.g. "Tagalog – some, we will try"); customer taps one, request gets "Language: Tagalog" / "اللغة: …". Now also suggested for home services. EN/AR 390/1280, axe 0. Library stays 75 sections. t-langs, t-site, t-serves, t-veh, t-desk, smoke pass.
+- Running total: about 2530
