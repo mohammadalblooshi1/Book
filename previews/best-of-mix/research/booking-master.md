@@ -616,3 +616,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 26 Dec round 78 (09:50 Dubai, sections round)
 - Built: "Which vehicle is it?" (sweep-CJ OVO Charge / Hyundai Bluehands idea, own version): owner lists up to 6 kinds "kind – we do / ask us first / we don't"; customer taps theirs, request gets "Vehicle: …" / "المركبة: …"; "we don't" shows a calm stop ("They do not work on this kind. Message them before you book.") and "ask" says they will check first. Kind only, never plate or chassis number. Suggested first for car businesses. EN/AR 390/1280, axe 0. Library 72 sections. t-veh, t-limits, t-ready, smoke pass.
 - Running total: about 2251
+
+## 26 Dec round 79 (10:50 Dubai, research round)
+- Checked 69 new products (search results only; pages not opened; unverified marked): sweep-CL (21, AI booking agents & receptionists incl. Zavis UAE, Origami KSA), sweep-CM (26, beauty in Romania, Central Asia, Iran, Taiwan/HK, Hungary/Portugal, LatAm, Africa, Korea/China/Japan; 6 overlap built items), sweep-CN (22, ryokan, Maldives, eco-lodges, cabins, day-use, boats, holiday homes).
+- Built: "Your second choice" backup times (sweep-CI queue): after picking a time, "Add a backup time" lets the customer tap up to 2 ranked backups on any day (same as main or duplicates ignored); listed 1), 2) with remove buttons; request note gets "Backup times: 1) Sunday 27 December 11:30; 2) …" / "أوقات بديلة: …". EN/AR 390/1280, axe 0. Tests t-bk, more, t-veh, smoke pass.
+- Priority queue adds: Handover that loses nothing (CL), Two-language request card (CL), Split a mixed message (CL), What fits in my time (CM), Where they work this week (CM), I'm in town until (CM), Arrive by line (CN), Area only until confirmed (CN), Who's in charge on the day (CN).
+- Running total: about 2320
