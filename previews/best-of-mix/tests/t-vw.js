@@ -9,7 +9,7 @@ await p.click('[data-sadd="where"]').catch(async()=>{await p.click('#sAll [data-
 const h=await p.evaluate(()=>document.getElementById('frame').srcdoc);fs.writeFileSync('/home/user/phoniexintelligence/public/_bk-test.html',h);fs.writeFileSync('/home/user/phoniexintelligence/public/_bk-test-ar.html',h.replace('<html lang="en"','<html lang="ar" dir="rtl"'));
 for(const l of ['en','ar'])for(const w of [390,1280])for(const pick of [0,1]){const ctx=await b.newContext({viewport:{width:w,height:900},timezoneId:'Asia/Dubai'});
 await ctx.addInitScript(l=>{try{localStorage.setItem('phx_lang',l);localStorage.setItem('phx_lang_v','2')}catch(e){}},l);
-const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));let wa='';q.on('popup',async pp=>{wa=pp.url()});await q.route(/wa\.me|whatsapp/,r=>{wa=r.request().url();r.abort()});
+const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.clock.install({time:new Date('2026-12-27T09:02:00+04:00')});let wa='';q.on('popup',async pp=>{wa=pp.url()});await q.route(/wa\.me|whatsapp/,r=>{wa=r.request().url();r.abort()});
 await q.addInitScript(()=>{window.open=u=>{window.__wa=u;return null}});await q.goto('http://localhost:3330/_bk-test'+(l==='ar'?'-ar':'')+'.html');await q.waitForTimeout(500);
 await q.locator('[data-where]').nth(pick).click();await q.waitForTimeout(100);
 await q.click('.stp[data-st="1"] [data-next]');await q.waitForTimeout(250);await q.locator('.pkt [data-t]').nth(3).click();await q.waitForTimeout(150);
