@@ -5,7 +5,7 @@ for(const l of ['en','ar']){const ctx=await b.newContext({viewport:{width:390,he
 await ctx.addInitScript(l=>{try{localStorage.setItem('phx_lang',l);localStorage.setItem('phx_lang_v','2')}catch(e){}},l);
 for(const u of pages){const q=await ctx.newPage();q.on('pageerror',e=>errs.push(l+' '+u+': '+e.message));await q.goto('http://localhost:3330/'+u);await q.waitForTimeout(900);const sx=await q.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(sx>1)errs.push(l+' '+u+' sideways '+sx);await q.close()}
 // booking flow end to end
-const q=await ctx.newPage();q.on('pageerror',e=>errs.push(l+' booking: '+e.message));await q.goto('http://localhost:3330/_bk-test'+(l==='ar'?'-ar':'')+'.html');await q.waitForTimeout(500);
+const q=await ctx.newPage();q.on('pageerror',e=>errs.push(l+' booking: '+e.message));await q.clock.install({time:new Date('2026-12-27T09:02:00+04:00')});await q.goto('http://localhost:3330/_bk-test'+(l==='ar'?'-ar':'')+'.html');await q.waitForTimeout(500);
 await q.click('.stp[data-st="1"] [data-next]');await q.waitForTimeout(250);await q.locator('.pkt [data-t]').nth(3).click();await q.waitForTimeout(150);
 await q.locator('.stp[data-st="2"] [data-next]').click();await q.waitForTimeout(250);
 await q.fill('#nm','Test Person');await q.fill('#ph','+971500000001');await q.locator('#f [type=submit]').click();await q.waitForTimeout(800);
