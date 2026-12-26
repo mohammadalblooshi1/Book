@@ -612,3 +612,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Polished: the "Chosen:" line says Today / Tomorrow when it is ("Chosen: Tomorrow, Sunday 27 December · 19:00–19:45" / "اخترت: باجر الأحد، 27 ديسمبر …"), always with the full date too (sweep-CB Red Hat idea: never the relative word alone). The request card keeps the plain date so a saved card never goes stale.
 - Tests more, smoke (11 pages EN/AR, booking flow), t-limits pass; axe 0.
 - Running total: about 2251
+
+## 26 Dec round 78 (09:50 Dubai, sections round)
+- Built: "Which vehicle is it?" (sweep-CJ OVO Charge / Hyundai Bluehands idea, own version): owner lists up to 6 kinds "kind – we do / ask us first / we don't"; customer taps theirs, request gets "Vehicle: …" / "المركبة: …"; "we don't" shows a calm stop ("They do not work on this kind. Message them before you book.") and "ask" says they will check first. Kind only, never plate or chassis number. Suggested first for car businesses. EN/AR 390/1280, axe 0. Library 72 sections. t-veh, t-limits, t-ready, smoke pass.
+- Running total: about 2251

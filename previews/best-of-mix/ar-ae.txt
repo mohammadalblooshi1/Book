@@ -1491,3 +1491,5 @@ Ready when you arrive || جاهز لين توصل
 Up to 5 things you can have ready when people arrive, in your words (a drink, a lit shisha, a high chair, a quiet corner, a cake at a set time). People tick what they want and it goes with their request. || لين 5 أشياء تقدر تجهزها قبل لا يوصلون الناس، بكلامك (مشروب، شيشة جاهزة، كرسي أطفال، زاوية هادية، كيك في وقت معين). الناس يختارون اللي يبونه وينضاف لطلبهم.
 Does this fit you? || يناسبك؟
 Up to 4 limits, in your words (age, height, weight, swimming, fitness, experience). People only tap "Yes, this fits us" or "Not sure, ask them first": they never type their weight or age. || لين 4 شروط، بكلامك (العمر، الطول، الوزن، السباحة، اللياقة، الخبرة). الناس يضغطون بس «إيه، يناسبنا» أو «مب متأكد، اسألوهم أول»: ما يكتبون وزنهم ولا عمرهم.
+Which vehicle is it? || شو نوع مركبتك؟
+Up to 6 kinds of vehicle, kind – we do / ask us first / we don't, in your words. People tap theirs before booking; only the kind is asked, never a plate or chassis number. || لين 6 أنواع مركبات، النوع – نشتغل عليه / اسألونا أول / ما نشتغل عليه، بكلامك. الناس يختارون نوعهم قبل الحجز؛ نسأل عن النوع بس، مب رقم اللوحة ولا رقم الشاصي.
