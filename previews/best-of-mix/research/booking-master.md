@@ -806,3 +806,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 27 Dec round 116 (23:50 Dubai, polish round)
 - Polished: request card actions were all under "Need another time?", which did not fit "Show at the desk", "Let someone know" and "Read it to me". They now sit in their own group "Keep it handy" / "خلّه قريب منك" (role=group, labelled), below "Ask to move it". Checked by eye EN/AR at 390; t-desk, t-tell, t-read, t-bkcard, t-move, t-cardfull, smoke pass; axe 0.
 - Running total: about 3165
+
+## 28 Dec round 117 (00:50 Dubai, sections round)
+- New section 81 "What do you want to leave with?" / "شو تبا تطلع فيه؟" (sweep-DV Qatar Ministry of Municipality idea, own version): owner lists up to 5 results people come for ("A signed paper – stamped the same day", "A written quote"…); the customer taps one under "Pick one, so they can get ready before you arrive."; the note gets "Leave with: …" / "تبا تطلع بـ: …". Owner words only. Fits: clinics, government & company services, education, home services. EN/AR 390/1280; t-leave, t-site, t-wear, t-langs, t-taste, t-only, smoke pass; axe 0.
+- Running total: about 3165
