@@ -789,3 +789,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 27 Dec round 113 (20:50 Dubai, polish round: accessibility)
 - Built: "Read it to me" / "اقرا لي الموعد" on the request card (sweep-DS Choiceworks idea, own version). Uses the device's own voice (no outside service): reads business, service, day, time–end, the arrive-by line, any "Before you come" deadlines, and "This is a request until they confirm it." in English (en-GB) or Arabic (ar-AE). Button toggles to "Stop reading" / "وقّف القراءة" with aria-pressed; hidden where the browser has no speech. IDs masked. t-read, t-bkcard, t-desk, t-tell, t-fresh, smoke, more pass; axe 0; checked by eye.
 - Running total: about 3102
+
+## 27 Dec round 114 (21:50 Dubai, sections round)
+- Improved (not a new section): "After your visit" steps with the owner's own "– after 2 weeks" / "3 days later" / "in a month" / "بعد أسبوعين" / "بعد 3 أيام" / "بعد شهر" (Arabic digits read) now show on the request card with real dates from the booked day: "From Sunday 10 January: Glaze session" / "من الأحد، 10 يناير: …", plus "Dates come from their own words. They confirm with you." Duration lines like "First week – no swimming" stay page-only. Builder note and example updated (EN/AR). sweep-DU Mud House Studio / Laundry Portal / Al Dhahabi idea, own version. Unit cases + t-after, t-steps, t-bkcard, t-read, t-desk, smoke, more pass; axe 0. Library stays 80.
+- Running total: about 3102
