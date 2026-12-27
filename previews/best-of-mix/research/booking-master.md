@@ -769,3 +769,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Improved (not a new section): "How is it now?" (k condition) now takes optional sign lines "Sign: squeal, knock, shake" / "When: braking, turning, cold start" (sweep-DO Meineke / Chapel Hill Tire idea "What is the car doing?", own version). People tap one per line or leave it ("Tap what fits. Not sure? Leave it."); request gets "Signs: Sign: knock · When: braking" / "العلامات: …". Works for cars, AC, phones, appliances. Not a diagnosis. t-cond, t-veh, t-site, t-steps, smoke pass; axe 0. Library stays 79.
 - Priority queue adds: Do this before we come by … (DP), Exact time or a window (DP + S), Book now or look first (DP), Sittings (DQ), Ladies' side team (DQ), Date taken? leave your name (DQ), Book only through trust box (DR), Last way back (DR), Extras with their own deadline (DR).
 - Running total: about 3036
+
+## 27 Dec round 110 (17:50 Dubai, polish round)
+- Polished: request card "For: My child (Sara), child" no longer says child twice (Teen, Adult, 60+ still show); "If the weather says no:" label is bold so it scans like the other policy lines; "Come taste first" 4+ chip no longer shows as "+4" on Arabic pages. Checked by eye; t-cardfull, t-wx, t-taste, t-for, t-for2, t-desk, t-bkcard, smoke pass; axe 0.
+- Running total: about 3036

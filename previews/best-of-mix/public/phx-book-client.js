@@ -501,7 +501,7 @@
     var hit = ss.filter(function (x) { return re.test(x); }).slice(0, 2).map(function (x) { return x.trim(); }).filter(Boolean);
     if (!hit.length) return '';
     var arP = X(0, 1), same = hit.filter(function (x) { return /[\u0600-\u06ff]/.test(x) === !!arP; }); if (same.length) hit = same.slice(0, 1); else hit = hit.slice(0, 1);
-    return '<li class="ccchg ccwx">' + X('If the weather says no: ', 'لو الجو ما يسمح: ') + '<span dir="auto">' + esc(maskIds(hit.join(' '))) + '</span></li>';
+    return '<li class="ccchg ccwx"><strong>' + X('If the weather says no:', 'لو الجو ما يسمح:') + '</strong> <span dir="auto">' + esc(maskIds(hit.join(' '))) + '</span></li>';
   }
   function depositLine(d, tm) {
     var pe = document.querySelector('.pol p'), h = depositH(pe ? pe.textContent : ''); if (!h) return '';
@@ -937,6 +937,7 @@
       FORL = '';
       if (FW === 'me') return;
       var w = WHO.filter(function (x) { return x[0] === FW; })[0][1], a = AGE.filter(function (x) { return x[0] === FA; })[0], n = nm.value.trim();
+      if (a && FW === 'child' && a[0] === 'child') a = null; /* "My child, child" says it twice */
       FORL = X('For: ', 'الموعد حق: ') + w + (n ? ' (' + n + ')' : '') + (a ? X(', ' + (a[0] === '60' ? a[1] : a[1].toLowerCase()), '، ' + a[1]) : '');
       var line = FORL + X(' · I am the contact', ' · أنا اللي أتواصل');
       var orig = nt.value; nt.value = (orig ? orig + '\n' : '') + line;
