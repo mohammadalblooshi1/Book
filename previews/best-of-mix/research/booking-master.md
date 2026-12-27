@@ -723,3 +723,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Same time every week" in the time picker (sweep-DD TutorCruncher idea, own version): after choosing a time, "Same time every week?" → 2/4/6/8 weeks; each week is checked against open days, free times and "in town until"; weeks that do not fit show "not free, they will suggest"; "Just this once" turns it off; request gets "Every Sunday 11:30, 6 weeks from Sunday 27 December. Not free: …" / "كل أحد …، ⁦6⁩ أسابيع من …" (أسبوعين for 2). Tests t-week, t-week2, t-for2, t-until, t-fresh, t-bkcard, t-desk, smoke, more pass; axe 0.
 - Priority queue adds: Get-ready clock (DI), We're running behind today (DI), Next visit in the series (DI + DG "Which session is this?"), Same visit one after another (DG), Do you come to my area (DG, 3rd source), Sealed till the day before (DH), Let someone know (DH), Understood as chips (DH).
 - Running total: about 2828
+
+## 27 Dec round 101 (08:50 Dubai, polish round)
+- Polished the time picker: "Add a backup time" and "Same time every week?" now sit side by side on one row while they are closed (each opens to full width when used), so the picker stays short on phones. Checked by eye EN/AR at 390.
+- Tests t-week2, t-bkcard, t-fresh, t-until, smoke, more, t-bk pass; axe 0.
+- Running total: about 2828
