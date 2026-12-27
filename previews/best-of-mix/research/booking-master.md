@@ -708,3 +708,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "When you'll hear back" on the request card (sweep-DC Majalis / WeddingDates idea, own version): only from the owner's own reply-time words ("We reply within 2 hours", "within one working day", "نرد خلال يومين", Arabic digits read) → "Expect their answer by Sunday 27 December, 11:02." (days show the day only) and, with WhatsApp, "Not heard by then? Message them" which opens "Hello, I sent request PX-… and have not heard back yet. Could you let me know?" / Arabic. Nothing shows without the owner's words; deposit/cancel hours are not mistaken for reply time. Tests t-reply, t-bk, t-for2, t-desk, t-vw, t-bkcard, smoke, more pass; axe 0.
 - Priority queue adds: How the car gets to us (DE), First visit or a re-check (DE), Who is paying (DE), Build your open day (DD), Same time every week (DD), Which visit is yours (DD), Book both in the right order (DF), If it is full try this (DF), What to wear (DF).
 - Running total: about 2756
+
+## 27 Dec round 98 (05:50 Dubai, polish round)
+- Polished the request card with every line switched on (who it is for, backup times, reply time, change window, move, desk, arrive by), checked by eye in EN/AR at 390: the "For" line now matches the other small lines (muted label, name in ink) instead of a large bold block; the age group reads in sentence case in English ("My child (Sara), child").
+- Tests t-cardfull, t-for2, t-desk, t-bkcard, smoke, more pass; axe 0.
+- Running total: about 2756
