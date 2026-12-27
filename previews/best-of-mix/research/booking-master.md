@@ -828,3 +828,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
   - Checked the emergency, urgent and budget word lists against 26 normal sentences: no false matches after last round's "الم" fix.
 - t-corp (new), t-az, t-lead, t-bkcard, t-reply, smoke, more pass; axe 0.
 - Running total: about 3243
+
+## 28 Dec round 120 (03:50 Dubai, sections round)
+- New section 82 "Brands we work on" / "الماركات اللي نشتغل عليها" (sweep-DZ Mr. Appliance idea, own version; separate from "Brands we use"): the owner lists brands, other spellings after "/", with "– ask first" / "– we do not"; customers type their brand and get "Yes, Samsung is on their list" / "Bosch: they ask you to check with them first" / "Dyson: not on the brands they work on, by their list" / "Not on their list. Ask them before you come." Owner's list only; never asks for model or serial numbers, and typed numbers become "[number removed]". 2-letter brands (LG, HP, GE) match exactly; 2 letters typed with no exact match show nothing yet (no early "not on their list"). Fits home services & repairs and car services. EN/AR 390/1280; t-wbr, t-ins, t-areas, t-leave, t-site, smoke pass; axe 0.
+- Running total: about 3243
