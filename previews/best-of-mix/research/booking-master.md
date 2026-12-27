@@ -753,3 +753,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "If the weather says no" on the request card (sweep-DK Kitesurf School Dubai / sailing club idea, own version): if the owner's policy has a weather, wind, rain, dust or sea sentence (EN or AR), that sentence is lifted into its own line under "By their policy" in the page's language: "If the weather says no: If the wind is too strong we call you by 08:00 and move your trip or refund it." / "لو الجو ما يسمح: …". Nothing shows without such words. t-wx, t-reply, t-bkcard, t-desk, t-tell, t-fresh, smoke, more pass; axe 0.
 - Priority queue adds: What this first talk can lead to (DN), Now, later or by message (DN), Book straight or referral first (DN + DI), What is the car doing? (DO), Where are you up to? (DO), Which parts of the car? (DO), How long is your hair now? (DM), What's on now + fill window (DM), Skin test first as first preset of "Book both in the right order" (DM), Ready by bridal planner (DM).
 - Running total: about 2964
+
+## 27 Dec round 107 (14:50 Dubai, polish round)
+- Polished: "If the weather says no" now matches whole words only, so "training", "window", "brain", "heated pool", "الجوال" and "مريح" no longer show the weather line by mistake, while wind, rain, dust, extreme heat, waves, الجو، رياح، المطر، غبار still do. 13 word cases checked; t-wx (with and without weather words), t-bkcard, t-tell, smoke pass; axe 0.
+- Running total: about 2964

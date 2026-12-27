@@ -497,7 +497,7 @@
   /* if the weather says no: lift the owner's own weather sentence out of the policy so it is not missed */
   function weatherLine() {
     var pe = document.querySelector('.pol p'); if (!pe) return '';
-    var ss = pe.textContent.split(/(?<=[.!؟?。])\s+|\n+/), re = /weather|wind|rain|storm|sandstorm|dust|fog|heat|sea state|waves|طقس|الجو|رياح|ريح|مطر|عاصفة|غبار|ضباب|موج|حر شديد/i;
+    var ss = pe.textContent.split(/(?<=[.!؟?。])\s+|\n+/), re = /\b(weather|wind|windy|winds|rain|rains|rainy|storms?|sandstorms?|dust|dusty|fog|foggy|extreme heat|sea state|rough sea|waves?)\b|(^|[\s،.(])(ال)?(طقس|جو|رياح|الريح|ريح قوية|مطر|أمطار|امطار|عاصفة|غبار|ضباب|موج|حر شديد)(?=$|[\s،.؟!)])/i;
     var hit = ss.filter(function (x) { return re.test(x); }).slice(0, 2).map(function (x) { return x.trim(); }).filter(Boolean);
     if (!hit.length) return '';
     var arP = X(0, 1), same = hit.filter(function (x) { return /[\u0600-\u06ff]/.test(x) === !!arP; }); if (same.length) hit = same.slice(0, 1); else hit = hit.slice(0, 1);
