@@ -763,3 +763,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fixed: step numbers covered English step text on Arabic pages (padding now follows each step's own direction).
 - t-steps, t-site, t-taste, t-areas, t-team, smoke pass; axe 0. Library stays 79.
 - Running total: about 2964
+
+## 27 Dec round 109 (16:50 Dubai, research round)
+- Checked 72 new products (search results only; pages could not be opened; thin rows marked): sweep-DP home services (26: Gulf 11, Egypt 2, UK, US, Europe, Australia, Kenya), sweep-DQ events, weddings & venues (22: Gulf, Pakistan, India, Nigeria, UK, US, Netherlands; Gulf thin, noted), sweep-DR hotels, attractions, tours & government services (24: UAE, Oman, Saudi, Qatar, Germany, Italy, Singapore, US, Korea, Thailand, Netherlands, Mexico, Ethiopia).
+- Improved (not a new section): "How is it now?" (k condition) now takes optional sign lines "Sign: squeal, knock, shake" / "When: braking, turning, cold start" (sweep-DO Meineke / Chapel Hill Tire idea "What is the car doing?", own version). People tap one per line or leave it ("Tap what fits. Not sure? Leave it."); request gets "Signs: Sign: knock · When: braking" / "العلامات: …". Works for cars, AC, phones, appliances. Not a diagnosis. t-cond, t-veh, t-site, t-steps, smoke pass; axe 0. Library stays 79.
+- Priority queue adds: Do this before we come by … (DP), Exact time or a window (DP + S), Book now or look first (DP), Sittings (DQ), Ladies' side team (DQ), Date taken? leave your name (DQ), Book only through trust box (DR), Last way back (DR), Extras with their own deadline (DR).
+- Running total: about 3036
