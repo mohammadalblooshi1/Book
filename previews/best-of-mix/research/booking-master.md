@@ -739,3 +739,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Not built again: DK's "Be there by" (already built as "Arrive by" on the card).
 - Priority queue adds: Needs N days' notice per item (DJ), Come taste first (DJ), How it is served (DJ), Missing one? ask for a make-up (DK), If the weather says no (DK), How many lanes you need (DK), Draft under every message with trust ladder (DL), Before you close daily card (DL), A time just opened owner card (DL).
 - Running total: about 2892
+
+## 27 Dec round 104 (11:50 Dubai, polish round)
+- Polished: request card buttons ("Ask to move it", "Show at the desk", "Let someone know") now line up on the same edge with even gaps (the third one was indented when it wrapped); Arabic "Let someone know" message reads more naturally ("…، وبطرشلك مسج لين أخلص."). Checked by eye EN/AR at 390; t-cardfull, t-tell, t-desk, t-bkcard, smoke pass; axe 0.
+- Running total: about 2892
