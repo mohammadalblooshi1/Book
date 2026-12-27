@@ -757,3 +757,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 27 Dec round 107 (14:50 Dubai, polish round)
 - Polished: "If the weather says no" now matches whole words only, so "training", "window", "brain", "heated pool", "الجوال" and "مريح" no longer show the weather line by mistake, while wind, rain, dust, extreme heat, waves, الجو، رياح، المطر، غبار still do. 13 word cases checked; t-wx (with and without weather words), t-bkcard, t-tell, smoke pass; axe 0.
 - Running total: about 2964
+
+## 27 Dec round 108 (15:50 Dubai, sections round)
+- Improved (not a new section): "How it works" (k steps) now lets people who already started tap "I am here" on their step (sweep-DO Excellence Driving Centre / Sorbonne Abu Dhabi idea "Where are you up to?", own version). Lead line "Already started? Tap the step you are at." / "بديت قبل؟ اضغط على المرحلة اللي وصلت لها."; request gets "At step: 4. Assessment road test" / "المرحلة: …". Shows only with 3+ steps; never asks for file, licence or application numbers (unId applied). Each button's label names its step for screen readers. "How it works" added to the education fit.
+- Fixed: step numbers covered English step text on Arabic pages (padding now follows each step's own direction).
+- t-steps, t-site, t-taste, t-areas, t-team, smoke pass; axe 0. Library stays 79.
+- Running total: about 2964
