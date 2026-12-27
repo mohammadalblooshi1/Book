@@ -743,3 +743,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 27 Dec round 104 (11:50 Dubai, polish round)
 - Polished: request card buttons ("Ask to move it", "Show at the desk", "Let someone know") now line up on the same edge with even gaps (the third one was indented when it wrapped); Arabic "Let someone know" message reads more naturally ("…، وبطرشلك مسج لين أخلص."). Checked by eye EN/AR at 390; t-cardfull, t-tell, t-desk, t-bkcard, smoke pass; axe 0.
 - Running total: about 2892
+
+## 27 Dec round 105 (12:50 Dubai, sections round)
+- New section (79): "Come taste first" (k taste; sweep-DJ Executive Gourmet tasting Saturdays + Cake Away design consult, own version). Owner writes up to 4 ways to try before booking (tasting, trial, fitting, viewing) as "way – note". Customer taps one, picks how many people (1, 2, 3, 4+), and it goes as its own line "Taste first (before booking): By appointment – weekdays after 16:00 · 2 people" / "تجربة أول (قبل الحجز): … · شخصين". Added to the restaurant/café/bakery fit and the events/weddings fit. No prices or dates invented. t-taste, t-wear, t-diet, t-hire2, t-areas, smoke pass; axe 0.
+- Running total: about 2892

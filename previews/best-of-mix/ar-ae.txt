@@ -1508,3 +1508,5 @@ Up to 6 needs your kitchen can look after, need – your honest note, in your wo
 What to wear || شو تلبس
 Up to 3 short lines on what to wear, in your words. Start one line with “If not:” (or “إذا لا:”) to say what happens if someone is not dressed for it. People can tell you if they may need help. || لين 3 سطور قصيرة عن شو يلبسون، بكلامك. ابدأ سطر بـ “إذا لا:” عشان تقول شو يصير لو حد مب لابس مناسب. الناس يقدرون يقولون لك لو يحتاجون مساعدة.
 One area per line, other spellings after “/”. Add “– ask first” or “– we do not go there” if needed. People type their area and see the answer before they pick a time. || منطقة في كل سطر، والكتابات الثانية بعد “/”. ضيف “– اسأل أول” أو “– ما نروح هناك” لو تحتاج. الناس يكتبون منطقتهم ويشوفون الجواب قبل لا يختارون الوقت.
+Come taste first || تعال جرّب أول
+Up to 4 ways people can try before they book (tasting, trial, fitting, viewing), in your words. People pick one and it goes as a separate ask, before the main booking. || لين 4 طرق يجرّب فيها الناس قبل الحجز (تذوّق، تجربة، قياس، معاينة)، بكلامك. الناس يختارون وحدة وتروح كطلب منفصل قبل الحجز الأساسي.
