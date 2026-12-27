@@ -503,6 +503,32 @@
     var arP = X(0, 1), same = hit.filter(function (x) { return /[\u0600-\u06ff]/.test(x) === !!arP; }); if (same.length) hit = same.slice(0, 1); else hit = hit.slice(0, 1);
     return '<li class="ccchg ccwx"><strong>' + X('If the weather says no:', 'لو الجو ما يسمح:') + '</strong> <span dir="auto">' + esc(maskIds(hit.join(' '))) + '</span></li>';
   }
+  /* before you come, with a real deadline: the owner's own "– 1 day before" lines become "by Saturday 26 December, 11:30" */
+  function prepLead(t) {
+    var W = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, twelve: 12, 'twenty four': 24 };
+    var m = t.match(/\b(\d{1,3}|a|an|one|two|three|four|five|six|twelve|twenty four)\s*(hours?|hrs?|days?|nights?)\s*(before|ahead|earlier)\b/i);
+    if (m) { var n = /^\d/.test(m[1]) ? +m[1] : W[m[1].toLowerCase()]; return /^h/i.test(m[2]) ? n : n * 24; }
+    if (/\b(the )?(night|day|evening) before\b/i.test(t)) return /night|evening/i.test(t) ? -1 : 24;
+    var t2 = t.replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); });
+    if (/قبل\s*يومين/.test(t2)) return 48; if (/قبل\s*بيوم|قبل\s*يوم|اليوم\s*اللي\s*قبل/.test(t2)) return 24; if (/قبل\s*ساعتين/.test(t2)) return 2; if (/قبل\s*ساع[ةه](?!\S)/.test(t2)) return 1;
+    if (/(الليلة|ليلة)\s*(اللي\s*)?قبل/.test(t2)) return -1;
+    var a = t2.match(/قبل\s*(\d{1,3})\s*(ساعات|ساعة|ساعه|أيام|ايام|يوم)/); if (a) return /ساع/.test(a[2]) ? +a[1] : +a[1] * 24;
+    return 0;
+  }
+  function prepBlock(d, tm) {
+    if (!d || !/^\d{1,2}:\d{2}/.test(tm || '')) return '';
+    var li = [].slice.call(document.querySelectorAll('.xs-before li, .xs-before p')); if (!li.length) return '';
+    var at = new Date(d.getTime()); at.setHours(+tm.split(':')[0], +tm.split(':')[1], 0, 0);
+    var out = li.map(function (e) {
+      var t = e.textContent.trim(), h = prepLead(t); if (!h) return '';
+      var by = new Date(at.getTime()); if (h === -1) { by.setDate(by.getDate() - 1); by.setHours(21, 0, 0, 0); } else by = new Date(at.getTime() - h * 3600e3);
+      var what = t.replace(/\s*[–—-]?\s*\(?\b(\d{1,3}|a|an|one|two|three|four|five|six|twelve|twenty four)\s*(hours?|hrs?|days?|nights?)\s*(before|ahead|earlier)\b\)?\.?/i, '').replace(/\s*[–—-]?\s*\(?\b(the )?(night|day|evening) before\b\)?\.?/i, '').replace(/\s*[–—-]?\s*(قبل\s*(بيوم|يوم|يومين|ساعتين|ساع[ةه]|[٠-٩\d]{1,3}\s*(ساعات|ساعة|ساعه|أيام|ايام|يوم))|(الليلة|ليلة)\s*(اللي\s*)?قبل|اليوم\s*اللي\s*قبل)/, '').trim() || t;
+      var hm = ('0' + by.getHours()).slice(-2) + ':' + ('0' + by.getMinutes()).slice(-2);
+      var when = by.getTime() <= Date.now() ? X('As soon as you can', 'بأسرع وقت') : X('By ', 'قبل ') + esc(dayName(by)) + X(', ', '، ') + '<bdi dir="ltr">' + hm + '</bdi>';
+      return '<li><strong>' + when + ':</strong> <span dir="auto">' + esc(maskIds(what)) + '</span></li>';
+    }).filter(Boolean).slice(0, 4);
+    return out.length ? '<div class="ccpb ccprep"><b>' + X('Before you come', 'جهّز هالأشياء') + '</b><ul class="ccpl">' + out.join('') + '</ul></div>' : '';
+  }
   function depositLine(d, tm) {
     var pe = document.querySelector('.pol p'), h = depositH(pe ? pe.textContent : ''); if (!h) return '';
     var u = new Date(Date.now() + h * 3600e3);
@@ -575,7 +601,7 @@
       (typeof BKT !== 'undefined' && BKT.length ? '<p class="ccbk"><span>' + X('If that is taken: ', 'لو مب فاضي: ') + '</span>' + BKT.map(function (b, i) { return '<bdi>' + (i + 1) + ') ' + esc(dayName(b.d)) + ' · <bdi dir="ltr">' + b.t + '</bdi></bdi>'; }).join(X(', ', '، ')) + '</p>' : '') +
       (vw ? '<p class="ccvw"><span>' + X('Visit words: ', 'كلمتين الزيارة: ') + '</span><b>' + esc(vw) + '</b><small>' + X('The person who comes to you will say these two words at the door.', 'اللي بيوصلك بيقول هالكلمتين عند الباب.') + '</small></p>' : '') +
       '<ol class="ccn"><li>' + X('Your request goes to ' + (C.name || 'the business') + '.', 'طلبك يوصل لـ ' + (C.name || 'المكان') + '.') + '</li><li>' + X('They confirm it with you. Until then it is a request, not a booking.', 'يأكدونه وياك. لين ذاك الوقت هو طلب، مب حجز.') + '</li>' + '<li>' + X('Add it to your calendar so you get a reminder.', 'ضيفه لتقويمك عشان يوصلك تذكير.') + '</li></ol>' +
-      (function (pl) { return pl ? '<div class="ccpb"><b>' + X('By their policy', 'حسب سياستهم') + '</b><ul class="ccpl">' + pl + '</ul></div>' : ''; })(replyLine() + weatherLine() + minLine(d, $('tm').value) + holdLine(d, $('tm').value) + depositLine(d, $('tm').value) + untilLine(d, $('tm').value));
+      (function (pl) { return pl ? '<div class="ccpb"><b>' + X('By their policy', 'حسب سياستهم') + '</b><ul class="ccpl">' + pl + '</ul></div>' : ''; })(replyLine() + weatherLine() + minLine(d, $('tm').value) + holdLine(d, $('tm').value) + depositLine(d, $('tm').value) + untilLine(d, $('tm').value)) + prepBlock(d, $('tm').value);
     /* change, not cancel: one calm way to ask to move this request, with the reference and the time it is for */
     if (C.phone) {
       var mv = document.createElement('div'); mv.className = 'ccmv';
