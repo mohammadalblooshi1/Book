@@ -713,3 +713,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Polished the request card with every line switched on (who it is for, backup times, reply time, change window, move, desk, arrive by), checked by eye in EN/AR at 390: the "For" line now matches the other small lines (muted label, name in ink) instead of a large bold block; the age group reads in sentence case in English ("My child (Sara), child").
 - Tests t-cardfull, t-for2, t-desk, t-bkcard, smoke, more pass; axe 0.
 - Running total: about 2756
+
+## 27 Dec round 99 (06:50 Dubai, sections round)
+- New section "What to wear" (sweep-DF Qasr Al Watan / Grand Palace idea, own version): owner writes up to 3 short dress lines and one "If not:" / "إذا لا:" line for what happens otherwise (shown as "If you are not dressed for it: …"); customer taps "I will come ready" or "I may need help with this" → "Dress: May need help, please advise" / "اللبس: …". Suggested for tours/stays and gyms/sports. Library now 78 sections. t-wear, t-team, t-diet, t-langs, smoke pass; axe 0.
+- Running total: about 2756

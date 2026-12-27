@@ -1505,3 +1505,5 @@ Up to 8 things people can hire, name – up to N per booking, in your words. Peo
 Up to 8 people: name – role and what they are best at, in your words. People can ask for someone, or tap Anyone good is fine. || لين 8 أشخاص: الاسم – الدور وشو أحسن شي يسوونه، بكلامك. الناس يقدرون يطلبون حد معين، أو يختارون أي أحد زين.
 Who is eating what? || منو ياكل شو؟
 Up to 6 needs your kitchen can look after, need – your honest note, in your words. Guests set how many people need each one, and it goes with their request. || لين 6 احتياجات يقدر مطبخك يهتم فيها، الاحتياج – ملاحظتك بصراحة، بكلامك. الضيوف يحددون كم واحد يحتاج كل وحدة، وتوصل ويا طلبهم.
+What to wear || شو تلبس
+Up to 3 short lines on what to wear, in your words. Start one line with “If not:” (or “إذا لا:”) to say what happens if someone is not dressed for it. People can tell you if they may need help. || لين 3 سطور قصيرة عن شو يلبسون، بكلامك. ابدأ سطر بـ “إذا لا:” عشان تقول شو يصير لو حد مب لابس مناسب. الناس يقدرون يقولون لك لو يحتاجون مساعدة.
