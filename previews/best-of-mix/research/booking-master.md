@@ -820,3 +820,11 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - t-az, t-txt, t-lead, t-read, t-bkcard, t-desk, t-tell, smoke, more pass; axe 0.
 - Priority queue adds: Using a voucher or gift? (DY), Keep it discreet (DY; with discreet reminders), Left something behind? (DY), Questions for the visit (DZ), Invite your guests (DZ), Do you work on my brand? checker (DZ), Worth a check flags in words (EA), Draft replies that know your times (EA).
 - Running total: about 3243
+
+## 28 Dec round 119 (02:50 Dubai, polish round)
+- Polished the booking chat's understanding (ran everyday Emirati sentences through it):
+  - A time of day on its own ("عندي موعد الصبح", "ممكن بعد الظهر", "ابا موعد بالليل", "وقت المغرب") was ignored; now it answers with the soonest free time in that part of the day ("أقرب وقت فاضي في هالوقت من اليوم: …") even before the service is chosen.
+  - "الحين فاضي؟" / "free now" got the fallback reply; now it gives the soonest free time.
+  - Checked the emergency, urgent and budget word lists against 26 normal sentences: no false matches after last round's "الم" fix.
+- t-corp (new), t-az, t-lead, t-bkcard, t-reply, smoke, more pass; axe 0.
+- Running total: about 3243

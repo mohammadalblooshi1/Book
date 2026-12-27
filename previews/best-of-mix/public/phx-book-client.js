@@ -819,7 +819,7 @@
       }
     }
     // soonest
-    if (/soonest|earliest|asap|as soon as|first (free|available)|any ?time|whenever|اقرب|أقرب|اسرع|أسرع|اي وقت|أي وقت|على طول/.test(t)) r.soon = true;
+    if (/soonest|earliest|asap|as soon as|first (free|available)|any ?time|whenever|اقرب|أقرب|اسرع|أسرع|اي وقت|أي وقت|على طول|الحين|هالحين|(free|open|available) now|right now/.test(t)) r.soon = true;
     // part of the day, "after 5", "before 12"
     if (/morning|الصبح|الصباح|صباحا|الضحى/.test(t)) r.part = [360, 720];
     else if (/afternoon|بعد الظهر/.test(t)) r.part = [720, 1020];
@@ -1317,6 +1317,13 @@
     function next() {
       if (!Q.s) {
         Q.stage = 'what';
+        if (Q.soon && !Q.d) { // soonest free time (in the asked time of day) before the service is chosen
+          Q.soon = false;
+          for (var si0 = 0, sd0 = at0(new Date()); si0 < 60; si0++, sd0.setDate(sd0.getDate() + 1)) {
+            var sl0 = times(sd0).list.filter(inPart);
+            if (sl0.length) { Q.d = new Date(sd0); if (!Q.t) Q.t = sl0[0]; Q.told = iso(Q.d) + '|' + Q.t; say(XC('The soonest free time', 'أقرب وقت فاضي') + (Q.part ? XC(' at that time of day', ' في هالوقت من اليوم') : '') + ': <b>' + esc(dayNameC(Q.d)) + ' · ' + Q.t + '</b>.'); break; }
+          }
+        }
         // a day or time asked about before the service: say straight away if it is free
         var tk = (Q.d ? iso(Q.d) : '') + '|' + Q.t;
         if (Q.d && Q.told !== tk) {
@@ -1568,6 +1575,7 @@
       if (r.tt && (r.d || Q.d || Q.stage === 'time' || CHANGE.test(text))) { Q.t = r.tt; used = true; }
       if (r.part) { Q.part = r.part; used = true; if (!r.tt && Q.t && (toMin(Q.t) < r.part[0] || toMin(Q.t) >= r.part[1])) Q.t = ''; }
       if (r.soon) { Q.soon = true; used = true; }
+      if (r.part && !r.d && !Q.d && !r.tt && !Q.t) Q.soon = true; // a time of day on its own: offer the soonest free time in it
       if (r.name && !Q.n) { Q.n = r.name; used = true; }
       if (r.phone) { Q.p = r.phone; used = true; }
       // "what I understood": show the facts taken from this message, each one tap to undo
