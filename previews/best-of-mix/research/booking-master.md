@@ -717,3 +717,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 27 Dec round 99 (06:50 Dubai, sections round)
 - New section "What to wear" (sweep-DF Qasr Al Watan / Grand Palace idea, own version): owner writes up to 3 short dress lines and one "If not:" / "إذا لا:" line for what happens otherwise (shown as "If you are not dressed for it: …"); customer taps "I will come ready" or "I may need help with this" → "Dress: May need help, please advise" / "اللبس: …". Suggested for tours/stays and gyms/sports. Library now 78 sections. t-wear, t-team, t-diet, t-langs, smoke pass; axe 0.
 - Running total: about 2756
+
+## 27 Dec round 100 (07:50 Dubai, research round)
+- Checked 72 new products (search results only; pages could not be opened; unverified marked): sweep-DG beauty outside the Gulf (22: Mexico, Brazil, Colombia, Peru, Finland, Estonia, Lithuania, Poland, Switzerland, Romania, South Africa, Nigeria, Morocco, Indonesia, Vietnam, Korea), sweep-DH award-recognised booking/scheduling UX (21; 6 had no usable pattern), sweep-DI clinics in Asia, Europe, Latin America, Africa (29).
+- Built: "Same time every week" in the time picker (sweep-DD TutorCruncher idea, own version): after choosing a time, "Same time every week?" → 2/4/6/8 weeks; each week is checked against open days, free times and "in town until"; weeks that do not fit show "not free, they will suggest"; "Just this once" turns it off; request gets "Every Sunday 11:30, 6 weeks from Sunday 27 December. Not free: …" / "كل أحد …، ⁦6⁩ أسابيع من …" (أسبوعين for 2). Tests t-week, t-week2, t-for2, t-until, t-fresh, t-bkcard, t-desk, smoke, more pass; axe 0.
+- Priority queue adds: Get-ready clock (DI), We're running behind today (DI), Next visit in the series (DI + DG "Which session is this?"), Same visit one after another (DG), Do you come to my area (DG, 3rd source), Sealed till the day before (DH), Let someone know (DH), Understood as chips (DH).
+- Running total: about 2828
