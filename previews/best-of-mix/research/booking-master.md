@@ -728,3 +728,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Polished the time picker: "Add a backup time" and "Same time every week?" now sit side by side on one row while they are closed (each opens to full width when used), so the picker stays short on phones. Checked by eye EN/AR at 390.
 - Tests t-week2, t-bkcard, t-fresh, t-until, smoke, more, t-bk pass; axe 0.
 - Running total: about 2828
+
+## 27 Dec round 102 (09:50 Dubai, sections round)
+- Improved (not a new section): "Areas we cover" went from a list of names to a checker (sweep-DG Cut'N'Brush / ULOOKS, CZ Metropolis, CJ idea, own version). Owner writes one area per line with other spellings after "/" and an optional "– ask first" / "– we do not go there". Customers type their area (English or Arabic, ال/ة/أ differences ignored) and see "Yes, Dubai Marina is on their list" / "Sharjah: they ask you to check with them first" / "Al Ain: they do not go there. Message them if you want to ask" / "Not on their list. Ask them before you book" — never a flat no for unknown areas. Arabic pages show the Arabic spelling. Request gets "Area: …" / "المنطقة: …". t-areas, t-langs, t-wear, t-site, smoke pass; axe 0 (after a contrast fix). Library stays 78.
+- Running total: about 2828
