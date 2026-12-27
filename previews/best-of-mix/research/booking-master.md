@@ -773,3 +773,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 27 Dec round 110 (17:50 Dubai, polish round)
 - Polished: request card "For: My child (Sara), child" no longer says child twice (Teen, Adult, 60+ still show); "If the weather says no:" label is bold so it scans like the other policy lines; "Come taste first" 4+ chip no longer shows as "+4" on Arabic pages. Checked by eye; t-cardfull, t-wx, t-taste, t-for, t-for2, t-desk, t-bkcard, smoke pass; axe 0.
 - Running total: about 3036
+
+## 27 Dec round 111 (18:50 Dubai, sections round)
+- New section (80): "Book only through" (k only; sweep-DR Philippine Consulate fixer warning + Ethiopia slot-reseller reports, own version). Owner lists their real booking ways (shown as green ticked chips) and their own promises ("We never charge to book" / lines starting "ما"). Fixed line under it: "Someone else offered you a time, or asked you to pay to book? Check with them here first." / Arabic. Card-length numbers (15+ digits) are hidden as ••••; phone numbers stay. Added to government/company (first), clinic and tours fits. No interaction, no data kept.
+- Fixed while building: section handler JS now also loads for pages whose only marker is class "pong".
+- t-only, t-taste, t-cond, t-steps, t-site, smoke pass; axe 0.
+- Running total: about 3036
