@@ -810,3 +810,13 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 28 Dec round 117 (00:50 Dubai, sections round)
 - New section 81 "What do you want to leave with?" / "شو تبا تطلع فيه؟" (sweep-DV Qatar Ministry of Municipality idea, own version): owner lists up to 5 results people come for ("A signed paper – stamped the same day", "A written quote"…); the customer taps one under "Pick one, so they can get ready before you arrive."; the note gets "Leave with: …" / "تبا تطلع بـ: …". Owner words only. Fits: clinics, government & company services, education, home services. EN/AR 390/1280; t-leave, t-site, t-wear, t-langs, t-taste, t-only, smoke pass; axe 0.
 - Running total: about 3165
+
+## 28 Dec round 118 (01:50 Dubai, research round)
+- Checked 78 new products (search results only; pages could not be opened; unverified/thin rows marked): sweep-DY smaller European markets (28), sweep-DZ niche verticals US/CA/AU/NZ (26), sweep-EA AI booking agents & receptionists (24).
+- Built:
+  - Arabizi in the booking chat (sweep-EA Thikaa / Saral AI idea, own version): "abi maw3ed bukra 3al 5 el masa" → understood as Monday 17:00 and answered in Emirati Arabic; "cham el si3r?" → prices. About 100 common booking words (3/7/5/9/6/2 letters), needs 2+ words incl. a digit-letter word, or 3+ words, so English is never touched. The customer's own words stay in the chat.
+  - Fixed (found while testing): urgent detection matched "الم" (pain) inside "المسا" / "المكان", so plain Arabic like "باجر الساعة 5 المسا" was treated as urgent. Now whole-word only.
+  - "Copy as text" in "Keep it handy" (sweep-DX Mozz / Qetero / DIMA idea, own version): one plain line under 160 characters (business · service · day time · reference · "request, not confirmed yet"), copied, shown, and "Send by SMS" for phones with no data. Also fixed Arabic "Link copied" wording (انتسخ الرابط).
+- t-az, t-txt, t-lead, t-read, t-bkcard, t-desk, t-tell, smoke, more pass; axe 0.
+- Priority queue adds: Using a voucher or gift? (DY), Keep it discreet (DY; with discreet reminders), Left something behind? (DY), Questions for the visit (DZ), Invite your guests (DZ), Do you work on my brand? checker (DZ), Worth a check flags in words (EA), Draft replies that know your times (EA).
+- Running total: about 3243
