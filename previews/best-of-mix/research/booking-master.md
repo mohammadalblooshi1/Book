@@ -802,3 +802,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - t-ins, t-dep, t-areas, t-site, t-bkcard, t-desk, t-read, t-tell, smoke, more pass; axe 0.
 - Priority queue adds: How we're running today (DW, 3rd source), Book at least … ahead (DW), Busy-day ranked requests (DW), What do you want to leave with? (DV), Prices checked on date (DV), When new times open (DV), Tomorrow's reminders owner list (DX), Text-only copy for no-data phones (DX).
 - Running total: about 3165
+
+## 27 Dec round 116 (23:50 Dubai, polish round)
+- Polished: request card actions were all under "Need another time?", which did not fit "Show at the desk", "Let someone know" and "Read it to me". They now sit in their own group "Keep it handy" / "خلّه قريب منك" (role=group, labelled), below "Ask to move it". Checked by eye EN/AR at 390; t-desk, t-tell, t-read, t-bkcard, t-move, t-cardfull, smoke pass; axe 0.
+- Running total: about 3165
