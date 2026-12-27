@@ -494,6 +494,15 @@
     var when = r.day ? esc(dayName(u)) : esc(dayName(u)) + X(', ', '، ') + '<bdi dir="ltr">' + hm + '</bdi>';
     return '<li class="ccchg ccrp">' + X('Expect their answer by <strong>' + when + '</strong>.', 'توقع ردهم قبل <strong>' + when + '</strong>.') + (C.phone ? ' <a class="ccrpa" data-nudge href="#">' + X('Not heard by then? Message them', 'ما ردّوا لين هالوقت؟ راسلهم') + '</a>' : '') + '</li>';
   }
+  /* if the weather says no: lift the owner's own weather sentence out of the policy so it is not missed */
+  function weatherLine() {
+    var pe = document.querySelector('.pol p'); if (!pe) return '';
+    var ss = pe.textContent.split(/(?<=[.!؟?。])\s+|\n+/), re = /weather|wind|rain|storm|sandstorm|dust|fog|heat|sea state|waves|طقس|الجو|رياح|ريح|مطر|عاصفة|غبار|ضباب|موج|حر شديد/i;
+    var hit = ss.filter(function (x) { return re.test(x); }).slice(0, 2).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!hit.length) return '';
+    var arP = X(0, 1), same = hit.filter(function (x) { return /[\u0600-\u06ff]/.test(x) === !!arP; }); if (same.length) hit = same.slice(0, 1); else hit = hit.slice(0, 1);
+    return '<li class="ccchg ccwx">' + X('If the weather says no: ', 'لو الجو ما يسمح: ') + '<span dir="auto">' + esc(maskIds(hit.join(' '))) + '</span></li>';
+  }
   function depositLine(d, tm) {
     var pe = document.querySelector('.pol p'), h = depositH(pe ? pe.textContent : ''); if (!h) return '';
     var u = new Date(Date.now() + h * 3600e3);
@@ -566,7 +575,7 @@
       (typeof BKT !== 'undefined' && BKT.length ? '<p class="ccbk"><span>' + X('If that is taken: ', 'لو مب فاضي: ') + '</span>' + BKT.map(function (b, i) { return '<bdi>' + (i + 1) + ') ' + esc(dayName(b.d)) + ' · <bdi dir="ltr">' + b.t + '</bdi></bdi>'; }).join(X(', ', '، ')) + '</p>' : '') +
       (vw ? '<p class="ccvw"><span>' + X('Visit words: ', 'كلمتين الزيارة: ') + '</span><b>' + esc(vw) + '</b><small>' + X('The person who comes to you will say these two words at the door.', 'اللي بيوصلك بيقول هالكلمتين عند الباب.') + '</small></p>' : '') +
       '<ol class="ccn"><li>' + X('Your request goes to ' + (C.name || 'the business') + '.', 'طلبك يوصل لـ ' + (C.name || 'المكان') + '.') + '</li><li>' + X('They confirm it with you. Until then it is a request, not a booking.', 'يأكدونه وياك. لين ذاك الوقت هو طلب، مب حجز.') + '</li>' + '<li>' + X('Add it to your calendar so you get a reminder.', 'ضيفه لتقويمك عشان يوصلك تذكير.') + '</li></ol>' +
-      (function (pl) { return pl ? '<div class="ccpb"><b>' + X('By their policy', 'حسب سياستهم') + '</b><ul class="ccpl">' + pl + '</ul></div>' : ''; })(replyLine() + minLine(d, $('tm').value) + holdLine(d, $('tm').value) + depositLine(d, $('tm').value) + untilLine(d, $('tm').value));
+      (function (pl) { return pl ? '<div class="ccpb"><b>' + X('By their policy', 'حسب سياستهم') + '</b><ul class="ccpl">' + pl + '</ul></div>' : ''; })(replyLine() + weatherLine() + minLine(d, $('tm').value) + holdLine(d, $('tm').value) + depositLine(d, $('tm').value) + untilLine(d, $('tm').value));
     /* change, not cancel: one calm way to ask to move this request, with the reference and the time it is for */
     if (C.phone) {
       var mv = document.createElement('div'); mv.className = 'ccmv';
