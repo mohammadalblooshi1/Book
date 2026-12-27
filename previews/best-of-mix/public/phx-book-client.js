@@ -554,7 +554,7 @@
     var u = new Date(Date.now() + h * 3600e3);
     if (d && /^\d{1,2}:\d{2}/.test(tm || '')) { var at = new Date(d.getTime()); at.setHours(+tm.split(':')[0], +tm.split(':')[1], 0, 0); if (at < u) u = at; }
     var hm = ('0' + u.getHours()).slice(-2) + ':' + ('0' + u.getMinutes()).slice(-2);
-    return '<li class="ccchg">' + X('Deposit: send it by <strong>' + esc(dayName(u)) + ', ' + hm + '</strong>, or the time may go back to others.', 'العربون: أرسله قبل <strong>' + esc(dayName(u)) + '، ' + hm + '</strong>، ولا ممكن يرجع الوقت لغيرك.') + '</li>';
+    return '<li class="ccchg">' + X('Deposit: send it by <strong>' + esc(dayName(u)) + ', ' + hm + '</strong>, or the time may go back to others.', 'العربون: أرسله قبل <strong>' + esc(dayName(u)) + '، ' + hm + '</strong>، ولا ممكن يرجع الوقت لغيرك.') + (C.phone ? ' <a class="ccrpa" data-depsent href="#">' + X('Sent it? Tell them, with your screenshot', 'أرسلته؟ خبّرهم مع صورة التحويل') + '</a>' : '') + '</li>';
   }
   /* minimum group, only from the owner's own words: "runs with at least 4 people, we confirm 2 days before", "يمشي بحد أدنى 4 أشخاص، نأكد قبل يومين" */
   function minGroup(t) {
@@ -673,6 +673,10 @@
       }
     })();
     cc.addEventListener('click', function (e) {
+      var dp = e.target.closest('[data-depsent]');
+      if (dp) { e.preventDefault(); var sv0 = $('sv') ? $('sv').value : '', dd = $('dt') && $('dt').value ? new Date($('dt').value + 'T12:00') : null;
+        var md = X('Hello, I sent the deposit for request ' + ref + (sv0 ? ' (' + sv0 + ', ' : ' (') + (dd ? dayName(dd) + ' ' : '') + $('tm').value + '). My screenshot is attached.', 'السلام عليكم، أرسلت العربون حق طلب ' + ref + (sv0 ? ' (' + sv0 + '، ' : ' (') + (dd ? dayName(dd) + ' ' : '') + $('tm').value + '). صورة التحويل مرفقة.');
+        window.open('https://wa.me/' + String(C.phone).replace(/[^0-9]/g, '') + '?text=' + encW(md), '_blank'); return; }
       var a = e.target.closest('[data-nudge]'); if (!a) return; e.preventDefault();
       var m = X('Hello, I sent request ' + ref + ' and have not heard back yet. Could you let me know?', 'السلام عليكم، أرسلت طلب ' + ref + ' وللحين ما وصلني رد. ممكن تخبروني؟');
       window.open('https://wa.me/' + String(C.phone).replace(/[^0-9]/g, '') + '?text=' + encW(m), '_blank');
