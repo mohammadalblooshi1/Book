@@ -633,6 +633,24 @@
         window.open('https://wa.me/?text=' + encW(m), '_blank');
       });
       cc.appendChild(ls);
+      /* read it to me: the device's own voice reads the visit aloud, for older, low-vision and low-literacy users */
+      if ('speechSynthesis' in window && window.SpeechSynthesisUtterance) {
+        var rd = document.createElement('button'); rd.type = 'button'; rd.className = 'pkw ccdk ccrd'; rd.setAttribute('aria-pressed', 'false'); rd.textContent = X('Read it to me', 'اقرا لي الموعد');
+        rd.addEventListener('click', function () {
+          var ss = window.speechSynthesis;
+          if (rd.getAttribute('aria-pressed') === 'true') { ss.cancel(); rd.setAttribute('aria-pressed', 'false'); rd.textContent = X('Read it to me', 'اقرا لي الموعد'); return; }
+          var sv = $('sv') ? $('sv').value : '', tm = $('tm').value, en = endOf(sv, tm);
+          var parts = [X('Your request with ' + (C.name || 'the business') + '.', 'طلبك عند ' + (C.name || 'المكان') + '.'), (sv ? sv + '. ' : '') + (d ? dayName(d) : '') + X(', at ', '، الساعة ') + tm + (en ? X(' to ', ' لين ') + en : '') + '.'];
+          var ap = cc.querySelector('.cca'); if (ap) parts.push(ap.textContent.replace(/(Open the map|افتح الخريطة)\.?/g, '').trim());
+          [].forEach.call(cc.querySelectorAll('.ccprep li'), function (x) { parts.push(x.textContent.trim().replace(/([^.!?؟])$/, '$1.')); });
+          parts.push(X('This is a request until they confirm it.', 'هذا طلب لين يأكدونه.'));
+          var u = new SpeechSynthesisUtterance(maskIds(parts.join(' ')).replace(/\bPX-/g, 'P X ')); u.lang = X('en-GB', 'ar-AE'); u.rate = 0.95;
+          var vs = ss.getVoices ? ss.getVoices() : []; var v = vs.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(X('en', 'ar')) === 0; })[0]; if (v) u.voice = v;
+          u.onend = u.onerror = function () { rd.setAttribute('aria-pressed', 'false'); rd.textContent = X('Read it to me', 'اقرا لي الموعد'); };
+          ss.cancel(); ss.speak(u); rd.setAttribute('aria-pressed', 'true'); rd.textContent = X('Stop reading', 'وقّف القراءة');
+        });
+        cc.appendChild(rd);
+      }
     })();
     cc.addEventListener('click', function (e) {
       var a = e.target.closest('[data-nudge]'); if (!a) return; e.preventDefault();
