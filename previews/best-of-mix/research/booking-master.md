@@ -971,3 +971,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built audit gap "usually-free week grid" as PHONIEX's own take: "See the week at a glance" / «شوف الأسبوع كله» under the day picker — a 7-day × morning/afternoon/evening table of the place's REAL free times right now (no invented busyness), shaded relative to the busiest cell; tap a square to jump to that day and focus the first time in that part of the day. Accessible table with caption and spoken labels (Arabic plurals).
 - Tested EN 1280 / AR 390, axe 0, no overflow; regressions t-bk, more, t-why, t-until pass.
 - Running total: about 3470
+
+## 28 Dec round 139 (22:50 Dubai, booking page round)
+- Built audit gap "Sent → Seen → Accepted": after sending a request, the confirmation shows a 3-step tracker «انرسل · شافوه · تأكد». It is kept only in the visitor's browser and the visitor moves it on ("They replied", "They confirmed") — nothing is faked as automatic. Coming back to the page shows the open request at the top with "Send a gentle reminder" (polite WhatsApp follow-up with service, date, time, name) and "Forget this request"; it clears itself after the day passes.
+- Tested EN 1280 / AR 390 (send, replied, reload, nudge, confirm, hide), axe 0; regressions t-bk, more, smoke, t-bkcard, t-pvt pass.
+- Running total: about 3470

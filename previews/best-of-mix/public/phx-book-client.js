@@ -1789,3 +1789,46 @@
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'appointment.ics'; document.body.appendChild(a); a.click(); a.remove();
   }, true);
 })();
+
+/* ---------- Request tracker: Sent → Seen → Confirmed, kept only in this visitor's browser; the visitor moves it on when the place replies ---------- */
+(function () {
+  var C = window.PHXB || {}, ok = document.getElementById('ok'), f = document.getElementById('f'); if (!ok || !f) return;
+  var AR = function () { return document.documentElement.lang === 'ar'; }, X = function (e, a) { return AR() ? a : e; };
+  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var K = 'phxb_req:' + location.pathname + ':' + (C.name || ''), g = function (i) { return (document.getElementById(i) || {}).value || ''; };
+  var get = function () { try { return JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) { return null; } }, put = function (r) { try { r ? localStorage.setItem(K, JSON.stringify(r)) : localStorage.removeItem(K); } catch (e) {} };
+  var st = document.createElement('style');
+  st.textContent = '.rqt{margin:12px 0 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:start}.rqt ol{list-style:none;display:flex;gap:0;margin:0 0 8px;padding:0;counter-reset:q}.rqt li{flex:1;position:relative;text-align:center;font-size:13px;font-weight:600;color:var(--mut);padding-top:28px}.rqt li::before{content:"";position:absolute;top:4px;inset-inline-start:calc(50% - 10px);width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:#fff;box-sizing:border-box}.rqt li::after{content:"";position:absolute;top:13px;inset-inline-start:calc(50% + 12px);width:calc(100% - 24px);height:2px;background:var(--line)}.rqt li:last-child::after{display:none}.rqt li.on{color:var(--ink)}.rqt li.on::before{background:var(--c);border-color:var(--c)}.rqt li.on::after{background:var(--c)}.rqt small{display:block;color:var(--mut);font-size:13px;margin:2px 0 8px}.rqt .r{display:flex;flex-wrap:wrap;gap:6px}.rqt button{min-height:40px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}.rqt button.pr{background:var(--c);border-color:var(--c);color:#fff}.rqb{max-width:var(--w,760px);margin:10px auto;padding:0 16px}';
+  document.head.appendChild(st);
+  var NAME = function () { return C.name || X('the place', 'المكان'); };
+  var ago = function (ts) { var m = Math.max(1, Math.round((Date.now() - ts) / 60000)); return m < 60 ? X(m + ' min ago', m === 1 ? 'قبل دقيقة' : m === 2 ? 'قبل دقيقتين' : 'قبل ' + m + (m <= 10 ? ' دقايق' : ' دقيقة')) : m < 1440 ? X(Math.round(m / 60) + ' h ago', 'قبل ' + Math.round(m / 60) + ' ساعة') : X(Math.round(m / 1440) + ' d ago', 'قبل ' + Math.round(m / 1440) + ' يوم'); };
+  function html(r) {
+    var steps = [X('Sent', 'انرسل'), X('Seen', 'شافوه'), X('Confirmed', 'تأكد')];
+    var msg = r.k >= 2 ? X('Confirmed by ' + NAME() + '. See you then.', NAME() + ' أكدوا موعدك. نشوفك.') : r.k === 1 ? X(NAME() + ' has seen it. Waiting for them to confirm the time.', NAME() + ' شافوا طلبك. ننتظرهم يأكدون الوقت.') : X('Waiting for ' + NAME() + ' to reply · sent ' + ago(r.at), 'ننتظر رد ' + NAME() + ' · انرسل ' + ago(r.at));
+    return '<ol aria-label="' + X('Request status', 'حالة الطلب') + '">' + steps.map(function (s, i) { return '<li class="' + (i <= r.k ? 'on' : '') + '"' + (i === r.k ? ' aria-current="step"' : '') + '>' + s + '</li>'; }).join('') + '</ol>' +
+      '<b>' + esc(r.s) + ' · <bdi dir="ltr">' + esc(r.d) + ' ' + esc(r.t) + '</bdi></b><small role="status">' + msg + '</small><div class="r">' +
+      (r.k < 1 ? '<button type="button" data-rq="1">' + X('They replied', 'ردوا علي') + '</button>' : '') +
+      (r.k < 2 ? '<button type="button" class="pr" data-rq="2">' + X('They confirmed', 'أكدوا') + '</button>' : '') +
+      (r.k < 2 && C.phone ? '<button type="button" data-rq="n">' + X('Send a gentle reminder', 'ذكّرهم بلطف') + '</button>' : '') +
+      '<button type="button" data-rq="x">' + (r.k >= 2 ? X('Hide', 'خفّه') : X('Forget this request', 'انسى هالطلب')) + '</button></div>';
+  }
+  function act(box, e) {
+    var b = e.target.closest && e.target.closest('[data-rq]'); if (!b) return; var r = get(); if (!r) return; var a = b.dataset.rq;
+    if (a === 'n') { var m = X('Hello ' + (C.name || '') + ', just checking on my request: ' + r.s + ' on ' + r.d + ' at ' + r.t + ' (name: ' + r.n + '). Is the time OK? Thank you.', 'هلا ' + (C.name || '') + '، بس أتأكد من طلبي: ' + r.s + ' يوم ' + r.d + ' الساعة ' + r.t + ' (الاسم: ' + r.n + '). الوقت تمام؟ مشكورين.');
+      window.open('https://wa.me/' + C.phone + '?text=' + (window.PHX_encW || encodeURIComponent)(m), '_blank'); b.textContent = X('Reminder ready ✓', 'التذكير جاهز ✓'); return; }
+    if (a === 'x') { put(null); box.remove(); return; }
+    r.k = +a; put(r); box.innerHTML = html(r); var nb = box.querySelector('button'); if (nb) nb.focus();
+  }
+  f.addEventListener('submit', function () { setTimeout(function () {
+    if (!ok.classList.contains('show') || !g('tm')) return;
+    var r = { s: g('sv'), d: g('dt'), t: g('tm'), n: g('nm'), at: Date.now(), k: 0 }; put(r);
+    var box = ok.querySelector('.rqt'); if (!box) { box = document.createElement('div'); box.className = 'rqt'; box.onclick = function (e) { act(box, e); }; ok.appendChild(box); }
+    box.innerHTML = html(r);
+  }, 60); });
+  /* coming back later: show the open request at the top until it is confirmed and the day has passed */
+  var r = get(); if (!r) return;
+  if (new Date(r.d + 'T23:59') < new Date()) { put(null); return; }
+  var wrap = document.createElement('div'); wrap.className = 'rqb'; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', X('Your request', 'طلبك'));
+  var box = document.createElement('div'); box.className = 'rqt'; box.innerHTML = html(r); box.onclick = function (e) { act(box, e); if (!get()) wrap.remove(); }; wrap.appendChild(box);
+  var main = document.querySelector('main') || document.body; main.insertBefore(wrap, main.firstChild);
+})();
