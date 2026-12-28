@@ -939,3 +939,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
   - #h-night "One message at 11:20 pm. Two very different nights." — Without / With PHONIEX booking timelines (marked as an example, no invented stats), rows reveal in order on scroll; CTAs to the assistant and the booking game.
   - "Before you start" FAQ in Contact (6 honest answers: AI never books/pays without you, languages, never asks ID/passport numbers, keep your calendar, it's an AI, prices not set yet).
 - Skipped as duplicates: example-morning timeline (= How it works), comparison table (= Why PHONIEX is different), 3 steps.
+
+## 28 Dec round 133 (16:50 Dubai, sections/feature round)
+- Built ref-gap #3 "One sentence in, a booking page out" in the homepage business door: one line ("Noor Salon in Dubai, haircut 80 AED, nails 60 AED, open 10 to 10" / Emirati) builds a live mini booking page (name, type, city, hours, services with the owner's own prices, example times) with a golden-thread reveal; says what is missing; "Open my page in the builder" passes name, type, city, services and hours.
+- builder.html now pre-fills name/type/city/svc/hours from the link (only the owner's own words).
+- Tested AR 390 / EN 1280, axe 0; builder fields filled; t-bk passes.
+- Running total: about 3470

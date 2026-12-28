@@ -595,6 +595,6 @@ $('plCopy').onclick=async()=>{const i=$('plUrl');i.select();let ok=false;try{awa
 show();
 }
 </script>
-<script>(function(){try{var t=new URLSearchParams(location.search).get('type');if(t){var i=document.getElementById('bType');if(i&&!i.value){i.value=t.slice(0,40);i.dispatchEvent(new Event('input',{bubbles:true}))}}}catch(e){}})();</script>
+<script>(function(){try{var q=new URLSearchParams(location.search);[['name','bName',60],['type','bType',40],['city','bCity',40],['svc','bServices',800],['hours','bHours',60]].forEach(function(f){var v=q.get(f[0]);if(!v)return;var i=document.getElementById(f[1]);if(i&&!i.value){i.value=v.slice(0,f[2]);i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}})}catch(e){}})();</script>
 </body>
 </html>
