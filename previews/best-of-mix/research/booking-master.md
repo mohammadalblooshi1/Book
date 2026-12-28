@@ -926,3 +926,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Assistant fallback now treats "table for", haircut, nails, padel, dentist, قص شعر, طاولة, ملعب… as a booking (was a generic answer).
 - Tested AR 390 / EN 1280, axe 0, regressions t-bk/more pass.
 - Running total: about 3470
+
+## 28 Dec round 132 (15:50 Dubai, sections/feature round)
+- Fixed: meeting minutes in room.html only called the old server, so they never worked in the artifact or zip. Now: server → Claude (artifact AI, JSON minutes, nothing invented) → simple on-device minutes (decisions from "agreed/اتفقنا", actions + owner from "will/لازم/بيتصل/بتتصل"). ID-like numbers are masked before anything is kept.
+- Built audit gap "Ask your meetings": saved minutes (last 30, this device only) can be asked "What did we decide about the hall?" / "شو اتفقنا عن القاعة؟" — shows the exact line highlighted in gold, with Decision/Action/Said, meeting and date; "Not in your saved minutes" when absent.
+- 9 new Emirati phrases (1534). Tested EN 1280 / AR 390, axe 0.
+- Running total: about 3470

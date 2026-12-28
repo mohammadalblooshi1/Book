@@ -79,6 +79,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 </style>
 <link rel="stylesheet" href="phx-dawn.css">
 <link rel="canonical" href="https://phoniexintelligence.com/room.html"><link rel="icon" href="icon.svg"><meta property="og:image" content="https://phoniexintelligence.com/og-image.png">
+<style>.askm{margin-top:18px;border:1px solid var(--line,#33281F);border-radius:16px;padding:14px;display:grid;gap:10px}.askm h3{margin:0;font-size:1.05em}.askm input{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line,#33281F);background:transparent;color:inherit;padding:8px 12px;font:inherit}.askm form{display:flex;gap:8px}.amr{border-inline-start:3px solid var(--gold,#E2A64B);padding:6px 12px;margin:6px 0;border-radius:0 10px 10px 0;background:rgba(226,166,75,.08)}[dir=rtl] .amr{border-radius:10px 0 0 10px}.amr mark{background:rgba(226,166,75,.35);color:inherit;border-radius:4px;padding:0 2px}.amr small{display:block;opacity:.8;margin-top:2px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
 </head>
 <body data-pg="room">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M118 262 L96 270 M134 230 L110 236 M150 200 L128 202 M168 170 L148 170 M186 140 L168 138 M150 236 L170 244 M168 206 L190 212 M186 176 L206 180 M202 146 L220 148" stroke="#8A4E00" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
@@ -105,6 +106,13 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
  <div class="mrow"><button class="btn sm" id="mkMin" type="button" disabled>Make minutes</button><button class="btn sm ghost" id="missBtn" type="button" disabled title="A short private summary for people who arrive late">What I missed</button><button class="btn sm ghost" id="saveRec" type="button" hidden>Save recording to Files</button><span id="mMsg" class="note" aria-live="polite"></span></div>
  <div id="missOut" hidden style="border:1px solid #5A3A28;border-radius:14px;padding:12px 14px;background:#1A1411"></div>
  <div id="minOut"></div>
+ <section class="askm" id="askM" aria-labelledby="askMh">
+  <h3 id="askMh">Ask your meetings</h3>
+  <p class="note" style="margin:0">Ask about anything said in your saved minutes. PHONIEX shows the exact line. Saved only on this device.</p>
+  <form id="askMf"><label class="sr" for="askMq">Your question</label><input id="askMq" dir="auto" autocomplete="off" placeholder="What did we decide about the hall?"><button class="btn sm" type="submit">Ask</button></form>
+  <div id="askMout" aria-live="polite"></div>
+  <p class="note" id="askMn" style="margin:0"></p>
+ </section>
 </div></div>
 </div>
 </div>
@@ -188,9 +196,34 @@ $('saveRec').onclick=async()=>{if(!audio)return;if(audio.size>MAX*1048576){$('mM
  const data=await new Promise(ok=>{const rd=new FileReader();rd.onload=()=>ok(String(rd.result).split(',')[1]);rd.readAsDataURL(audio)});
  try{const r=await api({type:'upload',t:T,kind:'recording',name:'Meeting recording '+new Date().toISOString().slice(0,16).replace('T',' ')+'.'+ext,mime:audio.type,data});$('mMsg').textContent=r.ok?'Recording saved to Files ✓':'Could not save the recording.';if(r.ok){$('saveRec').hidden=true;poll();const x=await api({type:'room',t:T});if(x.ok)files(x.files)}}catch(_){$('mMsg').textContent='Could not save the recording.'}};
 $('mkMin').onclick=async()=>{const tr=$('trans').value.trim();if(tr.length<20)return;$('mkMin').disabled=true;$('mMsg').textContent='PHONIEX AI is writing the minutes…';
- try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'minutes',transcript:tr,title:$('cname').textContent||''})});
-  const d=r.ok?await r.json():null;if(!d||!d.summary){$('mMsg').textContent=r.status===429?'Please wait a minute and try again.':'The AI isn’t connected right now. Your transcript is still here; try again later.';return}
-  minutes=d;$('mMsg').textContent='';showMinutes()}catch(_){$('mMsg').textContent='Could not reach PHONIEX AI. Check your connection.'}finally{canMake()}};
+ try{const d=await makeMinutes(tr,$('cname').textContent||'');minutes=d;$('mMsg').textContent=d.local?(RA()?'سويت محضر بسيط على هالجهاز. الذكاء الكامل مب متصل الحين.':'Simple minutes made on this device. The full AI is not connected right now.'):'';showMinutes();saveMin(d,tr)}catch(_){$('mMsg').textContent='Could not make the minutes. Your transcript is still here.'}finally{canMake()}};
+
+/* Minutes: server, then Claude (artifact), then a simple on-device version. ID and passport numbers are never kept. */
+const maskId=t=>String(t||'').replace(/\b784[-\s]?\d{4}[-\s]?\d{7}[-\s]?\d\b/g,'[ID hidden]').replace(/\b[A-Z]{1,2}\d{6,8}\b/g,'[number hidden]');
+const MIN_SYS='You write meeting minutes for PHONIEX. Use only what is in the transcript, never invent names, numbers or dates. Reply in the language of the transcript (Emirati Arabic if it is Arabic). Reply with JSON only: {"type":"minutes","reply":"","language":"en|ar","title":"short title","summary":"2-3 sentences","points":["..."],"decisions":["..."],"actions":[{"task":"...","owner":"name or empty","due":"as said or empty"}],"reminders":[]}. Today is {TODAY}.';
+function localMin(tr,title){const ar=/[\u0600-\u06FF]/.test(tr);const ss=tr.split(/(?<=[.!?؟])\s+|\n+/).map(x=>x.trim()).filter(x=>x.length>3);
+ const dec=ss.filter(x=>/\b(agreed|decided|we will go with|approved|final)\b|اتفقنا|قررنا|خلاص|وافقنا/i.test(x));
+ const act=ss.filter(x=>!dec.includes(x)&&/\b(will|need to|must|should|to do|follow up|send|call|by (sun|mon|tue|wed|thu|fri|sat)\w*|tomorrow|next week)\b|بيرسل|بيتصل|بيكلم|بترسل|بتتصل|بتكلم|بيسوي|بتسوي|لازم|باجر|باچر|الأسبوع الياي/i.test(x));
+ return {local:true,language:ar?'ar':'en',title:title||(ar?'محضر الاجتماع':'Meeting minutes'),summary:ss.slice(0,2).join(' '),points:ss.filter(x=>!dec.includes(x)&&!act.includes(x)).slice(0,8),decisions:dec,actions:act.map(x=>({task:x,owner:(x.match(/^([A-Z][a-z]+)\s+(will|needs? to|must|should)/)||x.match(/^([\u0600-\u06FF]{2,})\s+(بيرسل|بيتصل|بيكلم|بترسل|بتتصل|بتكلم|بيسوي|بتسوي)/)||x.match(/^لازم\s+([\u0600-\u06FF]{2,})/)||[])[1]||'',due:''})),reminders:[]}}
+async function makeMinutes(tr,title){tr=maskId(tr);
+ try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'minutes',transcript:tr,title})});if(r.ok){const d=await r.json();if(d&&d.summary)return d}}catch(_){}
+ try{if(window.PHX_ai){const d=await window.PHX_ai('Transcript:\n'+tr.slice(0,30000),[],'',MIN_SYS);if(d&&d.summary)return d}}catch(_){}
+ return localMin(tr,title)}
+const RA=()=>document.documentElement.lang==='ar'||window.PHX_LANG==='ar';const MK='phx_minutes';const getMins=()=>{try{return JSON.parse(localStorage.getItem(MK)||'[]')}catch(_){return []}};
+function saveMin(m,tr){try{const a=getMins();a.unshift({id:Date.now().toString(36),at:Date.now(),title:m.title||'',m:{summary:m.summary,points:m.points,decisions:m.decisions,actions:m.actions,language:m.language},tr:maskId(tr).slice(0,20000)});localStorage.setItem(MK,JSON.stringify(a.slice(0,30)))}catch(_){}askNote()}
+/* Ask your meetings: finds the exact line, on this device only */
+const nrm=x=>String(x||'').toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652\u0640]/g,'');
+const STOP=new Set('the a an of to in on for and or we our did do does what who when where about is was were be it this that with at by from you i me my they he she us شو اللي عن على في من مع هل متى وين منو ليش كيف شلون ما لي انا احنا هو هي هم'.split(' '));
+const stem=w=>w.replace(/^(وال|بال|ال|لل)/,'').replace(/(ing|ed|es|s)$/,'');
+function askMins(q){const words=nrm(q).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>1&&!STOP.has(w)).map(stem).filter(w=>w.length>1);if(!words.length)return [];
+ const out=[];getMins().forEach(r=>{const lines=[];const m=r.m||{};(m.decisions||[]).forEach(x=>lines.push([String(x),'dec']));(m.actions||[]).forEach(x=>lines.push([String(x.task||x)+(x.owner?' — '+x.owner:''),'act']));(m.points||[]).forEach(x=>lines.push([String(x),'pt']));String(r.tr||'').split(/(?<=[.!?؟])\s+|\n+/).forEach(x=>x.trim().length>3&&lines.push([x.trim(),'tr']));
+  const seen=new Set();lines.forEach(([l,k])=>{const n=nrm(l);if(seen.has(n))return;seen.add(n);let sc=0;words.forEach(w=>{if(n.includes(w))sc+=w.length>3?2:1});if(sc)out.push({l,k,sc:sc+(k==='dec'?1.5:k==='act'?1:0),r})})});
+ return out.sort((a,b)=>b.sc-a.sc).slice(0,3).map(x=>({...x,words}))}
+function hl(l,words){let h=esc(l);words.forEach(w=>{const re=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\p{L}*)','giu');h=h.replace(re,'<mark>$1</mark>')});return h}
+function askNote(){const n=getMins().length;const el=$('askMn');if(el)el.textContent=RA()?(n?(n===1?'اجتماع واحد محفوظ.':n+' اجتماعات محفوظة.'):'سو المحضر أول، وبعدين اسأل عنه هني.'):(n?(n===1?'1 saved meeting.':n+' saved meetings.'):'Make minutes first, then ask about them here.')}
+$('askMf').onsubmit=e=>{e.preventDefault();const q=$('askMq').value.trim();if(!q)return;const res=askMins(q);const ar=/[\u0600-\u06FF]/.test(q);const K=ar?{dec:'قرار',act:'مهمة',pt:'نقطة',tr:'من الكلام'}:{dec:'Decision',act:'Action',pt:'Point',tr:'Said in the meeting'};
+ $('askMout').innerHTML=res.length?res.map(x=>`<div class="amr" dir="auto"><span>${hl(x.l,x.words)}</span><small>${K[x.k]} · ${esc(x.r.title||(ar?'اجتماع':'Meeting'))} · ${new Date(x.r.at).toLocaleDateString(ar?'ar-AE-u-nu-latn':'en-GB',{day:'numeric',month:'short'})}</small></div>`).join(''):`<p class="note" style="margin:0">${ar?'ما لقيتها في محاضرك المحفوظة.':'Not in your saved minutes.'}</p>`};
+askNote();
 const L=a=>(Array.isArray(a)?a:[]).filter(x=>x&&(typeof x==='string'?x.trim():x.task||x.title));
 function docHtml(m){const ar=m.language==='ar'||/[؀-ۿ]/.test(m.summary||'');const T2=ar?{d:'التاريخ',w:'الحضور',s:'الملخص',p:'أهم النقاط',dc:'القرارات',a:'المهام',o:'المسؤول',due:'الموعد',r:'تذكيرات'}:{d:'Date',w:'Attendees',s:'Summary',p:'Main points',dc:'Decisions',a:'Action items',o:'Owner',due:'Due',r:'Follow-up reminders'};
  const who=$('cmembers').textContent.replace(/^With:\s*/,'');
@@ -246,6 +279,7 @@ function showMinutes(){const m=minutes;partWho=null;$('minOut').innerHTML=`<div 
 load();
 }
 </script>
+<script src="phx-ai.js"></script>
 <script src="phx-room-kind.js"></script>
 <script src="phx-live-tasks.js"></script>
 </body>

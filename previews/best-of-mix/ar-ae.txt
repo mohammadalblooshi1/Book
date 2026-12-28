@@ -1532,3 +1532,12 @@ Copy || انسخ
 Share link || رابط المشاركة
 Send on WhatsApp || أرسله على واتساب
 Open it || افتحه
+Ask your meetings || اسأل عن اجتماعاتك
+Ask about anything said in your saved minutes. PHONIEX shows the exact line. Saved only on this device. || اسأل عن أي شي انقال في محاضرك المحفوظة. العنقاء يوريك نفس السطر. محفوظة على هالجهاز بس.
+Your question || سؤالك
+What did we decide about the hall? || شو اتفقنا عن القاعة؟
+Ask || اسأل
+Simple minutes made on this device. The full AI is not connected right now. || سويت محضر بسيط على هالجهاز. الذكاء الكامل مب متصل الحين.
+Could not make the minutes. Your transcript is still here. || ما قدرت أسوي المحضر. الكلام بعده هني.
+1 saved meeting. || اجتماع واحد محفوظ.
+Make minutes first, then ask about them here. || سو المحضر أول، وبعدين اسأل عنه هني.
