@@ -101,6 +101,10 @@
 .forrot{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35em;margin:10px 0 0;font-weight:600;color:var(--mut)}.forrot b{display:inline-block;color:var(--gold);min-width:6ch;transition:opacity .35s,transform .35s}.forrot b.out{opacity:0;transform:translateY(6px)}
 @media(prefers-reduced-motion:reduce){.embdot{animation:none}.embdot,.ember-fill,.forrot b{transition:none}}
 .talk{margin:12px 0 6px;display:grid;gap:10px}.micbig{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border-radius:99px;border:0;background:linear-gradient(100deg,#B3380A,var(--or) 55%,var(--or2));color:#fff;font:600 1em 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;justify-self:start}.micbig svg{width:22px;height:22px}.mring{position:absolute;inset:-4px;border-radius:inherit;border:2px solid var(--or2);opacity:0;pointer-events:none}.micbig[aria-pressed=true] .mring{animation:mr 1.3s ease-out infinite}@keyframes mr{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}.typeit{display:flex;gap:8px}.typeit input{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:8px 12px;font:inherit}.und{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9em}.und b{color:var(--mut);font-weight:600}.und i{display:inline-block;white-space:nowrap;unicode-bidi:isolate;font-style:normal;border:1px solid var(--gold);color:var(--cream);border-radius:99px;padding:2px 10px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}@media(prefers-reduced-motion:reduce){.micbig[aria-pressed=true] .mring{animation:none;opacity:.8}}
+.nights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.nt{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:18px}.nt.on{border-color:var(--or);background:linear-gradient(180deg,rgba(242,107,29,.10),var(--card) 60%)}.nt h3{margin:0 0 12px;font-size:1.1em}.nt.off h3{color:var(--mut)}.nt ol{list-style:none;margin:0;padding:0;display:grid;gap:0}.nt li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dashed var(--line);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}.nt li:first-child{border-top:0}.nights.go li{opacity:1;transform:none}.nt time{white-space:nowrap;font-weight:700;color:var(--cream);font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-size:.92em}.nt li span{color:var(--mut)}.nt li.gap{padding:22px 0;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.02) 6px 12px)}.nt li.bad span{color:#B42318;font-weight:600}.nt li.good span{color:var(--ok);font-weight:600}.cta.gh2{background:transparent!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:none!important}
+.fqh{margin:28px 0 10px;font-size:1.1em}.faq{display:grid;gap:8px}.faq details{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:0 16px}.faq summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;list-style:none;gap:10px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";margin-inline-start:auto;color:var(--gold);font-size:1.3em;transition:transform .2s}.faq details[open] summary::after{transform:rotate(45deg)}.faq p{margin:0 0 14px;color:var(--mut)}
+@media(max-width:720px){.nights{grid-template-columns:minmax(0,1fr)}.nt li{grid-template-columns:72px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.nt li{opacity:1;transform:none;transition:none}}
 </style>
 <script>(function(){var h=document.documentElement;h.classList.add("phx-pre");setTimeout(function(){h.classList.remove("phx-pre")},1500)})()</script>
 <title>PHONIEX Intelligence · AI assistant for bookings, renewals and meetings</title>
@@ -710,6 +714,25 @@ h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-weight:
 
 
 <!-- One booking, start to finish -->
+<section class="sec g" id="h-night"><div class="in">
+  <h2 data-en="One message at 11:20 pm. Two very different nights.">مسج واحد الساعة 11:20 بالليل. ليلتين غير عن بعض.</h2>
+  <p class="lead" data-en="People decide late, after the kids sleep. Here is the same booking message at two places. An example, not a real customer.">الناس تقرر متأخر، بعد ما يرقدون اليهال. هذا نفس مسج الحجز عند مكانين. مثال، مب زبون حقيقي.</p>
+  <div class="nights" id="nights">
+    <div class="nt off"><h3 data-en="Without PHONIEX">بدون العنقاء</h3><ol>
+      <li><time data-en="11:20 pm">11:20 الليل</time><span data-en="“Any time for a haircut tomorrow?”">«في وقت لقص شعر باچر؟»</span></li>
+      <li class="gap"><time data-en="The night">الليل</time><span data-en="The message waits. Nobody is awake to answer.">المسج ينطر. ما حد صاحي يرد.</span></li>
+      <li><time data-en="10:05 am">10:05 الصبح</time><span data-en="Someone at the place finally sees it.">حد في المكان أخيراً يشوفه.</span></li>
+      <li class="bad"><time data-en="10:06 am">10:06 الصبح</time><span data-en="The customer already booked somewhere else.">الزبون حجز في مكان ثاني من زمان.</span></li>
+    </ol></div>
+    <div class="nt on"><h3 data-en="With PHONIEX">ويّا العنقاء</h3><ol>
+      <li><time data-en="11:20 pm">11:20 الليل</time><span data-en="“Any time for a haircut tomorrow?”">«في وقت لقص شعر باچر؟»</span></li>
+      <li><time data-en="11:20 pm">11:20 الليل</time><span data-en="PHONIEX answers with the free times, in the customer’s language.">العنقاء يرد بالأوقات الفاضية، بلغة الزبون.</span></li>
+      <li><time data-en="11:22 pm">11:22 الليل</time><span data-en="They pick 5 pm. It shows “Request sent”, not “booked”.">يختارون 5 العصر. يطلع لهم «انرسل الطلب»، مب «انحجز».</span></li>
+      <li class="good"><time data-en="9:00 am">9:00 الصبح</time><span data-en="The place opens, taps Confirm once, and the customer gets one reminder before the visit.">المكان يفتح، يضغط تأكيد مرة وحدة، والزبون ييه تذكير واحد قبل الموعد.</span></li>
+    </ol></div>
+  </div>
+  <div class="ctas" style="margin-top:20px"><a class="cta" href="assistant.html?q=Build%20a%20booking%20page%20for%20my%20business" data-en="Let PHONIEX answer for my business">خل العنقاء يرد عن شغلي</a><a class="cta" style="background:none;border:1px solid var(--line);color:var(--ink);box-shadow:none" href="game.html" data-en="Try keeping up yourself">جرّب تلحق بنفسك</a></div>
+</div></section>
 <section class="sec g" id="h-uniq"><div class="in">
   <h2 data-en="Why PHONIEX is different">ليش العنقاء مختلف</h2>
   <p class="lead" data-en="Booking apps give you a calendar. PHONIEX gives you an agent that understands you.">تطبيقات الحجز تعطيك تقويم. العنقاء يعطيك وكيل يفهمك.</p>
@@ -773,6 +796,15 @@ f.addEventListener('submit',function(e){if(!i.value.trim()){e.preventDefault();l
   <div class="uqg rch">
     <a class="uq" href="assistant.html"><h3 data-en="Ask the assistant now">اسأل المساعد الحين</h3><p data-en="Any booking question, any time. It replies in seconds.">أي سؤال عن الحجز، في أي وقت. يرد عليك في ثواني.</p><span class="go" data-en="Open the assistant →">افتح المساعد ←</span></a>
     <a class="uq" href="index.html"><h3 data-en="Book a meeting with us">احجز اجتماع ويانا</h3><p data-en="For a demo or to set PHONIEX up for your business.">عشان عرض أو نجهز العنقاء لشغلك.</p><span class="go" data-en="Pick a time →">اختار وقت ←</span></a>
+  </div>
+  <h3 class="fqh" data-en="Before you start">قبل لا تبدا</h3>
+  <div class="faq">
+    <details><summary data-en="Does the AI book or pay without me?">الذكاء الاصطناعي يحجز أو يدفع بدوني؟</summary><p data-en="No. PHONIEX prepares the booking and you, or the place, approve what matters. A request stays “Request sent” until the place confirms.">لا. العنقاء يجهّز الحجز، وانت أو المكان توافقون على المهم. الطلب يظل «انرسل الطلب» لين يأكّد المكان.</p></details>
+    <details><summary data-en="Which languages does it speak?">بأي لغة يتكلم؟</summary><p data-en="English and Arabic, including Emirati, by text or by voice.">إنجليزي وعربي، والإماراتي بعد، بالكتابة أو بالصوت.</p></details>
+    <details><summary data-en="Will it ask for my ID or passport number?">بيطلب رقم الهوية أو الجواز؟</summary><p data-en="Never. For renewals it keeps only the document type and its dates.">أبداً. في التجديدات يحفظ نوع الوثيقة وتواريخها بس.</p></details>
+    <details><summary data-en="Do I have to leave the calendar I use now?">لازم أترك التقويم اللي أستخدمه؟</summary><p data-en="No. Every booking and reminder can be added to the calendar you already use.">لا. أي حجز أو تذكير تقدر تضيفه للتقويم اللي عندك.</p></details>
+    <details><summary data-en="Is it a person?">هو إنسان؟</summary><p data-en="No. It is an AI assistant, and it always says so.">لا. هو مساعد ذكاء اصطناعي، ويقولها لك دايماً.</p></details>
+    <details><summary data-en="What does it cost?">بكم؟</summary><p data-en="Prices are not set yet. This is a preview; ask the assistant or book a meeting with us.">الأسعار للحين ما تحددت. هذي نسخة تجريبية؛ اسأل المساعد أو احجز اجتماع ويانا.</p></details>
   </div>
   <!-- Owner to add: WhatsApp number, email and reply hours here, once given. Do not invent them. -->
 </div></section>
@@ -990,5 +1022,6 @@ btn.onclick=()=>{if(on)return stop();if(!SR)return typeMode();
 $('typeIt').onsubmit=e=>{e.preventDefault();const v=$('typeQ').value.trim();if(v)show(v,true)};
 window.PHX_hearTest=x=>show(x,true);
 }}</script>
+<script>{const n=document.getElementById('nights');if(n){const lis=n.querySelectorAll('li');lis.forEach((l,i)=>l.style.transitionDelay=((i%4)*0.35+(i>3?0.15:0))+'s');if('IntersectionObserver'in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){n.classList.add('go');io.disconnect()}},{threshold:.25});io.observe(n)}else n.classList.add('go')}}</script>
 </body>
 </html>

@@ -932,3 +932,10 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built audit gap "Ask your meetings": saved minutes (last 30, this device only) can be asked "What did we decide about the hall?" / "شو اتفقنا عن القاعة؟" — shows the exact line highlighted in gold, with Decision/Action/Said, meeting and date; "Not in your saved minutes" when absent.
 - 9 new Emirati phrases (1534). Tested EN 1280 / AR 390, axe 0.
 - Running total: about 3470
+
+## 28 Dec — reference: kelvyxcrm.com (user request)
+- Kelvyx: AI real-estate CRM for UAE agencies (read the homepage). Best ideas: "one enquiry at 9:40 pm, two very different nights" side-by-side timeline; "an example morning" timeline; Most CRMs vs Kelvyx table; 3 steps to start; honest FAQ ("Does AI make decisions for us? No…").
+- PHONIEX own versions built on home.html:
+  - #h-night "One message at 11:20 pm. Two very different nights." — Without / With PHONIEX booking timelines (marked as an example, no invented stats), rows reveal in order on scroll; CTAs to the assistant and the booking game.
+  - "Before you start" FAQ in Contact (6 honest answers: AI never books/pays without you, languages, never asks ID/passport numbers, keep your calendar, it's an AI, prices not set yet).
+- Skipped as duplicates: example-morning timeline (= How it works), comparison table (= Why PHONIEX is different), 3 steps.
