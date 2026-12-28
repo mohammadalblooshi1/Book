@@ -838,7 +838,7 @@
     if (/morning|الصبح|الصباح|صباحا|الضحى/.test(t)) r.part = [360, 720];
     else if (/afternoon|بعد الظهر/.test(t)) r.part = [720, 1020];
     else if (/العصر|عصرا/.test(t)) r.part = [900, 1080];
-    else if (/evening|المسا|المساء|مساء|المغرب/.test(t)) r.part = [1020, 1260];
+    else if (/evening|after work|after office|المسا|المساء|مساء|المغرب|بعد الدوام/.test(t)) r.part = [1020, 1260];
     else if (/night|tonight|الليل|بالليل/.test(t)) r.part = [1140, 1440];
     if (/\bnoon\b|midday|الظهر/.test(t) && !/بعد الظهر|afternoon/.test(t)) r.tt = '12:00';
     var hm = function (h, mi, ap) { h = +h; mi = mi ? +mi : 0; if (/p|العصر|المسا|مساء|الليل|بالليل|المغرب/.test(ap || '') && h < 12) h += 12; else if (/a|الصبح|صباح/.test(ap || '') && h === 12) h = 0; else if (!ap && h < 8) h += 12; return h < 24 && mi < 60 ? h * 60 + mi : null; };
@@ -861,13 +861,13 @@
     if (r.tt && r.part && r.part[0] !== 0 && r.part[1] !== 1440) r.part = null;
     // questions and other wishes
     if (/how much|price|prices|cost|fee|charges?|rate|كم سعر|كم السعر|بكم|السعر|الاسعار|كم يكلف|كم الحساب|التكلفة/.test(t)) r.ask = 'price';
-    else if (/what time do you|when do you (open|close)|opening|working hours|\bhours\b|are you open|open on|closed on|دوام|تفتحون|تسكرون|مفتوحين|مسكرين|متى تفتح|اوقات العمل/.test(t)) r.ask = 'hours';
+    else if (/what time do you|when do you (open|close)|opening|working hours|\bhours\b|are you open|open on|closed on|دوام|تفتحون|تسكرون|مفتوحين|مسكرين|متى تفتح|اوقات العمل/.test(t.replace(/بعد (ال)?دوام/g, ''))) r.ask = 'hours';
     else if (/where are you|where is|location|address|\bmap\b|directions|parking|وين|الموقع|موقعكم|العنوان|لوكيشن|مواقف/.test(t)) r.ask = 'where';
     else if (/get ready|prepare|preparation|before (my|the) (visit|appointment|test|session)|what (should|do) i (bring|do before)|fast(ing)?\b|اجهز|أجهز|استعد|أستعد|التجهيز|شو اسوي قبل|شو أسوي قبل|شو اييب|شو أييب|صيام|صايم/.test(t)) r.ask = 'prep';
     else if (/policy|refund|deposit|سياسة|استرجاع|عربون/.test(t)) r.ask = 'policy';
     if (!r.ask && TAGS0.some(function (g) { var w = g.l.toLowerCase().split(/\s+/)[0]; return w.length > 2 && t.indexOf(w) >= 0; }) || /ladies|women|female|family|families|kids|نسائي|نساء|حريم|عائلات|عائلي|اطفال|أطفال|يهال/.test(t) && TAGS0.length) r.ask = r.ask || 'tags';
-    else if (/what (times|slots)|available|free times|what do you have|شو الاوقات|الاوقات الفاضية|متى فاضين|عندكم وقت|في وقت/.test(t) && !r.tt) r.ask = 'free';
-    else if (/what (services|do you offer)|services|menu|list|شو عندكم|الخدمات|شو تقدمون/.test(t) && !r.o) r.ask = 'services';
+    else if (!r.ask && /what (times|slots)|available|free times|what do you have|شو الاوقات|الاوقات الفاضية|متى فاضين|عندكم وقت|في وقت/.test(t) && !r.tt) r.ask = 'free';
+    else if (!r.ask && /what (services|do you offer)|services|menu|list|how long|duration|شو عندكم|الخدمات|شو تقدمون|كم ياخذ|كم تاخذ|كم مدة|كم المدة|كم وقت ياخذ/.test(t) && !r.o) r.ask = 'services';
     if (/\bcancel|الغي|الغاء|كنسل/.test(t) && r.ask !== 'policy') r.intent = 'cancel';
     else if (/reschedule|change my (booking|appointment)|move my|اغير موعدي|اأجل|تأجيل|اغير الموعد/.test(t)) r.intent = 'move';
     else if (/(talk|speak) to (a |someone|somebody|person|human|staff)|real person|call me|موظف|اكلم احد|اتصلوا/.test(t)) r.intent = 'human';
@@ -1476,7 +1476,7 @@
     }
 
     // ---- answers from what the page itself says (never invented) ----
-    var hoursText = function () { var c = [].filter.call(document.querySelectorAll('.info .card'), function (x) { return /Opening hours/.test(x.textContent); })[0]; return c ? c.innerText.replace(/Opening hours/, '').replace(/\s*\n\s*/g, ' · ').replace(/^ · /, '').trim() : ''; };
+    var hoursText = function () { var c = [].filter.call(document.querySelectorAll('.info .card'), function (x) { return /Opening hours|أوقات الدوام/.test(x.textContent); })[0]; return c ? c.innerText.replace(/Opening hours|أوقات الدوام/, '').replace(/\s*\n\s*/g, ' · ').replace(/^ · /, '').trim() : ''; };
     var policyText = function () { var p = document.querySelector('.pol p'); return p ? p.textContent.trim() : ''; };
     var priceOf = function (n) { var v = svcs.filter(function (x) { return x.n === n; })[0]; return v && v.p && !/on request/i.test(v.p) ? v.p : ''; };
     function answer(r) {
@@ -1587,6 +1587,9 @@
       if (r.o && canSvc && r.ask !== 'price' || (r.o && !Q.s)) { if (Q.s !== r.o.text) { Q.s = r.o.text; } used = true; }
       if (r.d) { if (!Q.d || iso(Q.d) !== iso(r.d)) { Q.d = r.d; if (!r.tt) Q.t = ''; } used = true; }
       if (r.tt && (r.d || Q.d || Q.stage === 'time' || CHANGE.test(text))) { Q.t = r.tt; used = true; }
+      else if (r.tt && !r.d && !Q.d) { // a time with no day: the first day that time is free
+        for (var ti = 0, td = at0(new Date()); ti < 14; ti++, td.setDate(td.getDate() + 1)) { if (times(td).list.indexOf(r.tt) >= 0) { Q.d = new Date(td); Q.t = r.tt; used = true; break; } }
+      }
       if (r.part) { Q.part = r.part; used = true; if (!r.tt && Q.t && (toMin(Q.t) < r.part[0] || toMin(Q.t) >= r.part[1])) Q.t = ''; }
       if (r.soon) { Q.soon = true; used = true; }
       if (r.part && !r.d && !Q.d && !r.tt && !Q.t) Q.soon = true; // a time of day on its own: offer the soonest free time in it

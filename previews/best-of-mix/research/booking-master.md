@@ -841,3 +841,13 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - t-pay, t-inv, t-leave, t-site, t-langs, t-txt, t-read, t-desk, t-tell, t-bkcard, smoke, more pass; axe 0.
 - Priority queue adds: Who's coming, one by one (EB), They call you: call window + language (EB), Who you'll deal with (EC), Held while you decide (EC), Drop by on our open day (EC), What it's like here, by the hour (ED), For now, we're at… temporary place (ED), How much should they plan? (ED).
 - Running total: about 3312
+
+## 28 Dec round 122 (05:50 Dubai, polish round)
+- Polished the booking chat with everyday English and Arabic phrases (t-corp-en new):
+  - "is parking available" / "في مواقف؟" got "Which day suits you?" because a later "available" check overwrote the location question; now gives the location answer.
+  - "how long does it take" / "كم ياخذ" now lists services with their durations.
+  - "after work" / "بعد الدوام" now means evening (soonest free time 17:00–21:00); "بعد الدوام" no longer triggers the opening-hours answer.
+  - "book me in for 3pm" / "ابا الساعة 4" with no day: now picks the first day that time is free ("Good news: Sunday · 15:00 is free").
+  - Bug: on Arabic pages "متى تسكرون" said "I don't have their hours" because the lookup only searched for the English heading; now reads "أوقات الدوام" too.
+- t-corp, t-corp-en, t-az, t-lead, t-bkcard, t-txt, smoke, more pass; axe 0.
+- Running total: about 3312
