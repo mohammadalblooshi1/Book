@@ -920,3 +920,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built from its Build next list: ember thread through "How it works" (glowing ember rides a gold thread to the active step) and a rotating "Built for your salon / clinic / university / family…" line in the hero (EN/AR, pauses for reduced motion).
 - Tested 390/1280, no errors, no overflow; only pre-existing phone-mockup fade contrast flagged.
 - Running total: about 3470 (+3 reference sites)
+
+## 28 Dec round 131 (14:50 Dubai, polish/exciting round)
+- Built ref-gap #1 "Talk to the phoenix": big "Talk to PHONIEX" mic in the homepage hero card (device speech, ar-AE / en-US by page language; typing box when voice is unavailable). Shows the words live, then "What I understood" chips (kind, place type, day, time, people), the phoenix answers out loud, and "Continue in the assistant" opens it with the request filled in.
+- Assistant fallback now treats "table for", haircut, nails, padel, dentist, قص شعر, طاولة, ملعب… as a booking (was a generic answer).
+- Tested AR 390 / EN 1280, axe 0, regressions t-bk/more pass.
+- Running total: about 3470

@@ -100,6 +100,7 @@
 .sts{position:relative}.ember-tr{position:absolute;inset-inline-start:32px;top:34px;bottom:34px;width:2px;background:repeating-linear-gradient(to bottom,var(--line) 0 6px,transparent 6px 12px);pointer-events:none;z-index:2}.ember-fill{position:absolute;inset:0 0 auto 0;height:0;background:linear-gradient(var(--gold),var(--or));transition:height .7s cubic-bezier(.3,.7,.2,1)}.embdot{position:absolute;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.95) 0 52%,rgba(255,159,67,.45) 62%,rgba(242,107,29,0) 72%);box-shadow:0 0 18px 6px rgba(255,159,67,.45);top:0;transition:top .7s cubic-bezier(.3,.7,.2,1);animation:embp 1.6s ease-in-out infinite}@keyframes embp{50%{transform:scale(1.25);box-shadow:0 0 22px 8px rgba(255,159,67,.35)}}.st::before{z-index:3}
 .forrot{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35em;margin:10px 0 0;font-weight:600;color:var(--mut)}.forrot b{display:inline-block;color:var(--gold);min-width:6ch;transition:opacity .35s,transform .35s}.forrot b.out{opacity:0;transform:translateY(6px)}
 @media(prefers-reduced-motion:reduce){.embdot{animation:none}.embdot,.ember-fill,.forrot b{transition:none}}
+.talk{margin:12px 0 6px;display:grid;gap:10px}.micbig{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border-radius:99px;border:0;background:linear-gradient(100deg,#B3380A,var(--or) 55%,var(--or2));color:#fff;font:600 1em 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;justify-self:start}.micbig svg{width:22px;height:22px}.mring{position:absolute;inset:-4px;border-radius:inherit;border:2px solid var(--or2);opacity:0;pointer-events:none}.micbig[aria-pressed=true] .mring{animation:mr 1.3s ease-out infinite}@keyframes mr{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}.typeit{display:flex;gap:8px}.typeit input{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:8px 12px;font:inherit}.und{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9em}.und b{color:var(--mut);font-weight:600}.und i{display:inline-block;white-space:nowrap;unicode-bidi:isolate;font-style:normal;border:1px solid var(--gold);color:var(--cream);border-radius:99px;padding:2px 10px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}@media(prefers-reduced-motion:reduce){.micbig[aria-pressed=true] .mring{animation:none;opacity:.8}}
 </style>
 <script>(function(){var h=document.documentElement;h.classList.add("phx-pre");setTimeout(function(){h.classList.remove("phx-pre")},1500)})()</script>
 <title>PHONIEX Intelligence · AI assistant for bookings, renewals and meetings</title>
@@ -554,6 +555,11 @@ h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-weight:
         <div class="bub" data-en="Hello! I’m PHONIEX, your AI agent. What makes me different: <ul class='phxwhy'><li>One agent for everything: bookings, reminders, renewals, meetings and your business.</li><li>English and Emirati Arabic, by text or by voice.</li><li>I never send, book or pay without your OK.</li><li>I remind you three times at most, then I stay quiet.</li></ul>">هلا والله! أنا العنقاء، وكيلك الذكي. اللي يميزني: <ul class="phxwhy"><li>وكيل واحد لكل شي: الحجوزات، التذكير، التجديدات، الاجتماعات وشغلك.</li><li>عربي إماراتي وإنجليزي، بالكتابة أو بالصوت.</li><li>ما أرسل ولا أحجز ولا أدفع بدون موافقتك.</li><li>أذكرك ثلاث مرات بالكثير، وبعدها أسكت.</li></ul></div>
         <div class="bub me" id="askMe" hidden></div>
         <div class="bub" id="askAi" hidden></div>
+        <div class="talk" id="talk">
+          <button type="button" class="micbig" id="micBig" aria-pressed="false"><span class="mring" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micT" data-en="Talk to PHONIEX">كلّم العنقاء</span></button>
+          <form class="typeit" id="typeIt" hidden><label class="sr" for="typeQ" data-en="Or type what you need">أو اكتب شو تبا</label><input id="typeQ" autocomplete="off" placeholder="" data-ph-en="e.g. Haircut tomorrow at 5" data-ph-ar="مثلاً: قص شعر باچر الساعة 5"><button type="submit" class="cta" data-en="Go">يلا</button></form>
+          <div class="und" id="und" hidden><b data-en="What I understood">اللي فهمته</b><span id="undC"></span></div>
+        </div>
         <a class="go2" id="askGo" href="assistant.html" data-en="Start in the assistant →">ابدأ ويّا المساعد ←</a>
         <button type="button" class="listen" id="listen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span data-en="Listen">اسمع</span></button>
         <p class="small" data-en="The voice is your device’s.">الصوت من جهازك.</p>
@@ -958,5 +964,31 @@ const w=document.getElementById('forW');if(w){const EN=['salon','clinic','restau
  new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;w.classList.add('out');setTimeout(()=>{i++;set();w.classList.remove('out')},350)},2200)}
 }</script>
+<script>{
+const $=i=>document.getElementById(i);const btn=$('micBig');if(btn){
+const ar=()=>document.documentElement.lang!=='en';const L=(e,a)=>ar()?a:e;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,on=false,last='';
+function understand(x){const t=x.toLowerCase(),c=[];
+ const kind=/remind|ذكر|فكرني|نبهني/.test(t)?L('Reminder','تذكير'):/meeting|minutes|اجتماع|محضر/.test(t)?L('Meeting','اجتماع'):/form|register|تسجيل|نموذج/.test(t)?L('Form','نموذج'):L('Booking','حجز');c.push(kind);
+ const svc=[['hair|haircut|salon','قص|شعر|صالون',L('Salon','صالون')],['dentist|doctor|clinic','دكتور|عيادة|اسنان|أسنان',L('Clinic','عيادة')],['table|dinner|lunch|restaurant|breakfast','عشا|غدا|ريوق|مطعم|طاولة',L('Restaurant','مطعم')],['padel|tennis|football|court|gym','بادل|تنس|كورة|ملعب|نادي',L('Sports','رياضة')],['wedding|party|event','عرس|حفلة|مناسبة',L('Event','مناسبة')],['car|wash|service','سيارة|غسيل',L('Car','سيارة')]];
+ for(const [e,a,l] of svc)if(new RegExp(e).test(t)||new RegExp(a).test(x)){c.push(l);break}
+ const day=/tomorrow|باجر|باچر|بكرة|بكره/.test(t)?L('Tomorrow','باچر'):/today|tonight|اليوم|الليلة/.test(t)?L('Today','اليوم'):(t.match(/\b(sun|mon|tues|wednes|thurs|fri|satur)day\b/)||[])[0]||(x.match(/(الأحد|الاحد|الاثنين|الثلاثاء|الأربعاء|الاربعاء|الخميس|الجمعة|السبت)/)||[])[0];if(day)c.push(day);
+ const tm=x.match(/(?:\bat|الساعة|الساعه|ساعة)\s*(\d{1,2}(?::\d{2})?)\s*(am|pm|ص|م|الصبح|العصر|المسا|الليل)?/i)||x.match(/\b(\d{1,2}(?::\d{2})?)\s*(am|pm)\b/i);if(tm)c.push(L('at ','الساعة ')+tm[1]+(tm[2]?' '+tm[2]:''));
+ const pp=x.match(/(?:for|لـ|ل)\s*(\d{1,2})\b|(\d{1,2})\s*(people|persons|guests|أشخاص|اشخاص|نفر)/i);if(pp)c.push(L((pp[1]||pp[2])+' people',(pp[1]||pp[2])+' أشخاص'));
+ return c}
+function show(x,final){const me=$('askMe'),ai=$('askAi');me.hidden=false;me.textContent=x;if(!final)return;if(on)stop();last=x;const c=understand(x);
+ $('undC').innerHTML=c.map(v=>'<i dir="auto">'+v.replace(/[<>&]/g,'')+'</i>').join('');$('und').hidden=false;
+ const r=L('Got it. I will open the assistant with this ready, so you can check and send it.','وصلت. بفتح لك المساعد وهذا جاهز، تشيّك عليه وترسله.');ai.hidden=false;ai.textContent=r;
+ const go=$('askGo');go.href='assistant.html?q='+encodeURIComponent(x);go.textContent=L('Continue in the assistant →','كمّل ويّا المساعد ←');
+ try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(r);u.lang=ar()?'ar-AE':'en-GB';speechSynthesis.speak(u)}}catch(_){} }
+function stop(){on=false;btn.setAttribute('aria-pressed','false');$('micT').textContent=L('Talk to PHONIEX','كلّم العنقاء');try{rec&&rec.stop()}catch(_){}}
+function typeMode(){const f=$('typeIt');f.hidden=false;const q=$('typeQ');q.placeholder=ar()?q.dataset.phAr:q.dataset.phEn;q.focus()}
+btn.onclick=()=>{if(on)return stop();if(!SR)return typeMode();
+ try{rec=new SR();rec.lang=ar()?'ar-AE':'en-US';rec.interimResults=true;rec.continuous=false;
+  rec.onresult=e=>{let txt='',fin=false;for(const r of e.results){txt+=r[0].transcript;if(r.isFinal)fin=true}show(txt,fin)};
+  rec.onerror=()=>{stop();typeMode()};rec.onend=()=>stop();rec.start();on=true;btn.setAttribute('aria-pressed','true');$('micT').textContent=L('Listening… tap to stop','أسمعك… اضغط عشان توقف')}catch(_){typeMode()}};
+$('typeIt').onsubmit=e=>{e.preventDefault();const v=$('typeQ').value.trim();if(v)show(v,true)};
+window.PHX_hearTest=x=>show(x,true);
+}}</script>
 </body>
 </html>
