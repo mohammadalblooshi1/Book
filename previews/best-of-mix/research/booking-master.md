@@ -976,3 +976,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built audit gap "Sent → Seen → Accepted": after sending a request, the confirmation shows a 3-step tracker «انرسل · شافوه · تأكد». It is kept only in the visitor's browser and the visitor moves it on ("They replied", "They confirmed") — nothing is faked as automatic. Coming back to the page shows the open request at the top with "Send a gentle reminder" (polite WhatsApp follow-up with service, date, time, name) and "Forget this request"; it clears itself after the day passes.
 - Tested EN 1280 / AR 390 (send, replied, reload, nudge, confirm, hide), axe 0; regressions t-bk, more, smoke, t-bkcard, t-pvt pass.
 - Running total: about 3470
+
+## 28 Dec round 140 (23:50 Dubai, owner tools round)
+- Built audit gap "Fill my quiet times" in the builder (next to Rehearse my front desk): the owner picks a day (next 7), part of the day, an optional perk in their own words (empty by default, nothing invented), tone (Friendly / Short / Formal) and language (English / العربية / both). PHONIEX writes the message with the owner's real booking-page link ("Add my booking link" makes it), ready to copy or send on WhatsApp for regulars, status or story. Defaults to the page language.
+- Tested EN 1280 / AR 390, axe 0, no overflow; t-rh regression passes.
+- Running total: about 3470

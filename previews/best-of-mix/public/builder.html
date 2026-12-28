@@ -143,7 +143,7 @@ summary{cursor:pointer;font-weight:600}
     <div id="chat" hidden>
      <h1 id="pTitle">Your booking page</h1>
      <p class="sub">Ask for any change: colours, text, services, photos style, Arabic version…</p>
-     <div class="row" style="margin:0 0 10px"><button class="btn" id="plink"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Share link</button><button class="btn ghost" id="dl"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</button><button class="btn ghost" id="openNew">Open full page</button><button class="btn ghost" id="rhBtn" aria-expanded="false" aria-controls="rhBox">Rehearse my front desk</button></div><div class="rhbox" id="rhBox" hidden aria-live="polite"></div><div class="plbox" id="plBox" hidden><p class="plh">Send this link so your clients can open your booking page.</p><div class="plrow"><input class="inp" id="plUrl" readonly dir="ltr" aria-label="Preview link"><button class="btn" id="plCopy">Copy</button></div><div class="plrow plgo"><a class="btn ghost" id="plWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn ghost" id="plOpen" href="#" target="_blank" rel="noopener">Open it</a></div><p class="pln" id="plNote">It carries your page’s details and sections inside the link itself. If you change the page, make a new link.</p></div>
+     <div class="row" style="margin:0 0 10px"><button class="btn" id="plink"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Share link</button><button class="btn ghost" id="dl"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</button><button class="btn ghost" id="openNew">Open full page</button><button class="btn ghost" id="rhBtn" aria-expanded="false" aria-controls="rhBox">Rehearse my front desk</button><button class="btn ghost" id="qtBtn" type="button" aria-expanded="false" aria-controls="qtBox">Fill my quiet times</button></div><div class="rhbox" id="rhBox" hidden aria-live="polite"></div><div class="rhbox qtbox" id="qtBox" hidden></div><div class="plbox" id="plBox" hidden><p class="plh">Send this link so your clients can open your booking page.</p><div class="plrow"><input class="inp" id="plUrl" readonly dir="ltr" aria-label="Preview link"><button class="btn" id="plCopy">Copy</button></div><div class="plrow plgo"><a class="btn ghost" id="plWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn ghost" id="plOpen" href="#" target="_blank" rel="noopener">Open it</a></div><p class="pln" id="plNote">It carries your page’s details and sections inside the link itself. If you change the page, make a new link.</p></div>
      <button class="btn ghost" id="editBtn" style="margin-top:4px">Edit details</button>
      <div class="log" id="log"></div>
      <div class="chips" id="chips"></div>
@@ -621,5 +621,45 @@ function run(){var ok=0,rows=Q.map(function(x,i){var a='';try{a=x.chk()}catch(e)
  box.querySelectorAll('.rhfix').forEach(function(f){f.onclick=function(){var x=Q[+f.dataset.i];if(x.fix){var e=document.getElementById('editBtn');if(e&&!document.getElementById('chat').hidden)e.click();setTimeout(function(){var el=document.getElementById(x.fix);if(el){var dd=el.closest('details');if(dd)dd.open=true;el.scrollIntoView({block:'center'});el.focus()}},60)}else{var q=document.getElementById('q');if(q){q.value=x.chat;q.dispatchEvent(new Event('input',{bubbles:true}));q.focus()}}}})}
 b.onclick=function(){var open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open)run()};
 window.PHX_rehearse=run})();</script>
+<script>(function(){
+var b=document.getElementById('qtBtn'),box=document.getElementById('qtBox');if(!b)return;
+function A(){return document.documentElement.lang==='ar'}function L(e,a){return A()?a:e}
+function esc(x){return String(x||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function V(id){var e=document.getElementById(id);return e?e.value.trim():''}
+var st=document.createElement('style');st.textContent='.qtbox .qg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.qtbox .qg button{min-height:40px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);border-radius:999px;padding:6px 13px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}.qtbox .qg button[aria-pressed=true]{background:var(--or,#C2410C);border-color:var(--or,#C2410C);color:#fff}.qtbox h4{margin:8px 0 2px;font-size:14px}.qtbox textarea{width:100%;min-height:120px}.qtbox .qn{font-size:13px;color:var(--mut);margin:4px 0}';document.head.appendChild(st);
+var S={d:1,p:0,tone:0,lg:0};
+function day(i){var d=new Date();d.setDate(d.getDate()+i);return d}
+function dn(i,ar){if(i===0)return ar?'اليوم':'today';if(i===1)return ar?'باچر':'tomorrow';return day(i).toLocaleDateString(ar?'ar-AE-u-nu-latn':'en-GB',{weekday:'long'})}
+function msg(ar,link){var nm=V('bName')||(ar?'عندنا':'we'),pt=[ar?'الصبح':'morning',ar?'العصر':'afternoon',ar?'المسا':'evening'][S.p],perk=V('qtPerk'),d=dn(S.d,ar),dd=ar?d:(S.d<2?d:'on '+d);
+ var lk=link||(ar?'[رابط الحجز]':'[your booking link]');
+ if(ar)return [
+  'هلا والله 🌿\nعندنا أوقات فاضية '+d+' '+pt+' في '+nm+'.'+(perk?'\n'+perk:'')+'\nاحجز وقتك من هني: '+lk,
+  'أوقات فاضية '+d+' '+pt+' · '+nm+(perk?' · '+perk:'')+'\n'+lk,
+  'السلام عليكم،\nيسعدنا نبلغكم بتوفر مواعيد '+d+' فترة '+pt+' لدى '+nm+'.'+(perk?'\n'+perk:'')+'\nللحجز: '+lk][S.tone];
+ return [
+  'Hi! 🌿 We have a few free times '+dd+' '+(S.p===0?'morning':S.p===1?'afternoon':'evening')+' at '+nm+'.'+(perk?'\n'+perk:'')+'\nBook yours here: '+lk,
+  'Free times '+dd+' '+(['morning','afternoon','evening'][S.p])+' · '+nm+(perk?' · '+perk:'')+'\n'+lk,
+  'Hello,\n'+nm+' has appointments available '+dd+' in the '+(['morning','afternoon','evening'][S.p])+'.'+(perk?'\n'+perk:'')+'\nTo book: '+lk][S.tone];}
+function link(){return V('plUrl')}
+function text(){var l=link();return S.lg===0?msg(false,l):S.lg===1?msg(true,l):msg(false,l)+'\n\n'+msg(true,l)}
+function chips(k,list){return '<div class="qg" role="group">'+list.map(function(x,i){return '<button type="button" data-k="'+k+'" data-v="'+i+'" aria-pressed="'+(S[k]===i)+'">'+esc(x)+'</button>'}).join('')+'</div>'}
+function draw(){var ar=A(),days=[];for(var i=0;i<7;i++)days.push(dn(i,ar));
+ box.innerHTML='<p class="plh" style="margin-top:0">'+L('Quiet day coming up? Pick when, and PHONIEX writes the message for your regulars, WhatsApp status or story.','عندك يوم هادي؟ اختار متى، والعنقاء يكتب لك المسج لزباينك أو حالة الواتساب أو الستوري.')+'</p>'+
+ '<h4>'+L('Which day?','أي يوم؟')+'</h4>'+chips('d',days)+'<h4>'+L('Which part of the day?','أي وقت باليوم؟')+'</h4>'+chips('p',[L('Morning','الصبح'),L('Afternoon','العصر'),L('Evening','المسا')])+
+ '<label for="qtPerk" style="display:block;font-weight:600;font-size:14px;margin:8px 0 4px">'+L('Your own perk, if any (optional)','ميزة من عندك، لو تبي (اختياري)')+'</label><input class="inp" id="qtPerk" dir="auto" maxlength="80" placeholder="'+esc(L('Leave empty, or write your own offer','خله فاضي، أو اكتب عرضك'))+'" value="'+esc(S.perk||'')+'">'+
+ '<h4>'+L('Tone','الأسلوب')+'</h4>'+chips('tone',[L('Friendly','ودّي'),L('Short','مختصر'),L('Formal','رسمي')])+'<h4>'+L('Language','اللغة')+'</h4>'+chips('lg',['English','العربية',L('Both','الثنتين')])+
+ '<label for="qtOut" style="display:block;font-weight:600;font-size:14px;margin:10px 0 4px">'+L('Your message','مسجك')+'</label><textarea class="inp" id="qtOut" dir="auto"></textarea>'+
+ '<p class="qn" id="qtLn">'+(link()?L('Your booking page link is in the message.','رابط صفحة الحجز موجود في المسج.'):'<button type="button" class="btn ghost" id="qtMk" style="min-height:40px">'+L('Add my booking link','ضيف رابط الحجز')+'</button>')+'</p>'+
+ '<div class="plrow" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="qtCp">'+L('Copy','نسخ')+'</button><a class="btn ghost" id="qtWa" target="_blank" rel="noopener">'+L('Send on WhatsApp','ارسله على الواتساب')+'</a></div><p class="qn">'+L('Only your own words and your real link. Nothing is posted until you send it.','بس كلامك ورابطك الحقيقي. ما ينرسل شي لين ترسله إنت.')+'</p>';
+ out()}
+function out(){var o=document.getElementById('qtOut');if(!o)return;o.value=text();document.getElementById('qtWa').href='https://wa.me/?text='+encodeURIComponent(o.value)}
+b.addEventListener('click',function(){var open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){if(!S.set){S.lg=A()?1:0;S.set=1}draw();var f=box.querySelector('.qg button[aria-pressed=true]');f&&f.focus()}});
+box.addEventListener('click',function(e){var c=e.target.closest('[data-k]');if(c){S[c.dataset.k]=+c.dataset.v;[].forEach.call(box.querySelectorAll('[data-k="'+c.dataset.k+'"]'),function(x){x.setAttribute('aria-pressed',String(x===c))});out();return}
+ if(e.target.id==='qtMk'){var pl=document.getElementById('plink');if(pl)pl.click();var n=0,t=setInterval(function(){if(link()||++n>30){clearInterval(t);var ln=document.getElementById('qtLn');if(ln&&link())ln.textContent=L('Your booking page link is in the message.','رابط صفحة الحجز موجود في المسج.');out()}},150);return}
+ if(e.target.id==='qtCp'){var o=document.getElementById('qtOut');(navigator.clipboard?navigator.clipboard.writeText(o.value):Promise.reject()).catch(function(){o.select();document.execCommand('copy')});e.target.textContent=L('Copied','انتسخ')}});
+box.addEventListener('input',function(e){if(e.target.id==='qtPerk'){S.perk=e.target.value;out()}});
+new MutationObserver(function(){if(!box.hidden)draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+window.PHX_quiet=function(){return document.getElementById('qtOut')&&document.getElementById('qtOut').value};
+})();</script>
 </body>
 </html>
