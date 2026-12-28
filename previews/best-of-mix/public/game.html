@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you keep up with the bookings? · PHONIEX</title>
+<meta name="claude:search" content="A short three-level booking game from PHONIEX: booking messages arrive from WhatsApp, Instagram, calls and walk-ins, and you place each one in a free time before it is missed. Levels are a normal day, a weekend rush and Ramadan nights. English and Arabic.">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FBF6EE;--card:#fff;--card2:#F6EBDC;--line:#EADBC6;--ink:#2A1A12;--mut:#6E5A4B;--or:#C2410C;--or2:#E0601A;--gold:#B7791F;--ok:#1F7A4D;--bad:#B42318}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+.w{max-width:1100px;margin:auto;padding:0 max(16px,4vw)}
+header{display:flex;align-items:center;gap:10px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-family:'Readex Pro',sans-serif}
+.logo img{width:34px;height:34px;border-radius:50%}
+.sp{flex:1}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:40px;padding:6px 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.92em;display:inline-flex;align-items:center}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border:0;border-radius:14px;background:linear-gradient(100deg,#B3380A,var(--or) 55%,var(--or2));color:#fff;font-weight:700;text-decoration:none}
+.cta.gh{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding:18px 0 30px}
+.intro h1{font-size:clamp(32px,5vw,50px)}
+.intro p{color:var(--mut);font-size:1.08em;max-width:34em}
+.lv{display:grid;gap:10px;margin:18px 0}
+.lvb{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--ink)}
+.lvb:disabled{opacity:.55;cursor:not-allowed}
+.lvb .n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card2);font-weight:700;font-family:'Readex Pro',sans-serif}
+.lvb b{display:block}.lvb small{color:var(--mut)}
+.lvb .st{font-size:.85em;color:var(--ok);font-weight:700}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:380px;margin:auto;width:100%}
+.hero-art .sun{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 50% 55%,#FFD9A8,#F7B267 45%,#E0601A 80%,transparent 81%);filter:saturate(1.05)}
+.hero-art img{position:absolute;left:50%;bottom:6%;width:78%;transform:translateX(-50%);animation:fl 5s ease-in-out infinite}
+.bub{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 10px;font-size:.82em;font-weight:600;box-shadow:0 8px 20px rgba(80,40,10,.12);animation:pop 4.5s ease-in-out infinite}
+.bub.b1{top:6%;inset-inline-start:0}.bub.b2{top:30%;inset-inline-end:0;animation-delay:1.2s}.bub.b3{bottom:28%;inset-inline-start:2%;animation-delay:2.4s}
+@keyframes fl{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-10px)}}
+@keyframes pop{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-6px);opacity:.85}}
+/* game */
+#game{display:none;padding:6px 0 30px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.top h2{font-size:1.3em}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
+.stat span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:600;font-size:.9em}
+.clock{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin-bottom:14px}
+.clock i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--or2));transform-origin:left;transition:transform .25s linear}
+[dir=rtl] .clock i{transform-origin:right}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;min-height:360px}
+.col h3{font-size:1em;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.col h3 small{color:var(--mut);font-weight:500}
+.inbox{display:grid;gap:8px}
+.req{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;text-align:start;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px 14px;color:var(--ink);animation:in .35s ease-out}
+.req.sel{border-color:var(--or);box-shadow:0 0 0 3px rgba(194,65,12,.18)}
+.req .ch{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:.72em;font-weight:700;color:#fff}
+.ch.wa{background:#1F7A4D}.ch.ig{background:#A3307A}.ch.call{background:#2D5D8A}.ch.walk{background:#8A5A1F}
+.req b{display:block;font-size:.95em}.req small{color:var(--mut)}
+.req .tl{position:absolute;left:12px;right:12px;bottom:6px;height:4px;border-radius:9px;background:var(--card2);overflow:hidden}
+.req .tl i{display:block;height:100%;background:var(--or2);transform-origin:left}
+.req.late .tl i{background:var(--bad)}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.slot{min-height:64px;border-radius:14px;border:1px dashed #D9C3A5;background:var(--bg);display:grid;align-content:center;justify-items:start;padding:8px 10px;color:var(--ink);text-align:start}
+.slot .t{font-weight:700;font-family:'Readex Pro',sans-serif}
+.slot small{color:var(--mut);font-size:.78em;line-height:1.2}
+.slot.busy{border-style:solid;background:var(--card2);cursor:default}
+.slot.mine{border-style:solid;border-color:#9BC7AE;background:#EAF5EE}
+.slot.hint{border-style:solid;border-color:var(--or);box-shadow:0 0 0 3px rgba(194,65,12,.15)}
+.slot.want{outline:2px solid var(--gold);outline-offset:1px}
+.slot:disabled{opacity:1}
+.tip{color:var(--mut);font-size:.9em;margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5;max-width:92vw;text-align:center}
+.toast.on{opacity:1}
+/* end */
+#end{display:none;padding:20px 0 40px}
+.endc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,36px)}
+.endc h2{font-size:clamp(26px,4vw,40px)}
+.big{font-size:clamp(40px,8vw,72px);font-weight:700;font-family:'Readex Pro',sans-serif;color:var(--or)}
+.endc p{color:var(--mut)}
+.cmp{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 54px;gap:10px;align-items:center;font-weight:600;font-size:.92em}
+.bar .tr{height:14px;border-radius:9px;background:var(--card2);overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:9px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:.8em;color:var(--mut);margin-top:10px}
+@media(max-width:760px){.intro,.board,.endc{grid-template-columns:minmax(0,1fr)}.hero-art{max-width:260px;order:-1}.col{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <a class="logo" href="home.html"><img src="phoenix-avatar-sm.webp" alt="" width="34" height="34"><span>PHONIEX</span></a>
+  <span class="sp"></span>
+  <button class="pill" id="lang" type="button">عربي</button>
+  <a class="pill" href="assistant.html" data-k="try">Try the assistant</a>
+</header>
+
+<section id="intro" class="intro">
+  <div>
+    <h1 data-k="h1">Can you keep up with the bookings?</h1>
+    <p data-k="lead">Messages arrive from WhatsApp, Instagram, calls and walk-ins. Put each one in a free time before the customer gives up. Three levels, about three minutes.</p>
+    <div class="lv" id="lv"></div>
+    <p class="note" data-k="sample">A game with made-up customers. No real data.</p>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="sun"></div>
+    <img src="phoenix-cut.webp" alt="" width="430" height="325">
+    <span class="bub b1" data-k="bub1">“Any time tomorrow?”</span>
+    <span class="bub b2" data-k="bub2">“4 pm for two?”</span>
+    <span class="bub b3" data-k="bub3">“بعد الفطور؟”</span>
+  </div>
+</section>
+
+<section id="game" aria-live="off">
+  <div class="top">
+    <h2 id="gTitle"></h2>
+    <div class="stat"><span id="sCaught"></span><span id="sMissed"></span><span id="sLeft"></span></div>
+  </div>
+  <div class="clock" aria-hidden="true"><i id="clk"></i></div>
+  <div class="board">
+    <div class="col"><h3><span data-k="inbox">New messages</span><small data-k="tapone">Tap one</small></h3><div class="inbox" id="inbox"></div><p class="tip" id="tip"></p></div>
+    <div class="col"><h3><span id="dayName"></span><small data-k="tapslot">Then tap a free time</small></h3><div class="slots" id="slots"></div></div>
+  </div>
+</section>
+
+<section id="end">
+  <div class="endc">
+    <div>
+      <h2 id="eTitle"></h2>
+      <div class="big" id="eScore"></div>
+      <p id="eLine"></p>
+      <div class="row" id="eBtns"></div>
+    </div>
+    <div>
+      <div class="cmp" id="cmp"></div>
+      <p class="note" data-k="cmpnote">Your score is from this game. PHONIEX answers every message as it arrives, so none wait.</p>
+    </div>
+  </div>
+</section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const T={
+ en:{try:'Try the assistant',h1:'Can you keep up with the bookings?',lead:'Messages arrive from WhatsApp, Instagram, calls and walk-ins. Put each one in a free time before the customer gives up. Three levels, about three minutes.',sample:'A game with made-up customers. No real data.',bub1:'“Any time tomorrow?”',bub2:'“4 pm for two?”',bub3:'“بعد الفطور؟”',inbox:'New messages',tapone:'Tap one',tapslot:'Then tap a free time',cmpnote:'Your score is from this game. PHONIEX answers every message as it arrives, so none wait.',
+  lv:[['A normal day','8 customers, one at a time'],['Weekend rush','14 customers, faster, some want the same time'],['Ramadan nights','After iftar until late, in Arabic and English']],locked:'Win the level before to unlock',won:'Done',
+  caught:'Caught',missed:'Missed',left:'Waiting',wants:'wants',any:'any time',tipSel:'Now tap a free time. The gold one is what they asked for.',tipNone:'Tap a message to answer it.',taken:'That time is taken. Pick a free one.',
+  gotIt:'Booked: ',lost:'Missed: ',gaveUp:' gave up waiting',endWin:'Level done!',endLose:'They slipped away',ofT:' of ',line:(c,n,m)=>`You caught ${c} of ${n}. ${m?m+' customers waited too long and went elsewhere.':'Nobody waited too long. Impressive.'}`,
+  you:'You',phx:'PHONIEX',next:'Next level',again:'Play again',levels:'All levels',trynow:'Let PHONIEX answer for you',walk:'Walk-in',call:'Call',days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ram:'Ramadan night',lvl:'Level',
+  svc:['Haircut','Nails','Facial','Massage','Table for 4','Padel court','Car wash','Check-up','Tutoring','Photo shoot','Henna','Beard trim'],names:['Sara','Omar','Maryam','Ali','Noura','Rashid','Fatima','Khalid','Aisha','Hamad','Layla','Yousef','Hind','Saeed']},
+ ar:{try:'جرّب المساعد',h1:'تقدر تلحق على الحجوزات؟',lead:'المسجات توصل من واتساب، انستقرام، الاتصالات والزباين اللي يمرون. حط كل واحد في وقت فاضي قبل لا يمل الزبون. ثلاث مراحل، حوالي ثلاث دقايق.',sample:'لعبة بزباين من الخيال. ما فيها بيانات حقيقية.',bub1:'«في وقت باچر؟»',bub2:'«الساعة 4 لشخصين؟»',bub3:'«بعد الفطور؟»',inbox:'مسجات جديدة',tapone:'اضغط وحدة',tapslot:'وبعدين اضغط وقت فاضي',cmpnote:'نتيجتك من هاللعبة. العنقاء يرد على كل مسج أول ما يوصل، فما حد ينطر.',
+  lv:[['يوم عادي','8 زباين، واحد ورا الثاني'],['زحمة الويكند','14 زبون، أسرع، وبعضهم يبون نفس الوقت'],['ليالي رمضان','من بعد الفطور لين آخر الليل، بالعربي والإنجليزي']],locked:'اربح اللي قبلها عشان تنفتح',won:'خلصت',
+  caught:'لحقت',missed:'فاتك',left:'ينطرون',wants:'يبا',any:'أي وقت',tipSel:'الحين اضغط وقت فاضي. الذهبي هو اللي طلبه.',tipNone:'اضغط مسج عشان ترد عليه.',taken:'هالوقت محجوز. اختار وقت فاضي.',
+  gotIt:'انحجز: ',lost:'فاتك: ',gaveUp:' مل من الانتظار',endWin:'خلصت المرحلة!',endLose:'راحوا عنك',ofT:' من ',line:(c,n,m)=>`لحقت ${c} من ${n}. ${m?m+' زباين انتظروا وايد وراحوا لغيرك.':'ما حد انتظر وايد. يعطيك العافية.'}`,
+  you:'أنت',phx:'العنقاء',next:'المرحلة الياية',again:'العب مرة ثانية',levels:'كل المراحل',trynow:'خل العنقاء يرد عنك',walk:'مرّ',call:'اتصال',days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],ram:'ليلة رمضان',lvl:'المرحلة',
+  svc:['قص شعر','أظافر','تنظيف بشرة','مساج','طاولة لـ4','ملعب بادل','غسيل سيارة','فحص','درس خصوصي','تصوير','حنا','تهذيب لحية'],names:['سارة','عمر','مريم','علي','نورة','راشد','فاطمة','خالد','عائشة','حمد','ليلى','يوسف','هند','سعيد']}};
+let L='en';try{const s=localStorage.getItem('phx_game_lang');if(s==='ar'||s==='en')L=s;else if((navigator.language||'').startsWith('ar'))L='ar'}catch(_){}
+let done=[];try{done=JSON.parse(localStorage.getItem('phx_game_done')||'[]')}catch(_){}
+const t=k=>T[L][k];
+const LV=[{n:8,gap:4200,life:9000,start:9,end:17,clash:0},{n:14,gap:2600,life:7200,start:10,end:20,clash:.35},{n:12,gap:2900,life:7600,start:20,end:26,clash:.25,ram:1}];
+function paint(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';$('lang').textContent=L==='ar'?'English':'عربي';
+ document.querySelectorAll('[data-k]').forEach(e=>{const v=t(e.dataset.k);if(typeof v==='string')e.textContent=v});
+ $('lv').innerHTML=LV.map((x,i)=>{const open=i===0||done.includes(i-1);return `<button class="lvb" type="button" data-lv="${i}" ${open?'':'disabled'}><span class="n">${i+1}</span><span><b>${t('lv')[i][0]}</b><small>${open?t('lv')[i][1]:t('locked')}</small></span><span class="st">${done.includes(i)?'✓ '+t('won'):''}</span></button>`}).join('');
+ $('lv').querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>start(+b.dataset.lv));if(G)drawAll()}
+$('lang').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('phx_game_lang',L)}catch(_){}paint()};
+let G=null;
+const hh=h=>{const x=h%24;return String(x).padStart(2,'0')+':00'};
+const rnd=n=>Math.floor(Math.random()*n);
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1600)}
+function start(i){const c=LV[i];const hours=[];for(let h=c.start;h<c.end;h++)hours.push(h);
+ const slots=hours.map(h=>({h,busy:Math.random()<.22,who:''}));
+ G={i,c,slots,queue:[],made:0,caught:0,missed:0,sel:null,t0:performance.now(),timer:null,raf:0,over:false};
+ $('intro').style.display='none';$('end').style.display='none';$('game').style.display='block';window.scrollTo(0,0);
+ spawn();G.timer=setInterval(()=>{if(G.made<c.n)spawn()},c.gap);G.raf=requestAnimationFrame(tick);drawAll()}
+function spawn(){const c=G.c,free=G.slots.filter(s=>!s.busy&&!s.who);let want=null;
+ if(Math.random()>.18){const pool=Math.random()<c.clash?G.slots.filter(s=>s.busy||s.who):G.slots;want=pool[rnd(pool.length)].h}
+ const ch=['wa','ig','call','walk'][rnd(4)];
+ G.queue.push({id:++G.made,name:t('names')[rnd(14)],svc:t('svc')[rnd(12)],want,ch,born:performance.now(),life:c.life});drawAll()}
+function tick(now){if(!G||G.over)return;let changed=false;
+ G.queue=G.queue.filter(r=>{const left=1-(now-r.born)/r.life;if(left<=0){G.missed++;if(G.sel===r.id)G.sel=null;toast(t('lost')+r.name+t('gaveUp'));changed=true;return false}r.left=left;return true});
+ document.querySelectorAll('.req').forEach(e=>{const r=G.queue.find(x=>x.id==e.dataset.id);if(r){e.querySelector('.tl i').style.transform=`scaleX(${r.left})`;e.classList.toggle('late',r.left<.3)}});
+ const all=G.c.n,prog=(G.caught+G.missed)/all;$('clk').style.transform=`scaleX(${1-prog})`;
+ if(changed)drawAll();
+ if(G.made>=all&&!G.queue.length)return finish();
+ G.raf=requestAnimationFrame(tick)}
+const chLabel=c=>({wa:'WA',ig:'IG',call:L==='ar'?'📞':'CALL',walk:L==='ar'?'🚶':'IN'})[c];
+function drawAll(){if(!G)return;const c=G.c;
+ $('gTitle').textContent=t('lvl')+' '+(G.i+1)+' · '+t('lv')[G.i][0];
+ $('sCaught').textContent=t('caught')+': '+G.caught;$('sMissed').textContent=t('missed')+': '+G.missed;$('sLeft').textContent=t('left')+': '+G.queue.length;
+ $('dayName').textContent=c.ram?t('ram'):t('days')[(new Date().getDay()+(G.i===1?(6-new Date().getDay()):0))%7];
+ $('inbox').innerHTML=G.queue.map(r=>`<button type="button" class="req${G.sel===r.id?' sel':''}" data-id="${r.id}" aria-pressed="${G.sel===r.id}"><span class="ch ${r.ch}" aria-hidden="true">${chLabel(r.ch)}</span><span><b>${r.name} · ${r.svc}</b><small>${t('wants')} ${r.want==null?t('any'):hh(r.want)}</small></span><span class="tl" aria-hidden="true"><i style="transform:scaleX(${r.left||1})"></i></span></button>`).join('');
+ const sr=G.queue.find(x=>x.id===G.sel);
+ $('slots').innerHTML=G.slots.map(s=>{const st=s.who?'mine':s.busy?'busy':'';const want=sr&&sr.want===s.h&&!st;return `<button type="button" class="slot ${st}${want?' want':''}${sr&&!st?' hint':''}" data-h="${s.h}" ${st?'aria-disabled="true"':''}><span class="t" dir="ltr">${hh(s.h)}</span><small>${s.who?s.who:s.busy?(L==='ar'?'محجوز':'Booked'):(L==='ar'?'فاضي':'Free')}</small></button>`}).join('');
+ $('tip').textContent=sr?t('tipSel'):t('tipNone');
+ $('inbox').querySelectorAll('.req').forEach(b=>b.onclick=()=>{G.sel=G.sel==+b.dataset.id?null:+b.dataset.id;drawAll()});
+ $('slots').querySelectorAll('.slot').forEach(b=>b.onclick=()=>place(+b.dataset.h))}
+function place(h){const r=G.queue.find(x=>x.id===G.sel);if(!r)return toast(t('tipNone'));const s=G.slots.find(x=>x.h===h);if(s.busy||s.who)return toast(t('taken'));
+ s.who=r.name;G.caught++;G.queue=G.queue.filter(x=>x.id!==r.id);G.sel=null;toast(t('gotIt')+r.name+' · '+hh(h));drawAll();
+ if(!G.slots.some(x=>!x.busy&&!x.who)){G.slots.forEach(x=>{if(x.busy&&Math.random()<.5)x.busy=false});drawAll()}}
+function finish(){G.over=true;clearInterval(G.timer);cancelAnimationFrame(G.raf);const n=G.c.n,win=G.missed<=Math.floor(n*.25);
+ if(win&&!done.includes(G.i)){done.push(G.i);try{localStorage.setItem('phx_game_done',JSON.stringify(done))}catch(_){}}
+ $('game').style.display='none';$('end').style.display='block';window.scrollTo(0,0);
+ $('eTitle').textContent=win?t('endWin'):t('endLose');$('eScore').textContent=G.caught+t('ofT')+n;$('eLine').textContent=t('line')(G.caught,n,G.missed);
+ const pct=Math.round(G.caught/n*100);
+ $('cmp').innerHTML=`<div class="bar"><span>${t('you')}</span><span class="tr"><i style="width:${pct}%;background:linear-gradient(90deg,var(--gold),var(--or2))"></i></span><span dir="ltr">${G.caught}/${n}</span></div><div class="bar"><span>${t('phx')}</span><span class="tr"><i style="width:100%;background:linear-gradient(90deg,#1F7A4D,#3FA36F)"></i></span><span dir="ltr">${n}/${n}</span></div>`;
+ const nx=win&&G.i<2;
+ $('eBtns').innerHTML=(nx?`<button class="cta" type="button" id="bNext">${t('next')}</button>`:`<button class="cta" type="button" id="bAgain">${t('again')}</button>`)+`<a class="cta gh" href="assistant.html">${t('trynow')}</a><button class="cta gh" type="button" id="bLv">${t('levels')}</button>`;
+ const i=G.i;if(nx)$('bNext').onclick=()=>start(i+1);else $('bAgain').onclick=()=>start(i);$('bLv').onclick=()=>{G=null;$('end').style.display='none';$('intro').style.display='';paint()}}
+paint();
+}
+</script>
+</body>
+</html>
