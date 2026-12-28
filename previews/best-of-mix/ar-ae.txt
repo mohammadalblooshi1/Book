@@ -1529,3 +1529,6 @@ Preview link || رابط المعاينة
 Send this link so your clients can open your booking page. || أرسل هالرابط لعملائك عشان يفتحون صفحة الحجز مالتك.
 It carries your page’s details and sections inside the link itself. If you change the page, make a new link. || الرابط يشيل تفاصيل صفحتك وأقسامها داخله. لو غيّرت الصفحة، سوّ رابط جديد.
 Copy || انسخ
+Share link || رابط المشاركة
+Send on WhatsApp || أرسله على واتساب
+Open it || افتحه

@@ -60,7 +60,7 @@ textarea.inp{resize:vertical;min-height:84px}
 .colors button.on{border-color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 16px;font-weight:600;background:linear-gradient(100deg,#D9480F,var(--or) 50%,var(--or2));color:#fff;min-height:44px}
 .btn.ghost{background:transparent;border:1px solid #5A3A28}
-.plbox{border:1px solid var(--line,#EADBC6);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--card2,#F8F0E4)}.plh{margin:0 0 8px;font-weight:600}.plrow{display:flex;gap:8px}.plrow .inp{flex:1;min-width:0;font-size:14px}.pln{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.plbox{border:1px solid var(--line,#EADBC6);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--card2,#F8F0E4)}.plh{margin:0 0 8px;font-weight:600}.plrow{display:flex;gap:8px}.plrow .inp{flex:1;min-width:0;font-size:14px}.plgo{margin-top:8px;flex-wrap:wrap}.plgo .btn{flex:1 1 140px;text-decoration:none;color:inherit;text-align:center;white-space:nowrap;padding-inline:12px}.pln{margin:8px 0 0;font-size:13px;color:var(--mut)}
 
 .btn:disabled{opacity:.5}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -142,7 +142,7 @@ summary{cursor:pointer;font-weight:600}
     <div id="chat" hidden>
      <h1 id="pTitle">Your booking page</h1>
      <p class="sub">Ask for any change: colours, text, services, photos style, Arabic version…</p>
-     <div class="row" style="margin:0 0 10px"><button class="btn" id="dl"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</button><button class="btn ghost" id="openNew">Open full page</button><button class="btn ghost" id="share">Share</button><button class="btn ghost" id="plink">Preview link</button></div><div class="plbox" id="plBox" hidden><p class="plh">Send this link so your clients can open your booking page.</p><div class="plrow"><input class="inp" id="plUrl" readonly dir="ltr" aria-label="Preview link"><button class="btn" id="plCopy">Copy</button></div><p class="pln" id="plNote">It carries your page’s details and sections inside the link itself. If you change the page, make a new link.</p></div>
+     <div class="row" style="margin:0 0 10px"><button class="btn" id="plink"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Share link</button><button class="btn ghost" id="dl"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</button><button class="btn ghost" id="openNew">Open full page</button></div><div class="plbox" id="plBox" hidden><p class="plh">Send this link so your clients can open your booking page.</p><div class="plrow"><input class="inp" id="plUrl" readonly dir="ltr" aria-label="Preview link"><button class="btn" id="plCopy">Copy</button></div><div class="plrow plgo"><a class="btn ghost" id="plWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn ghost" id="plOpen" href="#" target="_blank" rel="noopener">Open it</a></div><p class="pln" id="plNote">It carries your page’s details and sections inside the link itself. If you change the page, make a new link.</p></div>
      <button class="btn ghost" id="editBtn" style="margin-top:4px">Edit details</button>
      <div class="log" id="log"></div>
      <div class="chips" id="chips"></div>
@@ -571,8 +571,8 @@ async function change(text){text=text.trim();if(!text||busy||!page)return;busy=t
 /* ---------- download / open / share ---------- */
 $('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([page.html],{type:'text/html'}));a.download=(page.name||'booking').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';a.click()};
 $('openNew').onclick=()=>{const w=window.open('','_blank');if(w){w.document.open();w.document.write(page.html);w.document.close()}};
-$('share').onclick=async()=>{const f=new File([page.html],(page.name||'booking').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html',{type:'text/html'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:page.name})}catch(_){}}else $('dl').click()};
+$('share')&&($('share').onclick=async()=>{const f=new File([page.html],(page.name||'booking').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html',{type:'text/html'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:page.name})}catch(_){}}else $('dl').click()});
 
 /* ---------- layout ---------- */
 function tab(t){$('body').className='body '+(t==='prev'?'show-preview':'show-edit');$('tEdit').classList.toggle('on',t!=='prev');$('tPrev').classList.toggle('on',t==='prev');$('tEdit').setAttribute('aria-selected',t!=='prev');$('tPrev').setAttribute('aria-selected',t==='prev')}
@@ -587,7 +587,7 @@ const zipS=async(data,how)=>new Uint8Array(await new Response(new Blob([data]).s
 const ART='https://claude.ai/artifact/WCefHxd99MGjZf6JDVvrAC';
 async function makeLink(d){const u=await zipS(JSON.stringify(d),new CompressionStream('deflate-raw'));const code='p'+b32e(u);
  const inArt=/claudeusercontent|claude\.ai|claude\.site/.test(location.host);return inArt?ART+'#'+code:new URL('builder.html#'+code,location.href).href}
-$('plink').onclick=async()=>{if(!page||!page.d)return;const box=$('plBox');try{$('plUrl').value=await makeLink(page.d)}catch(_){$('plUrl').value='';$('plNote').textContent=document.documentElement.lang==='ar'?'هالمتصفح ما يقدر يسوي الرابط. جرّب كروم أو سفاري الجديد.':'This browser can’t make the link. Try a recent Chrome or Safari.'}box.hidden=false;$('plUrl').focus();$('plUrl').select()};
+$('plink').onclick=async()=>{if(!page||!page.d)return;const box=$('plBox');try{$('plUrl').value=await makeLink(page.d)}catch(_){$('plUrl').value='';$('plNote').textContent=document.documentElement.lang==='ar'?'هالمتصفح ما يقدر يسوي الرابط. جرّب كروم أو سفاري الجديد.':'This browser can’t make the link. Try a recent Chrome or Safari.'}const u=$('plUrl').value,ar=document.documentElement.lang==='ar';$('plWa').href='https://wa.me/?text='+encodeURIComponent((ar?'احجز موعدك مع '+page.name+' من هني: ':'Book with '+page.name+' here: ')+u);$('plOpen').href=u;$('plWa').hidden=$('plOpen').hidden=!u;box.hidden=false;$('plUrl').focus();$('plUrl').select()};
 $('plCopy').onclick=async()=>{const i=$('plUrl');i.select();let ok=false;try{await navigator.clipboard.writeText(i.value);ok=true}catch(_){try{ok=document.execCommand('copy')}catch(e){}}const b=$('plCopy'),t=b.textContent;b.textContent=ok?(document.documentElement.lang==='ar'?'انتسخ':'Copied'):(document.documentElement.lang==='ar'?'انسخه بيدك':'Select and copy');setTimeout(()=>b.textContent=t,1800)};
 /* opened from a preview link: show only the business's booking page */
 (async()=>{const h=location.hash.slice(1);if(!/^p[a-z2-7]{16,}$/.test(h))return;document.documentElement.style.visibility='hidden';try{const d=JSON.parse(new TextDecoder().decode(await zipS(b32d(h.slice(1)),new DecompressionStream('deflate-raw'))));let t=0;while(!window.PHXB_CLIENT&&t++<50)await new Promise(r=>setTimeout(r,100));const html=makePage(d);document.open();document.write(html);document.close()}catch(e){document.documentElement.style.visibility=''}})();

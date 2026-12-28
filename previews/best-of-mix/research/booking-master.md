@@ -891,3 +891,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - All pages now use relative paths (they used the old live site's root paths, which can break inside the artifact and in the HTML zip); icon.svg added; phx-client-text.js lets built booking pages carry their booking script when opened from files.
 - Builder: new "Preview link" button. The page's details and sections are compressed into the link itself (no server, nothing stored). Opening it shows only that business's booking page, fully working. In the artifact the link is https://claude.ai/artifact/WCefHxd99MGjZf6JDVvrAC#p…; from the HTML files it is builder.html#p…. Clients can open it once the artifact is shared as "anyone with the link" on claude.ai.
 - HTML download: PHONIEX-website-html.zip (index.html + site/ + films).
+
+## 28 Dec round 128 (11:50 Dubai, polish round)
+- Builder share polish: "Share link" is now the main button (link icon), Download and Open full page are secondary; the old file-share button is gone. The link box adds "Send on WhatsApp" (opens WhatsApp with "Book with <business> here: <link>") and "Open it". Arabic labels added.
+- t-plink (link, copy, WhatsApp text, opened page at 390/1280, booking times) pass; errors [].
+- Running total: about 3470
