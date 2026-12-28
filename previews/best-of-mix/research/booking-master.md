@@ -981,3 +981,12 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built audit gap "Fill my quiet times" in the builder (next to Rehearse my front desk): the owner picks a day (next 7), part of the day, an optional perk in their own words (empty by default, nothing invented), tone (Friendly / Short / Formal) and language (English / العربية / both). PHONIEX writes the message with the owner's real booking-page link ("Add my booking link" makes it), ready to copy or send on WhatsApp for regulars, status or story. Defaults to the page language.
 - Tested EN 1280 / AR 390, axe 0, no overflow; t-rh regression passes.
 - Running total: about 3470
+
+## 29 Dec round 141 (00:50 Dubai, research round)
+- 3 sweeps, 60 new products (all grep-checked as new; all marked UNVERIFIED — vendor pages could not be opened here, entries rest on search snippets):
+  - sweep-EK (beauty, clinics, vets, wellness): Digitail, Provet Cloud, Clinicea, WriteUpp, Shepherd, MioSalon, Curve Dental, Dentolize, Availy/Patient21, Dentli, Owl Practice, Karrot, Tebra, Barberly, meetergo, Bookinglab, InstaPract, Belliata, MERIDIQ, Clinical UAE.
+  - sweep-EL (restaurants, home, courts, events, cars): Teburio, AppointmentTrader, LeClick, Commusoft, Shiply, TruKKer, Luce, TurfBook, TPC Matchpoint, Fisikal, BoxMagic, Hussle, Instabase, Wedsy, VenuFinder, MOT Manager, MAM Autowork/Bookar, Ride N Repair, eGaragi, DetailBook.
+  - sweep-EM (AI agents, scheduling, hotels, tours, gov): Aiello, Thoughtly, VOICEplug, Voiceflow WhatsApp template, Seez/Seezar, RevenueHero, Cronofy, meetergo (dup), GoodTime, deskbird, The Hotels Network, Hoteza, LIKE MAGIC, Revinate, Turneo, TourCMS/Palisis, StarRez, Dubai Police app, Salla bookings, Hudini.
+- Duplicate check of the agents' top ideas against what is built: walk-in queue (builder walkin/wait sections), recall / book again (Time to book again .ics), special requests (builder "ready" section), question-led booking (assistant asks) — already covered; improve, don't add.
+- NEW → priority queue (next rounds): 1) "Pick your spot" — owner sketches simple spots (rooms, courts, tables, chairs) in the builder, customers tap one, taken ones greyed; 2) "Approve extra work" — owner sends an extra item with their own price for the customer to approve or decline in one tap, total updates (home & car services); 3) Booking = key — time-limited entry code shown on the request card for unstaffed courts/rooms (owner's own code, never generated as a real lock).
+- Running total: about 3530 (3470 + 60)
