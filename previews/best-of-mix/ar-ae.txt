@@ -1544,3 +1544,4 @@ Make minutes first, then ask about them here. || سو المحضر أول، وب
 Rehearse my front desk || جرّب استقبالي
 Find a time with my group || نتفق على وقت ويا الربع
 Approve extra work || موافقة على شغل إضافي
+Entry pass || تصريح الدخول

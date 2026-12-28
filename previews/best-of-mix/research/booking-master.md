@@ -1001,3 +1001,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Assistant: "approve extra work…", «شغل إضافي» open it in the side panel; also in the + menu.
 - Tested AR 390 / EN 1280 make + answer, axe 0, no overflow.
 - Running total: about 3530
+
+## 29 Dec round 144 (03:50 Dubai, owner tools round)
+- Built queue item "Booking = key" (idea seen in Instabase / TPC Matchpoint, unverified; PHONIEX's own take, no real lock integration claimed): pass.html "Entry pass" / «تصريح الدخول». After confirming, the owner writes the place, day, start, end, how many minutes early, THEIR OWN entry code, how to get in and a map link, and sends one link. The customer sees a countdown, then the code big from shortly before the start until the end, then "This pass has ended"; add-to-calendar. Honest note to the owner: anyone with the link can see the code, so use a code you change and send it only to that customer.
+- Assistant: "entry code / door code / تصريح دخول / رمز الباب" open it in the side panel; also in the + menu.
+- Tested AR 390 / EN 1280 at 3 clock times (before, during, after), axe 0.
+- Running total: about 3530
