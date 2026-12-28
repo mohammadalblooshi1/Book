@@ -945,3 +945,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - builder.html now pre-fills name/type/city/svc/hours from the link (only the owner's own words).
 - Tested AR 390 / EN 1280, axe 0; builder fields filled; t-bk passes.
 - Running total: about 3470
+
+## 28 Dec round 134 (17:50 Dubai, sections/builder round)
+- Built ref-gap #4 "Rehearse my front desk" in the builder (next to Share link): 8 test customers ask the page common questions in Emirati, English and Arabizi (price, Friday hours, where, cancel, parking, card payment, preparation, message first). Each shows green with the owner's own words that answer it, or amber with "Fix it" (opens the right field, or starts a section request in the chat). Score bar "4 / 8 questions answered". Answers only from what the owner wrote.
+- Tested EN 1280 / AR 390, axe 0; t-bk passes.
+- Running total: about 3470

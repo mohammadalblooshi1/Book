@@ -1541,3 +1541,4 @@ Simple minutes made on this device. The full AI is not connected right now. || �
 Could not make the minutes. Your transcript is still here. || ما قدرت أسوي المحضر. الكلام بعده هني.
 1 saved meeting. || اجتماع واحد محفوظ.
 Make minutes first, then ask about them here. || سو المحضر أول، وبعدين اسأل عنه هني.
+Rehearse my front desk || جرّب استقبالي
