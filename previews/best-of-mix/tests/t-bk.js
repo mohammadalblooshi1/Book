@@ -8,11 +8,11 @@ for(const l of ['en','ar'])for(const w of [390,1280]){const ctx=await b.newConte
 await ctx.addInitScript(l=>{try{localStorage.setItem('phx_lang',l);localStorage.setItem('phx_lang_v','2')}catch(e){}},l);
 const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto('http://localhost:3330/_bk-test'+(l==='ar'?'-ar':'')+'.html');await q.waitForTimeout(500);
 await q.click('.stp[data-st="1"] [data-next]');await q.waitForTimeout(300);
-await q.locator('.pkd [data-d]:not([disabled])').nth(1).click();await q.waitForTimeout(200);
+await q.locator('.pkd [data-d]:not([disabled]):not([aria-disabled=true])').nth(1).click();await q.waitForTimeout(200);
 const h0=await q.$eval('#pkBk',e=>e.hidden);await q.locator('.pkt [data-t]').nth(2).click();await q.waitForTimeout(150);
 await q.click('[data-bkadd]');await q.waitForTimeout(100);const mode=await q.$eval('.pkt',e=>e.classList.contains('bkmode'));await q.locator('.pkt [data-t]').nth(2).click();await q.waitForTimeout(100);const nsame=await q.$$eval('.pkbo li',x=>x.length);
 await q.click('[data-bkadd]');await q.locator('.pkt [data-t]').nth(5).click();await q.waitForTimeout(100);
-await q.locator('.pkd [data-d]:not([disabled])').nth(2).click();await q.waitForTimeout(150);await q.click('[data-bkadd]');await q.locator('.pkt [data-t]').nth(0).click();await q.waitForTimeout(150);
+await q.locator('.pkd [data-d]:not([disabled]):not([aria-disabled=true])').nth(2).click();await q.waitForTimeout(150);await q.click('[data-bkadd]');await q.locator('.pkt [data-t]').nth(0).click();await q.waitForTimeout(150);
 const main=await q.$eval('#tm',e=>e.value);const li=await q.$$eval('.pkbo li bdi',x=>x.map(e=>e.textContent));const addLeft=await q.$('[data-bkadd]');const nt=await q.$eval('#nt',e=>e.value);
 await q.click('[data-bkx="0"]');await q.waitForTimeout(100);const nt2=await q.$eval('#nt',e=>e.value);
 if(w===390){await q.click('[data-bkadd]');await q.waitForTimeout(100);await q.locator('.pk').screenshot({path:process.argv[2]+'/bk-'+l+'.png'});await q.click('[data-bkadd]')}

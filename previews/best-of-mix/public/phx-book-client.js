@@ -60,12 +60,12 @@
     '.pkd{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}' +
     '.pkd button{flex:none;min-width:64px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 10px;font:inherit;cursor:pointer;text-align:center;line-height:1.25;color:var(--ink)}' +
     '.pkd button small{display:block;color:var(--mut);font-size:12px}.pkd button b{font-size:17px}.pkd .pkf{font-weight:600;color:#9a5a12}.pkd .f-full .pkf,.pkd button:disabled .pkf{color:var(--mut);font-weight:400}.pkd button.f-full b{color:var(--mut)}.pkm .gr button.f-few,.pkm .gr button.f-full{position:relative}.pkm .gr button.f-few:after,.pkm .gr button.f-full:after{content:"";position:absolute;inset-inline-start:50%;bottom:3px;width:5px;height:5px;border-radius:50%;margin-inline-start:-2.5px;background:#d9a21f}.pkm .gr button.f-full:after{background:var(--mut)}.pkm .gr button.f-full{color:var(--mut)}' +
-    '.pkd button.on{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}.pkd button:disabled{opacity:.45;cursor:not-allowed}' +
+    '.pkd button.on{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}.pkd button:disabled,.pkd button[aria-disabled=true]{opacity:.45;cursor:help}.pkwhy{margin:8px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:14px;color:var(--ink);background:var(--bg)}.pkwhy b{color:var(--c)}.pkwhyb{display:inline-block;margin-top:6px;border:1px solid var(--c);color:var(--c);background:none;border-radius:99px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:32px}' +
     '.pkm{border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}.pkm .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:600}' +
     '.pkm .hd button{border:1px solid var(--line);background:#fff;border-radius:10px;width:34px;height:34px;cursor:pointer;font:inherit;color:var(--ink)}' +
     '.pkm .gr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.pkm .gr span{font-size:12px;color:var(--mut)}' +
     '.pkm .gr button{border:0;background:none;border-radius:10px;padding:8px 0;font:inherit;cursor:pointer;color:var(--ink)}.pkm .gr button:hover{background:var(--bg)}' +
-    '.pkm .gr button.on{background:var(--c);color:#fff}.pkm .gr button:disabled{color:#B9AEA4;cursor:not-allowed;background:none;opacity:.55}' +
+    '.pkm .gr button.on{background:var(--c);color:#fff}.pkm .gr button:disabled,.pkm .gr button[aria-disabled=true]{color:#B9AEA4;cursor:help;background:none;opacity:.55}' +
     '.pkt{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}' +
     '.pkt button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 0;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer;color:var(--ink)}.pkt button:hover{border-color:var(--c)}' +
     '.pkt button.on{background:var(--c);border-color:var(--c);color:#fff}' +
@@ -153,6 +153,20 @@
   /* a visitor can say the last day they are in town: later days are not offered */
   var UNTIL = null;
   function openDay(d) { if (UNTIL && d > UNTIL) return false; var t = times(d); return t.list.length > 0; }
+  /* "Why is this closed?": a grey day says why, in the owner's own terms, and when they are next open */
+  function whyShut(d) {
+    var why, NAME = esc(C.name || X('They', 'هم'));
+    if (UNTIL && d > UNTIL) why = X('This is after the day you said you leave.', 'هذا بعد اليوم اللي قلت إنك تمشي فيه.');
+    else { var t = times(d), h = t.h || {};
+      if (h.closed && h.note) why = X('Closed for ', 'مسكّرين بمناسبة ') + esc(h.note) + X('.', '.');
+      else if (h.closed) why = X(NAME + ' is closed on ', NAME + ' مسكّرين يوم ') + d.toLocaleDateString(LOC, { weekday: 'long' }) + X('s.', '.');
+      else if (t.cut) why = X('Same-day booking closed at ' + toT(sameDayCut()) + ', as ' + NAME + ' asks.', 'حجز نفس اليوم سكّر الساعة ' + toT(sameDayCut()) + '، مثل ما طلب ' + NAME + '.');
+      else if (h.o == null) why = X(NAME + ' has not added hours for this day yet.', NAME + ' للحين ما حطوا ساعات لهاليوم.');
+      else why = iso(d) === iso(new Date()) ? X('The last times for today have passed.', 'آخر الأوقات اليوم راحت.') : X('Every time on this day is taken.', 'كل الأوقات في هاليوم محجوزة.');
+    }
+    var nx = nextOpening(new Date(d.getTime() + 864e5)); if (UNTIL && nx && nx.d > UNTIL) nx = null;
+    return '<b>' + X('Why is this closed?', 'ليش مسكّر؟') + '</b> ' + why + (nx ? ' <button type="button" class="pkwhyb" data-d="' + iso(nx.d) + '">' + X('Next open: ', 'أقرب يوم فاضي: ') + esc(nx.d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'short' })) + '</button>' : '');
+  }
   // labelled hours (e.g. "Ladies only", "Families", "Kids"): which labels a slot falls in
   var TAGS = (Array.isArray(C.tags) ? C.tags : []).filter(function (g) { return g && g.l && toMin(g.from) != null && toMin(g.to) != null; });
   var TAG = '';
@@ -285,7 +299,7 @@
     for (var i = 0; i < 14; i++) {
       var d = new Date(d0); d.setDate(d0.getDate() + i);
       var ok = openDay(d), on = iso(d) === iso(sel), f = ok ? fill(d) : '', cx = !ok && i === 0 && times(d).cut;
-      out += '<button type="button" data-d="' + iso(d) + '"' + (on || f ? ' class="' + (on ? 'on ' : '') + (f ? 'f-' + f : '') + '"' : '') + (ok ? '' : ' disabled') + (cx ? ' aria-label="' + X('Today, same-day booking closed at ' + toT(sameDayCut()), 'اليوم، حجز نفس اليوم سكّر الساعة ' + toT(sameDayCut())) + '"' : '') + '><small>' +
+      out += '<button type="button" data-d="' + iso(d) + '"' + (on || f ? ' class="' + (on ? 'on ' : '') + (f ? 'f-' + f : '') + '"' : '') + (ok ? '' : ' aria-disabled="true"') + (cx ? ' aria-label="' + X('Today, same-day booking closed at ' + toT(sameDayCut()), 'اليوم، حجز نفس اليوم سكّر الساعة ' + toT(sameDayCut())) + '"' : '') + '><small>' +
         (i === 0 ? X('Today', 'اليوم') : i === 1 ? X('Tomorrow', 'باجر') : d.toLocaleDateString(LOC, { weekday: 'short' })) +
         '</small><b>' + d.getDate() + '</b><small>' + (f ? '<span class="pkf">' + fillTxt(f) + '</span>' : cx ? '<span class="pkf">' + X('Closed ' + toT(sameDayCut()), 'سكّر ' + toT(sameDayCut())) + '</span>' : d.toLocaleDateString(LOC, { month: 'short' })) + '</small>' +
         (ok ? (function (p) { return '<span class="pksh" aria-hidden="true">' + p.map(function (v) { return '<i' + (v ? ' class="on"' : '') + '></i>'; }).join('') + '</span><span class="pksr">' + shapeTxt(p) + '</span>'; })(shape(d)) : '') + '</button>';
@@ -303,7 +317,7 @@
     for (var day = 1; day <= n; day++) {
       var d = new Date(y, m, day), ok = d >= today && openDay(d), f = ok && d - today < 62 * 864e5 ? fill(d) : '', on = iso(d) === iso(sel);
       /* a future day they don't open says so, in words and by ear, not only by grey */
-      if (!ok && d >= today) { h += '<button type="button" data-d="' + iso(d) + '" class="f-shut" aria-label="' + day + ' ' + esc(month.toLocaleDateString(LOC, { month: 'long' })) + (UNTIL && d > UNTIL ? X(', after you leave', '، بعد ما تمشي') : X(', closed', '، مسكّر')) + '" disabled>' + day + '</button>'; continue; }
+      if (!ok && d >= today) { h += '<button type="button" data-d="' + iso(d) + '" class="f-shut" aria-label="' + day + ' ' + esc(month.toLocaleDateString(LOC, { month: 'long' })) + (UNTIL && d > UNTIL ? X(', after you leave', '، بعد ما تمشي') : X(', closed', '، مسكّر')) + '" aria-disabled="true">' + day + '</button>'; continue; }
       h += '<button type="button" data-d="' + iso(d) + '"' + (on || f ? ' class="' + (on ? 'on ' : '') + (f ? 'f-' + f : '') + '"' : '') + (f ? ' aria-label="' + day + ' ' + esc(month.toLocaleDateString(LOC, { month: 'long' })) + X(', ', '، ') + fillTxt(f) + '"' : '') + (ok ? '' : ' disabled') + '>' + day + '</button>';
     }
     M.innerHTML = h + '</div>';
@@ -316,6 +330,8 @@
   }
   pk.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.getAttribute('aria-disabled') === 'true' && b.dataset.d) { var wy = pk.querySelector('.pkwhy'); if (!wy) { wy = document.createElement('p'); wy.className = 'pkwhy'; wy.setAttribute('role', 'status'); var tt = pk.querySelector('.pkt'); tt.parentNode.insertBefore(wy, tt); } var pd = b.dataset.d.split('-'); wy.innerHTML = whyShut(new Date(+pd[0], +pd[1] - 1, +pd[2])); wy.hidden = false; return; }
+    if (b.dataset.d) { var wq = pk.querySelector('.pkwhy'); if (wq) wq.hidden = true; }
     if (b.dataset.v) { view = b.dataset.v; if (view === 'today') { setDay(new Date()); return; } draw(); }
     else if (b.dataset.d) setDay(new Date(b.dataset.d + 'T00:00'));
     else if (b.dataset.mv) { month.setMonth(month.getMonth() + +b.dataset.mv); var now = new Date(); if (month < new Date(now.getFullYear(), now.getMonth(), 1)) month = new Date(now.getFullYear(), now.getMonth(), 1); drawMonth(); }

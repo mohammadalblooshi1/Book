@@ -950,3 +950,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built ref-gap #4 "Rehearse my front desk" in the builder (next to Share link): 8 test customers ask the page common questions in Emirati, English and Arabizi (price, Friday hours, where, cancel, parking, card payment, preparation, message first). Each shows green with the owner's own words that answer it, or amber with "Fix it" (opens the right field, or starts a section request in the chat). Score bar "4 / 8 questions answered". Answers only from what the owner wrote.
 - Tested EN 1280 / AR 390, axe 0; t-bk passes.
 - Running total: about 3470
+
+## 28 Dec round 135 (18:50 Dubai, booking page round)
+- Built audit gap "Why is this closed?" on every booking page: grey days in the week strip and month view can now be tapped (aria-disabled, not dead). A note says why, from the owner's own settings: closed on that weekday, closed for a named special day, same-day cutoff from their policy, after the visitor's leave date, no hours added, last times passed, or every time taken — plus a "Next open: Thursday 31 Dec" button that jumps there.
+- Tested EN 1280 / AR 390, axe 0; regressions t-bk, more, smoke, t-bkcard, t-until pass (tests now skip aria-disabled days).
+- Running total: about 3470

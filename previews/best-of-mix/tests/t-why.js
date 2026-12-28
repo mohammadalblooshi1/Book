@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');const fs=require('fs');const S=process.argv[2];const AX=fs.readFileSync(S+'/axe/node_modules/axe-core/axe.min.js','utf8');(async()=>{const b=await chromium.launch();const errs=[];
+for(const [w,f] of [[1280,'_bk-test.html'],[390,'_bk-test-ar.html']]){const p=await b.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:3330/'+f);await p.waitForTimeout(800);await p.click('.stp[data-st="1"] [data-next]');await p.waitForTimeout(400);
+const shut=await p.$$eval('.pkd button[aria-disabled=true]',x=>x.map(b=>b.dataset.d));const d=shut[0];await p.click('.pkd button[aria-disabled=true]',{force:true});await p.waitForTimeout(300);
+const why=await p.$eval('.pkwhy',e=>e.innerText);await p.locator('.pkwhy').screenshot({path:S+'/why-'+w+'.png'});await p.addScriptTag({content:AX});const v=await p.evaluate(async()=>(await axe.run('.pkd,.pkwhy',{runOnly:['wcag2a','wcag2aa']})).violations.flatMap(x=>x.nodes.map(n=>x.id+' '+n.target)));
+await p.click('.pkwhyb');await p.waitForTimeout(400);const after=await p.evaluate(()=>({hid:document.querySelector('.pkwhy').hidden,on:(document.querySelector('.pkd button.on')||{}).dataset?.d}));
+console.log(w,f,'shut',shut.length,d,'| why:',why.replace(/\n/g,' '),'| after',JSON.stringify(after),'axe',v.length?v:'none');await p.close()}
+console.log('errors',errs);await b.close()})();
