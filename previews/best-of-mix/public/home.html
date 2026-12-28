@@ -97,6 +97,9 @@
 @media(prefers-reduced-motion:reduce){.tphx,.bar2 i,.wave i,.sg i,.st3 li,.calp,.bguide img{animation:none!important}.bguide{transition:none}}
 .askp{margin:28px 0 0;text-align:center}.askp a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line,#e8dccb);background:rgba(255,255,255,.7);color:inherit;text-decoration:none;font-size:15px;transition:background .2s,border-color .2s,transform .2s}.askp a:hover{border-color:currentColor;background:#fff}.askp a:active{transform:scale(.98)}.askp a:focus-visible{outline:2px solid var(--brand,#c2541b);outline-offset:3px}.askp svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}@media (prefers-reduced-motion:reduce){.askp a{transition:none}}
 .gamelink{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:4px}.gamelink::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--or2);box-shadow:0 0 0 0 rgba(255,159,67,.6);animation:gp 2s infinite}@keyframes gp{70%{box-shadow:0 0 0 10px rgba(255,159,67,0)}100%{box-shadow:0 0 0 0 rgba(255,159,67,0)}}@media(prefers-reduced-motion:reduce){.gamelink::before{animation:none}}
+.sts{position:relative}.ember-tr{position:absolute;inset-inline-start:32px;top:34px;bottom:34px;width:2px;background:repeating-linear-gradient(to bottom,var(--line) 0 6px,transparent 6px 12px);pointer-events:none;z-index:2}.ember-fill{position:absolute;inset:0 0 auto 0;height:0;background:linear-gradient(var(--gold),var(--or));transition:height .7s cubic-bezier(.3,.7,.2,1)}.embdot{position:absolute;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.95) 0 52%,rgba(255,159,67,.45) 62%,rgba(242,107,29,0) 72%);box-shadow:0 0 18px 6px rgba(255,159,67,.45);top:0;transition:top .7s cubic-bezier(.3,.7,.2,1);animation:embp 1.6s ease-in-out infinite}@keyframes embp{50%{transform:scale(1.25);box-shadow:0 0 22px 8px rgba(255,159,67,.35)}}.st::before{z-index:3}
+.forrot{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35em;margin:10px 0 0;font-weight:600;color:var(--mut)}.forrot b{display:inline-block;color:var(--gold);min-width:6ch;transition:opacity .35s,transform .35s}.forrot b.out{opacity:0;transform:translateY(6px)}
+@media(prefers-reduced-motion:reduce){.embdot{animation:none}.embdot,.ember-fill,.forrot b{transition:none}}
 </style>
 <script>(function(){var h=document.documentElement;h.classList.add("phx-pre");setTimeout(function(){h.classList.remove("phx-pre")},1500)})()</script>
 <title>PHONIEX Intelligence · AI assistant for bookings, renewals and meetings</title>
@@ -540,6 +543,7 @@ h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-weight:
       <div class="hello" style="margin-top:10px"><svg viewBox="-24 -88 72 96" fill="currentColor" color="#E2A64B"><use href="#dalla"/></svg><span data-en="AI agent · for you and your business">حيّاك الله · وكيلك ووكيل شغلك</span></div>
       <h1><span data-en="One AI agent for your bookings, reminders and meetings">وكيل ذكي واحد لحجوزاتك وتذكيراتك واجتماعاتك</span><span class="h1alt" lang="ar" dir="rtl" data-en="وكيل ذكي واحد لحجوزاتك وتذكيراتك واجتماعاتك" data-alt="1">One AI agent for your bookings, reminders and meetings</span></h1>
       <p class="lead" data-en="For you, your family and any business. Tell PHONIEX what you need, in English or Arabic, and it books, reminds you on time and writes the minutes. <span class='ai'>It is an AI, not a person</span>, and it always says so.">لك، لعيلتك، ولأي شغل. قول للعنقاء شو تبا بالعربي أو بالإنجليزي، ويحجز، ويذكرك في وقتك، ويكتب المحضر. <span class="ai">ذكاء اصطناعي، مب إنسان</span>، ويقولها لك من أول كلمة.</p>
+      <p class="forrot" id="forrot" aria-hidden="true"><span data-en="Built for your">مصمم لـ</span><b id="forW">صالونك</b></p>
       <div class="ctas"><a class="cta" href="assistant.html" data-en="Try the assistant">كلّم المساعد</a><a class="cta" href="#h-all" style="background:none;border:1px solid var(--line);color:var(--ink)" data-en="Why it’s different">ليش هو مختلف</a></div>
       <a class="gamelink" href="game.html" data-en="Can you keep up with the bookings? Play the 3-minute game">تقدر تلحق على الحجوزات؟ العب اللعبة في 3 دقايق</a>
     </div>
@@ -943,5 +947,16 @@ else if('IntersectionObserver' in window){var io=new IntersectionObserver(functi
 </script>
 <script src="phx-biz.js"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.askp a');if(!a)return;var en=document.documentElement.lang==='en',q=a.getAttribute(en?'data-q-en':'data-q-ar');if(!q)return;e.preventDefault();location.href='assistant.html?q='+encodeURIComponent(q)});</script>
+<script>{
+/* ember thread through "How it works" */
+const ol=document.getElementById('sts');if(ol){const tr=document.createElement('div');tr.className='ember-tr';tr.setAttribute('aria-hidden','true');tr.innerHTML='<div class="ember-fill"></div><div class="embdot"></div>';ol.prepend(tr);
+ const fill=tr.firstChild,em=tr.lastChild;const place=()=>{const on=ol.querySelector('.st.on')||ol.querySelector('.st');if(!on)return;const y=Math.max(0,on.offsetTop+33-34);fill.style.height=y+'px';em.style.top=y+'px'};
+ new MutationObserver(place).observe(ol,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',place);setTimeout(place,300)}
+/* rotating "Built for your …" */
+const w=document.getElementById('forW');if(w){const EN=['salon','clinic','restaurant','padel court','school','university','hospital','company','event','hotel','family'],AR=['صالونك','عيادتك','مطعمك','ملعب البادل','مدرستك','جامعتك','مستشفاك','شركتك','مناسبتك','فندقك','عيلتك'];let i=0;
+ const ar=()=>document.documentElement.lang!=='en';const set=()=>{w.textContent=(ar()?AR:EN)[i%EN.length]};set();
+ new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;w.classList.add('out');setTimeout(()=>{i++;set();w.classList.remove('out')},350)},2200)}
+}</script>
 </body>
 </html>

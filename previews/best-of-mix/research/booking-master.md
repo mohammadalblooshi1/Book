@@ -915,3 +915,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 28 Dec — references: getbaqi.co, fireflies.ai, metafor.io
 - getbaqi.co read (AI food-surplus forecasting, UAE). Idea taken: its 3-level "can you keep up" game. PHONIEX version: game.html "Can you keep up with the bookings?" — WhatsApp/Instagram/call/walk-in messages arrive with a patience bar; place each in a free time. Levels: normal day, weekend rush, Ramadan nights. EN/AR, ends with You vs PHONIEX. Linked from homepage hero.
 - Fireflies + Metafor gap analysis in research/ref-gap.md (31 ideas; Build next list).
+
+## 28 Dec round 130 (13:50 Dubai) — research round folded into the getbaqi/Fireflies/Metafor reference study (ref-gap.md)
+- Built from its Build next list: ember thread through "How it works" (glowing ember rides a gold thread to the active step) and a rotating "Built for your salon / clinic / university / family…" line in the hero (EN/AR, pauses for reduced motion).
+- Tested 390/1280, no errors, no overflow; only pre-existing phone-mockup fade contrast flagged.
+- Running total: about 3470 (+3 reference sites)
