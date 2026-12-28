@@ -7,9 +7,16 @@
   function host() { var w = window; for (var i = 0; i < 6 && w; i++) { try { if (w.claude && w.claude.use) return w.claude; } catch (e) { return null; } if (w === w.parent) break; w = w.parent; } return null; }
   var samp = null, tried = false;
   function getSample() { if (tried) return samp; tried = true; var c = host(); samp = c ? Promise.resolve(c.use('sample')).catch(function () { return null; }) : Promise.resolve(null); return samp; }
+  function bridgeWin() { var w = window; for (var i = 0; i < 6 && w; i++) { try { if (w.__phxBridge) return w; } catch (e) { return null; } if (w === w.parent) break; w = w.parent; } return null; }
+  var seq = 0;
+  function viaBridge(msgs) { var b = bridgeWin(); if (!b) return Promise.resolve(null); var id = 'a' + (++seq) + Date.now();
+    return new Promise(function (res) { var done = false; function on(e) { var d = e.data; if (!d || d.phxAiRe !== id) return; done = true; removeEventListener('message', on); if (d.err) window.PHX_aiWhy = d.err; res(d.r || null); }
+      addEventListener('message', on); b.postMessage({ phxAi: 1, id: id, msgs: msgs }, location.origin === 'null' ? '*' : location.origin);
+      setTimeout(function () { if (!done) { removeEventListener('message', on); window.PHX_aiWhy = 'timeout'; res(null); } }, 90000); }); }
   window.PHX_aiReady = function () { return getSample().then(function (s) { return !!s; }); };
   window.PHX_ai = async function (message, history, category, system) {
-    var s = await getSample(); if (!s) return null;
+    var s = await getSample(); window.PHX_aiWhy = '';
+    if (!s && !bridgeWin()) { window.PHX_aiWhy = 'no-claude'; return null; }
     var msgs = [];
     (history || []).concat([{ role: 'user', content: (category ? '[My field: ' + category + '] ' : '') + message }]).forEach(function (t) {
       if (!t || !t.content || !String(t.content).trim()) return;
@@ -20,7 +27,7 @@
     var sys = (system || SYSTEM).replace('{TODAY}', today());
     msgs[0] = { role: 'user', content: 'INSTRUCTIONS (follow them exactly):\n' + sys + '\n\n---\nUSER MESSAGE:\n' + msgs[0].content };
     try {
-      var out = await s.json(msgs, { modelTier: 'default', cache: false });
+      var out = s ? await s.json(msgs, { modelTier: 'default', cache: false }).catch(function (e) { window.PHX_aiWhy = (e && e.code) || 'direct-failed'; return viaBridge(msgs); }) : await viaBridge(msgs);
       if (out && typeof out === 'object' && out.type && typeof out.reply === 'string') { out.engine = 'claude'; return out; }
       if (typeof out === 'string' && out.trim()) return { type: 'answer', reply: out.trim(), engine: 'claude' };
     } catch (e) {
