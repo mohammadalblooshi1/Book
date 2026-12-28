@@ -878,3 +878,10 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Reuses the "How is it now?" signs layout; the signs handler now skips the Sizes block so the two never mix.
 - t-sz (new) EN/AR 390/1280 axe 0, sx 0; t-site, t-wear, t-taste, t-leave, t-only, smoke pass.
 - Running total: about 3398
+
+## 28 Dec round 127 (10:50 Dubai, research round)
+- Checked 72 new products (search results only; pages could not be opened; unverified/thin rows marked): sweep-EH beauty, salons, spas, barbers, nails, lashes, tattoo (24), sweep-EI restaurants, cafés, bakeries, waitlists, pre-order (25), sweep-EJ tutoring, universities, driving schools, government & visa, banks, legal & notary (23).
+- Built "Lights on" (sweep-EF MYCOURTS idea, own version), only from the owner's policy words ("Lights from 18:30, extra AED 30 per hour" / "الأنوار من 6:30 المسا"; Arabic digits read): free times from that hour get a small amber dot and a spoken "lights on"; the day heading says "lights from 18:30"; the request card's policy list adds "Lights on for your time. In their words: “…”" (fees stay in the owner's own words). Nothing shows without the owner's line.
+- t-lit (new) EN/AR with English and Arabic policies; t-bkcard, t-desk, t-read, t-bt, t-prep, smoke, more pass; axe 0.
+- Priority queue adds: Time to rest after (EH Banyan Tree), Whole answer to a price question in chat (EH HaniSeoul), Keep one for my visit on Products (EH Salonat), Which space fits your group (EI), What your deposit goes towards (EI), Up to N each in How many? (EI), Link-only services (EJ), "I am a…" visitor groups (EJ), When are you usually free? week grid (EJ).
+- Running total: about 3470

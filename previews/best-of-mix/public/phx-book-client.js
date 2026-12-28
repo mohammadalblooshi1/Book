@@ -79,7 +79,7 @@
     '.cbl{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}.cbb{max-width:88%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:15px;line-height:1.5}.cbb.me{align-self:flex-end;background:var(--c);border-color:var(--c);color:#fff}' +
     '.cbb .urg-wa{display:inline-block;margin-top:8px;font-weight:700;color:var(--c);text-decoration:underline;text-underline-offset:3px}' +
     '.cbr{margin:6px 0;padding-inline-start:18px}.cbc{display:flex;flex-wrap:wrap;gap:6px}.cbc button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink);text-align:start}.cbc button:hover{border-color:var(--c)}' +
-    '.cbc button.card{border-radius:14px;display:grid;gap:2px;flex:1 1 140px}.cbc .sky,.pkt .sky{vertical-align:-2px;margin-inline-end:6px;flex:none}.sky0{color:#d98c5f}.sky1{color:#e0a23a}.sky2{color:#d9a21f}.sky3{color:#d9822b}.sky4{color:#c2541b}.sky5{color:#6b5a8a}.cbc button:not(.card):has(small){display:inline-flex;align-items:baseline;gap:8px}.cbc button small{font-weight:500;color:var(--mut);unicode-bidi:plaintext}.cbc button.card small{margin:0;color:var(--c);font-weight:600}.cbc button.go{background:var(--c);border-color:var(--c);color:#fff}' +
+    '.cbc button.card{border-radius:14px;display:grid;gap:2px;flex:1 1 140px}.cbc .sky,.pkt .sky{vertical-align:-2px;margin-inline-end:6px;flex:none}.lit{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d98a1c;box-shadow:0 0 0 3px rgba(217,138,28,.22);margin-inline-start:7px;vertical-align:2px}.pklit{white-space:nowrap}.on>.lit{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}.sky0{color:#d98c5f}.sky1{color:#e0a23a}.sky2{color:#d9a21f}.sky3{color:#d9822b}.sky4{color:#c2541b}.sky5{color:#6b5a8a}.cbc button:not(.card):has(small){display:inline-flex;align-items:baseline;gap:8px}.cbc button small{font-weight:500;color:var(--mut);unicode-bidi:plaintext}.cbc button.card small{margin:0;color:var(--c);font-weight:600}.cbc button.go{background:var(--c);border-color:var(--c);color:#fff}' +
     '.cbi{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);background:#fff}.cbi input{flex:1;min-width:0;padding:11px 12px}.cbi button{border:1px solid var(--line);background:#fff;border-radius:12px;width:44px;cursor:pointer;color:var(--ink);font:inherit}.cbi .cbs{background:var(--c);border-color:var(--c);color:#fff}.cbi .cbm.on{background:#FDE8D7}' +
     '@media(max-width:560px){.cbp{right:12px;left:12px;width:auto;bottom:76px;height:calc(100vh - 100px)}html[dir=rtl] .cbp{left:12px}.cbf{bottom:14px;right:14px}}' +
     '.mdx{display:grid;grid-template-columns:1.4fr 1fr .7fr auto;gap:6px;margin-bottom:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px}.mdx input{padding:10px;min-width:0}.mdrm{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;cursor:pointer;font:inherit;color:var(--ink)}.mdadd{border:1px dashed var(--c);background:none;color:var(--c);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer}.mdy .prq{margin:0 0 8px;font-size:14px;color:var(--mut)}.ccw{margin:10px 0 0;font-size:14px;color:var(--mut)}@media(max-width:560px){.mdx{grid-template-columns:1fr .7fr auto}.mdx input[data-k=n]{grid-column:1/-1}}' +
@@ -118,6 +118,20 @@
         (m = /نفس\s*اليوم[^.!؟\n]{0,30}?(?:قبل|لين|حتى)\s*(?:الساعة\s*)?(\d{1,2})(?:[:.](\d{2}))?\s*(مساء|صباحا|صباحاً|م|ص)?/.exec(t))) CUT = hm(m[1], m[2], m[3]);
     return CUT;
   }
+  /* "lights on" only from the owner's policy words, e.g. "Lights from 18:30, extra fee", "الأنوار من 6:30 المسا" */
+  var LIT;
+  function lightsAt() {
+    if (LIT !== undefined) return LIT; LIT = null;
+    var pe = document.querySelector('.pol p'), t = String(pe ? pe.textContent : '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }), m;
+    if ((m = /\b(?:flood)?lights?\b(?:\s+(?:are|go|come|turn(?:ed)?))?(?:\s+on)?\s+(?:from|after|at)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/i.exec(t)) ||
+        (m = /(?:الأنوار|الانوار|أنوار|انوار|الإضاءة|الاضاءة|إضاءة|اضاءة)\s*(?:تشتغل\s*|تولع\s*)?(?:من|بعد)\s*(?:الساعة\s*)?(\d{1,2})(?:[:.](\d{2}))?\s*(مساء|المسا|المساء|م|ص)?/.exec(t))) {
+      var H = +m[1], M = +(m[2] || 0); if ((/pm|م|مسا/i.test(m[3] || '') || (!m[3] && H < 12 && H >= 1 && H <= 9)) && H < 12) H += 12;
+      if (H < 24 && M < 60) { var sn = t.split(/(?<=[.!؟?\n])\s*/).filter(function (x) { return x.indexOf(m[0].trim().split(/\s+/)[0]) >= 0; })[0] || m[0]; LIT = { at: H * 60 + M, said: sn.trim() }; }
+    }
+    return LIT;
+  }
+  function litT(t) { var l = lightsAt(), m = toMin(t); return !!(l && m != null && m >= l.at); }
+  function lightLine(d, tm) { return litT(tm) ? '<li>' + X('Lights on for your time. In their words: ', 'الأنوار شغّالة في وقتك. بكلامهم: ') + '<span dir="auto">“' + esc(lightsAt().said) + '”</span></li>' : ''; }
   function cutPassed(d) { var c = sameDayCut(), n = new Date(); return c != null && iso(d) === iso(n) && n.getHours() * 60 + n.getMinutes() >= c; }
   function times(d) {
     var h = hoursFor(d);
@@ -241,10 +255,11 @@
       }
     }
     var cutN = sameDayCut() != null && iso(sel) === iso(new Date()) ? ' · ' + X('book before ' + toT(sameDayCut()) + ' for today', 'احجز قبل ' + toT(sameDayCut()) + ' عشان اليوم') : '';
-    H.innerHTML = esc(label) + ' · ' + r.list.length + (r.list.length === 1 ? X(' free time', ' وقت فاضي') : X(' free times', ' وقت فاضي')) + cutN + note;
+    var litN = r.list.some(litT) ? ' · <span class="pklit"><i class="lit" aria-hidden="true"></i>' + X('lights from ' + toT(lightsAt().at), 'الأنوار من ' + toT(lightsAt().at)) + '</span>' : '';
+    H.innerHTML = esc(label) + ' · ' + r.list.length + (r.list.length === 1 ? X(' free time', ' وقت فاضي') : X(' free times', ' وقت فاضي')) + cutN + litN + note;
     /* a long day shows its first 12 times, with one calm button for the rest */
     var lim = r.list.length > 14 && moreDay !== iso(sel) && r.list.indexOf($('tm').value) < 12 ? 12 : r.list.length, rest = r.list.length - lim;
-    T.innerHTML = r.list.slice(0, lim).map(function (t) { var tg = TAG ? [] : tagsAt(sel, t); return '<button type="button" data-t="' + t + '" aria-label="' + skyName(t) + X(', ', '، ') + t + (tg.length ? X(', ', '، ') + esc(tg.join(' · ')) : '') + '"' + ($('tm').value === t ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + skySvg(t) + t + (tg.length ? '<small class="tg">' + esc(tg.join(' · ')) + '</small>' : '') + '</button>'; }).join('') + (rest ? '<button type="button" class="pkmore" data-more>' + X('Show ' + rest + ' more times, until ' + r.list[r.list.length - 1], 'شوف ' + rest + (rest > 2 && rest < 11 ? ' أوقات' : ' وقت') + ' زيادة، لين ' + r.list[r.list.length - 1]) + '</button>' : '');
+    T.innerHTML = r.list.slice(0, lim).map(function (t) { var tg = TAG ? [] : tagsAt(sel, t); return '<button type="button" data-t="' + t + '" aria-label="' + skyName(t) + X(', ', '، ') + t + (litT(t) ? X(', lights on', '، الأنوار شغّالة') : '') + (tg.length ? X(', ', '، ') + esc(tg.join(' · ')) : '') + '"' + ($('tm').value === t ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + skySvg(t) + t + (litT(t) ? '<i class="lit" aria-hidden="true" title="' + X('Lights on', 'الأنوار شغّالة') + '"></i>' : '') + (tg.length ? '<small class="tg">' + esc(tg.join(' · ')) + '</small>' : '') + '</button>'; }).join('') + (rest ? '<button type="button" class="pkmore" data-more>' + X('Show ' + rest + ' more times, until ' + r.list[r.list.length - 1], 'شوف ' + rest + (rest > 2 && rest < 11 ? ' أوقات' : ' وقت') + ' زيادة، لين ' + r.list[r.list.length - 1]) + '</button>' : '');
   }
   // sky glyphs: a small sun (or moon) shows the time of day on each free time; the button keeps a spoken label
   function skyOf(t) { var h = +String(t).split(':')[0]; return h < 5 || h >= 20 ? 5 : h < 7 ? 0 : h < 11 ? 1 : h < 14 ? 2 : h < 17 ? 3 : 4; }
@@ -662,7 +677,7 @@
       (typeof BKT !== 'undefined' && BKT.length ? '<p class="ccbk"><span>' + X('If that is taken: ', 'لو مب فاضي: ') + '</span>' + BKT.map(function (b, i) { return '<bdi>' + (i + 1) + ') ' + esc(dayName(b.d)) + ' · <bdi dir="ltr">' + b.t + '</bdi></bdi>'; }).join(X(', ', '، ')) + '</p>' : '') +
       (vw ? '<p class="ccvw"><span>' + X('Visit words: ', 'كلمتين الزيارة: ') + '</span><b>' + esc(vw) + '</b><small>' + X('The person who comes to you will say these two words at the door.', 'اللي بيوصلك بيقول هالكلمتين عند الباب.') + '</small></p>' : '') +
       '<ol class="ccn"><li>' + X('Your request goes to ' + (C.name || 'the business') + '.', 'طلبك يوصل لـ ' + (C.name || 'المكان') + '.') + '</li><li>' + X('They confirm it with you. Until then it is a request, not a booking.', 'يأكدونه وياك. لين ذاك الوقت هو طلب، مب حجز.') + '</li>' + '<li>' + X('Add it to your calendar so you get a reminder.', 'ضيفه لتقويمك عشان يوصلك تذكير.') + '</li></ol>' +
-      (function (pl) { return pl ? '<div class="ccpb"><b>' + X('By their policy', 'حسب سياستهم') + '</b><ul class="ccpl">' + pl + '</ul></div>' : ''; })(replyLine() + weatherLine() + minLine(d, $('tm').value) + holdLine(d, $('tm').value) + depositLine(d, $('tm').value) + untilLine(d, $('tm').value)) + tempLine(d) + busyLine(d, $('tm').value) + prepBlock(d, $('tm').value) + afterBlock(d) + neverBlock();
+      (function (pl) { return pl ? '<div class="ccpb"><b>' + X('By their policy', 'حسب سياستهم') + '</b><ul class="ccpl">' + pl + '</ul></div>' : ''; })(replyLine() + weatherLine() + minLine(d, $('tm').value) + holdLine(d, $('tm').value) + depositLine(d, $('tm').value) + untilLine(d, $('tm').value) + lightLine(d, $('tm').value)) + tempLine(d) + busyLine(d, $('tm').value) + prepBlock(d, $('tm').value) + afterBlock(d) + neverBlock();
     /* change, not cancel: one calm way to ask to move this request, with the reference and the time it is for */
     if (C.phone) {
       var mv = document.createElement('div'); mv.className = 'ccmv';
