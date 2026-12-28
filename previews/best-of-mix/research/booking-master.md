@@ -961,3 +961,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Assistant: "find a time with my friends…", "نتفق على وقت…", "تصويت" open it in the side panel; also in the + menu.
 - Tested AR 390 / EN 1280 make, vote and count; axe 0.
 - Running total: about 3470
+
+## 28 Dec round 137 (20:50 Dubai, booking page round)
+- Built audit gap "discreet booking": every booking page form now has "Keep it private" / «خلّه خاص». When ticked, the request to the place adds "please message me only (no calls) and keep reminders plain, without the service name", and "Add to calendar" saves a neutral "Appointment" / «موعد» entry (CLASS:PRIVATE, no service or place name). Notes field is left untouched for the customer.
+- Tested EN 1280 / AR 390, axe 0; regressions t-bk, more, smoke, t-bkcard pass.
+- Running total: about 3470

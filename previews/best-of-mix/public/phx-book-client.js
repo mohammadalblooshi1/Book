@@ -1737,3 +1737,32 @@
   })();
 })();
 
+
+/* ---------- Keep it private (discreet booking): neutral calendar entry, and the place is asked to message only ---------- */
+(function () {
+  var f = document.getElementById('f'), nt = document.getElementById('nt'); if (!f || !nt) return;
+  var AR = function () { return document.documentElement.lang === 'ar'; }, X = function (e, a) { return AR() ? a : e; };
+  var box = document.createElement('div'); box.className = 'pvt';
+  box.innerHTML = '<label><input type="checkbox" id="pvt"> <b>' + X('Keep it private', 'خلّه خاص') + '</b></label><small id="pvtH">' +
+    X('Your calendar shows only “Appointment”. The place is asked to message you only, no calls, and to keep reminders plain.', 'التقويم يكتب «موعد» بس. ونطلب من المكان يراسلك بس، بدون اتصال، وتذكيراتهم تكون عامة.') + '</small>';
+  var anchor = nt.closest('label') && nt.closest('label').nextSibling ? nt : nt; anchor.insertAdjacentElement('afterend', box);
+  document.getElementById('pvt').setAttribute('aria-describedby', 'pvtH');
+  var st = document.createElement('style');
+  st.textContent = '.pvt{margin:10px 0 4px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;display:grid;gap:4px}.pvt label{display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;min-height:32px}.pvt input{width:20px;height:20px;accent-color:var(--c)}.pvt small{color:var(--mut);font-size:13px}';
+  document.head.appendChild(st);
+  var on = function () { var c = document.getElementById('pvt'); return c && c.checked; };
+  f.addEventListener('submit', function () {
+    if (!on()) return; var orig = nt.value;
+    nt.value = (orig ? orig + '\n' : '') + X('Private booking: please message me only (no calls) and keep any reminders plain, without the service name.', 'حجز خاص: لو سمحتوا راسلوني بس (بدون اتصال)، وخلوا التذكيرات عامة بدون اسم الخدمة.');
+    setTimeout(function () { nt.value = orig; }, 0);
+  }, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#ics'); if (!b || !on()) return;
+    var d = (document.getElementById('dt') || {}).value, t = (document.getElementById('tm') || {}).value; if (!d || !t) return;
+    e.stopPropagation(); e.preventDefault();
+    var s = new Date(d + 'T' + t + ':00+04:00'), en = new Date(s.getTime() + 3600e3), fm = function (x) { return x.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+    var ttl = X('Appointment', 'موعد');
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PHONIEX//Private//EN', 'BEGIN:VEVENT', 'UID:p' + Date.now() + '@phoniex', 'DTSTAMP:' + fm(new Date()), 'DTSTART:' + fm(s), 'DTEND:' + fm(en), 'SUMMARY:' + ttl, 'CLASS:PRIVATE', 'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:' + ttl, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'appointment.ics'; document.body.appendChild(a); a.click(); a.remove();
+  }, true);
+})();
