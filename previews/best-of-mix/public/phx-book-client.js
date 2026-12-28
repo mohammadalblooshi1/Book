@@ -60,7 +60,7 @@
     '.pkd{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:thin}' +
     '.pkd button{flex:none;min-width:64px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 10px;font:inherit;cursor:pointer;text-align:center;line-height:1.25;color:var(--ink)}' +
     '.pkd button small{display:block;color:var(--mut);font-size:12px}.pkd button b{font-size:17px}.pkd .pkf{font-weight:600;color:#9a5a12}.pkd .f-full .pkf,.pkd button:disabled .pkf{color:var(--mut);font-weight:400}.pkd button.f-full b{color:var(--mut)}.pkm .gr button.f-few,.pkm .gr button.f-full{position:relative}.pkm .gr button.f-few:after,.pkm .gr button.f-full:after{content:"";position:absolute;inset-inline-start:50%;bottom:3px;width:5px;height:5px;border-radius:50%;margin-inline-start:-2.5px;background:#d9a21f}.pkm .gr button.f-full:after{background:var(--mut)}.pkm .gr button.f-full{color:var(--mut)}' +
-    '.pkd button.on{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}.pkd button:disabled,.pkd button[aria-disabled=true]{opacity:.45;cursor:help}.pkwhy{margin:8px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:14px;color:var(--ink);background:var(--bg)}.pkwhy b{color:var(--c)}.pkwhyb{display:inline-block;margin-top:6px;border:1px solid var(--c);color:var(--c);background:none;border-radius:99px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:32px}' +
+    '.pkd button.on{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}.pkgrid{margin:6px 0 10px}.pkgrid summary{cursor:pointer;font-weight:600;color:var(--c);min-height:36px;display:flex;align-items:center}.pkgw{overflow-x:auto}.pkgrid table{border-collapse:separate;border-spacing:3px;width:100%;font-size:12.5px;table-layout:fixed}.pkgrid tbody th,.pkgrid thead td{width:3.6em}.pkgrid th{font-weight:600;color:var(--mut);text-align:center}.pkgrid th small{display:block;font-weight:400}.pkgrid tbody th{text-align:start;white-space:nowrap}.pkg{display:grid;place-items:center;width:100%;min-width:0;height:36px;border-radius:8px;border:1px solid var(--line);font:inherit;font-weight:700;cursor:pointer;color:var(--ink);background:#fff}.pkg.l{background:color-mix(in srgb,var(--c) 14%,#fff)}.pkg.m{background:color-mix(in srgb,var(--c) 32%,#fff)}.pkg.h{background:var(--c);color:#fff;border-color:var(--c)}.pkg.z{color:var(--mut);background:none;border-style:dashed;cursor:default}.pkgn{font-size:12px;color:var(--mut);margin:4px 0 0}.pkd button:disabled,.pkd button[aria-disabled=true]{opacity:.45;cursor:help}.pkwhy{margin:8px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:14px;color:var(--ink);background:var(--bg)}.pkwhy b{color:var(--c)}.pkwhyb{display:inline-block;margin-top:6px;border:1px solid var(--c);color:var(--c);background:none;border-radius:99px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:32px}' +
     '.pkm{border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}.pkm .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:600}' +
     '.pkm .hd button{border:1px solid var(--line);background:#fff;border-radius:10px;width:34px;height:34px;cursor:pointer;font:inherit;color:var(--ink)}' +
     '.pkm .gr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.pkm .gr span{font-size:12px;color:var(--mut)}' +
@@ -304,8 +304,31 @@
         '</small><b>' + d.getDate() + '</b><small>' + (f ? '<span class="pkf">' + fillTxt(f) + '</span>' : cx ? '<span class="pkf">' + X('Closed ' + toT(sameDayCut()), 'سكّر ' + toT(sameDayCut())) + '</span>' : d.toLocaleDateString(LOC, { month: 'short' })) + '</small>' +
         (ok ? (function (p) { return '<span class="pksh" aria-hidden="true">' + p.map(function (v) { return '<i' + (v ? ' class="on"' : '') + '></i>'; }).join('') + '</span><span class="pksr">' + shapeTxt(p) + '</span>'; })(shape(d)) : '') + '</button>';
     }
-    D.innerHTML = out;
+    D.innerHTML = out; wkGrid();
   }
+  /* the week at a glance: real free times only, by part of the day; tap a square to go there */
+  function wkGrid() {
+    var g = pk.querySelector('.pkgrid');
+    if (!g) { g = document.createElement('details'); g.className = 'pkgrid'; g.innerHTML = '<summary>' + X('See the week at a glance', 'شوف الأسبوع كله') + '</summary><div class="pkgw"></div>'; D.insertAdjacentElement('afterend', g); }
+    var d0 = new Date(), parts, days, h, any; d0.setHours(0, 0, 0, 0); parts = [X('Morning', 'الصبح'), X('Afternoon', 'العصر'), X('Evening', 'المسا')], days = [], h, any = 0;
+    for (var i = 0; i < 7; i++) { var d = new Date(d0); d.setDate(d0.getDate() + i); var c = [0, 0, 0]; if (!(UNTIL && d > UNTIL)) { try { times(d).list.forEach(function (t) { var m = toMin(t); if (m != null) c[m < 720 ? 0 : m < 1020 ? 1 : 2]++; }); } catch (e) {} } days.push({ d: d, c: c }); any += c[0] + c[1] + c[2]; }
+    if (!any) { g.hidden = true; return; } g.hidden = false; var mx = Math.max.apply(null, days.map(function (x) { return Math.max(x.c[0], x.c[1], x.c[2]); }));
+    h = '<table><caption class="pksr">' + X('Free times this week, by part of the day', 'الأوقات الفاضية هالأسبوع حسب وقت اليوم') + '</caption><thead><tr><td></td>' + days.map(function (x, i) { return '<th scope="col">' + (i === 0 ? X('Today', 'اليوم') : x.d.toLocaleDateString(LOC, { weekday: 'short' })) + '<small>' + x.d.getDate() + '</small></th>'; }).join('') + '</tr></thead><tbody>';
+    parts.forEach(function (pn, k) {
+      h += '<tr><th scope="row">' + pn + '</th>' + days.map(function (x) { var n = x.c[k], r = n / mx, lv = n === 0 ? 'z' : r <= .34 ? 'l' : r <= .67 ? 'm' : 'h';
+        var lab = x.d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'short' }) + X(', ', '، ') + pn + ': ' + (n ? n + ' ' + X(n === 1 ? 'free time' : 'free times', n === 1 ? 'وقت فاضي' : n === 2 ? 'وقتين فاضيين' : n <= 10 ? 'أوقات فاضية' : 'وقت فاضي') : X('nothing free', 'ما في شي فاضي'));
+        return '<td>' + (n ? '<button type="button" class="pkg ' + lv + '" data-gd="' + iso(x.d) + '" data-gp="' + k + '" aria-label="' + esc(lab) + '" title="' + esc(lab) + '">' + n + '</button>' : '<span class="pkg z" role="img" aria-label="' + esc(lab) + '">·</span>') + '</td>'; }).join('') + '</tr>';
+    });
+    g.querySelector('.pkgw').innerHTML = h + '</tbody></table><p class="pkgn">' + X('Numbers are real free times right now. Darker means more choice.', 'الأرقام هي الأوقات الفاضية الحين. الأغمق يعني خيارات أكثر.') + '</p>';
+  }
+  pk.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-gd]'); if (!b) return; e.stopPropagation();
+    var pd = b.dataset.gd.split('-'), part = +b.dataset.gp; setDay(new Date(+pd[0], +pd[1] - 1, +pd[2]));
+    setTimeout(function () { var bt = [].slice.call(pk.querySelectorAll('.pkt [data-t]')).filter(function (x) { var m = toMin(x.dataset.t); return m != null && (m < 720 ? 0 : m < 1020 ? 1 : 2) === part; });
+      if (!bt.length) { var mo = pk.querySelector('.pkt [data-more]'); if (mo) { mo.click(); bt = [].slice.call(pk.querySelectorAll('.pkt [data-t]')).filter(function (x) { var m = toMin(x.dataset.t); return m != null && (m < 720 ? 0 : m < 1020 ? 1 : 2) === part; }); } }
+      (bt[0] || pk.querySelector('.pkt [data-t]') || pk).focus && (bt[0] || pk.querySelector('.pkt [data-t]')).focus(); }, 30);
+  }, true);
+
   function drawMonth() {
     var y = month.getFullYear(), m = month.getMonth(), first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
     var today = new Date(); today.setHours(0, 0, 0, 0);

@@ -966,3 +966,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built audit gap "discreet booking": every booking page form now has "Keep it private" / «خلّه خاص». When ticked, the request to the place adds "please message me only (no calls) and keep reminders plain, without the service name", and "Add to calendar" saves a neutral "Appointment" / «موعد» entry (CLASS:PRIVATE, no service or place name). Notes field is left untouched for the customer.
 - Tested EN 1280 / AR 390, axe 0; regressions t-bk, more, smoke, t-bkcard pass.
 - Running total: about 3470
+
+## 28 Dec round 138 (21:50 Dubai, booking page round)
+- Built audit gap "usually-free week grid" as PHONIEX's own take: "See the week at a glance" / «شوف الأسبوع كله» under the day picker — a 7-day × morning/afternoon/evening table of the place's REAL free times right now (no invented busyness), shaded relative to the busiest cell; tap a square to jump to that day and focus the first time in that part of the day. Accessible table with caption and spoken labels (Arabic plurals).
+- Tested EN 1280 / AR 390, axe 0, no overflow; regressions t-bk, more, t-why, t-until pass.
+- Running total: about 3470
