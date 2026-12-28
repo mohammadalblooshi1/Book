@@ -990,3 +990,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Duplicate check of the agents' top ideas against what is built: walk-in queue (builder walkin/wait sections), recall / book again (Time to book again .ics), special requests (builder "ready" section), question-led booking (assistant asks) — already covered; improve, don't add.
 - NEW → priority queue (next rounds): 1) "Pick your spot" — owner sketches simple spots (rooms, courts, tables, chairs) in the builder, customers tap one, taken ones greyed; 2) "Approve extra work" — owner sends an extra item with their own price for the customer to approve or decline in one tap, total updates (home & car services); 3) Booking = key — time-limited entry code shown on the request card for unstaffed courts/rooms (owner's own code, never generated as a real lock).
 - Running total: about 3530 (3470 + 60)
+
+## 29 Dec round 142 (01:50 Dubai, booking page round)
+- Queue item "Pick your spot" was already partly built (builder "Spaces to choose" + "Ask for this one"), so the existing section was improved instead of adding a second one: the owner writes "– Not available" / «– مو متوفر» (also closed, fully booked, under maintenance, مسكر، مليان…) and that space greys out with "Not available now" and can't be asked for; a returning visitor sees "★ Your spot last time" on the space they asked for before (kept only in their browser). No invented live occupancy. Builder note updated EN/AR.
+- Tested EN 1280 / AR 390, axe 0; regressions t-bk, more, smoke, t-rq pass.
+- Running total: about 3530

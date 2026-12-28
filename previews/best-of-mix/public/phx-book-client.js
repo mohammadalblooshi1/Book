@@ -1832,3 +1832,26 @@
   var box = document.createElement('div'); box.className = 'rqt'; box.innerHTML = html(r); box.onclick = function (e) { act(box, e); if (!get()) wrap.remove(); }; wrap.appendChild(box);
   var main = document.querySelector('main') || document.body; main.insertBefore(wrap, main.firstChild);
 })();
+
+/* ---------- Spaces: the owner can mark one unavailable in their own words; a returning visitor sees "your spot last time" ---------- */
+(function go() {
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', go); return; }
+  var bs = [].slice.call(document.querySelectorAll('[data-space]')); if (!bs.length) return;
+  var X = function (e, a) { return document.documentElement.lang === 'ar' ? a : e; };
+  var K = 'phxb_spot:' + location.pathname + ':' + ((window.PHXB || {}).name || ''), last = ''; try { last = localStorage.getItem(K) || ''; } catch (e) {}
+  var OFF = /\b(not available|unavailable|closed( today| for now)?|full today|fully booked|booked out|under maintenance)\b|مو متوفر|غير متاح|غير متوفر|مسكر|مليان|تحت الصيانة/i;
+  var st = document.createElement('style');
+  st.textContent = '.pspace.off{border-style:dashed;background:color-mix(in srgb,var(--line) 35%,#fff)}.pspace.off img{filter:grayscale(1)}.pspace [data-space][aria-disabled=true]{cursor:not-allowed;border-style:dashed;background:none}.pspace .plast{display:inline-block;margin:4px 0 0;font-size:12.5px;font-weight:700;color:var(--c)}';
+  document.head.appendChild(st);
+  bs.forEach(function (b) {
+    var card = b.closest('.pspace'); if (!card) return; var txt = [].map.call((card.querySelector('.psb') || card).querySelectorAll('b,i,p'), function (x) { return x.textContent; }).join(' · ');
+    if (OFF.test(txt)) { card.classList.add('off'); b.setAttribute('aria-disabled', 'true'); b.dataset.off = '1'; b.textContent = X('Not available now', 'مو متوفر الحين'); return; }
+    if (last && b.dataset.space === last) { var t = document.createElement('span'); t.className = 'plast'; t.textContent = X('★ Your spot last time', '★ مكانك المرة اللي طافت'); b.parentNode.insertBefore(t, b); }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-space]'); if (!b) return;
+    if (b.dataset.off) { e.stopImmediatePropagation(); e.preventDefault(); return; }
+    try { localStorage.setItem(K, b.dataset.space); } catch (er) {}
+  }, true);
+  new MutationObserver(function () { bs.forEach(function (b) { if (b.dataset.off && b.textContent !== X('Not available now', 'مو متوفر الحين')) b.textContent = X('Not available now', 'مو متوفر الحين'); }); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
