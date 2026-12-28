@@ -855,3 +855,12 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 28 Dec round 123 (06:50 Dubai, sections round)
 - Improved (not a new section; avoids a duplicate of sweep-ED "What it's like here, by the hour"): "Best times to visit" lines that start with when ("Weekend mornings", "Weekday evenings", "9:00–12:00", "4–7pm", "الصبح أيام الأسبوع", "الجمعة…") now show on the request card for a matching time: "Around your time: quieter, shorter wait · In their own words (Weekend mornings)." / "وقت موعدك …". Reads EN/AR day names, weekend (Sat–Sun) / weekdays (Mon–Fri), parts of the day and time ranges with am/pm; lines with no time cue never show. Builder note explains it (EN/AR). 10 unit cases; t-bt (new), t-prep, t-bkcard, t-desk, t-read, t-site, smoke, more pass; axe 0.
 - Running total: about 3312
+
+## 28 Dec round 124 (07:50 Dubai, research round)
+- Checked 86 new products (search results only; pages could not be opened; unverified/thin rows marked): sweep-EE clinics, dental, eye, physio, labs, mental health, vets (32), sweep-EF fitness & sports courts (30), sweep-EG car services (24).
+- Built:
+  - New section 83 "For now, we are at…" / "حالياً، مكاننا في…" (sweep-ED Amsterdam Museum idea, own version): first line "Until 31 January" / "لين 31 يناير" (EN/AR months, Arabic digits, or 2027-01-31), then the place and how to find it. The section hides itself after that day; the request card shows "Where for your visit: …" (or "By your day they are back at their usual place."); the chat's "where are you?" answers with the temporary place. Fits restaurants, hotels & tours, events, salons.
+  - "They will never" on the request card (sweep-EE dr.consulta idea; improves the built "Book only through" section instead of a new one): its "We never…" lines go onto the card with "Not sure a message is from them? Check with them first, on the number on this page." (EN/AR).
+- t-tmp, t-nv (new), t-only, t-bkcard, t-desk, t-read, t-site, t-corp-en, smoke, more pass; axe 0.
+- Priority queue adds: Been here before? first step (EE, 4th source), This one only runs … service windows (EE), Photos that help them plan (EG), Which days in your building? (EG), Drop it off outside hours (EG), Too many for one? party split (EF), Lights on from owner time (EF), Sizes section (EF).
+- Running total: about 3398
