@@ -995,3 +995,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Queue item "Pick your spot" was already partly built (builder "Spaces to choose" + "Ask for this one"), so the existing section was improved instead of adding a second one: the owner writes "– Not available" / «– مو متوفر» (also closed, fully booked, under maintenance, مسكر، مليان…) and that space greys out with "Not available now" and can't be asked for; a returning visitor sees "★ Your spot last time" on the space they asked for before (kept only in their browser). No invented live occupancy. Builder note updated EN/AR.
 - Tested EN 1280 / AR 390, axe 0; regressions t-bk, more, smoke, t-rq pass.
 - Running total: about 3530
+
+## 29 Dec round 143 (02:50 Dubai, owner tools round)
+- Built queue item "Approve extra work" (idea seen in Ride N Repair, unverified; PHONIEX's own take): approve.html. During a job the owner writes the extra work, THEIR OWN price, why, an optional photo link and their WhatsApp number, and gets one link. The customer sees it in their language and taps "Yes, go ahead" / "Call me first" / "No, not now" with an optional note; the answer goes straight back to the owner's WhatsApp. Nothing charged or stored; IDs masked. Complements the existing builder section "If we find something else" (the customer's rule chosen ahead of time).
+- Assistant: "approve extra work…", «شغل إضافي» open it in the side panel; also in the + menu.
+- Tested AR 390 / EN 1280 make + answer, axe 0, no overflow.
+- Running total: about 3530

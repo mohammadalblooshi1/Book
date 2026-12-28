@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approve extra work · PHONIEX</title>
+<meta name="claude:search" content="PHONIEX extra-work approval: during a job, the business sends one link with the extra item, its own price and a reason; the customer approves, declines or asks for a call in one tap and the answer goes back on WhatsApp. English and Emirati Arabic. Nothing is charged or stored on a server.">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FBF6EE;--card:#fff;--card2:#F6EBDC;--line:#EADBC6;--ink:#2A1A12;--mut:#6E5A4B;--or:#C2410C;--or2:#E0601A;--gold:#B7791F;--ok:#1F7A4D}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans Arabic',system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;line-height:1.15;margin:0}
+button,input{font:inherit}
+.w{max-width:720px;margin:auto;padding:0 max(16px,4vw) 40px}
+header{display:flex;align-items:center;gap:10px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-family:'Readex Pro',sans-serif}
+.logo img{width:32px;height:32px;border-radius:50%}.sp{flex:1}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:40px;padding:6px 12px;color:var(--ink);font-weight:600;cursor:pointer}
+h1{font-size:clamp(26px,5vw,38px);margin-top:6px}
+.lead{color:var(--mut);margin:8px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:.92em;margin:0 0 6px}
+.inp{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:8px 12px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) 44px;gap:8px;margin-bottom:8px;align-items:center}
+.x{min-height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mut);cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border:0;border-radius:14px;background:linear-gradient(100deg,#B3380A,var(--or) 55%,var(--or2));color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.gh{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.note{color:var(--mut);font-size:.88em;margin:8px 0 0}
+.vote{display:grid;gap:8px}
+.vb{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;text-align:start;width:100%;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.vb .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-weight:700}
+.vb[aria-pressed=true]{border-color:var(--ok);background:#EAF5EE}.vb[aria-pressed=true] .n{background:var(--ok);color:#fff}
+.bars{display:grid;gap:10px;margin-top:10px}
+.bar{display:grid;gap:4px}.bar .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.bar .tr{height:12px;border-radius:9px;background:var(--card2);overflow:hidden}.bar .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--or2));transition:width .5s}
+.bar.best .tr i{background:linear-gradient(90deg,#1F7A4D,#3FA36F)}.bar small{color:var(--mut)}
+.best-c{border:1px solid var(--ok);background:#EAF5EE;border-radius:14px;padding:12px;margin-top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:520px){.opt{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.item{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card2)}.item img{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin:0 0 10px}.price{font-family:'Readex Pro',sans-serif;font-size:1.5em;font-weight:700;color:var(--or)}.ans{display:grid;gap:8px;margin-top:12px}.ans .btn{width:100%}.btn.no{background:var(--card);color:#8A1C12;border:1px solid #E7B9B2}.done{border:1px solid var(--ok);background:#EAF5EE;border-radius:14px;padding:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a class="logo" href="home.html"><img src="phoenix-avatar-sm.webp" alt="" width="32" height="32"><span>PHONIEX</span></a><span class="sp"></span><button class="pill" id="lang" type="button">عربي</button></header>
+<main id="app"></main>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);const app=$('app');
+let L='en';try{const s=localStorage.getItem('phx_lang');if(s==='ar'||s==='en')L=s}catch(_){}
+const T={en:{h1:'Approve extra work',lead:'Found something else during the job? Send your customer one link. They see what it is, your price and why, and answer in one tap.',biz:'Your business name',item:'What is the extra work?',itemPh:'e.g. Replace the AC capacitor',price:'Your price',pricePh:'e.g. AED 150, or Free',why:'Why it is needed (optional)',whyPh:'e.g. The old one is swollen; the AC may stop again',photo:'Photo link (optional, https)',who:'Customer name (optional)',phone:'Your WhatsApp number for the answer',phonePh:'e.g. 971501234567',make:'Make the approval link',need:'Add the work, your price and your WhatsApp number.',link:'Approval link',copy:'Copy',copied:'Copied',wa:'Send on WhatsApp',priv:'Nothing is charged or stored by this page. The link carries only what you wrote.',hi:n=>n?'Hi '+n+', ':'Hi, ',ask:'we found something extra during the job. Please approve or decline here:',from:'Extra work from',yes:'Yes, go ahead',no:'No, not now',call:'Call me first',note:'Anything to add? (optional)',sent:'Your answer is ready to send on WhatsApp.',msgY:'I approve the extra work',msgN:'I decline the extra work',msgC:'Please call me before the extra work',err:'This link looks broken. Ask for it again.',price2:'Price',why2:'Why'},
+ar:{h1:'موافقة على شغل إضافي',lead:'لقيت شي ثاني وإنت تشتغل؟ ارسل للزبون رابط واحد. يشوف شو هو، وسعرك، وليش، ويرد بضغطة.',biz:'اسم شغلك',item:'شو الشغل الإضافي؟',itemPh:'مثلاً: تبديل مكثف المكيف',price:'سعرك',pricePh:'مثلاً: 150 درهم، أو مجاناً',why:'ليش يحتاج (اختياري)',whyPh:'مثلاً: القديم منفخ، والمكيف ممكن يوقف مرة ثانية',photo:'رابط صورة (اختياري، https)',who:'اسم الزبون (اختياري)',phone:'رقم الواتساب حقك عشان يوصلك الرد',phonePh:'مثلاً: 971501234567',make:'سو رابط الموافقة',need:'اكتب الشغل وسعرك ورقم الواتساب.',link:'رابط الموافقة',copy:'نسخ',copied:'انتسخ',wa:'ارسله على الواتساب',priv:'هالصفحة ما تخصم ولا تحفظ شي. الرابط فيه اللي كتبته بس.',hi:n=>n?'هلا '+n+'، ':'هلا، ',ask:'لقينا شي إضافي وإحنا نشتغل. وافق أو ارفض من هني:',from:'شغل إضافي من',yes:'إي، كمّلوا',no:'لا، مو الحين',call:'اتصلوا فيني أول',note:'تبي تضيف شي؟ (اختياري)',sent:'ردك جاهز ترسله على الواتساب.',msgY:'أوافق على الشغل الإضافي',msgN:'ما أوافق على الشغل الإضافي',msgC:'لو سمحتوا اتصلوا فيني قبل الشغل الإضافي',err:'الرابط شكله خربان. اطلبه مرة ثانية.',price2:'السعر',why2:'السبب'}};
+const t=k=>T[L][k];
+const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const unId=x=>String(x||'').replace(/\b784[-\s]?\d{4}[-\s]?\d{7}[-\s]?\d\b/g,'[ID removed]');
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+let job=null;try{const m=location.hash.match(/^#a=([A-Za-z0-9_-]+)/);if(m)job=dec(m[1])}catch(_){job={bad:1}}
+try{if(job&&job.l&&!localStorage.getItem('phx_lang'))L=job.l}catch(_){}
+let saved={};try{saved=JSON.parse(localStorage.getItem('phx_extra')||'{}')}catch(_){}
+function paint(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';$('lang').textContent=L==='ar'?'English':'عربي';job?answer():make()}
+$('lang').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('phx_lang',L);localStorage.setItem('phx_lang_v','2')}catch(_){}paint()};
+const fld=(id,lab,ph,v,dir)=>`<label for="${id}" style="margin-top:10px">${lab}</label><input class="inp" id="${id}" dir="${dir||'auto'}" placeholder="${esc(ph||'')}" value="${esc(v||'')}">`;
+function make(){app.innerHTML=`<h1>${t('h1')}</h1><p class="lead">${t('lead')}</p><div class="card">${fld('bz',t('biz'),'',saved.b)}${fld('it',t('item'),t('itemPh'))}${fld('pr',t('price'),t('pricePh'))}${fld('wy',t('why'),t('whyPh'))}${fld('ph',t('photo'),'https://…','', 'ltr')}${fld('cu',t('who'),'')}${fld('wn',t('phone'),t('phonePh'),saved.w,'ltr')}
+ <div class="row"><button type="button" class="btn" id="mk">${t('make')}</button></div><p class="note" id="mkn" role="status"></p><div id="share"></div><p class="note">${t('priv')}</p></div>`;
+ $('mk').onclick=()=>{const v=i=>unId($(i).value.trim());const o={b:v('bz'),i:v('it'),p:v('pr'),y:v('wy'),c:v('cu'),w:v('wn').replace(/\D/g,''),l:L};const ph=$('ph').value.trim();if(/^https:\/\/[^\s"'<>]+$/i.test(ph))o.f=ph;
+  if(!o.i||!o.p||o.w.length<8){$('mkn').textContent=t('need');return}$('mkn').textContent='';saved={b:o.b,w:o.w};try{localStorage.setItem('phx_extra',JSON.stringify(saved))}catch(_){}
+  const url=location.href.split('#')[0]+'#a='+enc(o);const msg=t('hi')(o.c)+t('ask')+'\n'+o.i+' · '+o.p+'\n'+url;
+  $('share').innerHTML=`<label for="url" style="margin-top:12px">${t('link')}</label><input class="inp" id="url" readonly dir="ltr" value="${esc(url)}"><div class="row"><button type="button" class="btn" id="cp">${t('copy')}</button><a class="btn gh" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">${t('wa')}</a></div>`;
+  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(url)}catch(_){$('url').select();document.execCommand('copy')}$('cp').textContent=t('copied')}}}
+function answer(){if(job.bad||!job.i){app.innerHTML=`<h1>${t('h1')}</h1><p class="lead">${t('err')}</p>`;return}
+ app.innerHTML=`<p class="lead" style="margin:0 0 4px">${t('from')} <b dir="auto">${esc(job.b||'')}</b></p><h1 dir="auto">${esc(job.i)}</h1><div class="card" style="margin-top:14px"><div class="item">${job.f?`<img src="${esc(job.f)}" alt="${esc(job.i)}">`:''}<div class="note" style="margin:0">${t('price2')}</div><div class="price" dir="auto">${esc(job.p)}</div>${job.y?`<div class="note">${t('why2')}</div><p dir="auto" style="margin:2px 0 0">${esc(job.y)}</p>`:''}</div>
+ <label for="nt" style="margin-top:12px">${t('note')}</label><input class="inp" id="nt" dir="auto" maxlength="140"><div class="ans"><button type="button" class="btn" data-a="Y">${t('yes')}</button><button type="button" class="btn gh" data-a="C">${t('call')}</button><button type="button" class="btn no" data-a="N">${t('no')}</button></div><div id="dn" role="status"></div><p class="note">${t('priv')}</p></div>`;
+ app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,nt=unId($('nt').value.trim());const txt=t('msg'+a)+': '+job.i+' · '+job.p+(nt?'\n'+nt:'');const u='https://wa.me/'+job.w+'?text='+encodeURIComponent(txt);
+  $('dn').innerHTML=`<div class="done">${t('sent')}<div class="row"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${t('wa')}</a></div><p class="note" dir="auto">${esc(txt)}</p></div>`;if(!window.open(u,'_blank','noopener'))location.href=u})}
+paint();
+}
+</script>
+</body>
+</html>
