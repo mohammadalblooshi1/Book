@@ -872,3 +872,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
   - During a "For now, we are at…" period, the arrive line's map link points to the temporary place.
 - Checked by eye EN/AR at 390; t-all (new, gen-multi builds a page with several sections), t-bkcard, t-desk, t-read, t-tell, t-move, t-txt, smoke, more pass; axe 0.
 - Running total: about 3398
+
+## 28 Dec round 126 (09:50 Dubai, sections round)
+- New section 84 "Sizes" / "المقاسات" (sweep-EF Legia Schools starter-kit idea, own version): up to 5 lines "Item: size, size, size" in the owner's words; people tap one size per item (tap again to clear), and the note gets "Sizes: Kids kit: 8–9y · Boots: 32" / "المقاسات: …". No body measurements, no prices. Fits gyms & sports, events, hotels & tours (shoes, gloves, kits, wetsuits, costumes).
+- Reuses the "How is it now?" signs layout; the signs handler now skips the Sizes block so the two never mix.
+- t-sz (new) EN/AR 390/1280 axe 0, sx 0; t-site, t-wear, t-taste, t-leave, t-only, smoke pass.
+- Running total: about 3398
