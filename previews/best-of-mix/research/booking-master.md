@@ -896,3 +896,12 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Builder share polish: "Share link" is now the main button (link icon), Download and Open full page are secondary; the old file-share button is gone. The link box adds "Send on WhatsApp" (opens WhatsApp with "Book with <business> here: <link>") and "Open it". Arabic labels added.
 - t-plink (link, copy, WhatsApp text, opened page at 390/1280, booking times) pass; errors [].
 - Running total: about 3470
+
+## 28 Dec (user requests): real AI booking assistant, professional homepage menu, audit of every request
+- User: "this kind of booking is like ChatGPT and Claude… how could it be better" / "If I want to ask something, it should be replied to me regarding booking stuff."
+  - New phx-ai.js: the assistant asks Claude through the artifact's own "sample" capability (declared on the artifact). Same instructions and JSON reply as the PHONIEX backend, now a booking expert: answers any booking question fully (how/when to book, what to bring, deposits, cancellations, comparing options, running bookings as an owner), never invents a place's prices/hours/contacts, and turns off-topic questions back to bookings. If Claude is not available it falls back to the built-in answers.
+- User: menu, contact, try assistant, sections, what's unique.
+  - Homepage menu: Who it's for · What it does · What's unique · How it works · Contact, plus a primary "Try the assistant" button; wraps to two rows on phones.
+  - New "Why PHONIEX is different" section (6 points, all true of the built product); the bento is now "What PHONIEX does".
+  - New "Contact PHONIEX" section: Ask the assistant now · Book a meeting with us (WhatsApp/email to be added once the user gives them).
+- research/user-ideas-audit.md: 54 user requests checked — 43 built, 6 partly, 2 blocked, 3 dropped by the user; top 12 gaps listed.

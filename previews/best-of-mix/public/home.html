@@ -227,6 +227,7 @@ h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-weight:
 .sum span{color:var(--dim)}
 .policy{background:#1F1A10;border:1px solid #4A3E22;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.88em;color:#E9DDBF}
 .done{color:var(--ok);font-weight:600;margin-top:10px}
+@media(max-width:860px){.hd .rooms{flex-wrap:wrap;overflow:visible;row-gap:2px}}.menu2 a.trybtn,.menu2 a.trybtn:visited{background:linear-gradient(100deg,#C2410C,#D9480F 60%,#E0601A);color:#fff!important;border-color:transparent;font-weight:600}.uqg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}.uq{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;text-decoration:none;color:inherit}.uq h3{font-size:1.1em;margin:0}.uq p{margin:6px 0 0;color:var(--mut);font-size:.95em}.uq .go{display:inline-block;margin-top:10px;color:var(--or2,#E0601A);font-weight:600;font-size:.92em}a.uq:hover{border-color:var(--gold,#E2A64B)}
 .feats{display:grid;gap:14px}
 .feat{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
 .feat .ic{width:40px;height:40px;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
@@ -519,11 +520,13 @@ h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-weight:
   <a class="logo" href="home.html" aria-label="PHONIEX Intelligence"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg><span><b data-en="PHONIEX">العنقاء</b><small>PHONIEX Intelligence</small></span></a>
   <nav class="rooms" aria-label="الأقسام" data-aria-en="Sections">
     <a href="#h-doors" data-en="Who it’s for">لمن؟</a>
-    <a href="#h-all" data-en="Why PHONIEX">ليش العنقاء</a>
+    <a href="#h-all" data-en="What it does">شو يسوي</a>
+    <a href="#h-uniq" data-en="What’s unique">شو اللي يميّزه</a>
     <a href="#h-story" data-en="How it works">شلون يشتغل</a>
+    <a href="#h-reach" data-en="Contact">تواصل</a>
   </nav>
   <div class="tools">
-    <span class="menu2"><a href="assistant.html" data-en="Assistant">المساعد</a><a class="wide" href="index.html" data-en="Book a meeting">احجز اجتماع</a></span>
+    <span class="menu2"><a class="trybtn" href="assistant.html" data-en="Try the assistant">جرّب المساعد</a><a class="wide" href="index.html" data-en="Book a meeting">احجز اجتماع</a></span>
     <button class="tbtn" id="bigA" aria-pressed="false" title="خط أكبر" aria-label="خط أكبر" data-aria-en="Larger text" data-en="Aa">أ+</button>
     <button class="tbtn" id="lang2" data-en="عربي">EN</button>
   </div>
@@ -643,7 +646,7 @@ h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-weight:
 
 <!-- Everything PHONIEX does: live tiles, guided by the phoenix -->
 <section class="sec g alt" id="h-all"><div class="in">
-  <h2 data-en="Why PHONIEX is different">ليش العنقاء مختلف</h2>
+  <h2 data-en="What PHONIEX does">شو يسوي العنقاء</h2>
   <p class="lead" data-en="One agent with many skills. Point at one and the phoenix tells you why it matters. You use them all inside the assistant.">وكيل واحد بمهارات واجد. أشّر على وحدة والعنقاء يخبرك ليش تفرق. وتستخدمها كلها داخل المساعد.</p>
   <div class="bento" id="bento">
     <div class="bguide" id="bGuide" aria-hidden="true"><img src="phoenix-avatar-sm.webp" alt="" width="44" height="44"><span id="bSay"></span></div>
@@ -693,6 +696,12 @@ h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-weight:
 
 
 <!-- One booking, start to finish -->
+<section class="sec g" id="h-uniq"><div class="in">
+  <h2 data-en="Why PHONIEX is different">ليش العنقاء مختلف</h2>
+  <p class="lead" data-en="Booking apps give you a calendar. PHONIEX gives you an agent that understands you.">تطبيقات الحجز تعطيك تقويم. العنقاء يعطيك وكيل يفهمك.</p>
+  <div class="uqg"><div class="uq"><h3 data-en="One agent, every booking">وكيل واحد لكل حجز</h3><p data-en="Ask anything about bookings in plain words, English or Emirati Arabic. It answers like a booking expert and sets things up for you.">اسأل أي شي عن الحجوزات بكلامك، بالإنجليزي أو بالإماراتي. يرد عليك مثل خبير حجوزات ويرتّبها لك.</p></div><div class="uq"><h3 data-en="Your booking page, built by chatting">صفحة حجزك، تسويها بالسوالف</h3><p data-en="Describe your business and your page appears. Add the sections that fit you, then send one link to your clients.">وصف شغلك وتطلع صفحتك. زيد الأقسام اللي تناسبك، وبعدين أرسل رابط واحد لعملائك.</p></div><div class="uq"><h3 data-en="Fits any business">يناسب أي شغل</h3><p data-en="Salons, clinics, restaurants, courts, events, schools, universities, hospitals, companies and government services, each with its own sections.">صالونات، عيادات، مطاعم، ملاعب، فعاليات، مدارس، جامعات، مستشفيات، شركات وخدمات حكومية، وكل واحد بأقسامه.</p></div><div class="uq"><h3 data-en="Honest from the first word">صريح من أول كلمة</h3><p data-en="It says it is an AI. A booking stays “request sent” until the place confirms, so nobody is told a time is booked when it is not.">يقول إنه ذكاء اصطناعي. والحجز يظل «طلب مرسل» لين يأكد المكان، فما حد ينقال له إن موعده محجوز وهو مب محجوز.</p></div><div class="uq"><h3 data-en="Private by design">الخصوصية من الأساس</h3><p data-en="It never asks for ID or passport numbers. For renewals it only needs the document type and the date.">ما يطلب أبداً رقم الهوية أو الجواز. للتجديد يكفيه نوع الوثيقة والتاريخ.</p></div><div class="uq"><h3 data-en="Reminders that respect you">تذكير يحترم وقتك</h3><p data-en="Three reminders at most, at the right times, in your language. Never more.">ثلاث تذكيرات بالكثير، في وقتها، وبلغتك. ولا وحدة زيادة.</p></div></div>
+  <div class="ctas" style="margin-top:22px"><a class="cta" href="assistant.html" data-en="Try the assistant">جرّب المساعد</a></div>
+</div></section>
 <section class="sec g alt" id="h-story"><div class="in">
   <div class="room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span data-en="How it works">شلون يشتغل</span></div>
   <h2 data-en="One message in, one reminder out">رسالة وحدة منك، وتذكير واحد مني</h2>
@@ -744,6 +753,15 @@ h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;font-weight:
 <style>.wish{max-width:640px;margin:22px auto 0;text-align:start}.wish .wl{display:block;font-weight:600;margin:0 0 8px;text-align:center}.wish .wb{display:flex;gap:8px;background:var(--card,#fff);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(107,70,40,.08)}.wish input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;padding:10px 14px;color:inherit;outline:0}.wish .wb:focus-within{border-color:var(--or,#B4500A);box-shadow:0 0 0 3px rgba(226,120,40,.18)}.wish .cta{white-space:nowrap;margin:0}.wish .wn{font-size:13px;color:var(--mut);text-align:center;margin:10px 0 0}@media(max-width:520px){.wish .wb{flex-direction:column;border-radius:20px}.wish .cta{width:100%}}</style>
 <script>(function(){var i=document.getElementById('wishIn'),f=document.getElementById('wish');if(!i||!f)return;var put=function(){i.placeholder=document.documentElement.lang==='en'?i.dataset.phEn:i.dataset.phAr};new MutationObserver(put).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});put();
 f.addEventListener('submit',function(e){if(!i.value.trim()){e.preventDefault();location.href='assistant.html';}});})();</script>
+<section class="sec g" id="h-reach"><div class="in">
+  <h2 data-en="Contact PHONIEX">تواصل ويا العنقاء</h2>
+  <p class="lead" data-en="Pick the way that suits you.">اختار الطريقة اللي تناسبك.</p>
+  <div class="uqg rch">
+    <a class="uq" href="assistant.html"><h3 data-en="Ask the assistant now">اسأل المساعد الحين</h3><p data-en="Any booking question, any time. It replies in seconds.">أي سؤال عن الحجز، في أي وقت. يرد عليك في ثواني.</p><span class="go" data-en="Open the assistant →">افتح المساعد ←</span></a>
+    <a class="uq" href="index.html"><h3 data-en="Book a meeting with us">احجز اجتماع ويانا</h3><p data-en="For a demo or to set PHONIEX up for your business.">عشان عرض أو نجهز العنقاء لشغلك.</p><span class="go" data-en="Pick a time →">اختار وقت ←</span></a>
+  </div>
+  <!-- Owner to add: WhatsApp number, email and reply hours here, once given. Do not invent them. -->
+</div></section>
 <div class="trust g"><div class="in">
   <!-- Owner to add: the name of who runs PHONIEX and the company licence number go here, once given. -->
   <p><b>PHONIEX Intelligence</b></p>
