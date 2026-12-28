@@ -851,3 +851,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
   - Bug: on Arabic pages "متى تسكرون" said "I don't have their hours" because the lookup only searched for the English heading; now reads "أوقات الدوام" too.
 - t-corp, t-corp-en, t-az, t-lead, t-bkcard, t-txt, smoke, more pass; axe 0.
 - Running total: about 3312
+
+## 28 Dec round 123 (06:50 Dubai, sections round)
+- Improved (not a new section; avoids a duplicate of sweep-ED "What it's like here, by the hour"): "Best times to visit" lines that start with when ("Weekend mornings", "Weekday evenings", "9:00–12:00", "4–7pm", "الصبح أيام الأسبوع", "الجمعة…") now show on the request card for a matching time: "Around your time: quieter, shorter wait · In their own words (Weekend mornings)." / "وقت موعدك …". Reads EN/AR day names, weekend (Sat–Sun) / weekdays (Mon–Fri), parts of the day and time ranges with am/pm; lines with no time cue never show. Builder note explains it (EN/AR). 10 unit cases; t-bt (new), t-prep, t-bkcard, t-desk, t-read, t-site, smoke, more pass; axe 0.
+- Running total: about 3312
