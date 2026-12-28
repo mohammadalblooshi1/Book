@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const errs=[];
+const p=await b.newPage({viewport:{width:1280,height:900}});await p.goto('http://localhost:3330/builder.html');await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(1000);
+await p.fill('#bName','Joy Events');await p.fill('#bType','Wedding and party planner');await p.fill('#bServices','Haircut - 45 min');await p.fill('#bHours',process.argv[3]||'Daily 9:00–21:00');await p.fill('#bPhone','+971500000000');
+await p.evaluate(()=>{document.querySelectorAll('details').forEach(d=>d.open=true)});await p.fill('#bPolicy',process.argv[4]||'We reply within 2 hours. نرد خلال ساعتين.');await p.click('#buildBtn');await p.waitForTimeout(2000);await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));await p.click('[data-sadd="before"]');await p.fill('#sBody',process.argv[5]);await p.click('#sOk');await p.waitForTimeout(600);const html=await p.evaluate(()=>document.getElementById('frame').srcdoc);
+fs.writeFileSync('/home/user/phoniexintelligence/public/_bk-test.html',html);fs.writeFileSync('/home/user/phoniexintelligence/public/_bk-test-ar.html',html.replace(/<html[^>]*>/,'<html lang="ar" dir="rtl">'));
+await b.close()})();

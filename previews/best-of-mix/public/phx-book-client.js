@@ -685,6 +685,20 @@
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok2, function () {}); 
       });
       tl.appendChild(tx); tl.appendChild(to);
+      /* invite your guests (events only): a ready invitation from the request; never the host's phone or address */
+      if (C.ev) {
+        var iv = document.createElement('button'); iv.type = 'button'; iv.className = 'pkw ccdk cciv'; iv.textContent = X('Invite your guests', 'اعزم ضيوفك');
+        iv.addEventListener('click', function () {
+          var sv = $('sv') ? $('sv').value : '', tm = $('tm').value, en = endOf(sv, tm), q = [C.name, C.city].filter(Boolean).join(' ');
+          var m = X('You are invited! ', 'أنت معزوم! ') + (sv ? sv + ' · ' : '') + (d ? dayName(d) : '') + ' ' + tm + (en ? '–' + en : '') + ' · ' + (C.name || '') +
+            (q ? '\n' + X('Map: ', 'الخريطة: ') + 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) : '') +
+            '\n(' + X('Booking requested; the time is final once ' + (C.name || 'they') + ' confirm.', 'الحجز طلب؛ الوقت يثبت لين يأكد ' + (C.name || 'المكان') + '.') + ')';
+          m = maskIds(m);
+          if (navigator.share) { navigator.share({ text: m }).catch(function () {}); return; }
+          window.open('https://wa.me/?text=' + encW(m), '_blank');
+        });
+        tl.appendChild(iv);
+      }
     })();
     cc.addEventListener('click', function (e) {
       var dp = e.target.closest('[data-depsent]');

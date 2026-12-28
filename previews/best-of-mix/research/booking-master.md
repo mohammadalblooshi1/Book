@@ -832,3 +832,12 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 28 Dec round 120 (03:50 Dubai, sections round)
 - New section 82 "Brands we work on" / "الماركات اللي نشتغل عليها" (sweep-DZ Mr. Appliance idea, own version; separate from "Brands we use"): the owner lists brands, other spellings after "/", with "– ask first" / "– we do not"; customers type their brand and get "Yes, Samsung is on their list" / "Bosch: they ask you to check with them first" / "Dyson: not on the brands they work on, by their list" / "Not on their list. Ask them before you come." Owner's list only; never asks for model or serial numbers, and typed numbers become "[number removed]". 2-letter brands (LG, HP, GE) match exactly; 2 letters typed with no exact match show nothing yet (no early "not on their list"). Fits home services & repairs and car services. EN/AR 390/1280; t-wbr, t-ins, t-areas, t-leave, t-site, smoke pass; axe 0.
 - Running total: about 3243
+
+## 28 Dec round 121 (04:50 Dubai, research round)
+- Checked 69 new products (search results only; pages could not be opened; unverified/thin rows marked): sweep-EB India, Pakistan, Philippines, Egypt (25), sweep-EC weddings & events worldwide (22), sweep-ED award-winning booking design 2023–2026 (22).
+- Built:
+  - "Ways to pay" becomes tappable (sweep-EB Bykea / Sastaticket / Dawaai / PlayPro idea, own version): "Tap how you will pay, so they know." / "اختار كيف بتدفع، عشان يعرفون."; the note gets "Will pay: Cash" / "بدفع: …". Example now "Cash – on the day / Card – at the counter / Bank transfer – before the visit"; owner note says never write card or bank numbers (EN/AR).
+  - "Invite your guests" / "اعزم ضيوفك" on event request cards only (sweep-DZ CenterEdge idea, own version): one tap shares "You are invited! … day time–end · business · Map: … (Booking requested; the time is final once they confirm.)". Never the host's phone or address. Dropped the "please bring" idea after testing: "Before you come" lines are the booker's jobs (e.g. guest list), not the guests'.
+- t-pay, t-inv, t-leave, t-site, t-langs, t-txt, t-read, t-desk, t-tell, t-bkcard, smoke, more pass; axe 0.
+- Priority queue adds: Who's coming, one by one (EB), They call you: call window + language (EB), Who you'll deal with (EC), Held while you decide (EC), Drop by on our open day (EC), What it's like here, by the hour (ED), For now, we're at… temporary place (ED), How much should they plan? (ED).
+- Running total: about 3312
