@@ -681,7 +681,7 @@ const PANEL_RE=[[/social (media )?(posts?|planner|plan)|(plan|schedule|write).{0
 function maskIds(t){return t.replace(/(?<!\d)784[-\s]?\d{4}[-\s]?\d{7}[-\s]?\d(?!\d)/g,'[ID number removed]').replace(/((?:passport|جواز(?:ي| السفر)?|emirates id|هويتي|الهوية|هوية)\s*(?:no\.?|number|num|رقم|#)?\s*[:：]?\s*)([A-Z]{0,2}\d{6,15})/gi,'$1[number removed]')}
 async function ask(text){text=text.trim();if(!text||busy)return;
  {const m=maskIds(text);if(m!==text){text=m;toast((window.PHX_LANG||'en')==='ar'?'حذفت الرقم':'Number removed',(window.PHX_LANG||'en')==='ar'?'للخصوصية ما أحفظ رقم الهوية أو الجواز. التاريخ يكفي.':'For your privacy I don’t keep ID or passport numbers. The date is enough.')}}
- for(const [re,src,t] of PANEL_RE)if(re.test(text)){q.value='';grow();sync();if(src)openPanel(src,t);else openSheet();return}
+ for(const [re,src,t] of PANEL_RE)if(re.test(text)){q.value='';grow();sync();let u=src;if(src==='builder.html'){const m=/\bfor (?:my|a|an|our)\s+([^.?!،]{2,40})$/i.exec(text)||/لـ\s*([^.?!،]{2,40})$/.exec(text)||/(?:حجز|حجوزات|الحجز)\s+(?:ل|حق|مال)\s*([^.?!،]{2,40})$/.exec(text);if(m)u+='?type='+encodeURIComponent(m[1].trim())}if(src)openPanel(u,t);else openSheet();return}
  if(!cur)cur={id:Date.now().toString(36),title:'New chat',msgs:[]};
  if(!chats.includes(cur))chats.unshift(cur);
  if(!cur.msgs.length)cur.title=text.slice(0,48);

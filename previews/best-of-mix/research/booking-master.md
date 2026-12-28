@@ -905,3 +905,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
   - New "Why PHONIEX is different" section (6 points, all true of the built product); the bento is now "What PHONIEX does".
   - New "Contact PHONIEX" section: Ask the assistant now · Book a meeting with us (WhatsApp/email to be added once the user gives them).
 - research/user-ideas-audit.md: 54 user requests checked — 43 built, 6 partly, 2 blocked, 3 dropped by the user; top 12 gaps listed.
+
+## 28 Dec round 129 (12:50 Dubai, sections round)
+- Audit gap #2 built: "Your kind of place" strip in the homepage business door — Salon, Clinic, Hospital, Restaurant, Sports court, Event planner, School, University, Car service, Company, Government service, Hotel & tours. Each opens the assistant (English or Emirati by page language), which opens the booking builder with that business type already filled in, so its fitting sections are suggested.
+- Assistant: "booking page for my X" / "صفحة حجز لـX" now passes X to the builder as its type.
+- Tested EN/AR 390/1280, axe 0; builder type filled for university, جامعة, مستشفى; no type for a plain request.
+- Running total: about 3470
