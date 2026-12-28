@@ -9,7 +9,8 @@
 
   // the script each booking page carries (kept as text so a downloaded page works on its own)
   window.PHXB_CLIENT = '';
-  fetch('/phx-book-client.js').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { window.PHXB_CLIENT = t; }).catch(function () {});
+  var viaTag = function () { if (window.PHXB_CLIENT) return; var sc = document.createElement('script'); sc.src = 'phx-client-text.js'; document.head.appendChild(sc); };
+  fetch('phx-book-client.js').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { window.PHXB_CLIENT = t; if (!t) viaTag(); }).catch(viaTag);
 
   var BREAKS = [['Lunch', 'استراحة الغدا'], ['Prayer', 'الصلاة'], ['Staff break', 'استراحة الموظفين'], ['Cleaning', 'التنظيف'], ['Team meeting', 'اجتماع الفريق']];
   var SEASONS = [['Ramadan', 'رمضان'], ['Eid', 'العيد'], ['National Day', 'اليوم الوطني'], ['Christmas', 'الكريسماس'], ['New Year', 'رأس السنة'], ['Diwali', 'ديوالي'], ['Lunar New Year', 'رأس السنة القمرية'], ['Summer', 'الصيف'], ['School holidays', 'إجازة المدارس'], ['Exam season', 'موسم الامتحانات'], ['Wedding season', 'موسم الأعراس'], ['Renovation', 'صيانة']];

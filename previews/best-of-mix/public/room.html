@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/i18n/ar-ae.js"></script><script src="/i18n.js"></script>
+<script src="i18n/ar-ae.js"></script><script src="phx-motion.js"></script>
+<script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Conversation</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
@@ -76,15 +77,15 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .doc p,.doc li{font-size:14px}.doc .meta{color:#6B5A4E;font-size:13px;margin:0}
 .doc table{width:100%;border-collapse:collapse;font-size:14px}.doc td,.doc th{border:1px solid #E5D9CC;padding:6px 8px;text-align:start}
 </style>
-<link rel="stylesheet" href="/phx-dawn.css">
-<link rel="canonical" href="https://phoniexintelligence.com/room.html"><link rel="icon" href="/icon.svg"><meta property="og:image" content="https://phoniexintelligence.com/og-image.png">
+<link rel="stylesheet" href="phx-dawn.css">
+<link rel="canonical" href="https://phoniexintelligence.com/room.html"><link rel="icon" href="icon.svg"><meta property="og:image" content="https://phoniexintelligence.com/og-image.png">
 </head>
 <body data-pg="room">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M118 262 L96 270 M134 230 L110 236 M150 200 L128 202 M168 170 L148 170 M186 140 L168 138 M150 236 L170 244 M168 206 L190 212 M186 176 L206 180 M202 146 L220 148" stroke="#8A4E00" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
 <div class="app">
-<div class="top"><a class="logo" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a></div>
+<div class="top"><a class="logo" href="home.html"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a></div>
 <p class="err" id="setup" hidden style="padding:12px 16px;margin:0">This page isn't connected yet. Paste your Apps Script link into SCRIPT_URL.</p>
-<div id="soon" class="empty" hidden><b style="color:var(--ink,#fff);font-size:18px">This page opens soon</b><br>The meeting room isn't open yet. Until then, the assistant can keep your appointment and remind you.<p style="margin:16px 0 0"><a class="btn" href="/assistant.html">Talk to the assistant</a></p></div>
+<div id="soon" class="empty" hidden><b style="color:var(--ink,#fff);font-size:18px">This page opens soon</b><br>The meeting room isn't open yet. Until then, the assistant can keep your appointment and remind you.<p style="margin:16px 0 0"><a class="btn" href="assistant.html">Talk to the assistant</a></p></div>
 <div id="bad" class="empty" hidden><b>Link not found.</b><br>Please use the personal link from your email.</div>
 <div id="ok" class="pane" hidden>
 <div class="head"><h1 id="cname"></h1><p id="cwhen"></p><p id="cmembers"></p>
@@ -245,7 +246,7 @@ function showMinutes(){const m=minutes;partWho=null;$('minOut').innerHTML=`<div 
 load();
 }
 </script>
-<script src="/phx-room-kind.js"></script>
-<script src="/phx-live-tasks.js"></script>
+<script src="phx-room-kind.js"></script>
+<script src="phx-live-tasks.js"></script>
 </body>
 </html>

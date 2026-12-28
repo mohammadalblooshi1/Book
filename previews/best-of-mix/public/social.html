@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>try{if(self!==top)document.documentElement.classList.add("inpanel")}catch(_){}</script>
-<script src="/i18n/ar-ae.js"></script><script src="/i18n.js"></script>
+<script src="i18n/ar-ae.js"></script><script src="phx-motion.js"></script>
+<script src="i18n.js"></script>
 <title>Social posts · PHONIEX Intelligence</title>
 <meta name="description" content="Plan, write and schedule your social media posts in one place, in English or Emirati Arabic, with an AI helper for ideas and better writing, and see which posts work best.">
 <meta name="theme-color" content="#0B0806">
-<link rel="icon" href="/icon.svg">
+<link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -144,7 +145,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .wk5{display:grid;gap:8px;margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="/phx-dawn.css">
+<link rel="stylesheet" href="phx-dawn.css">
 <link rel="canonical" href="https://phoniexintelligence.com/social.html"><meta property="og:image" content="https://phoniexintelligence.com/og-image.png">
 </head>
 <body class="pg-social">
@@ -155,9 +156,9 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 </defs></svg>
 
 <header class="top g"><div class="in">
- <a class="logo" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX</a><span class="tag">Social</span>
+ <a class="logo" href="home.html"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX</a><span class="tag">Social</span>
  <span class="sp"></span>
- <a class="lnk" href="/assistant.html">PHONIEX AI</a>
+ <a class="lnk" href="assistant.html">PHONIEX AI</a>
 </div></header>
 
 <main class="g"><div class="in">
@@ -428,7 +429,7 @@ $('chs').onclick=e=>{const c=e.target.closest('[data-cn]');if(c)return openConne
  const b=e.target.closest('[data-mc]');if(!b)return;const k=b.dataset.mc;if(S.mine.includes(k))delete S.conn[k];S.mine=S.mine.includes(k)?S.mine.filter(x=>x!==k):[...S.mine,k];pick=new Set([...pick].filter(x=>S.mine.includes(x)));if(!pick.size&&S.mine.length)pick.add(S.mine[0]);save();drawChannels();drawPick();drawCounts()};
 
 /* reminders at the planned time (while open) */
-function notify(msg){toast(msg);try{if('Notification'in window&&Notification.permission==='granted')new Notification('PHONIEX Social',{body:msg,icon:'/icon.svg'})}catch(_){}}
+function notify(msg){toast(msg);try{if('Notification'in window&&Notification.permission==='granted')new Notification('PHONIEX Social',{body:msg,icon:'icon.svg'})}catch(_){}}
 function remind(p){const rest=p.ch.filter(k=>!isConn(k));if(rest.length)notify(L('Time to post on ','وقت النشر في ')+rest.map(k=>chOf(k).n).join(', ')+': '+p.text.slice(0,70))}
 function publish(p){const ac=p.ch.filter(isConn);if(!ac.length)return postNow(p.id);
  p.auto=ac;p.wait=false;const rest=p.ch.filter(k=>!isConn(k));if(!rest.length){p.st='p';p.postedAt=Date.now()}else{p.ch=rest;p.told=true;S.posts.push({...p,id:p.id+'a',ch:ac,st:'p',postedAt:Date.now(),res:{}});delete p.auto}

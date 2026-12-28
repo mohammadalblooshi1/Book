@@ -10,7 +10,7 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.PHX_anim = function (cv, o) {
     o = o || {};
-    var img = new Image(), ready = false; img.decoding = 'async'; img.onload = function () { ready = true; }; img.src = o.src || '/phoenix-cut.webp';
+    var img = new Image(), ready = false; img.decoding = 'async'; img.onload = function () { ready = true; }; img.src = o.src || 'phoenix-cut.webp';
     var ctx = cv.getContext('2d'), st = o.state || 'idle', t0 = performance.now(), raf = 0, live = true;
     var pre = document.createElement('canvas'), warp = document.createElement('canvas'), preK = 0;
     var blinkAt = 1.2, mouth = 0, mouthT = 0, beatV = 0, parts = [], dpr = o.dpr || Math.min(2, window.devicePixelRatio || 1);

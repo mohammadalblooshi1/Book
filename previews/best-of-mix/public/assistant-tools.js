@@ -90,7 +90,7 @@ function notify(title, body, tag, onClick) {
   A.toast(title, body, onClick);
   try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate([200, 100, 200]); } catch (_) {}
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
-  const opt = { body, tag: tag || uid(), icon: '/icon.svg', badge: '/icon.svg', data: { url: '/assistant.html' } };
+  const opt = { body, tag: tag || uid(), icon: 'icon.svg', badge: 'icon.svg', data: { url: 'assistant.html' } };
   const r = A.swReg; if (r) r.showNotification(title, opt).catch(() => {}); else { try { new Notification(title, opt); } catch (_) {} }
 }
 

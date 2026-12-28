@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="/i18n/ar-ae.js"></script><script src="/phx-motion.js"></script>
-<script src="/i18n.js"></script>
-<script src="/phx-anim.js"></script>
-<script src="/phx-talk.js"></script>
+<script src="i18n/ar-ae.js"></script><script src="phx-motion.js"></script>
+<script src="i18n.js"></script>
+<script src="phx-anim.js"></script>
+<script src="phx-talk.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="manifest" href="/assistant.webmanifest"><meta name="theme-color" content="#0B0806"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="assistant.webmanifest"><meta name="theme-color" content="#0B0806"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>PHONIEX AI</title>
 <meta name="description" content="PHONIEX AI: create forms, reminders and appointments by typing or speaking.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
@@ -193,15 +193,15 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
 .nav .ng{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:14px 12px 4px}
 .nav .ng:first-child{padding-top:4px}
 </style>
-<link rel="stylesheet" href="/phx-dawn.css">
-<link rel="canonical" href="https://phoniexintelligence.com/assistant.html"><link rel="icon" href="/icon.svg"><meta property="og:image" content="https://phoniexintelligence.com/og-image.png">
+<link rel="stylesheet" href="phx-dawn.css">
+<link rel="canonical" href="https://phoniexintelligence.com/assistant.html"><link rel="icon" href="icon.svg"><meta property="og:image" content="https://phoniexintelligence.com/og-image.png">
 </head>
 <body class="pg-chat">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
 <div class="app">
 <aside class="side" id="side" aria-label="PHONIEX menu">
  <div class="shead">
-  <a class="brand" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX</a>
+  <a class="brand" href="home.html"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX</a>
   <button class="round" id="searchBtn" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
  </div>
  <input id="search" placeholder="Search your chats and items" hidden style="margin:0 6px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px">
@@ -599,7 +599,7 @@ function fire(it,s,a){const o=it.data,ar=AR.test(o.title||'');
  try{window.PHX_onFire&&window.PHX_onFire(it,s,a)}catch(_){}
  toast(title,body,()=>showUpcoming());try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}
  if(!('Notification' in window)||Notification.permission!=='granted')return;
- const opt={body,tag:it.id+'-'+a,icon:'/icon.svg',badge:'/icon.svg',renotify:true,data:{url:'/assistant.html'}};
+ const opt={body,tag:it.id+'-'+a,icon:'icon.svg',badge:'icon.svg',renotify:true,data:{url:'assistant.html'}};
  if(swReg)swReg.showNotification(title,opt).catch(()=>{});else{try{new Notification(title,opt)}catch(_){}}}
 const alertsFor=(it,s)=>{const a=it.data.alerts&&it.data.alerts.length?it.data.alerts:[0];try{return window.PHX_alerts?window.PHX_alerts(it,s,a):a}catch(_){return a}};
 function checkDue(){const now=Date.now(),fired=LS.get('phx_fired',{});let changed=false;
@@ -656,7 +656,7 @@ const SKMAP={talk:'voice',voice:'voice',occ:'book',appt:'book',meet:'book',rem:'
 const skOff=()=>{try{return (JSON.parse(localStorage.getItem('phx_skills')||'{}')||{}).off||{}}catch(_){return {}}};
 function tilesHtml(){return TOOLS.filter(x=>x[0]==='g'||!SKMAP[x[0]]||!skOff()[SKMAP[x[0]]]).map(x=>x[0]==='g'?`<div class="tgrp">${esc(x[1])}</div>`:`<button type="button" class="tile${x[5]?' new':''}" data-tool="${x[0]}"><span class="ti"><svg class="i" viewBox="0 0 24 24"><path d="${IC[x[1]]}"/></svg></span><span><b>${esc(x[2])}${x[5]?'<em class="nb">New</em>':''}</b><small>${esc(x[3])}</small></span></button>`).join('')}
 function openPanel(src,title){closeSheet();closeSide();$('panelT').textContent=title;const f=$('panelF');if(f.dataset.src!==src){f.src=src;f.dataset.src=src}$('panel').hidden=false;$('panelBack').focus()}
-$('panelF').addEventListener('load',()=>{try{const d=$('panelF').contentDocument;d.querySelectorAll('a[href*="assistant.html"],a[href="/"],a[href="home.html"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();closePanel()}))}catch(_){}});
+$('panelF').addEventListener('load',()=>{try{const d=$('panelF').contentDocument;d.querySelectorAll('a[href*="assistant.html"],a[href="home.html"],a[href="home.html"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();closePanel()}))}catch(_){}});
 function closePanel(){$('panel').hidden=true;q.focus()}
 $('panelBack').onclick=closePanel;
 function openSheet(){$('sheetTiles').innerHTML=tilesHtml();$('sheet').hidden=false;$('sheetX').focus()}
@@ -870,7 +870,7 @@ $('vImp').onchange=async()=>{const f=$('vImp').files[0];$('vImp').value='';if(!f
 /* ---------- start ---------- */
 chats.forEach(c=>c.msgs=c.msgs.filter(m=>!m.loading));
 renderSide();render();sync();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').then(r=>{swReg=r}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
 /* hooks for assistant-tools.js (renewals, ready-check, activity log, settings…) */
 window.PHX_A={get items(){return items},set items(v){items=v},get cur(){return cur},get swReg(){return swReg},save,saveItem,toast,ask,render,showSaved,showUpcoming,closeSide,localAnswer,whenFrom,normAr,startOf,whenTxt,askNotify,upcoming,esc,LS,uaeNow,ymd,pad,
  page(title,v){view=v||'tools';cur=null;$('title').textContent=title;$('pinBtn').hidden=true;closeSide();const inner=$('inner');inner.innerHTML='';$('chat').scrollTop=0;const d=document.createElement('div');inner.append(d);return d},
@@ -884,11 +884,11 @@ function boot(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 }
 </script>
-<script src="/assistant-tools.js"></script>
-<script src="/phx-skills.js"></script>
-<script src="/phx-brief.js"></script>
-<script src="/phx-approve.js"></script>
+<script src="assistant-tools.js"></script>
+<script src="phx-skills.js"></script>
+<script src="phx-brief.js"></script>
+<script src="phx-approve.js"></script>
 <script>document.getElementById('talkBtn').onclick=()=>window.PHX_talk&&PHX_talk();addEventListener('load',()=>{if(location.hash==='#talk'&&window.PHX_talk)PHX_talk()})</script>
-<script src="/phx-arrive.js"></script>
+<script src="phx-arrive.js"></script>
 </body>
 </html>

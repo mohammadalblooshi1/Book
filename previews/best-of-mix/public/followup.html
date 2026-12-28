@@ -3,7 +3,8 @@
 <head>
 <script>try{if(self!==top)document.documentElement.classList.add("inpanel")}catch(_){}</script>
 <meta charset="utf-8">
-<script src="/i18n/ar-ae.js"></script><script src="/i18n.js"></script>
+<script src="i18n/ar-ae.js"></script><script src="phx-motion.js"></script>
+<script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Follow-up agent · PHONIEX Intelligence</title>
 <meta name="description" content="After a client books, PHONIEX plans the WhatsApp and email reminders and follow-ups, writes them for you, and gives you a daily brief. You send each message yourself.">
@@ -99,15 +100,15 @@ html[dir=rtl] .nav .logo{margin-right:0;margin-left:auto}
 @media(max-width:860px){.head,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}form .g{grid-template-columns:minmax(0,1fr)}.nav a.l{display:none}}
 </style>
-<link rel="stylesheet" href="/phx-dawn.css">
-<link rel="canonical" href="https://phoniexintelligence.com/followup.html"><link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="phx-dawn.css">
+<link rel="canonical" href="https://phoniexintelligence.com/followup.html"><link rel="icon" href="icon.svg">
 </head>
 <body data-pg="followup">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M188 92 C176 74 180 56 194 44 C194 60 202 68 206 80 Z" fill="url(#gff)" opacity=".85"/><path d="M240 74 C252 70 262 72 272 80 C260 82 252 90 246 100 Z" fill="url(#gff)" opacity=".85"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/><path d="M224 82 L232 68" stroke="#FFF3C4" stroke-width="5" stroke-linecap="round"/></g></defs></svg>
 
 <header>
  <div class="wrap">
-  <nav class="nav"><a class="logo" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a><a class="l" href="assistant.html">PHONIEX AI</a><a class="l" href="inbox.html">Inbox</a></nav>
+  <nav class="nav"><a class="logo" href="home.html"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX Intelligence</a><a class="l" href="assistant.html">PHONIEX AI</a><a class="l" href="inbox.html">Inbox</a></nav>
   <div class="head">
    <div>
     <h1>Follow-up agent</h1>
@@ -202,7 +203,7 @@ const localYmd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const AR=window.PHX_LANG!=='en';
 const L=(en,ar)=>AR?ar:en; /* page language: Emirati Arabic first, English second */
 const LOC=ar=>ar?'ar-AE-u-nu-latn':'en-GB'; /* one digit style (0-9) across the page */
-const S=Object.assign({biz:'',phone:'',email:'',lang:AR?'ar':'en',feed:'',book:location.origin+'/index.html',days:3,steps:{confirm:true,day:true,hour:true,thanks:true,follow:true},eve:false,eveAt:'20:30'},LS.get('phx_fu_set',{}));
+const S=Object.assign({biz:'',phone:'',email:'',lang:AR?'ar':'en',feed:'',book:new URL('index.html',location.href).href+'',days:3,steps:{confirm:true,day:true,hour:true,thanks:true,follow:true},eve:false,eveAt:'20:30'},LS.get('phx_fu_set',{}));
 let B=LS.get('phx_fu_books',null);
 const save=()=>{LS.set('phx_fu_books',B);LS.set('phx_fu_set',S)};
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)};
@@ -322,8 +323,8 @@ function brief(all){const t=new Date(),today=localYmd(t);
  $('bDate').textContent=t.toLocaleDateString(LOC(AR),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  $('nMeet').textContent=meet.length;$('nNow').textContent=now.length;$('nLate').textContent=late.length;$('nWeek').textContent=week.length;
  $('lateBox').classList.toggle('warn',late.length>0);
- const lines=AR?[`ملخص PHONIEX اليومي${S.biz?' · '+S.biz:''}`,$('bDate').textContent,'',`مواعيد اليوم: ${meet.length}`,...meet.map(b=>`- ${fmtTime(b.start,true)} ${nameOf(b,true)}${b.svc?' ('+svcOf(b,true)+')':''}`),'',`رسايل ترسلها الحين: ${now.length}`,`متأخرة: ${late.length}`,...late.slice(0,5).map(x=>`- ${nameOf(x.b,true)}: ${NAMES[x.k][1]}`),...(dec.length?[`إلغاءات تنتظر قرارك عن الرسوم: ${dec.length}`]:[]),`متابعات هالأسبوع: ${week.length}`,'','افتح وكيل المتابعة: '+location.origin+'/followup.html']
-  :[`PHONIEX daily brief${S.biz?' · '+S.biz:''}`,$('bDate').textContent,'',`Meetings today: ${meet.length}`,...meet.map(b=>`- ${fmtTime(b.start,false)} ${b.name}${b.svc?' ('+b.svc+')':''}`),'',`Messages to send now: ${now.length}`,`Overdue: ${late.length}`,...late.slice(0,5).map(x=>`- ${x.b.name}: ${NAMES[x.k][0]}`),...(dec.length?[`Cancellations waiting for your fee choice: ${dec.length}`]:[]),`Follow-ups this week: ${week.length}`,'','Open your follow-up agent: '+location.origin+'/followup.html'];
+ const lines=AR?[`ملخص PHONIEX اليومي${S.biz?' · '+S.biz:''}`,$('bDate').textContent,'',`مواعيد اليوم: ${meet.length}`,...meet.map(b=>`- ${fmtTime(b.start,true)} ${nameOf(b,true)}${b.svc?' ('+svcOf(b,true)+')':''}`),'',`رسايل ترسلها الحين: ${now.length}`,`متأخرة: ${late.length}`,...late.slice(0,5).map(x=>`- ${nameOf(x.b,true)}: ${NAMES[x.k][1]}`),...(dec.length?[`إلغاءات تنتظر قرارك عن الرسوم: ${dec.length}`]:[]),`متابعات هالأسبوع: ${week.length}`,'','افتح وكيل المتابعة: '+new URL('followup.html',location.href).href+'']
+  :[`PHONIEX daily brief${S.biz?' · '+S.biz:''}`,$('bDate').textContent,'',`Meetings today: ${meet.length}`,...meet.map(b=>`- ${fmtTime(b.start,false)} ${b.name}${b.svc?' ('+b.svc+')':''}`),'',`Messages to send now: ${now.length}`,`Overdue: ${late.length}`,...late.slice(0,5).map(x=>`- ${x.b.name}: ${NAMES[x.k][0]}`),...(dec.length?[`Cancellations waiting for your fee choice: ${dec.length}`]:[]),`Follow-ups this week: ${week.length}`,'','Open your follow-up agent: '+new URL('followup.html',location.href).href+''];
  const rep=lines.join('\n');brief.text=rep;
  const ph=waNum(S.phone);const wa=$('briefWa');wa.href=ph?`https://wa.me/${ph}?text=${encodeURIComponent(rep)}`:'#';
  $('briefMail').href=`mailto:${encodeURIComponent(S.email||'')}?subject=${encodeURIComponent(L('PHONIEX daily brief','ملخص PHONIEX اليومي'))}&body=${encodeURIComponent(rep)}`;

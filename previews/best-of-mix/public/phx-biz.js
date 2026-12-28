@@ -38,7 +38,7 @@ function render(q){const box=$('#bDemo');if(!box)return;q=(q||'').trim();if(!q){
  box.innerHTML=`<div><h4>${T.bp}<small>${T.st}</small></h4><div class="bk-n">${esc(nm)}</div>${d.s.map((x,i)=>`<div class="bk-s${i?'':' on'}">${esc(x[0])}<span>${esc(x[1])}</span></div>`).join('')}<div class="bk-t"><i>10:00</i><i class="on">16:30</i><i>19:00</i></div></div>
  <div><h4>${T.wa}</h4><div class="wa"><p class="me">${esc(d.q)}</p><p>${esc(d.a)}</p></div></div>
  <div><h4>${T.rm}</h4><div class="rm"><div><i>1</i><p style="margin:0"><b>${esc(d.r[0])}</b><span>${esc(d.r[1])}</span></p></div><div><i>2</i><p style="margin:0"><b>${esc(d.r2[0])}</b><span>${esc(d.r2[1])}</span></p></div></div></div>
- <p class="bnote">${T.note} <a href="/builder.html?type=${encodeURIComponent(q)}">${T.build}</a></p>`;
+ <p class="bnote">${T.note} <a href="builder.html?type=${encodeURIComponent(q)}">${T.build}</a></p>`;
  box.hidden=false;
  document.querySelectorAll('#bChips button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===q)));}
 function chips(){const c=$('#bChips');if(!c)return;const L=isEn()?'en':'ar';c.innerHTML=CH[L].map(x=>`<button type="button">${x}</button>`).join('');

@@ -3,8 +3,8 @@
 <head>
 <script>try{if(self!==top)document.documentElement.classList.add("inpanel")}catch(_){}</script>
 <meta charset="utf-8">
-<script src="/i18n/ar-ae.js"></script><script src="/phx-motion.js"></script>
-<script src="/i18n.js"></script>
+<script src="i18n/ar-ae.js"></script><script src="phx-motion.js"></script>
+<script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PHONIEX Builder</title>
 <meta name="description" content="Build your own booking page with PHONIEX: describe your business, see it live, change it by chatting, then share it.">
@@ -60,6 +60,8 @@ textarea.inp{resize:vertical;min-height:84px}
 .colors button.on{border-color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 16px;font-weight:600;background:linear-gradient(100deg,#D9480F,var(--or) 50%,var(--or2));color:#fff;min-height:44px}
 .btn.ghost{background:transparent;border:1px solid #5A3A28}
+.plbox{border:1px solid var(--line,#EADBC6);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--card2,#F8F0E4)}.plh{margin:0 0 8px;font-weight:600}.plrow{display:flex;gap:8px}.plrow .inp{flex:1;min-width:0;font-size:14px}.pln{margin:8px 0 0;font-size:13px;color:var(--mut)}
+
 .btn:disabled{opacity:.5}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .log{display:flex;flex-direction:column;gap:10px;margin-top:6px}
@@ -91,14 +93,14 @@ summary{cursor:pointer;font-weight:600}
 .undo{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;z-index:60;display:flex;align-items:center;gap:14px;background:#2A1A10;color:#FBF6EE;border-radius:999px;padding:10px 10px 10px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px;max-width:calc(100vw - 32px)}.undo[hidden]{display:none}.undo span{white-space:nowrap}.undo button{border:0;background:#E2A64B;color:#2A1A10;font:inherit;font-weight:700;border-radius:999px;padding:8px 16px;cursor:pointer}
 .more{border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin:6px 0 14px}.more[open]{padding-bottom:12px}.more>summary{cursor:pointer;list-style:none;padding:10px 0;font-weight:600;display:flex;gap:8px;align-items:center}.more>summary::-webkit-details-marker{display:none}.more>summary:before{content:'+';display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-weight:700}.more[open]>summary:before{content:'–'}.more>summary small{color:var(--mut);font-weight:400}
 </style>
-<link rel="stylesheet" href="/phx-dawn.css">
-<link rel="canonical" href="https://phoniexintelligence.com/builder.html"><link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="phx-dawn.css">
+<link rel="canonical" href="https://phoniexintelligence.com/builder.html"><link rel="icon" href="icon.svg">
 </head>
 <body class="pg-build">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gfv" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9A5A00"/><stop offset=".35" stop-color="#E89B12"/><stop offset=".7" stop-color="#FFD45E"/><stop offset="1" stop-color="#FFF3C4"/></linearGradient><linearGradient id="gff" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient><g id="bot"><path d="M206 66 C190 40 200 16 222 2 C220 24 232 34 232 52 C240 40 246 30 246 18 C262 42 258 70 238 88 Z" fill="url(#gff)"/><path d="M92 336 C78 244 120 140 236 60 C246 150 214 246 112 326 Z" fill="url(#gfv)"/><path d="M66 372 L224 82" stroke="#7A4400" stroke-width="7" stroke-linecap="round"/></g></defs></svg>
 <div class="app">
  <div class="top">
-  <a class="brand" href="/"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX</a><span class="tag">Builder</span>
+  <a class="brand" href="home.html"><svg viewBox="0 0 300 380" aria-hidden="true"><use href="#bot"/></svg>PHONIEX</a><span class="tag">Builder</span>
   <span class="sp" data-phx-tools></span>
   <a class="round" href="assistant.html" aria-label="Assistant"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="lbl">PHONIEX AI</span></a>
   <button class="round" id="newBtn" type="button" aria-label="New page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">New page</span></button>
@@ -140,7 +142,7 @@ summary{cursor:pointer;font-weight:600}
     <div id="chat" hidden>
      <h1 id="pTitle">Your booking page</h1>
      <p class="sub">Ask for any change: colours, text, services, photos style, Arabic version…</p>
-     <div class="row" style="margin:0 0 10px"><button class="btn" id="dl"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</button><button class="btn ghost" id="openNew">Open full page</button><button class="btn ghost" id="share">Share</button></div>
+     <div class="row" style="margin:0 0 10px"><button class="btn" id="dl"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</button><button class="btn ghost" id="openNew">Open full page</button><button class="btn ghost" id="share">Share</button><button class="btn ghost" id="plink">Preview link</button></div><div class="plbox" id="plBox" hidden><p class="plh">Send this link so your clients can open your booking page.</p><div class="plrow"><input class="inp" id="plUrl" readonly dir="ltr" aria-label="Preview link"><button class="btn" id="plCopy">Copy</button></div><p class="pln" id="plNote">It carries your page’s details and sections inside the link itself. If you change the page, make a new link.</p></div>
      <button class="btn ghost" id="editBtn" style="margin-top:4px">Edit details</button>
      <div class="log" id="log"></div>
      <div class="chips" id="chips"></div>
@@ -158,7 +160,7 @@ summary{cursor:pointer;font-weight:600}
   </section>
  </div>
 </div>
-<script src="/phx-book-builder.js"></script>
+<script src="phx-book-builder.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -577,6 +579,19 @@ function tab(t){$('body').className='body '+(t==='prev'?'show-preview':'show-edi
 $('tEdit').onclick=()=>tab('edit');$('tPrev').onclick=()=>tab('prev');
 const dev=ph=>{$('stage').classList.toggle('phone',ph);$('dPhone').classList.toggle('on',ph);$('dDesk').classList.toggle('on',!ph);$('dPhone').setAttribute('aria-pressed',ph);$('dDesk').setAttribute('aria-pressed',!ph)};
 $('dDesk').onclick=()=>dev(false);$('dPhone').onclick=()=>dev(true);
+/* ---------- preview link: the page's own details travel inside the link (no server, nothing stored) ---------- */
+const B32='abcdefghijklmnopqrstuvwxyz234567';
+const b32e=u=>{let o='',v=0,b=0;for(const x of u){v=((v<<8)|x)&0xffff;b+=8;while(b>=5){o+=B32[(v>>>(b-5))&31];b-=5}}if(b)o+=B32[(v<<(5-b))&31];return o};
+const b32d=t=>{const o=[];let v=0,b=0;for(const c of t){const i=B32.indexOf(c);if(i<0)continue;v=((v<<5)|i)&0xffff;b+=5;if(b>=8){o.push((v>>>(b-8))&255);b-=8}}return new Uint8Array(o)};
+const zipS=async(data,how)=>new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(how)).arrayBuffer());
+const ART='https://claude.ai/artifact/WCefHxd99MGjZf6JDVvrAC';
+async function makeLink(d){const u=await zipS(JSON.stringify(d),new CompressionStream('deflate-raw'));const code='p'+b32e(u);
+ const inArt=/claudeusercontent|claude\.ai|claude\.site/.test(location.host);return inArt?ART+'#'+code:new URL('builder.html#'+code,location.href).href}
+$('plink').onclick=async()=>{if(!page||!page.d)return;const box=$('plBox');try{$('plUrl').value=await makeLink(page.d)}catch(_){$('plUrl').value='';$('plNote').textContent=document.documentElement.lang==='ar'?'هالمتصفح ما يقدر يسوي الرابط. جرّب كروم أو سفاري الجديد.':'This browser can’t make the link. Try a recent Chrome or Safari.'}box.hidden=false;$('plUrl').focus();$('plUrl').select()};
+$('plCopy').onclick=async()=>{const i=$('plUrl');i.select();let ok=false;try{await navigator.clipboard.writeText(i.value);ok=true}catch(_){try{ok=document.execCommand('copy')}catch(e){}}const b=$('plCopy'),t=b.textContent;b.textContent=ok?(document.documentElement.lang==='ar'?'انتسخ':'Copied'):(document.documentElement.lang==='ar'?'انسخه بيدك':'Select and copy');setTimeout(()=>b.textContent=t,1800)};
+/* opened from a preview link: show only the business's booking page */
+(async()=>{const h=location.hash.slice(1);if(!/^p[a-z2-7]{16,}$/.test(h))return;document.documentElement.style.visibility='hidden';try{const d=JSON.parse(new TextDecoder().decode(await zipS(b32d(h.slice(1)),new DecompressionStream('deflate-raw'))));let t=0;while(!window.PHXB_CLIENT&&t++<50)await new Promise(r=>setTimeout(r,100));const html=makePage(d);document.open();document.write(html);document.close()}catch(e){document.documentElement.style.visibility=''}})();
+
 show();
 }
 </script>

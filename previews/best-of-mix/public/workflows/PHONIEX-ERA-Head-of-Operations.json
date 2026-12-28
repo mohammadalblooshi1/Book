@@ -1,0 +1,404 @@
+{
+  "name": "PHONIEX ERA · Head of Operations (Daily Brief)",
+  "nodes": [
+    {
+      "id": "0fa9b836-1cb9-4aba-a83a-ef4e065bdda5",
+      "name": "READ ME",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -380
+      ],
+      "parameters": {
+        "width": 520,
+        "height": 360,
+        "content": "## PHONIEX ERA · Head of Operations (Daily Brief)\n\nEvery day at **7:00** it reads the PHONIEX ERA Ops Log and PHONIEX ERA Bookings sheets and emails you one Daily Brief. It never contacts customers and never changes a sheet.\n\n**Set up (once):**\n1. **Settings**: put your Gmail address in `my_email`.\n2. Pick your Google login in every Sheets and Gmail node.\n3. **Read PHONIEX ERA Ops Log** → pick the PHONIEX ERA Ops Log sheet. **Read PHONIEX ERA Bookings** → pick the PHONIEX ERA Bookings sheet (columns from the PHONIEX ERA CSV: First Name, Last Name, Phone Number, Email, Service, Date, Time, Minutes, Status, Note).\n4. AI = Ollama qwen3:8b. Backup: connect Claude Haiku instead.\n\nTest: press **Execute workflow** and check your inbox."
+      }
+    },
+    {
+      "id": "126aee2b-f46b-414b-a7cb-5bd186231f1c",
+      "name": "Every day 7:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        100,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 7,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "beead300-a189-4c03-a11d-a0f23740fe6e",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "795f6948-8826-4211-ab03-5ba78a37c9b0",
+              "name": "my_email",
+              "value": "YOUR_EMAIL@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aa6f82f1-7e7f-4669-a6e1-4e44dde82338",
+      "name": "Read PHONIEX ERA Ops Log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        500,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "PHONIEX ERA Ops Log"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Sheet1"
+        },
+        "options": {
+          "outputFormatting": {
+            "values": {
+              "general": "FORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "65eb990f-d7e3-4db4-a72a-719f020b6be9",
+      "name": "Read PHONIEX ERA Bookings",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        700,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "PHONIEX ERA Bookings"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Sheet1"
+        },
+        "options": {
+          "outputFormatting": {
+            "values": {
+              "general": "FORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dac513f4-1290-46b7-8505-3ec5eca287bc",
+      "name": "Gather facts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        0
+      ],
+      "executeOnce": true,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "\n// Turns a sheet date into YYYY-MM-DD. Accepts 2026-11-30, 30/11/2026 (UAE style) and 30-11-2026.\nfunction ymd(v) {\n  const s = String(v || '').trim();\n  let m = s.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})/);\n  if (m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;\n  m = s.match(/^(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](\\d{4})$/);\n  if (m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;\n  return '';\n}\nconst get = (r, k) => r[k] ?? r[k.toLowerCase()] ?? '';\n\nconst now = $now.setZone('Asia/Dubai');\nconst today = now.toFormat('yyyy-MM-dd');\nconst since = now.minus({ hours: 24 }).toFormat('yyyy-MM-dd HH:mm');\nconst log = $('Read PHONIEX ERA Ops Log').all().map(i => i.json).filter(r => get(r,'Time'));\nconst recent = log.filter(r => String(get(r,'Time')) >= since);\nconst books = $('Read PHONIEX ERA Bookings').all().map(i => i.json).filter(r => get(r,'Date'));\nconst todays = books.filter(r => ymd(get(r,'Date')) === today && String(get(r,'Status')).toLowerCase() !== 'cancelled')\n  .sort((a,b) => String(get(a,'Time')).localeCompare(String(get(b,'Time'))));\nconst byAgent = {};\nrecent.forEach(r => { const a = get(r,'Agent') || 'Unknown'; byAgent[a] = (byAgent[a] || 0) + 1; });\nconst lines = [];\nlines.push(`Date: ${today} (Dubai)`);\nlines.push('', `ACTION LOG, last 24 hours (${recent.length} actions):`);\nrecent.slice(-40).forEach(r => lines.push(`- ${get(r,'Time')} | ${get(r,'Agent')} | ${get(r,'Action')} | ${get(r,'Link')}`));\nif (!recent.length) lines.push('- none');\nlines.push('', 'ACTIONS PER AGENT: ' + (Object.entries(byAgent).map(([a,n]) => `${a}: ${n}`).join(', ') || 'none'));\nlines.push('', `TODAY'S BOOKINGS (${todays.length}):`);\ntodays.forEach(r => lines.push(`- ${get(r,'Time')} | ${get(r,'Service')} | ${get(r,'First Name')}`));\nif (!todays.length) lines.push('- none');\nconst cancelled = books.filter(r => ymd(get(r,'Date')) === today && String(get(r,'Status')).toLowerCase() === 'cancelled').length;\nlines.push('', `CANCELLED TODAY: ${cancelled}`);\nreturn [{ json: { data: lines.join('\\n'), today } }];\n"
+      }
+    },
+    {
+      "id": "d1a79927-ca35-4e20-86bf-e0870cdfdd76",
+      "name": "Write brief",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.data }}",
+        "hasOutputParser": false,
+        "messages": {
+          "messageValues": [
+            {
+              "type": "SystemMessagePromptTemplate",
+              "message": "You are the Head of Operations for PHONIEX ERA, an AI booking assistant run by one founder, Mohammad. You report to Mohammad. You never talk to customers.\n\nWrite today's Daily Brief using ONLY the data in the user message.\n\nRULES\n- Use only numbers and names that appear in the data. If something is missing, write \"not available\".\n- Anything about money, prices, contracts, partners, refunds or complaints goes under NEEDS YOUR DECISION.\n- Log lines that say \"Escalated\" or \"Holding reply\" go under NEEDS YOUR DECISION.\n- If you are unsure, write \"Unsure:\" and the reason. Never guess.\n\nFORMAT (plain text, under 200 words, exactly these four headings)\nNEEDS YOUR DECISION\nWHAT HAPPENED (last 24 hours)\nWHAT WENT WRONG\nTODAY\n\nIf there is nothing in the data, write only: Quiet day, nothing needs you."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "de3c0c42-0966-415d-8f4c-bcc525ebb4df",
+      "name": "Ollama (qwen3:8b)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        220
+      ],
+      "parameters": {
+        "model": "qwen3:8b",
+        "options": {
+          "think": false,
+          "temperature": 0.2,
+          "numCtx": 8192
+        }
+      }
+    },
+    {
+      "id": "b7f5e43e-ead8-4308-9668-b872a0e78a99",
+      "name": "Claude Haiku (backup)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        1240,
+        220
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "Pick a Claude Haiku model"
+        },
+        "options": {
+          "maxTokensToSample": 800
+        }
+      }
+    },
+    {
+      "id": "45871d74-a1a3-4158-bd55-b71f1b65e1b0",
+      "name": "Email the brief to Mohammad",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $('Settings').first().json.my_email }}",
+        "subject": "=PHONIEX ERA Daily Brief, {{ $('Gather facts').first().json.today }}",
+        "emailType": "text",
+        "message": "={{ String($json.text || '').replace(/<think>[\\s\\S]*?<\\/think>/g, '').trim() }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "db15e484-93a6-4806-81d1-e9192ee2b8c3",
+      "name": "Log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1540,
+        0
+      ],
+      "executeOnce": true,
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "PHONIEX ERA Ops Log"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Time": "={{ $now.setZone('Asia/Dubai').toFormat('yyyy-MM-dd HH:mm') }}",
+            "Agent": "Head of Operations",
+            "Action": "Sent the Daily Brief to Mohammad",
+            "Link": ""
+          },
+          "schema": [
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Agent",
+              "displayName": "Agent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Link",
+              "displayName": "Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Every day 7:00": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Read PHONIEX ERA Ops Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read PHONIEX ERA Ops Log": {
+      "main": [
+        [
+          {
+            "node": "Read PHONIEX ERA Bookings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read PHONIEX ERA Bookings": {
+      "main": [
+        [
+          {
+            "node": "Gather facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gather facts": {
+      "main": [
+        [
+          {
+            "node": "Write brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write brief": {
+      "main": [
+        [
+          {
+            "node": "Email the brief to Mohammad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email the brief to Mohammad": {
+      "main": [
+        [
+          {
+            "node": "Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama (qwen3:8b)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write brief",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dubai"
+  },
+  "pinData": {},
+  "tags": []
+}

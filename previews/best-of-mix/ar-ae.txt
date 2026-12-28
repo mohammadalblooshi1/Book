@@ -1525,3 +1525,7 @@ First line: until when, like “Until 31 January” or “لين 31 يناير�
 For now, we are at… || حالياً، مكاننا في…
 Up to 5 items, each “Item: size, size, size” in your words. People tap one size per item, so it is ready when they arrive. No body measurements, no prices here. || لين 5 أشياء، كل وحدة “الشي: مقاس، مقاس، مقاس” بكلامك. الناس يختارون مقاس لكل شي عشان يكون جاهز لين يوصلون. بدون قياسات جسم وبدون أسعار هني.
 Sizes || المقاسات
+Preview link || رابط المعاينة
+Send this link so your clients can open your booking page. || أرسل هالرابط لعملائك عشان يفتحون صفحة الحجز مالتك.
+It carries your page’s details and sections inside the link itself. If you change the page, make a new link. || الرابط يشيل تفاصيل صفحتك وأقسامها داخله. لو غيّرت الصفحة، سوّ رابط جديد.
+Copy || انسخ

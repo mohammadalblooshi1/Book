@@ -24,7 +24,7 @@
     var W = Math.min(260, innerWidth * .55), H = W * 650 / 860;
     var el = document.createElement('div');
     el.className = 'phx-arr'; el.style.width = W + 'px'; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<img src="/phoenix-cut.webp" alt="">';
+    el.innerHTML = '<img src="phoenix-cut.webp" alt="">';
     document.body.appendChild(el);
     target.style.opacity = '0';
 

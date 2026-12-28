@@ -885,3 +885,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - t-lit (new) EN/AR with English and Arabic policies; t-bkcard, t-desk, t-read, t-bt, t-prep, smoke, more pass; axe 0.
 - Priority queue adds: Time to rest after (EH Banyan Tree), Whole answer to a price question in chat (EH HaniSeoul), Keep one for my visit on Products (EH Salonat), Which space fits your group (EI), What your deposit goes towards (EI), Up to N each in How many? (EI), Link-only services (EJ), "I am a…" visitor groups (EJ), When are you usually free? week grid (EJ).
 - Running total: about 3470
+
+## 28 Dec (user request): live site cancelled; preview link for clients
+- User 28 Dec: "the live website canceled will not worked so everything keep it in artcraft and html" and "for building website it should share the link so the clients or customers can preview it".
+- All pages now use relative paths (they used the old live site's root paths, which can break inside the artifact and in the HTML zip); icon.svg added; phx-client-text.js lets built booking pages carry their booking script when opened from files.
+- Builder: new "Preview link" button. The page's details and sections are compressed into the link itself (no server, nothing stored). Opening it shows only that business's booking page, fully working. In the artifact the link is https://claude.ai/artifact/WCefHxd99MGjZf6JDVvrAC#p…; from the HTML files it is builder.html#p…. Clients can open it once the artifact is shared as "anyone with the link" on claude.ai.
+- HTML download: PHONIEX-website-html.zip (index.html + site/ + films).

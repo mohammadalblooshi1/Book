@@ -1,0 +1,370 @@
+{
+  "name": "PHONIEX ERA · Reminder Agent (drafts only)",
+  "nodes": [
+    {
+      "id": "7392a12c-59c1-4410-9cef-a9d4f1a38c60",
+      "name": "READ ME",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -380
+      ],
+      "parameters": {
+        "width": 520,
+        "height": 340,
+        "content": "## PHONIEX ERA · Reminder Agent (drafts only)\n\nEvery day at **18:00** it finds tomorrow's bookings and writes a bilingual reminder for each one into **Gmail Drafts**. Customers with only a phone go into a WhatsApp list emailed to you. It never sends to customers and never changes the sheet.\n\n**Set up (once):**\n1. **Settings**: put your Gmail address in `my_email`.\n2. Pick your Google login in every Sheets and Gmail node.\n3. **Read PHONIEX ERA Bookings** → pick the PHONIEX ERA Bookings sheet. **Log** → pick PHONIEX ERA Ops Log.\n\nNo AI needed: reminders use a fixed, checked template, so they can't invent anything."
+      }
+    },
+    {
+      "id": "06a6cddb-61b9-4072-be3c-449b2a759505",
+      "name": "Every day 18:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        100,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 18,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d84019cf-3dac-439a-b9e8-ca8ff07f43e7",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ea13f481-865c-4097-bcb6-225b7db6c487",
+              "name": "my_email",
+              "value": "YOUR_EMAIL@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c0146538-7433-4240-a125-94fe757513c7",
+      "name": "Read PHONIEX ERA Bookings",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        500,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "PHONIEX ERA Bookings"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Sheet1"
+        },
+        "options": {
+          "outputFormatting": {
+            "values": {
+              "general": "FORMATTED_VALUE",
+              "date": "FORMATTED_STRING"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "9b9d35ec-3ffd-49e5-a4f4-7b50885a3315",
+      "name": "Tomorrow's bookings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        0
+      ],
+      "executeOnce": true,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "\n// Turns a sheet date into YYYY-MM-DD. Accepts 2026-11-30, 30/11/2026 (UAE style) and 30-11-2026.\nfunction ymd(v) {\n  const s = String(v || '').trim();\n  let m = s.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})/);\n  if (m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;\n  m = s.match(/^(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](\\d{4})$/);\n  if (m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;\n  return '';\n}\nconst get = (r, k) => r[k] ?? r[k.toLowerCase()] ?? '';\n\n// Tomorrow's bookings -> one item per customer: email draft, WhatsApp line, or problem.\nconst tomorrow = $now.setZone('Asia/Dubai').plus({ days: 1 }).toFormat('yyyy-MM-dd');\nconst rows = $('Read PHONIEX ERA Bookings').all().map(i => i.json);\nconst out = [];\nfor (const r of rows) {\n  if (ymd(get(r,'Date')) !== tomorrow) continue;\n  if (String(get(r,'Status')).toLowerCase() === 'cancelled') continue;\n  const name = String(get(r,'First Name') || '').trim() || 'there';\n  const service = String(get(r,'Service') || '').trim();\n  const time = String(get(r,'Time') || '').trim();\n  const email = String(get(r,'Email') || '').trim();\n  const phone = String(get(r,'Phone Number') || '').trim();\n  const text = `Hi ${name}, this is a reminder of your ${service} tomorrow, ${tomorrow}, at ${time}. Reply to this message if you need to change it.\\nThe PHONIEX ERA team\\n\\nمرحباً ${name}، نذكّرك بموعد ${service} غداً ${tomorrow} الساعة ${time}. إذا أردت التغيير، رد على هذه الرسالة.\\nفريق فينكس إيرا`;\n  if (!service || !time) out.push({ json: { kind: 'problem', note: `${name}: missing service or time`, tomorrow } });\n  else if (email) out.push({ json: { kind: 'email', to: email, subject: `Reminder: your ${service} tomorrow at ${time}`, text, name, tomorrow } });\n  else if (phone) out.push({ json: { kind: 'whatsapp', phone, text, name, tomorrow } });\n  else out.push({ json: { kind: 'problem', note: `${name}: no email or phone`, tomorrow } });\n}\nreturn out.length ? out : [{ json: { kind: 'none', tomorrow } }];\n"
+      }
+    },
+    {
+      "id": "50a5957e-9d4d-4599-82d4-23b039b477f1",
+      "name": "Has email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        920,
+        -120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a78bf48b-f05e-4b5a-ad43-1b932c46a412",
+              "leftValue": "={{ $json.kind }}",
+              "rightValue": "email",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7a482932-7cf4-4f3f-8438-48cde5bb288a",
+      "name": "Create reminder draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1140,
+        -120
+      ],
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.text }}",
+        "options": {
+          "sendTo": "={{ $json.to }}"
+        }
+      }
+    },
+    {
+      "id": "309e4f56-4065-43e9-9afc-169a678eb460",
+      "name": "Build summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        120
+      ],
+      "executeOnce": true,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "\nconst items = $('Tomorrow\\'s bookings').all().map(i => i.json);\nconst tomorrow = (items[0] && items[0].tomorrow) || '';\nconst emails = items.filter(i => i.kind === 'email');\nconst wa = items.filter(i => i.kind === 'whatsapp');\nconst probs = items.filter(i => i.kind === 'problem');\nconst L = [];\nif (!emails.length && !wa.length && !probs.length) L.push(`No bookings for tomorrow (${tomorrow}). No reminders drafted.`);\nelse {\n  L.push(`Reminders for tomorrow, ${tomorrow}.`, '');\n  L.push(`EMAIL DRAFTS: ${emails.length} waiting in Gmail Drafts. Open Drafts and press Send on each.`);\n  emails.forEach(e => L.push(`- ${e.name} <${e.to}>`));\n  L.push('', `WHATSAPP LIST: ${wa.length} to send by hand`);\n  wa.forEach(w => L.push(`- ${w.phone}  https://wa.me/${w.phone.replace(/\\D/g,'')}`, `  ${w.text.replace(/\\n/g,' ')}`));\n  L.push('', `PROBLEMS: ${probs.length}`);\n  probs.forEach(p => L.push(`- ${p.note}`));\n}\nreturn [{ json: { tomorrow, summary: L.join('\\n'), counts: `${emails.length} email drafts, ${wa.length} WhatsApp, ${probs.length} problems` } }];\n"
+      }
+    },
+    {
+      "id": "4c2c3cb5-4a69-4108-9298-410c786f4f68",
+      "name": "Email summary to Mohammad",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1140,
+        120
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $('Settings').first().json.my_email }}",
+        "subject": "=PHONIEX ERA reminders for {{ $json.tomorrow }}",
+        "emailType": "text",
+        "message": "={{ $json.summary }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "bd21f575-3a12-4186-a0fd-5e61efba5fd3",
+      "name": "Log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1360,
+        120
+      ],
+      "executeOnce": true,
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "PHONIEX ERA Ops Log"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Time": "={{ $now.setZone('Asia/Dubai').toFormat('yyyy-MM-dd HH:mm') }}",
+            "Agent": "Reminder Agent",
+            "Action": "={{ 'Prepared reminders for ' + $('Build summary').first().json.tomorrow + ': ' + $('Build summary').first().json.counts }}",
+            "Link": ""
+          },
+          "schema": [
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Agent",
+              "displayName": "Agent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Action",
+              "displayName": "Action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Link",
+              "displayName": "Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Every day 18:00": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Read PHONIEX ERA Bookings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read PHONIEX ERA Bookings": {
+      "main": [
+        [
+          {
+            "node": "Tomorrow's bookings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tomorrow's bookings": {
+      "main": [
+        [
+          {
+            "node": "Has email?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has email?": {
+      "main": [
+        [
+          {
+            "node": "Create reminder draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Build summary": {
+      "main": [
+        [
+          {
+            "node": "Email summary to Mohammad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email summary to Mohammad": {
+      "main": [
+        [
+          {
+            "node": "Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dubai"
+  },
+  "pinData": {},
+  "tags": []
+}

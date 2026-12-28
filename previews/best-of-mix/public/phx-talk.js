@@ -4,7 +4,7 @@
 (function () {
   var AR = window.PHX_LANG === 'ar';
   var L = function (en, ar) { return AR ? ar : en; };
-  var IMG = (document.currentScript && document.currentScript.dataset.img) || '/phoenix-avatar.webp';
+  var IMG = (document.currentScript && document.currentScript.dataset.img) || 'phoenix-avatar.webp';
   var css = `
 .pav{position:relative;width:var(--s,40px);height:var(--s,40px);flex:none;display:inline-block}
 .pav img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;position:relative;z-index:1;box-shadow:0 0 0 1.5px rgba(255,176,72,.55),0 6px 22px rgba(242,107,29,.28)}
