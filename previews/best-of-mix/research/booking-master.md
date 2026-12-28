@@ -864,3 +864,11 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - t-tmp, t-nv (new), t-only, t-bkcard, t-desk, t-read, t-site, t-corp-en, smoke, more pass; axe 0.
 - Priority queue adds: Been here before? first step (EE, 4th source), This one only runs … service windows (EE), Photos that help them plan (EG), Which days in your building? (EG), Drop it off outside hours (EG), Too many for one? party split (EF), Lights on from owner time (EF), Sizes section (EF).
 - Running total: about 3398
+
+## 28 Dec round 125 (08:50 Dubai, polish round)
+- Polished the request card with every new block switched on (policy, temporary place, best times, get ready, after your visit, they will never):
+  - "Arrive by 11:20 · Open the map" moved from the very bottom to right under the day and time.
+  - Back-to-back info boxes now join into one panel with dashed dividers instead of six separate boxes (card about 70px shorter, much calmer).
+  - During a "For now, we are at…" period, the arrive line's map link points to the temporary place.
+- Checked by eye EN/AR at 390; t-all (new, gen-multi builds a page with several sections), t-bkcard, t-desk, t-read, t-tell, t-move, t-txt, smoke, more pass; axe 0.
+- Running total: about 3398
