@@ -955,3 +955,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built audit gap "Why is this closed?" on every booking page: grey days in the week strip and month view can now be tapped (aria-disabled, not dead). A note says why, from the owner's own settings: closed on that weekday, closed for a named special day, same-day cutoff from their policy, after the visitor's leave date, no hours added, last times passed, or every time taken — plus a "Next open: Thursday 31 Dec" button that jumps there.
 - Tested EN 1280 / AR 390, axe 0; regressions t-bk, more, smoke, t-bkcard, t-until pass (tests now skip aria-disabled days).
 - Running total: about 3470
+
+## 28 Dec round 136 (19:50 Dubai, feature round)
+- Built audit gap "group date poll": poll.html "Find a time with my group" — pick 2–6 times, make one link (title + times only, no server), send on WhatsApp; each person ticks the times that work and sends back a one-line answer ("PHONIEX poll · Sara: 1, 3"); the organiser pastes the answers and sees a bar per time, names, and the best time with "Book this time" into the assistant. EN/Emirati with proper Arabic plurals.
+- Assistant: "find a time with my friends…", "نتفق على وقت…", "تصويت" open it in the side panel; also in the + menu.
+- Tested AR 390 / EN 1280 make, vote and count; axe 0.
+- Running total: about 3470

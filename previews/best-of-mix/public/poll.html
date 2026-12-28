@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find a time with my group · PHONIEX</title>
+<meta name="claude:search" content="PHONIEX group date poll: pick a few possible times, send one link on WhatsApp, friends or family tick the times that work, then paste their answers to see the best time and book it. English and Emirati Arabic. Nothing is sent to a server.">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FBF6EE;--card:#fff;--card2:#F6EBDC;--line:#EADBC6;--ink:#2A1A12;--mut:#6E5A4B;--or:#C2410C;--or2:#E0601A;--gold:#B7791F;--ok:#1F7A4D}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans Arabic',system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif;line-height:1.15;margin:0}
+button,input{font:inherit}
+.w{max-width:720px;margin:auto;padding:0 max(16px,4vw) 40px}
+header{display:flex;align-items:center;gap:10px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-family:'Readex Pro',sans-serif}
+.logo img{width:32px;height:32px;border-radius:50%}.sp{flex:1}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:40px;padding:6px 12px;color:var(--ink);font-weight:600;cursor:pointer}
+h1{font-size:clamp(26px,5vw,38px);margin-top:6px}
+.lead{color:var(--mut);margin:8px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:.92em;margin:0 0 6px}
+.inp{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:8px 12px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) 44px;gap:8px;margin-bottom:8px;align-items:center}
+.x{min-height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mut);cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border:0;border-radius:14px;background:linear-gradient(100deg,#B3380A,var(--or) 55%,var(--or2));color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.gh{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.note{color:var(--mut);font-size:.88em;margin:8px 0 0}
+.vote{display:grid;gap:8px}
+.vb{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;text-align:start;width:100%;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.vb .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-weight:700}
+.vb[aria-pressed=true]{border-color:var(--ok);background:#EAF5EE}.vb[aria-pressed=true] .n{background:var(--ok);color:#fff}
+.bars{display:grid;gap:10px;margin-top:10px}
+.bar{display:grid;gap:4px}.bar .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.bar .tr{height:12px;border-radius:9px;background:var(--card2);overflow:hidden}.bar .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--or2));transition:width .5s}
+.bar.best .tr i{background:linear-gradient(90deg,#1F7A4D,#3FA36F)}.bar small{color:var(--mut)}
+.best-c{border:1px solid var(--ok);background:#EAF5EE;border-radius:14px;padding:12px;margin-top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:520px){.opt{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a class="logo" href="home.html"><img src="phoenix-avatar-sm.webp" alt="" width="32" height="32"><span>PHONIEX</span></a><span class="sp"></span><button class="pill" id="lang" type="button">عربي</button></header>
+<main id="app"></main>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);const app=$('app');
+let L='en';try{const s=localStorage.getItem('phx_lang');if(s==='ar'||s==='en')L=s}catch(_){}
+const T={en:{h1:'Find a time with my group',lead:'Pick a few times that suit you. Send one link. Everyone ticks what works for them, and PHONIEX shows the best time.',what:'What is it for?',whatPh:'e.g. Family dinner, padel with the guys',opts:'Possible times',add:'Add another time',make:'Make the poll link',link:'Your poll link',copy:'Copy',copied:'Copied',wa:'Send on WhatsApp',count:'Count the answers',countHelp:'Paste the answers people sent you, one or many at a time.',pastePh:'Paste answers here',tally:'Count',noAns:'No answers found yet. Paste the messages people sent back.',best:'Best time',works:'works for',ppl:n=>n===1?'1 person':n+' people',book:'Book this time',privacy:'Nothing is sent to a server. The link carries only the title and the times.',vh:'Which times work for you?',vlead:'Tap every time you can make. Then send your answer back.',name:'Your name',namePh:'e.g. Sara',send:'Send my answer',pick:'Tap at least one time.',noneWork:'None of these work for me',hello:'Hi! Which of these times work for you?',open:'Tick yours here:',ans:'My answer',none:'none work',minOpts:'Add at least two times.',titleDef:'Our meet-up',err:'This poll link looks broken. Ask for it again.'},
+ar:{h1:'نتفق على وقت ويا الربع',lead:'اختار كم وقت يناسبك. ارسل رابط واحد. كل واحد يختار الأوقات اللي تناسبه، والعنقاء يوريك أحسن وقت.',what:'شو المناسبة؟',whatPh:'مثلاً: عشا العيلة، بادل ويا الشباب',opts:'الأوقات المقترحة',add:'ضيف وقت ثاني',make:'سو رابط التصويت',link:'رابط التصويت',copy:'نسخ',copied:'انتسخ',wa:'ارسله على الواتساب',count:'احسب الردود',countHelp:'الصق الردود اللي وصلتك، وحدة أو وايد مرة وحدة.',pastePh:'الصق الردود هني',tally:'احسب',noAns:'ما لقيت ردود للحين. الصق المسجات اللي رجعت لك.',best:'أحسن وقت',works:'يناسب',ppl:n=>n===1?'شخص واحد':n===2?'شخصين':n<=10?n+' أشخاص':n+' شخص',book:'احجز هالوقت',privacy:'ما ينرسل شي لأي سيرفر. الرابط فيه العنوان والأوقات بس.',vh:'أي وقت يناسبك؟',vlead:'اضغط على كل وقت تقدر عليه. وبعدين ارسل ردك.',name:'اسمك',namePh:'مثلاً: سارة',send:'ارسل ردي',pick:'اختار وقت واحد على الأقل.',noneWork:'ولا وقت يناسبني',hello:'هلا! أي وقت من هذيلا يناسبك؟',open:'اختار من هني:',ans:'ردي',none:'ولا واحد يناسب',minOpts:'ضيف وقتين على الأقل.',titleDef:'طلعتنا',err:'رابط التصويت شكله خربان. اطلبه مرة ثانية.'}};
+const t=k=>T[L][k];
+const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const fmt=o=>{try{const d=new Date(o.d+'T'+(o.t||'12:00'));return d.toLocaleDateString(L==='ar'?'ar-AE-u-nu-latn':'en-GB',{weekday:'short',day:'numeric',month:'short'})+(o.t?' · '+o.t:'')}catch(_){return o.d+' '+(o.t||'')}};
+const base=()=>location.href.split('#')[0];
+let poll=null;try{const m=location.hash.match(/^#v=([A-Za-z0-9_-]+)/);if(m)poll=dec(m[1])}catch(_){poll={bad:1}}
+let saved={};try{saved=JSON.parse(localStorage.getItem('phx_poll')||'{}')}catch(_){}
+function paint(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';$('lang').textContent=L==='ar'?'English':'عربي';poll?voteView():makeView()}
+$('lang').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('phx_lang',L);localStorage.setItem('phx_lang_v','2')}catch(_){}paint()};
+/* ---------- organiser ---------- */
+function rowsHtml(list){return list.map((o,i)=>`<div class="opt"><div><label class="sr" for="d${i}">${t('opts')} ${i+1}</label><input class="inp" type="date" id="d${i}" value="${esc(o.d)}"></div><div><label class="sr" for="t${i}">${t('opts')} ${i+1}</label><input class="inp" type="time" id="t${i}" value="${esc(o.t)}"></div><button type="button" class="x" data-rm="${i}" aria-label="✕ ${i+1}">✕</button></div>`).join('')}
+function makeView(){const today=new Date();const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const list=saved.o&&saved.o.length?saved.o:[0,1,2].map(i=>{const d=new Date(today);d.setDate(d.getDate()+2+i);return {d:iso(d),t:'20:00'}});
+ app.innerHTML=`<h1>${t('h1')}</h1><p class="lead">${t('lead')}</p>
+ <div class="card"><label for="ti">${t('what')}</label><input class="inp" id="ti" dir="auto" maxlength="60" placeholder="${esc(t('whatPh'))}" value="${esc(saved.ti||'')}">
+ <h2 style="font-size:1em;margin:14px 0 8px">${t('opts')}</h2><div id="opts">${rowsHtml(list)}</div><button type="button" class="btn gh" id="add">+ ${t('add')}</button>
+ <div class="row"><button type="button" class="btn" id="mk">${t('make')}</button></div><p class="note" id="mkn" role="status"></p><div id="share"></div><p class="note">${t('privacy')}</p></div>
+ <div class="card"><h2 style="font-size:1.1em">${t('count')}</h2><p class="note" style="margin:4px 0 10px">${t('countHelp')}</p><label class="sr" for="pa">${t('pastePh')}</label><textarea class="inp" id="pa" rows="4" dir="auto" placeholder="${esc(t('pastePh'))}" style="min-height:96px"></textarea><div class="row"><button type="button" class="btn gh" id="tl">${t('tally')}</button></div><div id="res" aria-live="polite"></div></div>`;
+ const read=()=>[...$('opts').querySelectorAll('.opt')].map((r,i)=>({d:$('d'+i).value,t:$('t'+i).value})).filter(o=>o.d);
+ $('opts').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;const l=read();l.splice(+b.dataset.rm,1);$('opts').innerHTML=rowsHtml(l)};
+ $('add').onclick=()=>{const l=read();if(l.length>=6)return;const last=l[l.length-1];let d=new Date();if(last){d=new Date(last.d+'T00:00');d.setDate(d.getDate()+1)}l.push({d:iso(d),t:last?last.t:'20:00'});$('opts').innerHTML=rowsHtml(l)};
+ $('mk').onclick=()=>{const o=read();if(o.length<2){$('mkn').textContent=t('minOpts');return}$('mkn').textContent='';const ti=$('ti').value.trim()||t('titleDef');saved={ti,o};try{localStorage.setItem('phx_poll',JSON.stringify(saved))}catch(_){}
+  const url=base()+'#v='+enc({ti,o,l:L});const msg=t('hello')+' '+ti+'\n'+o.map((x,i)=>(i+1)+') '+fmt(x)).join('\n')+'\n\n'+t('open')+' '+url;
+  $('share').innerHTML=`<label for="url" style="margin-top:12px">${t('link')}</label><input class="inp" id="url" readonly dir="ltr" value="${esc(url)}"><div class="row"><button type="button" class="btn" id="cp">${t('copy')}</button><a class="btn gh" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">${t('wa')}</a></div>`;
+  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(url)}catch(_){$('url').select();document.execCommand('copy')}$('cp').textContent=t('copied')}};
+ $('tl').onclick=()=>tally($('pa').value)}
+function tally(txt){const o=(saved.o||[]),c=o.map(()=>[]);let n=0;
+ txt.split(/\n+/).forEach(line=>{const m=line.match(/PHONIEX[^:\n]*?[·\-–]\s*([^:\n]{1,40}):\s*([0-9٠-٩,،\s]+|none work|ولا واحد يناسب)/i);if(!m)return;n++;const who=m[1].trim();const nums=m[2].replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).split(/[,،\s]+/).map(Number).filter(x=>x>=1&&x<=o.length);[...new Set(nums)].forEach(k=>{if(!c[k-1].includes(who))c[k-1].push(who)})});
+ if(!n){$('res').innerHTML=`<p class="note">${t('noAns')}</p>`;return}
+ const max=Math.max(...c.map(x=>x.length));const bi=c.findIndex(x=>x.length===max&&max>0);
+ $('res').innerHTML=`<div class="bars">${o.map((x,i)=>`<div class="bar${i===bi?' best':''}"><div class="t"><span>${i+1}) ${esc(fmt(x))}</span><span>${c[i].length}</span></div><div class="tr"><i style="width:${max?Math.round(c[i].length/max*100):0}%"></i></div><small dir="auto">${esc(c[i].join(L==='ar'?'، ':', '))}</small></div>`).join('')}</div>`+(bi>=0?`<div class="best-c"><b>${t('best')}:</b> ${esc(fmt(o[bi]))} · ${t('works')} ${t('ppl')(max)}<div class="row"><a class="btn" href="assistant.html?q=${encodeURIComponent((L==='ar'?'احجز ':'Book ')+(saved.ti||'')+' '+o[bi].d+(L==='ar'?' الساعة ':' at ')+o[bi].t)}">${t('book')}</a></div></div>`:'')}
+/* ---------- voter ---------- */
+function voteView(){if(poll.bad||!poll.o){app.innerHTML=`<h1>${t('h1')}</h1><p class="lead">${t('err')}</p>`;return}
+ app.innerHTML=`<h1 dir="auto">${esc(poll.ti)}</h1><p class="lead"><b>${t('vh')}</b> ${t('vlead')}</p><div class="card"><div class="vote" role="group" aria-label="${esc(t('vh'))}">${poll.o.map((x,i)=>`<button type="button" class="vb" aria-pressed="false" data-i="${i+1}"><span class="n">${i+1}</span><span>${esc(fmt(x))}</span></button>`).join('')}</div>
+ <label for="nm" style="margin-top:14px">${t('name')}</label><input class="inp" id="nm" dir="auto" maxlength="30" placeholder="${esc(t('namePh'))}"><div class="row"><button type="button" class="btn" id="sd">${t('send')}</button><button type="button" class="btn gh" id="nw">${t('noneWork')}</button></div><p class="note" id="vn" role="status"></p><p class="note">${t('privacy')}</p></div>`;
+ app.querySelectorAll('.vb').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true'));
+ const go=list=>{const nm=$('nm').value.trim()||'?';const line='PHONIEX poll · '+nm+': '+(list.length?list.join(', '):(L==='ar'?'ولا واحد يناسب':'none work'));const txt=t('ans')+' — '+poll.ti+'\n'+line;const u='https://wa.me/?text='+encodeURIComponent(txt);if(!window.open(u,'_blank','noopener'))location.href=u;$('vn').textContent=line};
+ $('sd').onclick=()=>{const l=[...app.querySelectorAll('.vb[aria-pressed=true]')].map(b=>b.dataset.i);if(!l.length){$('vn').textContent=t('pick');return}go(l)};$('nw').onclick=()=>go([])}
+window.PHX_pollTally=tally;
+paint();
+}
+</script>
+</body>
+</html>
