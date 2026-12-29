@@ -1032,3 +1032,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built audit gap "Waiting for you" rows in the one-minute briefing (improved the existing briefing, no new card): after today, tomorrow and renewals it now says "Waiting for you:" with up to 3 lines from what is saved on this device — booking requests still not confirmed by the place (from the Sent → Seen → Confirmed tracker, future dates only) and action items from meetings in the last 7 days with their owner. Spoken too when "Play briefing" is used. EN/Emirati with friendly dates.
 - Tested EN 1280 / AR 390, axe 0.
 - Running total: about 3530
+
+## 29 Dec round 150 (09:50 Dubai, assistant round)
+- Built audit gap "voice picker": Voice & dictionary now has "How PHONIEX sounds" / «صوت العنقاء» — pick the English voice and the Arabic voice from the device's own voices (or Automatic), a speed slider and "Play a sample". The choice is used everywhere PHONIEX speaks: chat answers read aloud, Talk mode and the one-minute briefing.
+- Also fixed: two visible mentions of the old web address were removed (the snippet example in Voice & dictionary, and the last line of the explainer video, now "Tap Try the assistant and talk to me" with PHONIEX on screen).
+- Tested EN 1280 / AR 390 with device voices simulated: sample and briefing use the chosen voice and speed, setting saved, axe 0.
+- Running total: about 3530

@@ -1551,3 +1551,9 @@ Sunday and Tuesday 9:00–13:00 – Ladies only || الأحد والثلاثاء
 Weekday evenings – Gents only || أيام الأسبوع المسا – للرياييل بس
 Friday afternoon – Families welcome || الجمعة العصر – العوايل حياهم
 QR card for your counter || بطاقة QR للكاشير
+How PHONIEX sounds || صوت العنقاء
+Pick the voice that reads answers and your briefing aloud. Voices come from your device. || اختار الصوت اللي يقرا الردود والموجز. الأصوات من جهازك.
+English voice || الصوت الإنجليزي
+Arabic voice || الصوت العربي
+Speed || السرعة
+Play a sample || اسمع عينة

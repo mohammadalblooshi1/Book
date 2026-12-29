@@ -113,8 +113,8 @@
     if (!canSpeak) { mark(spans.length - 1); return done(); }
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text), ar = /[\u0600-\u06FF]/.test(text);
-    u.lang = ar ? 'ar-AE' : 'en-US'; u.rate = 0.98;
-    var vs = speechSynthesis.getVoices() || [], v = vs.find(function (x) { return ar ? /^ar/i.test(x.lang) : /^en/i.test(x.lang); }); if (v) u.voice = v;
+    u.lang = ar ? 'ar-AE' : 'en-US'; u.rate = window.PHX_rate ? PHX_rate(0.98) : 0.98;
+    var vs = speechSynthesis.getVoices() || [], v = (window.PHX_voiceFor && PHX_voiceFor(ar)) || vs.find(function (x) { return ar ? /^ar/i.test(x.lang) : /^en/i.test(x.lang); }); if (v) u.voice = v;
     var got = false;
     u.onboundary = function (e) { if (e.name && e.name !== 'word') return; got = true; var n = 0; while (n + 1 < starts.length && starts[n + 1] <= e.charIndex) n++; mark(n); };
     u.onstart = function () { var i = 0; timer = setInterval(function () { if (got) return clearInterval(timer); if (i < spans.length) mark(i++); }, ar ? 420 : 330); };

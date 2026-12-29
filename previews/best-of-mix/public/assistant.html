@@ -258,17 +258,24 @@ dialog.vset::backdrop{background:rgba(0,0,0,.6)}
  </div>
 </main>
 </div>
+<script>
+/* speaking voice chosen in Voice & dictionary; used by answers, Talk and the briefing */
+(function(){function get(){try{return JSON.parse(localStorage.getItem('phx_speak')||'{}')}catch(_){return {}}}
+window.PHX_voiceFor=function(ar){try{var c=get()[ar?'ar':'en'];if(!c||!window.speechSynthesis)return null;return (speechSynthesis.getVoices()||[]).find(function(v){return v.voiceURI===c})||null}catch(_){return null}};
+window.PHX_rate=function(base){var r=+get().rate;return (base||1)*(r>=0.5&&r<=2?r:1)};})();
+</script>
 <dialog class="vset" id="vset" aria-labelledby="vsetT">
  <div class="vh"><b id="vsetT">Voice &amp; dictionary</b><button type="button" class="dx" data-vclose aria-label="Close">✕</button></div>
  <small>Speak naturally. PHONIEX writes it clean, spells your words right and fills in your saved text.</small>
  <label class="vrow">Voice language<select id="vLang"></select></label>
  <label class="vrow chk"><input type="checkbox" id="vClean"><span><b>Smart clean-up</b><small>Removes “um” and “uh”, repeated words and fixes punctuation. Say “scratch that” or “I mean” to correct yourself. You can always undo it.</small></span></label>
+ <h4>How PHONIEX sounds</h4><small>Pick the voice that reads answers and your briefing aloud. Voices come from your device.</small><label class="vrow">English voice<select id="spEn"></select></label><label class="vrow">Arabic voice<select id="spAr"></select></label><label class="vrow">Speed<input type="range" id="spRate" min="0.7" max="1.3" step="0.05" dir="ltr" aria-valuetext="Speed"></label><div class="row" style="margin-top:6px"><button type="button" class="btn sm" id="spTest">Play a sample</button></div>
  <h4>My dictionary</h4><small>Names and words PHONIEX should always spell right: your business, services, clients.</small>
  <div class="addrow"><input class="inp" id="dWrite" placeholder="Write it as, e.g. PHONIEX" maxlength="60"><input class="inp" id="dSay" placeholder="It hears, e.g. phoenix (optional)" maxlength="60"><button type="button" class="btn sm" id="dAdd">Add</button></div>
  <div class="vlist" id="dList"></div>
  <h4>Snippets</h4><small>Say or type a short phrase and PHONIEX writes your full text.</small>
  <div class="addrow"><input class="inp" id="sSay" placeholder="When I say, e.g. booking link" maxlength="40"></div>
- <textarea class="inp" id="sText" rows="2" maxlength="2000" placeholder="Write this, e.g. Book your meeting here: phoniexintelligence.com"></textarea>
+ <textarea class="inp" id="sText" rows="2" maxlength="2000" placeholder="Write this, e.g. Book your meeting here: your booking link"></textarea>
  <div class="row" style="margin-top:8px"><button type="button" class="btn sm" id="sAdd">Add snippet</button></div>
  <div class="vlist" id="sList"></div>
  <h4>Share with my team</h4><small>Send your dictionary and snippets to a colleague as a file. With team accounts this will happen automatically.</small>
@@ -854,7 +861,12 @@ function renderVoice(){
  $('vLang').value=vlang;$('vClean').checked=!!V.clean;
  $('dList').innerHTML=V.dict.length?V.dict.map((d,i)=>`<div><span><b>${esc(d.write)}</b>${d.say?` <em>· when it hears “${esc(d.say)}”</em>`:''}</span><button type="button" class="x" data-dx="${i}" aria-label="Remove ${esc(d.write)}">×</button></div>`).join(''):'<small>No words yet.</small>';
  $('sList').innerHTML=V.snips.length?V.snips.map((x,i)=>`<div><span><b>“${esc(x.say)}”</b> <em>→</em> ${esc(x.text.length>120?x.text.slice(0,120)+'…':x.text)}</span><button type="button" class="x" data-sx="${i}" aria-label="Remove snippet ${esc(x.say)}">×</button></div>`).join(''):'<small>No snippets yet.</small>'}
-function openVoice(){renderVoice();$('side').classList.remove('open');$('shade').classList.remove('open');if(vset.showModal)vset.showModal();else vset.setAttribute('open','')}
+function spFill(){if(!('speechSynthesis' in window))return;let c={};try{c=JSON.parse(localStorage.getItem('phx_speak')||'{}')}catch(_){}const vs=speechSynthesis.getVoices()||[];
+ const opt=(re,sel)=>'<option value="">'+(document.documentElement.lang==='ar'?'تلقائي':'Automatic')+'</option>'+vs.filter(v=>re.test(v.lang)).map(v=>`<option value="${esc(v.voiceURI)}"${v.voiceURI===sel?' selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+ $('spEn').innerHTML=opt(/^en/i,c.en);$('spAr').innerHTML=opt(/^ar/i,c.ar);$('spRate').value=c.rate||1}
+function spSave(){const c={en:$('spEn').value,ar:$('spAr').value,rate:+$('spRate').value};try{localStorage.setItem('phx_speak',JSON.stringify(c))}catch(_){}}
+if('speechSynthesis' in window&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>{if(vset.open)spFill()});
+function openVoice(){renderVoice();spFill();$('side').classList.remove('open');$('shade').classList.remove('open');if(vset.showModal)vset.showModal();else vset.setAttribute('open','')}
 document.querySelectorAll('[data-voice]').forEach(b=>b.addEventListener('click',openVoice));
 vset.addEventListener('click',e=>{
  if(e.target===vset||e.target.closest('[data-vclose]')){vset.close?vset.close():vset.removeAttribute('open');q.focus();return}
@@ -862,6 +874,8 @@ vset.addEventListener('click',e=>{
  const sx=e.target.closest('[data-sx]');if(sx){V.snips.splice(+sx.dataset.sx,1);saveV();renderVoice()}});
 $('vLang').onchange=()=>{vlang=$('vLang').value;LS.set('phx_vlang',vlang);setLang();say('Voice set to '+LANGS.find(l=>l[0]===vlang)[1])};
 $('vClean').onchange=()=>{V.clean=$('vClean').checked;saveV()};
+['spEn','spAr','spRate'].forEach(id=>$(id).addEventListener('change',spSave));
+$('spTest').onclick=()=>{if(!('speechSynthesis' in window))return;spSave();speechSynthesis.cancel();const ar=document.documentElement.lang==='ar';const u=new SpeechSynthesisUtterance(ar?'هلا، أنا العنقاء. هذا صوتي.':'Hi, I am PHONIEX. This is how I sound.');u.lang=ar?'ar-AE':'en-GB';const v=PHX_voiceFor(ar);if(v)u.voice=v;u.rate=PHX_rate(0.95);speechSynthesis.speak(u)};
 $('dAdd').onclick=()=>{const w=$('dWrite').value.trim(),h=$('dSay').value.trim();if(!w){$('dWrite').focus();return}
  V.dict=V.dict.filter(d=>d.write.toLowerCase()!==w.toLowerCase()||(d.say||'')!==h);V.dict.push({write:w,say:h});V.dict=V.dict.slice(-200);saveV();$('dWrite').value='';$('dSay').value='';renderVoice();$('dWrite').focus()};
 [$('dWrite'),$('dSay')].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('dAdd').click()}}));

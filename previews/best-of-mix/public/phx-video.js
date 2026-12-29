@@ -23,7 +23,7 @@
       { ch: 'Business', st: 'speak', say: (n ? 'For ' + n + ', ' : 'For businesses, ') + 'I build a three-step booking page and plan your week of posts from your real services.', card: 'biz' },
       { ch: 'Talk', st: 'speak', say: 'You can talk to me out loud, in English or Emirati Arabic, and I answer you.', card: 'talk' },
       { ch: 'Your control', st: 'speak', say: 'And you stay in control. I ask before anything is sent, and memory stays off unless you turn it on.', card: 'trust' },
-      { ch: 'Start', st: 'hello', say: 'Ready? Talk to me at phoniexintelligence.com.', card: 'end' }
+      { ch: 'Start', st: 'hello', say: 'Ready? Tap Try the assistant and talk to me.', card: 'end' }
     ];
   }
   function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
@@ -157,7 +157,7 @@
       if (k === 'hello' || k === 'end') {
         T(7 * u, 600, FONT_H); var lines = wrap(ctx, k === 'hello' ? L('Meet your PHONIEX', 'تعرّف على العنقاء') : L('Talk to PHONIEX', 'كلّم العنقاء'), w);
         lines.forEach(function (l, i) { txt(l, x, y + h * 0.35 + i * 8 * u, w, 7 * u, '#FFF3E3', 600, FONT_H); });
-        txt(k === 'hello' ? L('Bookings · Reminders · Business · Voice', 'حجوزات · تذكير · أعمال · صوت') : 'phoniexintelligence.com', x, y + h * 0.35 + lines.length * 8 * u + 2 * u, w, 2.8 * u, '#E2A64B', 600);
+        txt(k === 'hello' ? L('Bookings · Reminders · Business · Voice', 'حجوزات · تذكير · أعمال · صوت') : 'PHONIEX', x, y + h * 0.35 + lines.length * 8 * u + 2 * u, w, 2.8 * u, '#E2A64B', 600);
         return;
       }
       panel(x, y, w, h, u);

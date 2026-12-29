@@ -656,8 +656,8 @@ function speak(text) {
     const u = new SpeechSynthesisUtterance(String(text).slice(0, 1200));
     const ar = AR_ON || /[؀-ۿ]/.test(text);
     u.lang = ar ? 'ar-AE' : 'en-GB';
-    const vs = speechSynthesis.getVoices() || []; const v = vs.find(x => ar ? /^ar/i.test(x.lang) : /^en/i.test(x.lang)); if (v) u.voice = v;
-    u.rate = 0.95; speechSynthesis.speak(u);
+    const vs = speechSynthesis.getVoices() || []; const v = (window.PHX_voiceFor && PHX_voiceFor(ar)) || vs.find(x => ar ? /^ar/i.test(x.lang) : /^en/i.test(x.lang)); if (v) u.voice = v;
+    u.rate = window.PHX_rate ? PHX_rate(0.95) : 0.95; speechSynthesis.speak(u);
   } catch (_) {}
 }
 function settingsView() {
