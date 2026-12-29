@@ -1140,3 +1140,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Suggested for salons, spas, lash, henna and tattoo (4th after team, gallery, prices). Library: 92 sections.
 - Tested EN 1280 / AR 390 with Haircut (no card) and Hair colour (card, too-soon warning, note); regressions t-hp, t-bk, t-pq2 pass; axe 0.
 - Running total: about 3654
+
+## 30 Dec round 168 (03:50 Dubai, sections round: restaurants and cafés)
+- Improved the existing "How much should I order?" section instead of adding a pre-order one: a dish line can end with "– order 24 hours ahead" (or «اطلبها قبل 48 ساعة», "a day ahead"). When someone picks it and their booking is sooner than that, the section says so with the earliest time, and the request carries "Order ahead: … needs 24 hours; please tell me if you can still make it". A later date clears it; dishes without notice are unchanged.
+- Tested EN 1280 / AR 390 with an English and an Arabic dish line; regressions t-hp, t-bk pass; axe 0.
+- Running total: about 3654

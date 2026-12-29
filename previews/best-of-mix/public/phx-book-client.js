@@ -2204,3 +2204,26 @@
   ['dt', 'tm'].forEach(function (id) { var x = document.getElementById(id); if (x) { x.addEventListener('change', paint); x.addEventListener('input', paint); } });
   paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+
+/* Order ahead: dishes marked "order 24 hours ahead" warn when the booking is too soon */
+(function () {
+  if (!document.querySelector('[data-serves][data-lead]:not([data-lead="0"])')) return;
+  var AR = function () { return document.documentElement.lang === 'ar'; }, X = function (e, a) { return AR() ? a : e; };
+  var box = document.createElement('p'); box.className = 'pares psvlead'; box.setAttribute('role', 'status');
+  var g = document.querySelector('.psv'); if (g) g.after(box);
+  function when() { var d = (document.getElementById('dt') || {}).value, t = (document.getElementById('tm') || {}).value; return d ? new Date(d + 'T' + (t || '23:59') + ':00') : null; }
+  function paint() {
+    var w = when(), late = [];
+    document.querySelectorAll('[data-serves][aria-pressed=true]').forEach(function (b) { var h = +b.getAttribute('data-lead') || 0; if (!h) return; var e = new Date(Date.now() + h * 3600e3); if (!w || w < e) late.push({ n: b.getAttribute('data-serves'), h: h, e: e, nodate: !w }); });
+    var nt = document.getElementById('nt'), P = ['Order ahead: ', 'طلب مسبق: '];
+    if (nt) { var ls = nt.value.split('\n').filter(function (x) { return x.indexOf(P[0]) !== 0 && x.indexOf(P[1]) !== 0; }); late.filter(function (x) { return !x.nodate; }).forEach(function (x) { ls.push(X(P[0] + x.n + ' needs ' + x.h + ' hours; please tell me if you can still make it', P[1] + x.n + ' يحتاج ' + x.h + ' ساعة؛ خبروني لو تقدرون تلحقون')); }); nt.value = ls.filter(Boolean).join('\n'); }
+    box.textContent = late.map(function (x) {
+      var et = x.e.toLocaleString(AR() ? 'ar-AE' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      return x.nodate ? X(x.n + ' needs ordering ' + x.h + ' hours ahead (earliest ' + et + ').', x.n + ' ينطلب قبل ' + x.h + ' ساعة (أقرب وقت ' + et + ').') : X(x.n + ' needs ' + x.h + ' hours’ notice and your booking is sooner. Earliest: ' + et + '. Pick a later time, or send it and they will say if they can.', x.n + ' يحتاج ' + x.h + ' ساعة وحجزك أقرب. أقرب وقت: ' + et + '. اختار وقت بعده، أو أرسل وهم بيقولون لك لو يقدرون.');
+    }).join(' ');
+    window.PHX_lead = late.map(function (x) { return [x.n, x.h, !x.nodate]; });
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-serves]')) setTimeout(paint, 0); });
+  ['dt', 'tm'].forEach(function (id) { var x = document.getElementById(id); if (x) { x.addEventListener('change', paint); x.addEventListener('input', paint); } });
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
