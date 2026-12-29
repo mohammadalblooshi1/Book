@@ -1910,3 +1910,47 @@
   var st = document.createElement('style'); st.textContent = '.pvuse{display:flex;gap:8px;align-items:flex-start;margin:2px 0 12px;font-size:13px;color:var(--mut);line-height:1.45}.pvuse svg{flex:none;margin-top:2px;color:var(--c)}'; document.head.appendChild(st);
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+
+/* ---------- Building needs (with "How we get in"): service lift, workers' pass, van parking, plus a ready message for building management ---------- */
+(function go() {
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', go); return; }
+  var acc = document.querySelector('[data-access]'), f = document.getElementById('f'), ok = document.getElementById('ok'); if (!acc || !f) return;
+  var C = window.PHXB || {}, X = function (e, a) { return document.documentElement.lang === 'ar' ? a : e; };
+  var g = function (i) { return (document.getElementById(i) || {}).value || ''; };
+  var NEEDS = [['lift', 'Service lift booking', 'حجز مصعد الخدمة'], ['pass', 'Workers’ or movers’ pass', 'تصريح دخول للعمال أو النقل'], ['park', 'Parking for their vehicle', 'باركن حق سيارتهم']];
+  var on = {};
+  var st = document.createElement('style');
+  st.textContent = '.bneed{margin:10px 0 0}.bneed>b{display:block;font-size:14px;margin:0 0 6px}.bneed .r{display:flex;flex-wrap:wrap;gap:6px}.bneed button{min-height:40px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}.bneed button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);font-weight:600}.bneed button[aria-pressed=true]::before{content:"✓ "}.bneed small{display:block;color:var(--mut);font-size:13px;margin-top:6px}' +
+    '.bmsg{margin:12px 0 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:start}.bmsg p{margin:6px 0 8px;white-space:pre-wrap;font-size:14px;background:color-mix(in srgb,var(--line) 25%,#fff);border-radius:10px;padding:10px}.bmsg .r{display:flex;flex-wrap:wrap;gap:6px}.bmsg button{min-height:40px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}.bmsg button.pr{background:var(--c);border-color:var(--c);color:#fff}';
+  document.head.appendChild(st);
+  var box = document.createElement('div'); box.className = 'bneed'; box.setAttribute('role', 'group');
+  var grp = acc.closest('.pwhere'), anchor = (grp && grp.parentNode.querySelector('.pacc')) || grp || acc; anchor.insertAdjacentElement('afterend', box);
+  function paint() {
+    box.setAttribute('aria-label', X('If your building needs it', 'لو مبناكم يطلبها'));
+    box.innerHTML = '<b>' + X('If your building needs it', 'لو مبناكم يطلبها') + '</b><div class="r">' + NEEDS.map(function (n) { return '<button type="button" data-bn="' + n[0] + '" aria-pressed="' + !!on[n[0]] + '">' + X(n[1], n[2]) + '</button>'; }).join('') + '</div><small>' + X('After you send, you get a ready message for your building’s management.', 'بعد ما ترسل، بتلقى رسالة جاهزة حق إدارة مبناكم.') + '</small>';
+  }
+  var picked = function () { return NEEDS.filter(function (n) { return on[n[0]]; }); };
+  function noteLine() {
+    var n = document.getElementById('nt'); if (!n) return;
+    var ls = n.value.split('\n').filter(function (y) { return !/^(Building: |المبنى: )/.test(y); });
+    var p = picked(); if (p.length) ls.push(X('Building: ', 'المبنى: ') + p.map(function (x) { return X(x[1], x[2]); }).join(' · '));
+    n.value = ls.filter(Boolean).join('\n');
+  }
+  box.addEventListener('click', function (e) { var b = e.target.closest('[data-bn]'); if (!b) return; on[b.dataset.bn] = !on[b.dataset.bn]; noteLine(); paint(); var nb = box.querySelector('[data-bn="' + b.dataset.bn + '"]'); if (nb) nb.focus(); });
+  f.addEventListener('submit', function () { setTimeout(function () {
+    var p = picked(); if (!ok || !ok.classList.contains('show') || !p.length) return;
+    var who = C.name || X('the team', 'الفريق'), sv = g('sv'), d = g('dt'), t = g('tm');
+    var list = p.map(function (x) { return '- ' + X(x[1], x[2]); }).join('\n');
+    var m = X('Hello, ' + who + ' is coming to my unit' + (sv ? ' for ' + sv : '') + (d ? ' on ' + d : '') + (t ? ' at ' + t : '') + '. Please arrange:\n' + list + '\nI will confirm my unit number with you. Thank you.',
+      'هلا، ' + who + ' بييون عندي' + (sv ? ' عشان ' + sv : '') + (d ? ' يوم ' + d : '') + (t ? ' الساعة ' + t : '') + '. لو سمحتوا رتبوا:\n' + list + '\nبأكد لكم رقم الوحدة. مشكورين.');
+    var c = ok.querySelector('.bmsg'); if (!c) { c = document.createElement('div'); c.className = 'bmsg'; ok.appendChild(c); }
+    c.innerHTML = '<b>' + X('Message for your building', 'رسالة حق إدارة المبنى') + '</b><p dir="auto"></p><div class="r"><button type="button" class="pr" data-bm="c">' + X('Copy', 'انسخ') + '</button><button type="button" data-bm="w">' + X('Send on WhatsApp', 'أرسلها واتساب') + '</button></div>';
+    c.querySelector('p').textContent = m;
+    c.onclick = function (e) { var b = e.target.closest('[data-bm]'); if (!b) return;
+      if (b.dataset.bm === 'w') { window.open('https://wa.me/?text=' + (window.PHX_encW || encodeURIComponent)(m), '_blank'); return; }
+      (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).then(function () { b.textContent = X('Copied ✓', 'انسخت ✓'); }, function () {}); };
+  }, 80); });
+  paint();
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  window.PHX_bneed = function () { return picked().map(function (x) { return x[0]; }); };
+})();
