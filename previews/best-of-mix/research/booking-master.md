@@ -1097,3 +1097,10 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Improved the existing "Areas we cover" section instead of adding a new one (the queued "already in your building / area" idea): the owner can add the days they are in an area ("JLT – Mondays and Thursdays", Arabic day names, weekdays/weekend). When the customer types that area, the answer adds "They are in your area on Monday and Thursday" / «يكونون في منطقتك يوم الاثنين والخميس», and those open days get a green ring and dot on the calendar (kept when the month changes). Areas without days work as before.
 - Tested EN 1280 / AR 390 / EN 390 (area without days); regressions t-hp, t-bk, t-rq pass; axe 0.
 - Running total: about 3592
+
+## 29 Dec round 161 (20:50 Dubai, research round)
+- Research: sweep-EQ (fitness, gyms, courts: 20), sweep-ER (car services: 22), sweep-ES (AI booking agents and receptionists: 20) = 62 new products. All from search-result text (the network blocked page fetches); thin ones marked UNVERIFIED. Running total: about 3654.
+- Already built, skipped: waitlist "tell me if earlier opens", reminder with coming / move / can't come, vehicle kind.
+- Built: handover.html "Before and after check" / «فحص قبل وبعد» (PHONIEX version of the car-handover pack idea, for any business): car, flat/room or item; tap the parts that already have a mark, add photos that stay on the device, and send a short bilingual record to agree ("reply Agreed"). At return it compares with the saved handover for the same customer and job and shows what is new and what is fine now. Opens in the assistant panel from the Ideas menu or by asking.
+- Queue (new): open game by spots ("7 of 14 filled"), make-up lessons in the same level band, one session link for the club's WhatsApp group with "who's coming", car-first service filtering, collect-and-return double slot, "not sure, held" tentative state.
+- Tested EN 1280 / AR 390, panel from text EN/AR; axe 0, no sideways scroll.
