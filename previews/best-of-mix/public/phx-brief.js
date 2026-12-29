@@ -41,7 +41,22 @@
     ren.slice(0, 2).forEach(function (r) {
       out.push(r.left < 0 ? L(r.it.title + ' has expired. Let us renew it.', r.it.title + ' منتهي. خلنا نجدده.') : L(r.it.title + ' runs out in ' + r.left + (r.left === 1 ? ' day.' : ' days.'), r.it.title + ' ينتهي بعد ' + r.left + ' يوم.'));
     });
-    out.empty = !today.length && !tmr.length && !ren.length;
+    /* waiting for you: open booking requests not yet confirmed, and actions from recent meetings */
+    var wait = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf('phxb_req:') !== 0) continue;
+        var r = JSON.parse(localStorage.getItem(k) || 'null'); if (!r || r.k >= 2 || !r.d || new Date(r.d + 'T23:59:00+04:00') < now) continue;
+        var place = k.split(':').slice(2).join(':') || L('the place', 'المكان'), dn = new Date(r.d + 'T12:00:00+04:00').toLocaleDateString(AR() ? 'ar-AE-u-nu-latn' : 'en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short' });
+        wait.push(L('Still waiting for ' + place + ' to confirm ' + (r.s || 'your booking') + ' on ' + dn + ' at ' + r.t + '.', 'للحين ننتظر ' + place + ' يأكدون ' + (r.s || 'حجزك') + ' يوم ' + dn + ' الساعة ' + r.t + '.')); }
+    } catch (e) {}
+    try {
+      JSON.parse(localStorage.getItem('phx_minutes') || '[]').filter(function (m) { return m && m.at && now - m.at < 7 * 864e5; }).slice(0, 3).forEach(function (m) {
+        ((m.m && m.m.actions) || []).slice(0, 2).forEach(function (x) { var t = String(x.task || x).trim(); if (!t) return;
+          wait.push(L('From ' + (m.title || 'your meeting') + ': ', 'من ' + (m.title || 'اجتماعك') + ': ') + t + (x.owner ? ' (' + x.owner + ')' : '')); });
+      });
+    } catch (e) {}
+    if (wait.length) { out.push(L('Waiting for you:', 'ينتظرك:')); wait.slice(0, 3).forEach(function (w) { out.push(w); }); }
+    out.empty = !today.length && !tmr.length && !ren.length && !wait.length;
     return out;
   }
 

@@ -1027,3 +1027,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built audit gap "link kit with QR": in the builder's page-link box, "QR card for your counter" / «بطاقة QR للكاشير» draws a QR of the owner's real booking-page link on a Desert Dawn card with the business name, "Scan to book · امسح واحجز", plus Download card (PNG) and Print (prints only the card). If the link is too long it says so and how to shorten it. Uses the open-source qrcode-generator library (MIT, Kazuhiko Arase) saved as qr.js and loaded only when the card is opened.
 - Tested EN 1280 / AR 390: the downloaded PNG was decoded with a QR reader and matches the page link exactly; axe 0.
 - Running total: about 3530
+
+## 29 Dec round 149 (08:50 Dubai, assistant round)
+- Built audit gap "Waiting for you" rows in the one-minute briefing (improved the existing briefing, no new card): after today, tomorrow and renewals it now says "Waiting for you:" with up to 3 lines from what is saved on this device — booking requests still not confirmed by the place (from the Sent → Seen → Confirmed tracker, future dates only) and action items from meetings in the last 7 days with their owner. Spoken too when "Play briefing" is used. EN/Emirati with friendly dates.
+- Tested EN 1280 / AR 390, axe 0.
+- Running total: about 3530
