@@ -1116,3 +1116,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fixed small tap targets: tick boxes and radios 18 → 24 px on builder (incl. the special-days "Closed" box and the home-visit box), follow-up and team pages; team page title link given a 24 px line. Re-sweep: no small targets left.
 - Regressions t-hp, t-bk, t-qr pass.
 - Running total: about 3654
+
+## 29 Dec round 164 (23:50 Dubai, sections round: car and home services)
+- New section "We collect and bring it back" / «نستلم ونرجعه لك» (id collect, kind collect), PHONIEX version of the sweep-ER collect-and-return idea: up to 4 windows in the owner's words (Morning – 8 to 11 …). People pick a collection window and a return window in one go; the return day is suggested from the owner's existing "ready in about N days" and can be changed; a same-day return earlier than the collection is caught. Both lines go into the request ("Collect: Mon 4 Jan, Morning (8 to 11)" / «الاستلام: …»). No map pin and no address stored: the location goes on WhatsApp.
+- Suggested second for car garages (after Which vehicle) and for laundry, tailoring, phone and device repair. Library: 90 sections.
+- Tested EN 1280 / AR 390 with ready = 2 days; builder fit for garage and laundry; regressions t-hp, t-bk pass; axe 0.
+- Running total: about 3654
