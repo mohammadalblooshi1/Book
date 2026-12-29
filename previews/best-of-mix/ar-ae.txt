@@ -1587,3 +1587,8 @@ Up to 8 lines, level or class – make-up times, in your words (separate times w
 Beginner – Sat 9am or Mon 5pm || مبتدئ – السبت 9 الصبح أو الاثنين 5 العصر
 Improver – Sun 4pm || متوسط – الأحد 4 العصر
 Advanced – ask us first || متقدم – اسألنا أول
+Patch test first || اختبار حساسية أول
+Up to 6 services that need a skin or patch test first, service – how many hours before, in your words. When someone picks one, the page tells them, shows the earliest day they can book and lets them ask for the test. Only list what you really ask for. || لين ٦ خدمات تحتاج اختبار حساسية أول، الخدمة – كم ساعة قبل، بكلامك. لين حد يختار وحدة منها، الصفحة تخبره وتبين له أقرب يوم يقدر يحجز فيه، ويقدر يطلب الاختبار. حط بس اللي تطلبه صدق.
+Hair colour – 48 hours before || صبغة الشعر – قبلها بـ 48 ساعة
+Lash lift and tint – 24 hours before || رفع وصبغ الرموش – قبلها بـ 24 ساعة
+Henna – 24 hours before || الحنا – قبلها بـ 24 ساعة

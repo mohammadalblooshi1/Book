@@ -1134,3 +1134,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built the queued "not sure, held" idea (sweep-ES, PHONIEX version) in the booking-page chat: when someone says maybe / probably / not sure / I think / "6ish" or «يمكن»، «مب متأكد»، «ما أدري»، «تقريباً», the chat reads the day and time back as a suggestion ("You don’t sound sure, so I won’t treat this as fixed …") and the request carries "Not sure of the time yet: please confirm with me first" / «مب متأكد من الوقت للحين: أكدوا وياي أول», so the owner checks before holding it. A later firm time ("Actually Thursday at 7pm") clears the mark. Plain messages are unchanged.
 - Tested EN 1280 (unsure then firm), AR 390, EN 390 (no change); regressions t-ai, t-rh2, t-pq2, t-bk, t-hp pass (t-ai2 needs its separate frame page, not run).
 - Running total: about 3654
+
+## 30 Dec round 167 (02:50 Dubai, sections round: beauty and salons)
+- Gap found: nothing for a skin or patch test before hair colour, lash tint or henna. New section "Patch test first" / «اختبار حساسية أول» (id patch): up to 6 lines, service – how many hours before, in the owner's words. When the customer picks one of those services, a card says it needs a test at least N hours before, shows the earliest day if the test is done today, warns when the chosen day is too soon, and offers "Book the patch test for me" or "I have had one here before"; the choice goes into the request ("Patch test: …" / «اختبار الحساسية: …»). Other services show nothing.
+- Suggested for salons, spas, lash, henna and tattoo (4th after team, gallery, prices). Library: 92 sections.
+- Tested EN 1280 / AR 390 with Haircut (no card) and Hair colour (card, too-soon warning, note); regressions t-hp, t-bk, t-pq2 pass; axe 0.
+- Running total: about 3654
