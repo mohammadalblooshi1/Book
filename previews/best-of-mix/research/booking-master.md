@@ -1044,3 +1044,11 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Checked "What PHONIEX never does": already covered on the homepage (Why PHONIEX is different + FAQ), so no new section (no duplicates).
 - Tested EN 1280 / AR 390: 4 of 5 sample topics tick, "Catering menu" / «قائمة الأكل» stays open (fixed a false tick from the shared word "list"), manual tick, add topic, Use my agenda; axe 0, no sideways scroll.
 - Running total: about 3530
+
+## 29 Dec round 152 (11:50 Dubai, research round)
+- Sweeps: sweep-EN.md (20 salons, aesthetics, clinics, labs, vets: Popcorn, SnapPink, Saspacity, Stylit, DoTreat, SalonX, MySaloneeUAE, Aesori, Medical.bh, Meena Health, Hakeem Care, Refd, SmartLab, Taib+, TABIIB, Klinikat, TabeebNet, Mascotik, Vetxi, PetiBits) and sweep-EP.md (20 courts, gyms, venues, AI receptionists: Haddaf, Go Padel, Nathlete, Athletes Hub, Floey, STAX, Classtap, Athlite, Riyadi, Sawtly, Clearvision Voice AI, Waboom, Brightcall, Appy Pie Agents, Replify, Vocca, hivr.ai, Nowadays, VenueSuite To Go, Culpass). ALL UNVERIFIED (search snippets only; vendor and App Store pages not reachable). sweep-EO (restaurants, home services) still running; added when it lands.
+- Duplicates found and skipped: "where should we meet" (exists: 'In person, phone or video', 'Where we meet you'), "price on request" (exists in prices).
+- Built (improvement of Spaces, from Haddaf pitch notes, PHONIEX version): "– Not available" can now carry the owner's dates ("until 2027-01-05", "2027-01-02 to 2027-01-04" or one date). The space greys out only on those days, the button says "Not available that day" / «مو متوفر هاليوم», and it comes back by itself when the customer picks another day. Builder note and Arabic updated.
+- Tested EN 1280 / AR 390 on 3 dates; regression t-spot and t-hp pass; axe 0.
+- Priority queue (new): second-ring mode (assistant steps in only when the owner has not replied for N minutes, says so honestly); quote-first with photo for "price on request" services; event enquiry → draft offer from the owner's own packages; "on the way" status + landmark details for home visits.
+- Running total: about 3570 (40 new)

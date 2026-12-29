@@ -1851,17 +1851,39 @@
   var st = document.createElement('style');
   st.textContent = '.pspace.off{border-style:dashed;background:color-mix(in srgb,var(--line) 35%,#fff)}.pspace.off img{filter:grayscale(1)}.pspace [data-space][aria-disabled=true]{cursor:not-allowed;border-style:dashed;background:none}.pspace .plast{display:inline-block;margin:4px 0 0;font-size:12.5px;font-weight:700;color:var(--c)}';
   document.head.appendChild(st);
-  bs.forEach(function (b) {
-    var card = b.closest('.pspace'); if (!card) return; var txt = [].map.call((card.querySelector('.psb') || card).querySelectorAll('b,i,p'), function (x) { return x.textContent; }).join(' · ');
-    if (OFF.test(txt)) { card.classList.add('off'); b.setAttribute('aria-disabled', 'true'); b.dataset.off = '1'; b.textContent = X('Not available now', 'مو متوفر الحين'); return; }
-    if (last && b.dataset.space === last) { var t = document.createElement('span'); t.className = 'plast'; t.textContent = X('★ Your spot last time', '★ مكانك المرة اللي طافت'); b.parentNode.insertBefore(t, b); }
-  });
+  /* "Not available" can carry the owner's dates: "until 2027-01-05", "2027-01-02 to 2027-01-04" or one day. Then it greys out only for those days. */
+  var today = function () { var n = new Date(); return n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); };
+  var offOn = function (txt, d) {
+    if (!OFF.test(txt)) return 0;
+    var ds = txt.match(/\d{4}-\d{2}-\d{2}/g) || [];
+    if (!ds.length) return 1;
+    if (ds.length === 1) return /\b(until|till|through)\b|حتى|لين|إلى/i.test(txt) ? (d <= ds[0] ? 2 : 0) : (d === ds[0] ? 2 : 0);
+    return d >= ds[0] && d <= ds[1] ? 2 : 0;
+  };
+  var label = function (k) { return k === 2 ? X('Not available that day', 'مو متوفر هاليوم') : X('Not available now', 'مو متوفر الحين'); };
+  function paint() {
+    var dv = (document.getElementById('dt') || {}).value || today();
+    bs.forEach(function (b) {
+      var card = b.closest('.pspace'); if (!card) return;
+      if (b.dataset.lbl === undefined) b.dataset.lbl = b.textContent;
+      var txt = [].map.call((card.querySelector('.psb') || card).querySelectorAll('b,i,p'), function (x) { return x.textContent; }).join(' · ');
+      var k = offOn(txt, dv);
+      card.classList.toggle('off', !!k);
+      if (k) { b.setAttribute('aria-disabled', 'true'); b.dataset.off = String(k); b.textContent = label(k); }
+      else { b.removeAttribute('aria-disabled'); delete b.dataset.off; b.textContent = b.dataset.lbl; }
+      var tag = b.parentNode.querySelector('.plast');
+      if (!k && last && b.dataset.space === last && !tag) { var t = document.createElement('span'); t.className = 'plast'; t.textContent = X('★ Your spot last time', '★ مكانك المرة اللي طافت'); b.parentNode.insertBefore(t, b); }
+      else if (k && tag) tag.remove();
+    });
+  }
+  paint();
+  var dtEl = document.getElementById('dt'); if (dtEl) dtEl.addEventListener('change', paint);
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-space]'); if (!b) return;
     if (b.dataset.off) { e.stopImmediatePropagation(); e.preventDefault(); return; }
     try { localStorage.setItem(K, b.dataset.space); } catch (er) {}
   }, true);
-  new MutationObserver(function () { bs.forEach(function (b) { if (b.dataset.off && b.textContent !== X('Not available now', 'مو متوفر الحين')) b.textContent = X('Not available now', 'مو متوفر الحين'); }); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  new MutationObserver(function () { bs.forEach(function (b) { if (b.dataset.off && b.textContent !== label(+b.dataset.off)) b.textContent = label(+b.dataset.off); }); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 
 /* ---------- Quiet spam guard + "used only for this booking" line under the contact fields ---------- */
