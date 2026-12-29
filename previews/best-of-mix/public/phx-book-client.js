@@ -984,6 +984,7 @@
     else if (/(talk|speak) to (a |someone|somebody|person|human|staff)|real person|call me|موظف|اكلم احد|اتصلوا/.test(t)) r.intent = 'human';
     else if (/^\s*(hi|hello|hey|hiya|good (morning|afternoon|evening)|salam|salaam|السلام|سلام|مرحبا|مرحبتين|هلا|هلا والله|اهلين|اهلا|صباح الخير|مساء الخير|شحالك|شحالكم)( عليكم| عليكم ورحمة الله| there| all| team| everyone)?[\s!.,؟?]*$/.test(t)) r.intent = 'hi';
     else if (/thank|thanks|thx|شكرا|مشكور|يعطيك العافيه|يعطيك العافية|تسلم/.test(t) && !/^\s*(no|nope|لا)\b|^\s*لا[ ،,]/.test(t)) r.intent = 'thanks';
+    if (/\b(maybe|perhaps|probably|possibly|not sure|not certain|i think|or so|ish)\b|يمكن|ممكن يكون|مب متاكد|مو متاكد|ما ادري|مادري|مب اكيد|تقريبا|على ما اظن|اظن/.test(t)) r.unsure = true;
     return r;
   }
   function understand(raw) {
@@ -1709,6 +1710,16 @@
       if (r.part && !r.d && !Q.d && !r.tt && !Q.t) Q.soon = true; // a time of day on its own: offer the soonest free time in it
       if (r.name && !Q.n) { Q.n = r.name; used = true; }
       if (r.phone) { Q.p = r.phone; used = true; }
+      if (r.unsure && used && (r.d || r.tt || r.part)) {
+        Q.unsure = true;
+        var UN = XC('Not sure of the time yet: please confirm with me first', 'مب متأكد من الوقت للحين: أكدوا وياي أول');
+        if (!Q.note || Q.note.indexOf(UN) < 0) Q.note = ((Q.note ? Q.note + ' · ' : '') + UN).slice(0, 300);
+        say(XC('You don’t sound sure, so I won’t treat this as fixed. I noted it as a suggestion: ', 'حسيت إنك مب متأكد، فما بعتبره ثابت. سجلته كاقتراح: ') + '<b>' + esc([Q.d ? dayNameC(Q.d) : '', Q.t || ''].filter(Boolean).join(XC(' at ', ' الساعة ')) || XC('the time you said', 'الوقت اللي قلته')) + '</b>. ' + XC(NAME + ' will see “not sure yet” and check with you before holding it. Tell me if it changes.', NAME + ' بيشوفون «مب متأكد للحين» وبيتأكدون وياك قبل لا يثبتونه. خبرني لو تغيّر.'));
+        window.PHX_unsure = { d: Q.d ? iso(Q.d) : '', t: Q.t || '', note: Q.note };
+      } else if (used && (r.d || r.tt) && Q.unsure && !r.unsure && Q.note) {
+        Q.unsure = false; Q.note = Q.note.split(' · ').filter(function (x) { return !/^Not sure of the time yet|^مب متأكد من الوقت/.test(x); }).join(' · ');
+        window.PHX_unsure = null;
+      }
       // "what I understood": show the facts taken from this message, each one tap to undo
       (function () {
         var u = [];

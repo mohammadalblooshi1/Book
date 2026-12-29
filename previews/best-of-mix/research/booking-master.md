@@ -1129,3 +1129,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fixed while testing: softened levels used opacity and failed contrast; now a dashed border and light background (axe 0).
 - Tested EN 1280 / AR 390; builder fit for a tutoring academy; regressions t-hp, t-bk pass.
 - Running total: about 3654
+
+## 30 Dec round 166 (01:50 Dubai, AI agent round)
+- Built the queued "not sure, held" idea (sweep-ES, PHONIEX version) in the booking-page chat: when someone says maybe / probably / not sure / I think / "6ish" or «يمكن»، «مب متأكد»، «ما أدري»، «تقريباً», the chat reads the day and time back as a suggestion ("You don’t sound sure, so I won’t treat this as fixed …") and the request carries "Not sure of the time yet: please confirm with me first" / «مب متأكد من الوقت للحين: أكدوا وياي أول», so the owner checks before holding it. A later firm time ("Actually Thursday at 7pm") clears the mark. Plain messages are unchanged.
+- Tested EN 1280 (unsure then firm), AR 390, EN 390 (no change); regressions t-ai, t-rh2, t-pq2, t-bk, t-hp pass (t-ai2 needs its separate frame page, not run).
+- Running total: about 3654
