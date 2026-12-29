@@ -1052,3 +1052,5 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Tested EN 1280 / AR 390 on 3 dates; regression t-spot and t-hp pass; axe 0.
 - Priority queue (new): second-ring mode (assistant steps in only when the owner has not replied for N minutes, says so honestly); quote-first with photo for "price on request" services; event enquiry → draft offer from the owner's own packages; "on the way" status + landmark details for home visits.
 - Running total: about 3570 (40 new)
+- Late add, round 152: sweep-EO.md landed (22: Restoplace, Gettable, Restoclub, Cluvi, TouchBistro Reservations, Restroworks, EatOye, Reserveit BD, Tablio, KechTrip, EasyQ, Twaddan, SNASH, Vortex Steam Wash, SmileHandyy, Jeebly Moveo, ReloKater, DarCare, Musalih, Gotwork, Taskie, Ayasan). ALL UNVERIFIED (snippets only). Queue adds: "already in your building" slot tag for home services; building pass / service-lift helper for movers and home jobs; "menu at that hour" (breakfast / lunch / late menu shown for the picked time).
+- Running total: about 3592 (62 new this round)
