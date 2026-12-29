@@ -1110,3 +1110,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Suggested first for gyms, courts, clubs and swim schools. Library: 89 sections.
 - Tested EN 1280 / AR 390, Arabic-written line (الخميس 8 المسا … باقي 2), builder fit for padel; regressions t-hp, t-bk, t-seen pass; axe 0.
 - Running total: about 3654
+
+## 29 Dec round 163 (22:50 Dubai, polish round)
+- Sweep of 20 pages (16 earlier + offer, handover, onway, best) × EN/AR × 390/1280: axe 0 and no sideways scroll everywhere; the three new tool pages were clean.
+- Fixed small tap targets: tick boxes and radios 18 → 24 px on builder (incl. the special-days "Closed" box and the home-visit box), follow-up and team pages; team page title link given a 24 px line. Re-sweep: no small targets left.
+- Regressions t-hp, t-bk, t-qr pass.
+- Running total: about 3654
