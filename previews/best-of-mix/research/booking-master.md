@@ -1064,3 +1064,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built from the queue "building pass helper" (Jeebly Moveo idea, PHONIEX version), as an improvement of the existing "How we get in" section (no new section): booking pages with that section now show "If your building needs it" / «لو مبناكم يطلبها» with 3 taps: Service lift booking, Workers’ or movers’ pass, Parking for their vehicle. Choices go into the request note ("Building: …"). After sending, the customer gets "Message for your building" / «رسالة حق إدارة المبنى»: a ready text with the business, service, day and time and the chosen needs, plus Copy and Send on WhatsApp (no number filled in; the customer picks their building's contact). No unit number, door code or ID is asked for.
 - Tested EN 1280 / AR 390: note line, message text, WhatsApp; regression t-rq and t-hp pass; axe 0.
 - Running total: about 3592
+
+## 29 Dec round 155 (14:50 Dubai, polish round)
+- Full sweep of 16 pages (home, assistant, builder, poll, approve, pass, room, social, forms, form, followup, inbox, game, privacy, workforce, bookings) in EN and AR at 390 and 1280: axe WCAG A/AA, sideways scroll, page errors, small tap targets. Result: no sideways scroll anywhere, no page errors (the builder's preview-frame storage note is from the test).
+- Fixed: meeting room tabs now real tabs for screen readers (role tab / tabpanel, aria-selected kept in step, arrow keys move between tabs, right-to-left aware). Follow-up page link buttons given a 32px tap height. Small checkboxes on follow-up, workforce and builder are inside their labels, so the whole label is the target (left as is).
+- After: axe 0 on all 16 pages in both languages and sizes.
+- Running total: about 3592

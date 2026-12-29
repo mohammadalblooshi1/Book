@@ -91,14 +91,14 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 <div id="ok" class="pane" hidden>
 <div class="head"><h1 id="cname"></h1><p id="cwhen"></p><p id="cmembers"></p>
 <div class="row"><a class="btn sm" id="join" href="#" target="_blank" rel="noopener" hidden>Join video meeting</a><a class="btn sm ghost" id="app" href="#" hidden>Jitsi Meet app</a></div></div>
-<div class="tabs" role="tablist"><button class="on" data-p="chat">Chat</button><button data-p="files">Files</button><button data-p="minutes">Record &amp; minutes</button></div>
-<div class="pane" id="p-chat">
+<div class="tabs" role="tablist"><button class="on" data-p="chat" role="tab" id="t-chat" aria-controls="p-chat" aria-selected="true">Chat</button><button data-p="files" role="tab" id="t-files" aria-controls="p-files" aria-selected="false">Files</button><button data-p="minutes" role="tab" id="t-minutes" aria-controls="p-minutes" aria-selected="false">Record &amp; minutes</button></div>
+<div class="pane" id="p-chat" role="tabpanel" aria-labelledby="t-chat">
 <div class="log" id="log" aria-live="polite"><p class="empty">No messages yet. Say hello!</p></div>
 <form class="compose" id="form"><input type="file" id="file" hidden><button type="button" class="icon" id="attach" aria-label="Attach a file">+</button><textarea id="text" rows="1" maxlength="4000" placeholder="Write a message" dir="auto" aria-label="Message"></textarea><button class="btn" id="send">Send</button></form>
 <p class="err" id="m" style="margin:0 12px 8px" aria-live="polite"></p>
 </div>
-<div class="pane" id="p-files" hidden><div class="list" id="files"></div></div>
-<div class="pane" id="p-minutes" hidden><div class="mwrap">
+<div class="pane" id="p-files" role="tabpanel" aria-labelledby="t-files" hidden><div class="list" id="files"></div></div>
+<div class="pane" id="p-minutes" role="tabpanel" aria-labelledby="t-minutes" hidden><div class="mwrap">
  <p class="note" style="margin:0">Record the meeting and PHONIEX AI writes the minutes for you: summary, decisions, action items and follow-up reminders. Works in English, Arabic and Emirati. <b style="color:var(--or2)">Tell everyone before you start recording.</b></p>
  <div class="mrow"><button class="btn sm" id="recBtn" type="button">● Start recording</button><button class="btn sm ghost" id="recLang" type="button" title="Language people speak">English</button><span id="recTime" class="note" aria-live="polite"></span></div>
  <label for="trans" style="margin:0">What was said</label>
@@ -281,6 +281,6 @@ load();
 </script>
 <script src="phx-ai.js"></script>
 <script src="phx-room-kind.js"></script>
-<script src="phx-live-tasks.js"></script><script src="phx-whisper.js"></script>
+<script src="phx-live-tasks.js"></script><script src="phx-whisper.js"></script><script>(function(){var t=document.querySelector(".tabs");if(!t)return;var sync=function(){[].forEach.call(t.querySelectorAll("[role=tab]"),function(b){b.setAttribute("aria-selected",b.classList.contains("on")?"true":"false");b.tabIndex=b.classList.contains("on")?0:-1})};new MutationObserver(sync).observe(t,{subtree:true,attributes:true,attributeFilter:["class"]});t.addEventListener("keydown",function(e){if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;var bs=[].filter.call(t.querySelectorAll("[role=tab]"),function(b){return !b.hidden});var i=bs.indexOf(document.activeElement);if(i<0)return;var rtl=document.documentElement.dir==="rtl",d=(e.key==="ArrowRight")!==rtl?1:-1;var n=bs[(i+d+bs.length)%bs.length];n.click();n.focus();e.preventDefault()});sync()})();</script>
 </body>
 </html>
