@@ -1007,3 +1007,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Assistant: "entry code / door code / تصريح دخول / رمز الباب" open it in the side panel; also in the + menu.
 - Tested AR 390 / EN 1280 at 3 clock times (before, during, after), axe 0.
 - Running total: about 3530
+
+## 29 Dec round 145 (04:50 Dubai, polish round)
+- Polished the three new tools (group poll, approve extra work, entry pass) for the assistant's side panel: inside the panel the page header and duplicate heading are hidden (the panel title bar already names it; the heading stays for screen readers), and they follow the assistant's language live when it is switched. Standalone links keep the header and their own language button.
+- Tested from the assistant at AR 390 / EN 1280: each opens in the panel with the right language and title, no overflow, axe 0.
+- Running total: about 3530

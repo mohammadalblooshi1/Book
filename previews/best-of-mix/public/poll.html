@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Find a time with my group · PHONIEX</title>
 <meta name="claude:search" content="PHONIEX group date poll: pick a few possible times, send one link on WhatsApp, friends or family tick the times that work, then paste their answers to see the best time and book it. English and Emirati Arabic. Nothing is sent to a server.">
+<script>try{if(self!==top)document.documentElement.classList.add("inpanel")}catch(_){}</script>
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
@@ -42,6 +43,7 @@ label{display:block;font-weight:600;font-size:.92em;margin:0 0 6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:520px){.opt{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.inpanel header{display:none}.inpanel main>h1:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.inpanel .w{padding-top:14px}
 </style>
 </head>
 <body>
@@ -95,6 +97,7 @@ function voteView(){if(poll.bad||!poll.o){app.innerHTML=`<h1>${t('h1')}</h1><p c
  const go=list=>{const nm=$('nm').value.trim()||'?';const line='PHONIEX poll · '+nm+': '+(list.length?list.join(', '):(L==='ar'?'ولا واحد يناسب':'none work'));const txt=t('ans')+' — '+poll.ti+'\n'+line;const u='https://wa.me/?text='+encodeURIComponent(txt);if(!window.open(u,'_blank','noopener'))location.href=u;$('vn').textContent=line};
  $('sd').onclick=()=>{const l=[...app.querySelectorAll('.vb[aria-pressed=true]')].map(b=>b.dataset.i);if(!l.length){$('vn').textContent=t('pick');return}go(l)};$('nw').onclick=()=>go([])}
 window.PHX_pollTally=tally;
+addEventListener('storage',e=>{if(e.key==='phx_lang'&&(e.newValue==='ar'||e.newValue==='en')&&e.newValue!==L){L=e.newValue;paint()}});
 paint();
 }
 </script>
