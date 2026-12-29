@@ -1092,3 +1092,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fixed while testing: "about 60 guests" read as a budget; "maybe 12" read as a May date; closest list now prefers packages with room for the guests.
 - Tested 4 enquiries (EN/AR, 390/1280) incl. a "small wedding" and an over-budget dinner; panel from text EN/AR; axe 0, no sideways scroll.
 - Running total: about 3592
+
+## 29 Dec round 160 (19:50 Dubai, sections round: home services)
+- Improved the existing "Areas we cover" section instead of adding a new one (the queued "already in your building / area" idea): the owner can add the days they are in an area ("JLT – Mondays and Thursdays", Arabic day names, weekdays/weekend). When the customer types that area, the answer adds "They are in your area on Monday and Thursday" / «يكونون في منطقتك يوم الاثنين والخميس», and those open days get a green ring and dot on the calendar (kept when the month changes). Areas without days work as before.
+- Tested EN 1280 / AR 390 / EN 390 (area without days); regressions t-hp, t-bk, t-rq pass; axe 0.
+- Running total: about 3592

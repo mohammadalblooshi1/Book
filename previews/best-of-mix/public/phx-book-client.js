@@ -1989,3 +1989,42 @@
   paint();
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+
+/* Areas by day: "JLT – Mondays and Thursdays" marks those days on the calendar once the customer types their area */
+(function () {
+  var q = document.getElementById('paq'); if (!q) return;
+  var AR = function () { return document.documentElement.lang === 'ar'; };
+  var DN = [[/\b(sun(day)?s?)\b|الأحد|الاحد|احد/i], [/\b(mon(day)?s?)\b|الاثنين|الإثنين|اثنين/i], [/\b(tue(s|sday)?s?)\b|الثلاثاء|ثلاثاء/i], [/\b(wed(nesday)?s?)\b|الأربعاء|الاربعاء|اربعاء/i], [/\b(thu(rs|rsday)?s?)\b|الخميس|خميس/i], [/\b(fri(day)?s?)\b|الجمعة|الجمعه|جمعة/i], [/\b(sat(urday)?s?)\b|السبت|سبت/i]];
+  function daysOf(t) {
+    t = String(t || ''); var out = [];
+    if (/weekdays|أيام الأسبوع|ايام الاسبوع/i.test(t)) out = [1, 2, 3, 4, 5];
+    if (/weekends?|الويكند|نهاية الأسبوع/i.test(t)) out = out.concat([6, 0]);
+    DN.forEach(function (r, i) { if (r[0].test(t) && out.indexOf(i) < 0) out.push(i); });
+    return out;
+  }
+  var names = function (ds) { var b = new Date(2027, 0, 3); return ds.map(function (i) { var d = new Date(b); d.setDate(3 + i); return d.toLocaleDateString(AR() ? 'ar-AE' : 'en-GB', { weekday: 'long' }); }).reduce(function (a, n, i, l) { return a + (i === 0 ? '' : i === l.length - 1 ? (AR() ? ' و' : ' and ') : (AR() ? ' و' : ', ')) + n; }, ''); };
+  var on = [];
+  function mark() {
+    document.querySelectorAll('button[data-d]').forEach(function (b) {
+      var p = b.getAttribute('data-d').split('-'), d = new Date(+p[0], p[1] - 1, +p[2]), hit = on.length && on.indexOf(d.getDay()) > -1 && b.getAttribute('aria-disabled') !== 'true';
+      b.classList.toggle('z-area', !!hit);
+      if (hit && !b.dataset.zl) { b.dataset.zl = '1'; b.setAttribute('title', AR() ? 'يكونون في منطقتك هاليوم' : 'They are in your area this day'); }
+      if (!hit && b.dataset.zl) { delete b.dataset.zl; b.removeAttribute('title'); }
+    });
+  }
+  function run() {
+    var hit = document.querySelector('[data-area].hit'), ds = hit ? daysOf(hit.getAttribute('data-note')) : [];
+    on = hit && hit.getAttribute('data-ar-rule') === 'yes' ? ds : [];
+    var old = document.getElementById('pazd'); if (old) old.remove();
+    if (on.length) {
+      var p = document.createElement('p'); p.id = 'pazd'; p.className = 'pazd';
+      p.textContent = (AR() ? 'يكونون في منطقتك يوم ' : 'They are in your area on ') + names(on) + (AR() ? '. هالأيام معلّمة في التقويم.' : '. Those days are marked on the calendar.');
+      var r = document.getElementById('pares'); if (r) r.after(p);
+    }
+    mark(); window.PHX_areaDays = on.slice();
+  }
+  if (!document.getElementById('pazcss')) { var st = document.createElement('style'); st.id = 'pazcss'; st.textContent = 'button[data-d].z-area{box-shadow:inset 0 0 0 2px #2F7D4F;position:relative}button[data-d].z-area::after{content:"";position:absolute;inset-inline-end:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#2F7D4F}.pazd{margin:6px 0 0;font-size:.92rem;color:#1F5E39}'; document.head.appendChild(st); }
+  q.addEventListener('input', function () { setTimeout(run, 0); });
+  var busy = false;
+  new MutationObserver(function () { if (busy) return; busy = true; mark(); busy = false; }).observe(document.body, { childList: true, subtree: true });
+})();
