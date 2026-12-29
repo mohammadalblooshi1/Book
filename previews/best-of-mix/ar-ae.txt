@@ -1557,3 +1557,9 @@ English voice || الصوت الإنجليزي
 Arabic voice || الصوت العربي
 Speed || السرعة
 Play a sample || اسمع عينة
+What we serve at that time || شو نقدم في هالوقت
+If your menu changes through the day, write it here. Start each line with when (“7:00–11:30”, “Evening”, “Friday 9:00–13:00” or “الصبح”), then what you serve, in your words. When someone picks a time, their request shows what is served then, so nobody comes for breakfast after it ends. || لو قايمتك تتغير خلال اليوم، اكتبها هني. ابدا كل سطر بالوقت («7:00–11:30»، «المسا»، «الجمعة 9:00–13:00» أو «الصبح»)، وبعدين شو تقدمون بكلامك. لين حد اختار وقت، طلبه يوريه شو ينقدم وقتها، عشان ما حد ييي حق الريوق بعد ما يخلص.
+7:00–11:30 – Breakfast: eggs, fresh bread, karak || 7:00–11:30 – ريوق: بيض، خبز طازج، كرك
+12:00–16:00 – Lunch menu and set lunch || 12:00–16:00 – قايمة الغدا والغدا الثابت
+Friday and Saturday 9:00–13:00 – Brunch || الجمعة والسبت 9:00–13:00 – برنش
+Evening – Dinner and grills || المسا – عشا ومشاوي

@@ -1054,3 +1054,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Running total: about 3570 (40 new)
 - Late add, round 152: sweep-EO.md landed (22: Restoplace, Gettable, Restoclub, Cluvi, TouchBistro Reservations, Restroworks, EatOye, Reserveit BD, Tablio, KechTrip, EasyQ, Twaddan, SNASH, Vortex Steam Wash, SmileHandyy, Jeebly Moveo, ReloKater, DarCare, Musalih, Gotwork, Taskie, Ayasan). ALL UNVERIFIED (snippets only). Queue adds: "already in your building" slot tag for home services; building pass / service-lift helper for movers and home jobs; "menu at that hour" (breakfast / lunch / late menu shown for the picked time).
 - Running total: about 3592 (62 new this round)
+
+## 29 Dec round 153 (12:50 Dubai, sections round)
+- New section "What we serve at that time" / «شو نقدم في هالوقت» (id menuhours, from the queue "menu at that hour", Tablio idea, PHONIEX version): one line per time window in the owner's words ("7:00–11:30 – Breakfast: …", "Evening – Dinner and grills", "Friday 9:00–13:00 – Brunch", or «الصبح»). When a customer picks a time, the request card shows "Served at this time" / «اللي ينقدم في هالوقت» with the owner's words, so nobody comes for breakfast after it ends. Uses the same time matching as the ladies/gents/family times. Suggested for restaurants, cafés and bakeries (after Menu). Placeholders are only examples of the format, nothing shown until the owner writes it.
+- Tested EN 1280 / AR 390: 9:00 shows breakfast, 13:00 shows lunch; builder regression t-qr passes; axe 0.
+- Library: 87 sections. Running total: about 3592
