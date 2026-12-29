@@ -1122,3 +1122,10 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Suggested second for car garages (after Which vehicle) and for laundry, tailoring, phone and device repair. Library: 90 sections.
 - Tested EN 1280 / AR 390 with ready = 2 days; builder fit for garage and laundry; regressions t-hp, t-bk pass; axe 0.
 - Running total: about 3654
+
+## 30 Dec round 165 (00:50 Dubai, sections round: education, swim and sports academies)
+- New section "Missed a class? Make it up" / «فاتتك حصة؟ عوّضها» (id makeup), PHONIEX version of the sweep-EQ "make-up within the level band" idea: up to 8 lines, level or class – make-up times ("Sat 9am or Mon 5pm", or "ask us first"). When the page also has Levels, the customer's tapped level moves to the top with a "Your level" badge and the others are softened, so the make-up stays in the right group. A tapped time fills the next matching day and time and adds "Make-up for a missed class: …" / «تعويض حصة فاتتني: …».
+- Suggested for schools, tutors, academies, gyms and swim schools. Library: 91 sections.
+- Fixed while testing: softened levels used opacity and failed contrast; now a dashed border and light background (axe 0).
+- Tested EN 1280 / AR 390; builder fit for a tutoring academy; regressions t-hp, t-bk pass.
+- Running total: about 3654

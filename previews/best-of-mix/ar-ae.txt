@@ -1582,3 +1582,8 @@ Up to 4 time windows you can collect and return in, name – hours, in your word
 Morning – 8 to 11 || الصبح – من 8 لين 11
 Afternoon – 2 to 5 || العصر – من 2 لين 5
 Evening – 6 to 9 || المسا – من 6 لين 9
+Missed a class? Make it up || فاتتك حصة؟ عوّضها
+Up to 8 lines, level or class – make-up times, in your words (separate times with “or”). If you also add Levels, people see their own level first, so a make-up stays in the right group. Their pick goes with the request. || لين ٨ أسطر، المستوى أو الصف – أوقات التعويض، بكلامك (افصل بين الأوقات بـ “أو”). لو زدت قسم المستويات بعد، الناس يشوفون مستواهم أول، عشان التعويض يكون في المجموعة الصح. اختيارهم يروح ويا الطلب.
+Beginner – Sat 9am or Mon 5pm || مبتدئ – السبت 9 الصبح أو الاثنين 5 العصر
+Improver – Sun 4pm || متوسط – الأحد 4 العصر
+Advanced – ask us first || متقدم – اسألنا أول
