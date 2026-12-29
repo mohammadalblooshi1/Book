@@ -1012,3 +1012,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Polished the three new tools (group poll, approve extra work, entry pass) for the assistant's side panel: inside the panel the page header and duplicate heading are hidden (the panel title bar already names it; the heading stays for screen readers), and they follow the assistant's language live when it is switched. Standalone links keep the header and their own language button.
 - Tested from the assistant at AR 390 / EN 1280: each opens in the panel with the right language and title, no overflow, axe 0.
 - Running total: about 3530
+
+## 29 Dec round 146 (05:50 Dubai, sections round)
+- New builder section "Ladies, gents and family times" / «أوقات الحريم والرياييل والعوايل» (id whohours, owner's own lines only): "when – who it is for". Suggested for salons & spas, gyms & courts, hotels & attractions (pools, beaches) and restaurants (family areas). On the booking page, when the chosen time matches a line (days, weekday/weekend, morning/evening or a time range), the request card shows "Who this time is for" with the owner's words and "Pick another time if this is not for you" — so nobody turns up at the wrong session. Arabic labels added.
+- Tested EN 1280 / AR 390 (section shows, Wed 09:00 matches "Weekday mornings – Ladies only"), axe 0; regressions t-bk, more, smoke pass.
+- Running total: about 3530

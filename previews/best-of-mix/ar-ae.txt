@@ -1545,3 +1545,8 @@ Rehearse my front desk || جرّب استقبالي
 Find a time with my group || نتفق على وقت ويا الربع
 Approve extra work || موافقة على شغل إضافي
 Entry pass || تصريح الدخول
+Ladies, gents and family times || أوقات الحريم والرياييل والعوايل
+If some times are only for ladies, gents or families, write them here. Start each line with when, like “Sunday 9:00–13:00” or “الصبح”, then who it is for. It shows on the request card for a matching time, so people know before they come. || لو في أوقات للحريم بس أو للرياييل أو للعوايل، اكتبها هني. ابدا كل سطر بالوقت، مثل «الأحد 9:00–13:00» أو «الصبح»، وبعدين لمين. تطلع في بطاقة الطلب للوقت اللي يطابقها، عشان الناس يعرفون قبل لا يجون.
+Sunday and Tuesday 9:00–13:00 – Ladies only || الأحد والثلاثاء 9:00–13:00 – للحريم بس
+Weekday evenings – Gents only || أيام الأسبوع المسا – للرياييل بس
+Friday afternoon – Families welcome || الجمعة العصر – العوايل حياهم
