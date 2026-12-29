@@ -1590,7 +1590,8 @@
     // ---- answers from what the page itself says (never invented) ----
     var hoursText = function () { var c = [].filter.call(document.querySelectorAll('.info .card'), function (x) { return /Opening hours|أوقات الدوام/.test(x.textContent); })[0]; return c ? c.innerText.replace(/Opening hours|أوقات الدوام/, '').replace(/\s*\n\s*/g, ' · ').replace(/^ · /, '').trim() : ''; };
     var policyText = function () { var p = document.querySelector('.pol p'); return p ? p.textContent.trim() : ''; };
-    var priceOf = function (n) { var v = svcs.filter(function (x) { return x.n === n; })[0]; return v && v.p && !/on request/i.test(v.p) ? v.p : ''; };
+    var hasPrice = function (p) { var r = String(p || '').replace(/\d+(?:[.,]\d+)?\s*(?:min(?:ute)?s?|h(?:ou)?rs?|h|hours?|days?|nights?|دقيقة|دقايق|دقائق|ساعة|ساعات|ساعتين|يوم|ليلة)(?![\p{L}])/giu, ''); return !!p && !/on request|عند الطلب/i.test(p) && (/\d/.test(r) || /free|مجان|AED|درهم|\$|€|£|SAR|ريال/i.test(r)); };
+    var priceOf = function (n) { var v = svcs.filter(function (x) { return x.n === n; })[0]; return v && hasPrice(v.p) ? v.p : ''; };
     function answer(r) {
       if (r.ask === 'price') {
         var one = (r.o && r.o.text) || Q.s;
@@ -1953,4 +1954,38 @@
   paint();
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   window.PHX_bneed = function () { return picked().map(function (x) { return x[0]; }); };
+})();
+
+/* ---------- Price on request: ask first (with a photo if it helps), without leaving the booking ---------- */
+(function go() {
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', go); return; }
+  var sv = document.getElementById('sv'), C = window.PHXB || {}; if (!sv) return;
+  var X = function (e, a) { return document.documentElement.lang === 'ar' ? a : e; };
+  var priceOf = function (n) { var c = [].filter.call(document.querySelectorAll('.svc'), function (x) { return x.dataset.s === n; })[0]; return c ? ((c.querySelector('span') || {}).textContent || '').trim() : null; };
+  var st = document.createElement('style');
+  st.textContent = '.pq{margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:color-mix(in srgb,var(--c) 5%,#fff);font-size:14px}.pq b{display:block;margin-bottom:2px}.pq p{margin:0 0 8px;color:var(--mut)}.pq button{min-height:40px;border:1px solid var(--c);background:#fff;color:var(--c);border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}';
+  document.head.appendChild(st);
+  var box = document.createElement('div'); box.className = 'pq'; box.hidden = true; box.setAttribute('aria-live', 'polite');
+  (sv.closest('.f') || sv).insertAdjacentElement('afterend', box);
+  function paint() {
+    var n = sv.value, p = priceOf(n);
+    if (p === null) { box.hidden = true; return; }
+    var rest = String(p).replace(/\d+(?:[.,]\d+)?\s*(?:min(?:ute)?s?|h(?:ou)?rs?|h|hours?|days?|nights?|دقيقة|دقايق|دقائق|ساعة|ساعات|ساعتين|يوم|ليلة)(?![\p{L}])/giu, '');
+    var priced = !/on request|عند الطلب/i.test(p) && (/\d/.test(rest) || /free|مجان|AED|درهم|\$|€|£|SAR|ريال/i.test(rest));
+    if (priced) { box.hidden = true; return; }
+    var who = C.name || X('them', 'المكان');
+    box.hidden = false;
+    box.innerHTML = '<b>' + X('Price on request', 'السعر عند الطلب') + '</b><p>' + (C.phone
+      ? X('Want to know it before you book? Ask ' + who + ' on WhatsApp. A photo of what you would like helps them give a clear price.', 'تبا تعرفه قبل لا تحجز؟ اسأل ' + who + ' على الواتساب. صورة للي تباه تساعدهم يعطونك سعر واضح.')
+      : X(who + ' will tell you the price when they confirm your request.', who + ' بيخبرونك بالسعر لين يأكدون طلبك.')) + '</p>' +
+      (C.phone ? '<button type="button" data-pq>' + X('Ask for the price first', 'اسأل عن السعر أول') + '</button>' : '');
+  }
+  box.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-pq]')) return;
+    var m = X('Hello ' + (C.name || '') + ', before I book: what is the price for ' + sv.value + '? I can send a photo of what I would like.', 'هلا ' + (C.name || '') + '، قبل لا أحجز: كم سعر ' + sv.value + '؟ أقدر أرسل لكم صورة للي أباه.');
+    window.open('https://wa.me/' + C.phone + '?text=' + (window.PHX_encW || encodeURIComponent)(m), '_blank');
+  });
+  sv.addEventListener('change', paint);
+  paint();
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();

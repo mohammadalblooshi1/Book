@@ -1070,3 +1070,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fixed: meeting room tabs now real tabs for screen readers (role tab / tabpanel, aria-selected kept in step, arrow keys move between tabs, right-to-left aware). Follow-up page link buttons given a 32px tap height. Small checkboxes on follow-up, workforce and builder are inside their labels, so the whole label is the target (left as is).
 - After: axe 0 on all 16 pages in both languages and sizes.
 - Running total: about 3592
+
+## 29 Dec round 156 (15:50 Dubai, salons round)
+- Built from the queue "quote first with a photo" (Saspacity idea, PHONIEX version): on booking pages, when the chosen service has no listed price, a small card under the service says "Price on request" / «السعر عند الطلب» and "Ask for the price first" / «اسأل عن السعر أول» opens WhatsApp to the business with the service filled in and "I can send a photo of what I would like". The customer can still carry on booking. With no business number it says the price comes with the confirmation.
+- Fixed while testing (older bug): a service line with only a duration ("Bridal hair - 2 h") was treated as having the price "2 h" in the booking chat. Now durations do not count as prices; the chat says "on request".
+- Tested EN 1280 / AR 390; regression t-bk, t-rq, t-hp pass; axe 0.
+- Running total: about 3592
