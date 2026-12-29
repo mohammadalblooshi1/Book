@@ -1563,3 +1563,4 @@ If your menu changes through the day, write it here. Start each line with when (
 12:00–16:00 – Lunch menu and set lunch || 12:00–16:00 – قايمة الغدا والغدا الثابت
 Friday and Saturday 9:00–13:00 – Brunch || الجمعة والسبت 9:00–13:00 – برنش
 Evening – Dinner and grills || المسا – عشا ومشاوي
+Team on the way || الفريق في الطريق

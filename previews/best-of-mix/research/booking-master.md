@@ -1076,3 +1076,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fixed while testing (older bug): a service line with only a duration ("Bridal hair - 2 h") was treated as having the price "2 h" in the booking chat. Now durations do not count as prices; the chat says "on request".
 - Tested EN 1280 / AR 390; regression t-bk, t-rq, t-hp pass; axe 0.
 - Running total: about 3592
+
+## 29 Dec round 157 (16:50 Dubai, home services round)
+- Built from the queue "on the way" (SmartLab / TabeebNet idea, PHONIEX version) as an owner tool: onway.html "Team on the way" / «الفريق في الطريق». The business writes the customer's WhatsApp number, picks "arriving in about 10/20/30/45/60 min", and optionally who is coming and the customer's visit words (the two words each home-visit request already gets). It writes one message with the arrival window (15 min), who is coming and "ask for your visit words: …" so the customer knows who is at the door; Send on WhatsApp or Copy. Remembers the business name, first name and minutes on the device only; ID-like numbers are removed. Opens in the assistant panel from the Ideas menu or by asking ("tell the customer our team is on the way", «الفريق في الطريق»). Customer side already had "On my way, have it ready".
+- Tested EN 1280 / AR 390: empty-number message, full message, WhatsApp link, panel from text (EN and AR) and menu; axe 0, no sideways scroll.
+- Running total: about 3592
