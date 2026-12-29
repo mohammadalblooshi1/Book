@@ -1022,3 +1022,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built audit gap "anti-spam field + details used only for this booking": every booking form now has a hidden field people never see (simple bots fill it, and then the request is silently not sent), and under name and phone a short line with a shield: "Your name and number go only to <place>, for this booking. Never type ID or passport numbers." / «اسمك ورقمك يوصلون <المكان> بس، عشان هالحجز. لا تكتب رقم الهوية أو الجواز.» Checked first that the page sends no form details anywhere else (the only network call is the optional chat helper, which never sends name or phone).
 - Tested EN 1280 / AR 390: a person's request goes through, a filled hidden field is blocked, axe 0, no sideways scroll; regressions t-bk, more, smoke, t-pvt, t-rq pass.
 - Running total: about 3530
+
+## 29 Dec round 148 (07:50 Dubai, owner tools round)
+- Built audit gap "link kit with QR": in the builder's page-link box, "QR card for your counter" / «بطاقة QR للكاشير» draws a QR of the owner's real booking-page link on a Desert Dawn card with the business name, "Scan to book · امسح واحجز", plus Download card (PNG) and Print (prints only the card). If the link is too long it says so and how to shorten it. Uses the open-source qrcode-generator library (MIT, Kazuhiko Arase) saved as qr.js and loaded only when the card is opened.
+- Tested EN 1280 / AR 390: the downloaded PNG was decoded with a QR reader and matches the page link exactly; axe 0.
+- Running total: about 3530
