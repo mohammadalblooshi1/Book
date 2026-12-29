@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const ctx=await b.newContext();await ctx.addInitScript(()=>{localStorage.setItem('phx_lang_v','2');localStorage.setItem('phx_items',JSON.stringify([{id:'m',type:'meeting',title:'Wedding plan',data:{title:'Wedding plan',_ag:'Venue\nBudget'}}]))});
+const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:3330/room.html?r=PHONIEX-ERA-abc1234');await p.waitForTimeout(600);
+await p.evaluate(()=>{document.querySelectorAll('#ok .pane').forEach(e=>e.hidden=e.id!=='p-minutes')});const btn=await p.$eval('.wsp [data-use]',e=>e.textContent).catch(()=>'none');await p.click('.wsp [data-use]').catch(()=>{});
+console.log(btn,JSON.stringify(await p.evaluate(()=>PHX_whisper())),errs);await b.close()})();

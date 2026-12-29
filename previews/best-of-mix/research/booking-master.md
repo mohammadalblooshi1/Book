@@ -1038,3 +1038,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Also fixed: two visible mentions of the old web address were removed (the snippet example in Voice & dictionary, and the last line of the explainer video, now "Tap Try the assistant and talk to me" with PHONIEX on screen).
 - Tested EN 1280 / AR 390 with device voices simulated: sample and briefing use the chosen voice and speed, setting saved, axe 0.
 - Running total: about 3530
+
+## 29 Dec round 151 (10:50 Dubai, meetings round)
+- Built audit gap "Whisper card in meetings" (ref-gap #6/#12, PHONIEX version of live meeting assist): in the meeting room's Record & minutes tab, "Topics to cover" / «المواضيع اللي بتتكلمون عنها» sits under "What was said". The owner adds up to 8 topics (or taps "Use my agenda" to bring the agenda from the assistant's meeting checklist). As words come in, each topic ticks itself when talked about (light English/Arabic matching: plain letters, no "al-", short stems; short topics need all their words), a tap ticks or unticks by hand, and a quiet line says "Still to cover: …" or "Every topic covered. Good time to wrap up." On device only, nothing sent. The sample meeting (room.html?demo=1) shows it with one topic left open.
+- Checked "What PHONIEX never does": already covered on the homepage (Why PHONIEX is different + FAQ), so no new section (no duplicates).
+- Tested EN 1280 / AR 390: 4 of 5 sample topics tick, "Catering menu" / «قائمة الأكل» stays open (fixed a false tick from the shared word "list"), manual tick, add topic, Use my agenda; axe 0, no sideways scroll.
+- Running total: about 3530
