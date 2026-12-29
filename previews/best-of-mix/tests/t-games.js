@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');const fs=require('fs');const S=process.argv[2];const AX=fs.readFileSync(S+'/axe/node_modules/axe-core/axe.min.js','utf8');(async()=>{const b=await chromium.launch();const errs=[];
+for(const [w,f] of [[1280,'_bk-test.html'],[390,'_bk-test-ar.html']]){const ctx=await b.newContext({viewport:{width:w,height:900}});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:3330/'+f);await p.waitForTimeout(800);
+const sec=await p.$eval('.xs-opengames',e=>e.innerText.replace(/\n+/g,' | ')).catch(()=>'NO SECTION');const dots=await p.$$eval('.pgame',x=>x.map(g=>g.querySelectorAll('.pgdots i.on').length+'/'+g.querySelectorAll('.pgdots i').length));const dis=await p.$$eval('.pgj',x=>x.map(b=>b.disabled));
+await p.locator('.pgj').first().click();await p.waitForTimeout(300);const g=await p.evaluate(()=>window.PHX_game);const note=await p.inputValue('#nt');const day=new Date(g.date+'T12:00').getDay();
+await p.locator('.xs-opengames').scrollIntoViewIfNeeded();await p.addScriptTag({content:AX});const v=await p.evaluate(async()=>(await axe.run('.xs-opengames',{runOnly:['wcag2a','wcag2aa']})).violations.flatMap(x=>x.nodes.map(n=>x.id+' '+n.target)));const sx=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+await p.locator('.xs-opengames').screenshot({path:S+'/games-'+w+'.png'});
+console.log(w,'\n',sec,'\n dots',dots,'disabled',dis,'\n game',JSON.stringify(g),'weekday',day,'\n note',JSON.stringify(note),'axe',v.length?v:'none','sx',sx);await ctx.close()}
+console.log('errors',errs);await b.close()})();

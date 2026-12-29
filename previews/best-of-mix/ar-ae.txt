@@ -1572,3 +1572,8 @@ No preference – the soonest free time || ما عندي تفضيل – أقرب
 Reply to an event enquiry || رد على طلب مناسبة
 JLT / أبراج بحيرات جميرا – Mondays and Thursdays || JLT / أبراج بحيرات جميرا – الاثنين والخميس
 Before and after check || فحص قبل وبعد
+Open games: join a spot || ألعاب مفتوحة: احجز مكانك
+Up to 6 games or group sessions people can join alone: day and time – what it is – how many spots – how many are left or “full”, in your words. Update the spots when they change. People tap Join and the day, time and game go into their request. || لين ٦ ألعاب أو حصص جماعية يقدر الواحد ينضم لها بروحه: اليوم والوقت – شو هي – كم مكان – كم باقي أو “مكتمل”، بكلامك. حدّث الأماكن لين تتغير. الناس يضغطون انضم واليوم والوقت واللعبة يروحون ويا طلبهم.
+Thu 8pm – Padel, mixed level – 4 spots – 1 left || الخميس 8 المسا – بادل، مستويات مختلطة – 4 أماكن – باقي 1
+Sat 7am – Five-a-side football – 10 spots || السبت 7 الصبح – كورة خماسي – 10 أماكن
+Mon 6:30pm – Beginners swim group – 6 spots – full || الاثنين 6:30 المسا – سباحة للمبتدئين – 6 أماكن – مكتمل

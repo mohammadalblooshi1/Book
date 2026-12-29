@@ -1104,3 +1104,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: handover.html "Before and after check" / «فحص قبل وبعد» (PHONIEX version of the car-handover pack idea, for any business): car, flat/room or item; tap the parts that already have a mark, add photos that stay on the device, and send a short bilingual record to agree ("reply Agreed"). At return it compares with the saved handover for the same customer and job and shows what is new and what is fine now. Opens in the assistant panel from the Ideas menu or by asking.
 - Queue (new): open game by spots ("7 of 14 filled"), make-up lessons in the same level band, one session link for the club's WhatsApp group with "who's coming", car-first service filtering, collect-and-return double slot, "not sure, held" tentative state.
 - Tested EN 1280 / AR 390, panel from text EN/AR; axe 0, no sideways scroll.
+
+## 29 Dec round 162 (21:50 Dubai, sections round: fitness and sports courts)
+- New section "Open games: join a spot" / «ألعاب مفتوحة: احجز مكانك» (id opengames, kind games), PHONIEX version of the sweep-EQ "book a spot, not the pitch" idea: up to 6 games or group sessions in the owner's words (day and time – what – N spots – N left / full, English or Arabic). Each shows "1 of 4 left" with spot dots, Full games are disabled, and "Spots as the owner last updated them" keeps it honest. Join picks the next matching day and time on the booking form and adds "Joining: …" / «بنضم: …» to the request.
+- Suggested first for gyms, courts, clubs and swim schools. Library: 89 sections.
+- Tested EN 1280 / AR 390, Arabic-written line (الخميس 8 المسا … باقي 2), builder fit for padel; regressions t-hp, t-bk, t-seen pass; axe 0.
+- Running total: about 3654
