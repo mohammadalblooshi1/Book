@@ -1017,3 +1017,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - New builder section "Ladies, gents and family times" / «أوقات الحريم والرياييل والعوايل» (id whohours, owner's own lines only): "when – who it is for". Suggested for salons & spas, gyms & courts, hotels & attractions (pools, beaches) and restaurants (family areas). On the booking page, when the chosen time matches a line (days, weekday/weekend, morning/evening or a time range), the request card shows "Who this time is for" with the owner's words and "Pick another time if this is not for you" — so nobody turns up at the wrong session. Arabic labels added.
 - Tested EN 1280 / AR 390 (section shows, Wed 09:00 matches "Weekday mornings – Ladies only"), axe 0; regressions t-bk, more, smoke pass.
 - Running total: about 3530
+
+## 29 Dec round 147 (06:50 Dubai, booking page round)
+- Built audit gap "anti-spam field + details used only for this booking": every booking form now has a hidden field people never see (simple bots fill it, and then the request is silently not sent), and under name and phone a short line with a shield: "Your name and number go only to <place>, for this booking. Never type ID or passport numbers." / «اسمك ورقمك يوصلون <المكان> بس، عشان هالحجز. لا تكتب رقم الهوية أو الجواز.» Checked first that the page sends no form details anywhere else (the only network call is the optional chat helper, which never sends name or phone).
+- Tested EN 1280 / AR 390: a person's request goes through, a filled hidden field is blocked, axe 0, no sideways scroll; regressions t-bk, more, smoke, t-pvt, t-rq pass.
+- Running total: about 3530

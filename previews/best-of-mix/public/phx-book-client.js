@@ -1863,3 +1863,20 @@
   }, true);
   new MutationObserver(function () { bs.forEach(function (b) { if (b.dataset.off && b.textContent !== X('Not available now', 'مو متوفر الحين')) b.textContent = X('Not available now', 'مو متوفر الحين'); }); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+
+/* ---------- Quiet spam guard + "used only for this booking" line under the contact fields ---------- */
+(function () {
+  var f = document.getElementById('f'), ph = document.getElementById('ph'); if (!f || !ph) return;
+  var C = window.PHXB || {}, X = function (e, a) { return document.documentElement.lang === 'ar' ? a : e; };
+  // a field people never see; simple bots fill every box
+  var hp = document.createElement('div'); hp.setAttribute('aria-hidden', 'true'); hp.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none';
+  hp.innerHTML = '<label>Leave this empty <input type="text" name="company_site" id="phxHp" tabindex="-1" autocomplete="off"></label>'; f.appendChild(hp);
+  f.addEventListener('submit', function (e) { var v = document.getElementById('phxHp'); if (v && v.value) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  var box = ph.closest('.g2') || ph.closest('.f'); if (!box) return;
+  var p = document.createElement('p'); p.className = 'pvuse'; p.id = 'pvUse';
+  var paint = function () { var n = C.name || X('this place', 'هالمكان'); p.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>' + X('Your name and number go only to ' , 'اسمك ورقمك يوصلون ') + '<b dir="auto"></b>' + X(', for this booking. Never type ID or passport numbers.', ' بس، عشان هالحجز. لا تكتب رقم الهوية أو الجواز.') + '</span>'; p.querySelector('b').textContent = n; };
+  paint(); box.insertAdjacentElement('afterend', p);
+  ['nm', 'ph'].forEach(function (id) { var el = document.getElementById(id); if (el) el.setAttribute('aria-describedby', ((el.getAttribute('aria-describedby') || '') + ' pvUse').trim()); });
+  var st = document.createElement('style'); st.textContent = '.pvuse{display:flex;gap:8px;align-items:flex-start;margin:2px 0 12px;font-size:13px;color:var(--mut);line-height:1.45}.pvuse svg{flex:none;margin-top:2px;color:var(--c)}'; document.head.appendChild(st);
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
