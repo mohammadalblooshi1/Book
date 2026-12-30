@@ -1,0 +1,9 @@
+const {chromium}=require('playwright');const fs=require('fs');const S=process.argv[2];const AX=fs.readFileSync(S+'/axe/node_modules/axe-core/axe.min.js','utf8');(async()=>{const b=await chromium.launch();const errs=[];
+for(const [w,f] of [[1280,'_bk-test.html'],[390,'_bk-test-ar.html'],[390,'_bk-test.html'],[1280,'_bk-test-ar.html']]){const p=await b.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:3330/'+f);await p.waitForTimeout(800);
+const rows=await p.$$eval('.pgame',xs=>xs.map(x=>x.innerText.replace(/\n+/g,' | ')));
+await p.locator('.pgj:not([data-need="0"])').first().click();const note=await p.inputValue('#nt');
+const sx=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+await p.addScriptTag({content:AX});const v=await p.evaluate(async()=>(await axe.run(document.querySelector('.xs-opengames'),{runOnly:['wcag2a','wcag2aa']})).violations.flatMap(x=>x.nodes.map(n=>x.id+' '+n.target)));
+console.log(w,f,'\n',rows.join('\n '),'\n note:',JSON.stringify(note),'sx',sx,'axe',v.length?v:'none');await p.close()}
+console.log('errors',errs);await b.close()})();

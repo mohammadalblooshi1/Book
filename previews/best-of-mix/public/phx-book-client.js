@@ -2072,7 +2072,7 @@
     if (p.day >= 0 && p.day < 7) { var add = (p.day - d.getDay() + 7) % 7; var now = new Date(); if (add === 0 && p.tm && (+p.tm.slice(0, 2) * 60 + +p.tm.slice(3)) <= now.getHours() * 60 + now.getMinutes()) add = 7; d.setDate(d.getDate() + add); }
     if (dt && p.day >= 0) { dt.value = iso(d); dt.dispatchEvent(new Event('input', { bubbles: true })); dt.dispatchEvent(new Event('change', { bubbles: true })); }
     if (tmI && p.tm) { tmI.value = p.tm; tmI.dispatchEvent(new Event('input', { bubbles: true })); tmI.dispatchEvent(new Event('change', { bubbles: true })); }
-    note(b.dataset.game + ' (' + b.dataset.when + ')');
+    note(b.dataset.game + ' (' + b.dataset.when + ')' + (+b.dataset.need > 0 ? (AR() ? ' · مب مأكدة للحين: يبون ' + b.dataset.need + ' بعد' : ' · not confirmed yet: needs ' + b.dataset.need + ' more') : ''));
     window.PHX_game = { game: b.dataset.game, date: dt ? dt.value : '', tm: tmI ? tmI.value : '' };
     var k = document.getElementById('book'); if (k) k.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
