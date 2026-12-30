@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();const errs=[];p.on('pageerror',e=>{if(!/localStorage/.test(e.message))errs.push(e.message)});await p.goto('http://localhost:3330/builder.html');await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(800);
+await p.fill('#bName','Saffron Grill');await p.fill('#bType','Restaurant');await p.fill('#bServices','Check-up - 30 min');await p.click('#buildBtn');await p.waitForTimeout(1500);
+const ids=await p.$$eval('[data-sadd]',x=>x.map(e=>e.dataset.sadd));console.log('picks offered:',ids.includes('picks'),'position',ids.indexOf('picks'),'of',ids.length,errs);await b.close()})();

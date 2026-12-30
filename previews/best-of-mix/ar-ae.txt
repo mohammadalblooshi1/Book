@@ -1633,3 +1633,7 @@ How soon do you need it back? || متى تباه يرجع لك؟
 Up to 3 speeds, name – back in N days (or “the same day”, «نفس اليوم», “next day”) – optional “order by 11:00” – optional extra charge, in your words (laundry, tailoring, printing, repairs). People see the day it comes back, and a warning if they are past the order-by time. || لين ٣ سرعات، الاسم – يرجع بعد كم يوم (أو “the same day”، «نفس اليوم»، “next day”) – واختياري “order by 11:00” – واختياري الرسوم الزايدة، بكلامك (مغسلة، خياطة، طباعة، تصليح). الناس يشوفون يوم ما يرجع، وتنبيه لو فات وقت الطلب.
 Standard – back in 2 days || عادي – يرجع بعد يومين
 Express – back the same day – order by 11:00 – extra charge in your words || مستعجل – يرجع نفس اليوم – اطلب قبل 11:00 – الرسوم الزايدة بكلامك
+Everyone’s choice || اختيار كل واحد
+For set menus, group lunches and events: up to 2 courses, course – choices separated by “/”, in your words. The organiser adds each guest by first name and picks for them, or shares the choices with the group on WhatsApp. The kitchen gets one list with totals. || حق المنيو الثابت وغدا المجموعات والمناسبات: لين طبقين، الطبق – الخيارات مفصولة بـ “/”، بكلامك. المنظم يضيف كل ضيف باسمه الأول ويختار له، أو يرسل الخيارات للمجموعة على الواتساب. المطبخ توصله قائمة وحدة بالمجموع.
+Main – Chicken machboos / Grilled fish / Vegetable biryani || الطبق الرئيسي – مجبوس دياي / سمك مشوي / برياني خضار
+Dessert – Luqaimat / Fruit || الحلا – لقيمات / فواكه
