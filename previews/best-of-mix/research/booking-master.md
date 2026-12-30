@@ -1211,3 +1211,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Also: the assistant now understands Emirati "بلغي الموعد" / "مابا الموعد" as cancelling, and the chat log can be reached by keyboard (accessibility fix, axe 0).
 - Tested EN/AR at 390 and 1280; regressions t-hp, t-bk, t-ai pass.
 - Running total: about 3788
+
+## 30 Dec round 181 (16:50 Dubai, sections round: home services)
+- From the queue (sweep-EX "between guests"), PHONIEX version: new section "Between guests" / «بين الضيوف» (id turnover) for cleaners serving holiday homes. The owner writes a line or two in their words. People enter "Guest leaves" (date, time) and, optionally, "Next guest arrives"; the page books the clean at check-out (date and time filled in), says "You have 4 hours between guests. Deep clean takes 3 hours: it fits." or "…it does not fit. Ask them about a bigger team or another time.", catches an arrival before the departure, and sends "Between guests: out Fri 8 Jan 11:00 · next in Fri 8 Jan 15:00 (4 hours)" / «بين الضيوف: …» with the request.
+- Suggested second for home services (after "When we arrive"). Library: 99 sections. Tested EN/AR at 390 and 1280; regressions t-hp, t-bk pass; axe 0.
+- Running total: about 3788
