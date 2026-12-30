@@ -1609,3 +1609,8 @@ Up to 3 short questions you need before the visit, in your words. Add choices af
 Is this your first visit? – Yes / No || هذي أول زيارة لك؟ – إيه / لا
 Any allergies we should know about? – No / Yes, I will tell you on the day || عندك حساسية لازم نعرف عنها؟ – لا / إيه، بقول لكم يوم الموعد
 How long is your hair now? || كم طول شعرك الحين؟
+Hold a date for me || امسك لي تاريخ
+How long you keep a date for someone before they confirm, and what confirms it, in your words (for example “Hold for – 48 hours” or «نحجز لك – يومين»). People can ask for a hold on their chosen date, or to be next in line if it is taken. Every hold is a request you confirm. || كم تمسك التاريخ حق الشخص قبل لا يأكد، وشو اللي يأكده، بكلامك (مثلاً “Hold for – 48 hours” أو «نحجز لك – يومين»). الناس يقدرون يطلبون تمسك لهم التاريخ اللي اختاروه، أو يكونون التاليين لو محجوز. كل مسك طلب انت تأكده.
+Hold for – 48 hours || نحجز لك – 48 ساعة
+To confirm – a deposit, in your own words || للتأكيد – عربون، بكلامك
+If it is not confirmed – it goes to the next in line || لو ما تأكد – يروح للي بعده
