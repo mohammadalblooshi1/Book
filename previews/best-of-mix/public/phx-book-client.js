@@ -980,7 +980,7 @@
     else if (!r.ask && /what (times|slots)|available|free times|what do you have|شو الاوقات|الاوقات الفاضية|متى فاضين|عندكم وقت|في وقت/.test(t) && !r.tt) r.ask = 'free';
     else if (!r.ask && /what (services|do you offer)|services|menu|list|how long|duration|شو عندكم|الخدمات|شو تقدمون|كم ياخذ|كم تاخذ|كم مدة|كم المدة|كم وقت ياخذ/.test(t) && !r.o) r.ask = 'services';
     if (/\bcancel|الغي|الغاء|كنسل|بلغي|بالغي|ببطل الموعد|مابا الموعد|ما ابا الموعد/.test(t) && r.ask !== 'policy') r.intent = 'cancel';
-    else if (/reschedule|change my (booking|appointment)|move my|اغير موعدي|اأجل|تأجيل|اغير الموعد/.test(t)) r.intent = 'move';
+    else if (/reschedule|change my (booking|appointment)|move my|اغير موعدي|اأجل|تأجيل|تاجيل|(^|\s)ا?ا?[أا]جل(\s|$)|اغير الموعد|ابدل الموعد|ابدل موعدي/.test(t)) r.intent = 'move';
     else if (/(talk|speak) to (a |someone|somebody|person|human|staff)|real person|call me|موظف|اكلم احد|اتصلوا/.test(t)) r.intent = 'human';
     else if (/^\s*(hi|hello|hey|hiya|good (morning|afternoon|evening)|salam|salaam|السلام|سلام|مرحبا|مرحبتين|هلا|هلا والله|اهلين|اهلا|صباح الخير|مساء الخير|شحالك|شحالكم)( عليكم| عليكم ورحمة الله| there| all| team| everyone)?[\s!.,؟?]*$/.test(t)) r.intent = 'hi';
     else if (/thank|thanks|thx|شكرا|مشكور|يعطيك العافيه|يعطيك العافية|تسلم/.test(t) && !/^\s*(no|nope|لا)\b|^\s*لا[ ،,]/.test(t)) r.intent = 'thanks';
@@ -1443,6 +1443,8 @@
       say((i ? '' : XC('Happy to help. ', 'من عيوني. ')) + '<span dir="auto">' + esc(g.q) + '</span>', g.ans.map(function (o, k) { return ['ga:' + i + ':' + k, '<span dir="auto">' + esc(o.a) + '</span>']; }));
     }
 
+    function offer3(lm) { var om = toMin(lm.t), three = []; for (var mi = 0, md = at0(new Date()); mi < 45 && three.length < 3; mi++, md.setDate(md.getDate() + 1)) { if (iso(md) === lm.d) continue; var ml = times(md).list; if (!ml.length) continue; var best = ml.slice().sort(function (x, y) { return Math.abs(toMin(x) - (om == null ? 600 : om)) - Math.abs(toMin(y) - (om == null ? 600 : om)); })[0]; three.push([new Date(md), best]); }
+        if (three.length) { window.PHX_move3 = three.map(function (x) { return iso(x[0]) + ' ' + x[1]; }); return say(XC('No problem. The next free times for your ', 'مب مشكلة. أقرب أوقات فاضية لـ ') + '<b>' + esc(lm.s) + '</b>' + XC(', close to the same time:', '، قريبة من نفس الوقت:'), three.map(function (x) { return ['j:' + iso(x[0]) + '|' + x[1], '<b>' + esc(dayNameC(x[0])) + '</b><small>' + x[1] + '</small>', 'card']; }).concat([['day', XC('Another day', 'يوم ثاني')]])), true; } return false; }
     function next() {
       if (!Q.s) {
         Q.stage = 'what';
@@ -1573,7 +1575,7 @@
       else if (a === 'send') { return fillAndSend(); }
       else if (a === 'cx') { return say(XC('Of course. Can I add why, in one tap? It helps them, and you can skip it.', 'أكيد. أضيف السبب بضغطة؟ يساعدهم، وتقدر تتخطاه.'), [['cxr:ill', XC('Not feeling well', 'تعبان')], ['cxr:up', XC('Something came up', 'طرا لي شي')], ['cxr:far', XC('Travelling or too far', 'مسافر أو المكان بعيد')], ['cxr:cost', XC('It is over my budget', 'فوق ميزانيتي')], ['cxr:', XC('Skip', 'تخطّى')]]); }
       else if (a.indexOf('cxr:') === 0) { var RS = { ill: ['I am not feeling well', 'تعبان شوي'], up: ['something came up', 'طرا لي شي'], far: ['I am travelling or it is too far for me', 'مسافر أو المكان بعيد علي'], cost: ['it is over my budget for now', 'فوق ميزانيتي الحين'] }, rk = RS[a.slice(4)], lb = lastBk(); window.PHX_cxReason = a.slice(4); window.open('https://wa.me/' + C.phone + '?text=' + encW(XC('Hello ' + (C.name || '') + ', I need to cancel my booking' + (lb ? ': ' + lb.s + ' on ' + lb.d + ' at ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + (rk ? ', because ' + rk[0] : '') + '. Sorry, and thank you.', 'هلا ' + (C.name || '') + '، أبا ألغي موعدي' + (lb ? ': ' + lb.s + ' يوم ' + lb.d + ' الساعة ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + (rk ? '، السبب: ' + rk[1] : '') + '. آسف، ومشكورين.')), '_blank'); return say(XC('WhatsApp opens with the message. You send it yourself.', 'الواتساب بيفتح والرسالة جاهزة، وأنت ترسلها.')); }
-      else if (a === 'mv') { var lm = lastBk(); if (lm && lm.s) { Q.s = lm.s; Q.d = null; Q.t = ''; Q.note = XC('Please move my booking', 'أبا أغير موعدي') + (lm.ref ? ' ' + lm.ref : '') + ' (' + lm.d + ' ' + lm.t + ')'; say(XC('Good choice. Let’s find a new time for your ', 'زين. خلنا نلقى وقت يديد لـ ') + '<b>' + esc(lm.s) + '</b>.'); return next(); } }
+      else if (a === 'mv') { var lm = lastBk(); if (lm && lm.s) { Q.s = lm.s; Q.d = null; Q.t = ''; Q.note = XC('Please move my booking', 'أبا أغير موعدي') + (lm.ref ? ' ' + lm.ref : '') + ' (' + lm.d + ' ' + lm.t + ')'; if (offer3(lm)) return; say(XC('Good choice. Let’s find a new time for your ', 'زين. خلنا نلقى وقت يديد لـ ') + '<b>' + esc(lm.s) + '</b>.'); return next(); } }
       else if (a.indexOf('gd:') === 0) { return guideAsk(+a.slice(3) || 0); }
       else if (a.indexOf('ga:') === 0) {
         var gp = a.slice(3).split(':'), gq = GUIDE[+gp[0]], go = gq && gq.ans[+gp[1]];
@@ -1692,7 +1694,7 @@
       // cancel / move / a person
       if (r.intent === 'cancel' || r.intent === 'move') {
         var lb = lastBk();
-        if (r.intent === 'move' && lb && lb.s) { Q.s = lb.s; Q.d = null; Q.t = ''; Q.note = XC('Please move my booking', 'أبا أغير موعدي') + (lb.ref ? ' ' + lb.ref : '') + ' (' + lb.d + ' ' + lb.t + ')'; say(XC('Sure. Let’s find a new time for your ', 'أكيد. خلنا نلقى وقت يديد لـ ') + '<b>' + esc(lb.s) + '</b>.'); r.d && (Q.d = r.d); r.tt && (Q.t = r.tt); return next(); }
+        if (r.intent === 'move' && lb && lb.s) { Q.s = lb.s; Q.d = null; Q.t = ''; Q.note = XC('Please move my booking', 'أبا أغير موعدي') + (lb.ref ? ' ' + lb.ref : '') + ' (' + lb.d + ' ' + lb.t + ')'; if (!r.d && !r.tt && offer3(lb)) return; say(XC('Sure. Let’s find a new time for your ', 'أكيد. خلنا نلقى وقت يديد لـ ') + '<b>' + esc(lb.s) + '</b>.'); r.d && (Q.d = r.d); r.tt && (Q.t = r.tt); return next(); }
         if (!C.phone) return say(XC('Please contact ' + NAME + ' directly to ' + (r.intent === 'cancel' ? 'cancel.' : 'change your booking.'), 'تواصل ويا ' + NAME + ' مباشرة عشان ' + (r.intent === 'cancel' ? 'تلغي.' : 'تغير موعدك.')));
         return say(r.intent === 'cancel' ? XC('I can prepare a message to ' + NAME + ' to cancel' + (lb ? ' your ' + esc(lb.s) + ' on ' + esc(lb.d) : '') + '. You send it yourself.', 'أقدر أجهز رسالة لـ ' + NAME + ' عشان تلغي' + (lb ? ' ' + esc(lb.s) + ' يوم ' + esc(lb.d) : '') + '، وأنت اللي ترسلها.') : XC('Which booking? Tell me the new day and time, or message them.', 'أي موعد؟ قول لي اليوم والوقت اليديد، أو راسلهم.'),
           (lb && lb.s ? [['mv', XC('Change the time instead', 'غيّر الوقت بدال'), 'go']] : []).concat([['cx', XC('Prepare the cancel message', 'جهّز رسالة الإلغاء')], ['keep', XC('Keep my booking', 'خلّ الموعد')]]));
