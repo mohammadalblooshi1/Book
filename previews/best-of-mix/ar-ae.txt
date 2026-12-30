@@ -1619,3 +1619,8 @@ Up to 5 occasions, occasion – what you can do for it, in your words, with a pr
 Birthday – a candle on your dessert || عيد ميلاد – شمعة على الحلا
 Anniversary – a quiet table, in your words || ذكرى زواج – طاولة هادية، بكلامك
 Graduation or new job – tell us, we will make it special || تخرج أو شغل يديد – قول لنا، بنخليها مميزة
+When we arrive || متى بنوصل
+For teams that come to people: your arrival window (for example “Arrival window – 2 hours” or «نوصل خلال – ساعتين») and anything else people should know, in your words. When someone picks a time, the page shows “We arrive between 10:00 and 12:00” and the window goes with the request. || حق الفرق اللي تروح للناس: وقت وصولكم (مثلاً “Arrival window – 2 hours” أو «نوصل خلال – ساعتين») وأي شي ثاني لازم يعرفونه، بكلامك. لين حد يختار وقت، الصفحة تبين “بنوصل بين 10:00 و 12:00” والوقت يروح ويا الطلب.
+Arrival window – 2 hours || وقت الوصول – ساعتين
+We call you – 30 minutes before we reach you || نتصل فيك – قبل لا نوصل بنص ساعة
+The work starts when we arrive || الشغل يبدا أول ما نوصل
