@@ -1182,3 +1182,11 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Checked the four sections added since round 170 together on one page (stay, bands, askus, holddate), EN/AR at 390 and 1280: no overflow, no targets under 24px, smallest text 14px, no English left in the Arabic page's own labels, axe 0. "Pay what fits you" looked at on a phone: matches the other choice sections, no change.
 - Sitewide sweep of 20 pages × EN/AR × 390/1280: axe 0, no sideways scroll, no page errors. The builder had shown a storage error that came from the test itself (it wrote the language setting into the sandboxed preview frame); the test is fixed, the site needed no change.
 - No site files changed this round. Running total: about 3722
+
+## 30 Dec round 176 (11:50 Dubai, clinics and salons: reminder replies)
+- From the queue (sweep-EU, one-word reminder replies), PHONIEX version, in the existing Follow-up agent (followup.html), not a new page:
+  - The day-before reminder now asks for one word: "Reply with one word: YES to confirm, MOVE for another time, or CANCEL." / «ردّ بكلمة وحدة: تمام للتأكيد، أأجل لو تبا وقت ثاني، أو ألغي.» (the Arabic was formal before, now Emirati).
+  - After the reminder is sent, each booking gets "Paste their reply" + "Read reply". PHONIEX reads English, Emirati and emoji replies (تمام, ان شاء الله, اوكي, 👍 = confirmed; أأجل, ابا اغير, later, move = wants another time; ألغي, ما بقدر, cancel = wants to cancel; anything else = "Reply not clear: call them") and shows a pill with the next step.
+  - Today's brief adds "No reply yet, worth a call: …" for today's and tomorrow's bookings with no clear reply, and the line goes into the brief the owner sends to their own WhatsApp.
+- Tested EN/AR at 390 and 1280 (11 sample replies read correctly, pills, brief line, reminder wording), axe 0, no sideways scroll.
+- Running total: about 3722
