@@ -1216,3 +1216,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - From the queue (sweep-EX "between guests"), PHONIEX version: new section "Between guests" / «بين الضيوف» (id turnover) for cleaners serving holiday homes. The owner writes a line or two in their words. People enter "Guest leaves" (date, time) and, optionally, "Next guest arrives"; the page books the clean at check-out (date and time filled in), says "You have 4 hours between guests. Deep clean takes 3 hours: it fits." or "…it does not fit. Ask them about a bigger team or another time.", catches an arrival before the departure, and sends "Between guests: out Fri 8 Jan 11:00 · next in Fri 8 Jan 15:00 (4 hours)" / «بين الضيوف: …» with the request.
 - Suggested second for home services (after "When we arrive"). Library: 99 sections. Tested EN/AR at 390 and 1280; regressions t-hp, t-bk pass; axe 0.
 - Running total: about 3788
+
+## 30 Dec round 182 (17:50 Dubai, polish round)
+- Checked the sections added or changed since round 176 together on one page (celebrate, arrive, turnover, open games with "will it run?"), EN/AR at 390 and 1280: no overflow, no targets under 24px, axe 0. The only English on the Arabic page is the owner's own wording, as expected.
+- Fixed: the open-games spots label ("5 of 8 left", "Full") was 13.6px, now 14px like the rest.
+- Sitewide sweep of 20 pages × EN/AR × 390/1280: axe 0, no sideways scroll, no page errors.
+- Running total: about 3788
