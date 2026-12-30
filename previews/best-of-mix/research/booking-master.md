@@ -1205,3 +1205,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - From the queue (sweep-EY "will it run?"), improved the existing "Open games: join a spot" instead of adding a new section: a game line can carry "– min 6" and "– decided Fri 2pm" (Arabic too: «يحتاج 8 – نقرر الجمعة 9 المسا»). The page works out how many have joined from the spots and shows "Needs 3 more to go ahead · decided Fri 2pm" / «يبون 3 بعد عشان تمشي · القرار …» or "Going ahead" / «بتمشي». Joining a game not yet confirmed adds "· not confirmed yet: needs 3 more" / «· مب مأكدة للحين: يبون 3 بعد» to the request. The owner note and example line explain it.
 - Tested EN/AR at 390 and 1280 with English and Arabic owner lines (full, going ahead, needs more); regressions t-hp, t-bk pass; axe 0.
 - Running total: about 3788
+
+## 30 Dec round 180 (15:50 Dubai, all businesses: cancelling)
+- From the queue (sweep-EX one-tap cancel reasons), PHONIEX version, in the booking-page assistant: after "Prepare the cancel message" (which already offers "Change the time instead"), it asks once, optionally: "Not feeling well / Something came up / Travelling or too far / It is over my budget / Skip". The WhatsApp message then carries the reason ("…, because I am travelling or it is too far for me." / «…، السبب: مسافر أو المكان بعيد علي.»).
+- Also: the assistant now understands Emirati "بلغي الموعد" / "مابا الموعد" as cancelling, and the chat log can be reached by keyboard (accessibility fix, axe 0).
+- Tested EN/AR at 390 and 1280; regressions t-hp, t-bk, t-ai pass.
+- Running total: about 3788
