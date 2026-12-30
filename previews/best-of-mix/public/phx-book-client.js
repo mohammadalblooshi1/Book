@@ -2610,6 +2610,7 @@
     if (n) { var P = ['Big day: ', 'اليوم الكبير: ']; var ls = n.value.split('\n').filter(function (x) { return x && x.indexOf(P[0]) !== 0 && x.indexOf(P[1]) !== 0; }); if (line) ls.push(line); n.value = ls.join('\n'); }
     window.PHX_trial = line;
   }
+  var td = new Date(); bd.min = td.getFullYear() + '-' + ('0' + (td.getMonth() + 1)).slice(-2) + '-' + ('0' + td.getDate()).slice(-2);
   bd.addEventListener('change', paint); bd.addEventListener('input', paint);
   if (dt) { dt.addEventListener('change', paint); dt.addEventListener('input', paint); }
   document.addEventListener('click', function (e) { if (e.target.closest('[data-d]')) setTimeout(paint, 0); });

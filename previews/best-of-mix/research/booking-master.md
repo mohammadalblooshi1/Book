@@ -1271,3 +1271,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - From the queue (sweep-FC OctopusPro "trial, then the big day"), PHONIEX version: new section "Trial before the big day" / «تجربة قبل اليوم الكبير» (id trial). Not a duplicate of "Come taste first" (ways to try) or "Hold a date": the owner writes the trial window in their words ("1 to 6 weeks before"); the date picked on the page is the trial and the customer adds their big day. Before a trial date is picked it suggests "Best time for your trial: between Sat 9 Jan and Sat 13 Feb."; after, it confirms "Your trial is on Sat 6 Feb, 2 weeks before your big day." or warns (too close, after the big day, past date). The request gets "Big day: Sat 20 Feb · trial 2 weeks before" / «اليوم الكبير: … · التجربة قبلها بأسبوعين».
 - Suggested for beauty and make-up (position 3). Library: 106 sections. Tested EN/AR at 390 and 1280; regressions t-hp, t-bk pass; axe 0.
 - Running total: about 3924
+
+## 31 Dec round 192 (03:50 Dubai, polish round)
+- Combined check of the three newest sections (Free to change until…, If the weather says no, Trial before the big day) on one page: all three note lines sit together in the request; "2 days" reads as 48 hours; titles translate; text 14px or larger, controls 36px or taller, no sideways scroll, axe 0 on the whole page (t-pol192).
+- The big-day date picker now blocks past dates (min = today).
+- 20-page sweep clean; regressions t-hp, t-bk, t-trial pass.
+- Running total: about 3924
