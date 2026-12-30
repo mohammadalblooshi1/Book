@@ -1156,3 +1156,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Suggested second for hotels, chalets, farms, camps and stays. Library: 93 sections.
 - Tested EN 1280 / AR 390 (Mon = 1 night allowed, Thu = 2-night minimum), Arabic night counts (ليلة وحدة / ليلتين / N ليالي); regressions t-hp, t-bk pass; axe 0.
 - Running total: about 3654
+
+## 30 Dec round 171 (06:50 Dubai, research round)
+- Research: sweep-ET (beauty, salons, spas: 20), sweep-EU (clinics and health: 24), sweep-EV (events, weddings, venues: 24 checked, 21 in the table) = 68 new products, all from search-result text (page fetches blocked); thin ones marked UNVERIFIED; many rows marked ALREADY BUILT. Running total: about 3722.
+- Built: "Pay what fits you" / «ادفع اللي يناسبك» (id bands, from the sweep-EU sliding-scale idea, PHONIEX version): up to 3 price levels in the owner's words (name – who it is for – price); people pick one themselves, no proof or reason asked, and "Price level: …" goes with the request. Suggested for clinics, therapy and education. Library: 94 sections. Tested EN 1280 / AR 390; regressions t-hp, t-bk pass; axe 0.
+- Already built, skipped: "sooner if one opens" waitlist (booking page has it).
+- Queue (new): "same as last time" rebook from the last visit on this device; up to 3 owner questions after booking (one-line card for staff); timed "hold this date for me" and a next-in-line date queue for venues; one-word Emirati reminder replies (تمام / أأجل / ألغي); invite-link forms for kids' parties; live chair line for barbers.
