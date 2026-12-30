@@ -1162,3 +1162,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: "Pay what fits you" / «ادفع اللي يناسبك» (id bands, from the sweep-EU sliding-scale idea, PHONIEX version): up to 3 price levels in the owner's words (name – who it is for – price); people pick one themselves, no proof or reason asked, and "Price level: …" goes with the request. Suggested for clinics, therapy and education. Library: 94 sections. Tested EN 1280 / AR 390; regressions t-hp, t-bk pass; axe 0.
 - Already built, skipped: "sooner if one opens" waitlist (booking page has it).
 - Queue (new): "same as last time" rebook from the last visit on this device; up to 3 owner questions after booking (one-line card for staff); timed "hold this date for me" and a next-in-line date queue for venues; one-word Emirati reminder replies (تمام / أأجل / ألغي); invite-link forms for kids' parties; live chair line for barbers.
+
+## 30 Dec round 172 (07:50 Dubai, salons round)
+- Queued "same as last time" (sweep-ET) was already built as "my usual" (service + time + name on this device), so it was improved, not duplicated: it now also remembers the customer's own picks on the page (who they asked for, who they would like to see, how they like it, level, language, dress, price level, way, where), shows them on the bar ("With your picks: Sara · Female stylist" / «ويا اختياراتك: …»), and re-applies them in one tap with "Book my usual". Kept only on this device; "Not me" forgets it. Picks that no longer exist on the page are skipped.
+- Tested EN 1280 / AR 390 (save, reload, bar text, picks re-pressed, note lines); regressions t-hp, t-bk, t-pq2 pass; axe 0.
+- Running total: about 3722
