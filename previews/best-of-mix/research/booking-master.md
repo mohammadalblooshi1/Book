@@ -1150,3 +1150,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Checked the 7 sections added in the last day (who you would like to see, open games, collect and bring back, make-up class, patch test, order ahead) together on one page, EN/AR × 390/1280: headings translated, no English labels left in Arabic, no small targets, axe 0, no sideways scroll.
 - Fixed: the patch-test list spilled 19 px past its box in Arabic (bulleted list padding with English owner text); now a clean list with dividers and long-word wrapping. Screens of open games and collect checked in Arabic at 390.
 - Running total: about 3654
+
+## 30 Dec round 170 (05:50 Dubai, sections round: hotels, chalets, farms and camps)
+- Gap found: no multi-night stays. New section "Your stay: nights, check-in and check-out" / «إقامتك: الليالي والدخول والخروج» (id stay): the owner's own Check-in, Check-out, Minimum (N nights, optionally "at weekends" = Thu to Sat) and Late arrival lines (English or Arabic keys). People step the nights (+ / −, the minus stops at the minimum), see "2 nights: in Thu 7 Jan from 3pm, out Sat 9 Jan by 12 noon", get the weekend minimum applied, and can tap "I will arrive late". The request gets "Stay: 2 nights, Thu 7 Jan to Sat 9 Jan (arriving late)" / «الإقامة: ليلتين …».
+- Suggested second for hotels, chalets, farms, camps and stays. Library: 93 sections.
+- Tested EN 1280 / AR 390 (Mon = 1 night allowed, Thu = 2-night minimum), Arabic night counts (ليلة وحدة / ليلتين / N ليالي); regressions t-hp, t-bk pass; axe 0.
+- Running total: about 3654

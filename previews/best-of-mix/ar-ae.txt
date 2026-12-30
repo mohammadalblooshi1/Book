@@ -1593,3 +1593,9 @@ Hair colour – 48 hours before || صبغة الشعر – قبلها بـ 48 س
 Lash lift and tint – 24 hours before || رفع وصبغ الرموش – قبلها بـ 24 ساعة
 Henna – 24 hours before || الحنا – قبلها بـ 24 ساعة
 Lamb ouzi tray – serves 8 to 10 – order 24 hours ahead || صينية ذبيحة أوزي – تكفي من 8 لين 10 – اطلبها قبل 24 ساعة
+Your stay: nights, check-in and check-out || إقامتك: الليالي والدخول والخروج
+Your own times, one per line: Check-in – from …, Check-out – by …, Minimum – N nights (add “at weekends” if it only applies Thu to Sat), Late arrival – what to do. People pick how many nights and see their check-out day; it all goes with their request. || أوقاتك، كل وحدة في سطر: Check-in – من …، Check-out – لين …، Minimum – كذا ليلة (زيد “at weekends” لو بس من الخميس للسبت)، Late arrival – شو يسوون. الناس يختارون كم ليلة ويشوفون يوم الخروج؛ وكل شي يروح ويا طلبهم.
+Check-in – from 3pm || الدخول – من 3 العصر
+Check-out – by 12 noon || الخروج – لين 12 الظهر
+Minimum – 2 nights at weekends || أقل شي – ليلتين في الويكند
+Late arrival – after 10pm, tell us before || الوصول المتأخر – بعد 10 الليل، خبرونا قبل
