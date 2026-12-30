@@ -1255,3 +1255,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Wording: "Everyone’s choice" no longer repeats totals for a single guest; Arabic totals use the Arabic comma «،».
 - 20-page sweep clean; regressions t-hp, t-bk, t-picks pass.
 - Running total: about 3858
+
+## 31 Dec round 189 (00:50 Dubai, sections round: beauty and clinics)
+- From the queue (sweep-EZ PSI "free to change until"), PHONIEX version: new section "Free to change until…" / «تقدر تغير لين…» (id changeby). Not a duplicate of "Our policies" (plain list): line 1 is the owner's own rule with hours or days ("Change or cancel free – up to 24 hours before"), line 2 optional ("Later than that – please call us"). When a day and time are picked, the page shows "You can change or cancel free until Mon 4 Jan, 16:00." / «تقدر تغير أو تلغي مجاناً لين الاثنين، 4 يناير، الساعة 16:00.»; if that moment has passed it says so honestly. The same line goes in the request and in the confirmation.
+- Suggested for beauty and clinics (position 3). Library: 104 sections. Tested EN/AR at 390 and 1280; regressions t-hp, t-bk, t-move3 pass; axe 0.
+- Running total: about 3858

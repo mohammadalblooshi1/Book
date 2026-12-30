@@ -1648,3 +1648,7 @@ In the same visit || بنفس الزيارة
 Lets people book more than one of your services in one visit. Optional: up to 4 pairs that go well together, joined with “+”, using your service names. People can also add any other service. The page adds up your service times and shows when the visit ends. || يخلي الناس يحجزون أكثر من خدمة بزيارة وحدة. اختياري: لين ٤ خدمات تمشي ويا بعض، بينهم “+”، بأسماء خدماتك. والناس يقدرون يزيدون أي خدمة ثانية. الصفحة تجمع أوقات الخدمات وتبين متى تخلص الزيارة.
 Haircut + Beard trim || قص شعر + تحديد لحية
 Hair colour + Blow-dry || صبغة شعر + سشوار
+Free to change until… || تقدر تغير لين…
+Line 1: how long before the visit people can still change or cancel freely, with a number of hours or days (for example 24 hours, 2 days). Line 2 (optional): what happens after that, in your words. When people pick a day and time, the page shows the exact day and time they can change until, and it goes in the confirmation. || السطر الأول: قبل الموعد بكم يقدر الناس يغيرون أو يلغون مجاناً، برقم ساعات أو أيام (مثلاً 24 ساعة أو 2 أيام). السطر الثاني (اختياري): شو يصير بعدها، بكلامك. لما الناس يختارون اليوم والوقت، الصفحة تبين لهم بالضبط لين متى يقدرون يغيرون، وتنحط في التأكيد.
+Change or cancel free – up to 24 hours before || غير أو ألغِ مجاناً – لين قبل الموعد بـ 24 ساعة
+Later than that – please call us || بعدها – تواصل ويانا بالتلفون
