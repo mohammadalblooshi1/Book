@@ -1145,3 +1145,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Improved the existing "How much should I order?" section instead of adding a pre-order one: a dish line can end with "– order 24 hours ahead" (or «اطلبها قبل 48 ساعة», "a day ahead"). When someone picks it and their booking is sooner than that, the section says so with the earliest time, and the request carries "Order ahead: … needs 24 hours; please tell me if you can still make it". A later date clears it; dishes without notice are unchanged.
 - Tested EN 1280 / AR 390 with an English and an Arabic dish line; regressions t-hp, t-bk pass; axe 0.
 - Running total: about 3654
+
+## 30 Dec round 169 (04:50 Dubai, polish round)
+- Checked the 7 sections added in the last day (who you would like to see, open games, collect and bring back, make-up class, patch test, order ahead) together on one page, EN/AR × 390/1280: headings translated, no English labels left in Arabic, no small targets, axe 0, no sideways scroll.
+- Fixed: the patch-test list spilled 19 px past its box in Arabic (bulleted list padding with English owner text); now a clean list with dividers and long-word wrapping. Screens of open games and collect checked in Arabic at 390.
+- Running total: about 3654
