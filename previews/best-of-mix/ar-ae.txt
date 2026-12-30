@@ -1652,3 +1652,9 @@ Free to change until… || تقدر تغير لين…
 Line 1: how long before the visit people can still change or cancel freely, with a number of hours or days (for example 24 hours, 2 days). Line 2 (optional): what happens after that, in your words. When people pick a day and time, the page shows the exact day and time they can change until, and it goes in the confirmation. || السطر الأول: قبل الموعد بكم يقدر الناس يغيرون أو يلغون مجاناً، برقم ساعات أو أيام (مثلاً 24 ساعة أو 2 أيام). السطر الثاني (اختياري): شو يصير بعدها، بكلامك. لما الناس يختارون اليوم والوقت، الصفحة تبين لهم بالضبط لين متى يقدرون يغيرون، وتنحط في التأكيد.
 Change or cancel free – up to 24 hours before || غير أو ألغِ مجاناً – لين قبل الموعد بـ 24 ساعة
 Later than that – please call us || بعدها – تواصل ويانا بالتلفون
+If the weather says no || لو الجو ما سمح
+For boats, desert trips, outdoor sport, picnics and open-air events. Line 1: your weather rule and when you decide, in your words. Lines 2 to 4 (optional): what people can choose if you call it off. Their choice goes with the request, so you already know what to do. || حق القوارب ورحلات البر والرياضة برّا والكشتات والمناسبات المفتوحة. السطر الأول: شرطك للجو ومتى تقرر، بكلامك. السطور من 2 لين 4 (اختياري): شو يقدر الناس يختارون لو ألغيتوا. اختيارهم يوصلك ويا الطلب، فتعرف من الحين شو تسوي.
+We only go out when wind and sea are safe. We decide by 7pm the day before and message you. || ما نطلع إلا لو الهوا والبحر آمنين. نقرر قبلها بيوم لين الساعة 7 المسا ونطرش لك.
+Move me to the next good day || حطني في أول يوم زين بعده
+Let me pick a new date || خلني أختار تاريخ يديد
+Give my money back || رجعوا لي فلوسي
