@@ -1167,3 +1167,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Queued "same as last time" (sweep-ET) was already built as "my usual" (service + time + name on this device), so it was improved, not duplicated: it now also remembers the customer's own picks on the page (who they asked for, who they would like to see, how they like it, level, language, dress, price level, way, where), shows them on the bar ("With your picks: Sara · Female stylist" / «ويا اختياراتك: …»), and re-applies them in one tap with "Book my usual". Kept only on this device; "Not me" forgets it. Picks that no longer exist on the page are skipped.
 - Tested EN 1280 / AR 390 (save, reload, bar text, picks re-pressed, note lines); regressions t-hp, t-bk, t-pq2 pass; axe 0.
 - Running total: about 3722
+
+## 30 Dec round 173 (08:50 Dubai, sections round: salons and clinics)
+- From the queue (sweep-ET, "three questions, then done"), PHONIEX version: new section "A few questions from us" / «كم سؤال منّا» (id askus). The owner writes up to 3 questions in their own words; choices after "–" separated by "/" become tap buttons, otherwise a short typed answer. Answers go with the request as one line for the team: "Answers: First visit: Yes · Allergies: No · Hair: Shoulder length" / «الأجوبة: …». A note asks people not to write ID or card numbers, and ID-, passport- and card-shaped numbers typed in are removed before they go anywhere. Nothing like it existed (goodtoknow and faq are owner info, not questions).
+- Suggested for clinics and salons. Library: 95 sections. Tested EN/AR at 390 and 1280 (taps, typed answer, ID removed, no overflow, targets ≥24px, axe 0); regressions t-hp, t-bk pass.
+- Running total: about 3722

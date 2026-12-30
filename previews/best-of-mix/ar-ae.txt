@@ -1604,3 +1604,8 @@ Up to 3 price levels people can choose from themselves, name – who it is for �
 Standard – AED … || عادي – … درهم
 Reduced – for students, retirees or between jobs – AED … || مخفّض – للطلاب والمتقاعدين أو اللي بين شغلين – … درهم
 Community – ask us, we will find a way || مجتمعي – اسألنا، بنلقى طريقة
+A few questions from us || كم سؤال منّا
+Up to 3 short questions you need before the visit, in your words. Add choices after “–”, separated by “/”, or leave them out for a short typed answer. The answers go with the request as one short card for your team. Never ask for ID, passport or card numbers, or medical records. || لين ٣ أسئلة قصيرة تحتاجها قبل الزيارة، بكلامك. ضيف الخيارات بعد “–” وافصل بينها بـ “/”، أو خلها بدون خيارات عشان يكتبون جواب قصير. الأجوبة تروح ويا الطلب كبطاقة قصيرة حق فريقك. لا تسأل عن أرقام هوية أو جواز أو بطاقة، ولا سجلات طبية.
+Is this your first visit? – Yes / No || هذي أول زيارة لك؟ – إيه / لا
+Any allergies we should know about? – No / Yes, I will tell you on the day || عندك حساسية لازم نعرف عنها؟ – لا / إيه، بقول لكم يوم الموعد
+How long is your hair now? || كم طول شعرك الحين؟
