@@ -1244,3 +1244,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Arabic move words widened: تاجيل, اجل / أجل as a word (not عاجل), ابدل الموعد, ابدل موعدي.
 - Tested EN/AR at 390 and 1280 (t-move3); regressions t-hp, t-bk, t-cxr, t-ai pass; axe 0.
 - Running total: about 3858
+
+## 30 Dec round 187 (22:50 Dubai, sections round: beauty and salons)
+- From the queue (sweep-FA Tekion "one visit for everything"), PHONIEX version: new section "In the same visit" / «بنفس الزيارة» (id together). The owner may list up to 4 pairs that go well together using their own service names ("Haircut + Hair colour"); pairs show as one-tap chips only when the names match real services. People can also add any other service from a list and remove it again. The page adds up the owner's own service times and shows "In one visit: Haircut + Hair colour · about 2 h 45 min, ends about 18:45" / «… حوالي ساعتين و45 دقيقة، تخلص حوالي 18:45». The request gets "Same visit: … (about …, ends …)".
+- Suggested for beauty and salons (position 3). Library: 103 sections. Tested EN/AR at 390 and 1280; regressions t-hp, t-bk, t-move3 pass; axe 0.
+- Running total: about 3858

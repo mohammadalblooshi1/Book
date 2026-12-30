@@ -1644,3 +1644,7 @@ Theory lessons || دروس النظري
 Theory test || امتحان النظري
 Driving lessons || دروس السواقة
 Road test || امتحان الطريق
+In the same visit || بنفس الزيارة
+Lets people book more than one of your services in one visit. Optional: up to 4 pairs that go well together, joined with “+”, using your service names. People can also add any other service. The page adds up your service times and shows when the visit ends. || يخلي الناس يحجزون أكثر من خدمة بزيارة وحدة. اختياري: لين ٤ خدمات تمشي ويا بعض، بينهم “+”، بأسماء خدماتك. والناس يقدرون يزيدون أي خدمة ثانية. الصفحة تجمع أوقات الخدمات وتبين متى تخلص الزيارة.
+Haircut + Beard trim || قص شعر + تحديد لحية
+Hair colour + Blow-dry || صبغة شعر + سشوار
