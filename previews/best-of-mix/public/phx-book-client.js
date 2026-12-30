@@ -2447,9 +2447,9 @@
   function paint() {
     var R = rows(), n = document.getElementById('nt'), P = ['Everyone’s choice: ', 'اختيار كل واحد: '], line = '', T = '';
     if (R.length) {
-      var counts = C.map(function (c, i) { var m = {}; R.forEach(function (r) { if (r.p[i]) m[r.p[i]] = (m[r.p[i]] || 0) + 1; }); return Object.keys(m).map(function (o) { return m[o] + ' × ' + o; }).join(', '); }).filter(Boolean);
+      var counts = C.map(function (c, i) { var m = {}; R.forEach(function (r) { if (r.p[i]) m[r.p[i]] = (m[r.p[i]] || 0) + 1; }); return Object.keys(m).map(function (o) { return m[o] + ' × ' + o; }).join(AR() ? '، ' : ', '); }).filter(Boolean);
       T = counts.join(' · ');
-      line = (AR() ? P[1] : P[0]) + R.map(function (r, j) { return (r.n || (AR() ? 'ضيف ' : 'Guest ') + (j + 1)) + ' – ' + r.p.filter(Boolean).join(' + '); }).join(AR() ? '؛ ' : '; ') + ' (' + (AR() ? 'المجموع: ' : 'totals: ') + T + ')';
+      line = (AR() ? P[1] : P[0]) + R.map(function (r, j) { return (r.n || (AR() ? 'ضيف ' : 'Guest ') + (j + 1)) + ' – ' + r.p.filter(Boolean).join(' + '); }).join(AR() ? '؛ ' : '; ') + (R.length > 1 ? ' (' + (AR() ? 'المجموع: ' : 'totals: ') + T + ')' : '');
     }
     tot.textContent = R.length ? (AR() ? 'للمطبخ: ' : 'For the kitchen: ') + T : '';
     if (n) { var ls = n.value.split('\n').filter(function (x) { return x && x.indexOf(P[0]) !== 0 && x.indexOf(P[1]) !== 0; }); if (line) ls.push(line.slice(0, 600)); n.value = ls.join('\n'); }

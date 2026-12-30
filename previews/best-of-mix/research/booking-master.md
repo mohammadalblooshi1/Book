@@ -1249,3 +1249,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - From the queue (sweep-FA Tekion "one visit for everything"), PHONIEX version: new section "In the same visit" / «بنفس الزيارة» (id together). The owner may list up to 4 pairs that go well together using their own service names ("Haircut + Hair colour"); pairs show as one-tap chips only when the names match real services. People can also add any other service from a list and remove it again. The page adds up the owner's own service times and shows "In one visit: Haircut + Hair colour · about 2 h 45 min, ends about 18:45" / «… حوالي ساعتين و45 دقيقة، تخلص حوالي 18:45». The request gets "Same visit: … (about …, ends …)".
 - Suggested for beauty and salons (position 3). Library: 103 sections. Tested EN/AR at 390 and 1280; regressions t-hp, t-bk, t-move3 pass; axe 0.
 - Running total: about 3858
+
+## 30 Dec round 188 (23:50 Dubai, polish round)
+- Combined check of the three newest sections (Everyone’s choice, Where are you up to?, In the same visit) on one page: all three note lines sit together in the request without clashing; text 14px or larger, controls 36px or taller, no sideways scroll, axe 0 on the whole page (t-pol188).
+- Wording: "Everyone’s choice" no longer repeats totals for a single guest; Arabic totals use the Arabic comma «،».
+- 20-page sweep clean; regressions t-hp, t-bk, t-picks pass.
+- Running total: about 3858
