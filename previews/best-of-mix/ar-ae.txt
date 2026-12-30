@@ -1637,3 +1637,10 @@ Everyone’s choice || اختيار كل واحد
 For set menus, group lunches and events: up to 2 courses, course – choices separated by “/”, in your words. The organiser adds each guest by first name and picks for them, or shares the choices with the group on WhatsApp. The kitchen gets one list with totals. || حق المنيو الثابت وغدا المجموعات والمناسبات: لين طبقين، الطبق – الخيارات مفصولة بـ “/”، بكلامك. المنظم يضيف كل ضيف باسمه الأول ويختار له، أو يرسل الخيارات للمجموعة على الواتساب. المطبخ توصله قائمة وحدة بالمجموع.
 Main – Chicken machboos / Grilled fish / Vegetable biryani || الطبق الرئيسي – مجبوس دياي / سمك مشوي / برياني خضار
 Dessert – Luqaimat / Fruit || الحلا – لقيمات / فواكه
+Where are you up to? || وين وصلت؟
+For anything done in steps (driving licences, courses, treatment plans, visas, wedding planning): up to 8 steps in order, step – a short note, in your words. People tap the last step they finished and see what to book next. If one of your services has the same name as the next step, it is picked for them. || حق أي شي يمشي بخطوات (رخصة السواقة، الدورات، خطط العلاج، الفيز، تجهيز العرس): لين ٨ خطوات بالترتيب، الخطوة – ملاحظة قصيرة، بكلامك. الناس يضغطون على آخر خطوة خلصوها ويشوفون شو يحجزون بعدها. ولو وحدة من خدماتك نفس اسم الخطوة الياية، تنختار لهم.
+Open your file – bring the documents we list || افتح ملفك – ييب الأوراق اللي نذكرها
+Theory lessons || دروس النظري
+Theory test || امتحان النظري
+Driving lessons || دروس السواقة
+Road test || امتحان الطريق
