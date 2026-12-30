@@ -1222,3 +1222,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fixed: the open-games spots label ("5 of 8 left", "Full") was 13.6px, now 14px like the rest.
 - Sitewide sweep of 20 pages × EN/AR × 390/1280: axe 0, no sideways scroll, no page errors.
 - Running total: about 3788
+
+## 30 Dec round 183 (18:50 Dubai, sections round: home services, laundry and repairs)
+- From the queue (sweep-EX "how soon do you need it back?"), PHONIEX version: new section "How soon do you need it back?" / «متى تباه يرجع لك؟» (id speed). Up to 3 speeds in the owner's words: name – back in N days / the same day / next day (English or Arabic, e.g. «ثاني يوم – اطلب قبل 6 م») – optional order-by time – optional extra charge. People see "Back to you Thu 7 Jan. Order by 11:00."; after the order-by time they see "Order by 11:00 for this speed. After that it takes one more day." and the day moves on. If "We collect and bring it back" is on the page, its return date follows. The request gets "Speed: Express (back Thu 7 Jan)" / «السرعة: …».
+- Suggested third for home services, laundry, tailoring and repairs. Library: 100 sections. Tested EN/AR at 390 and 1280 (before and after the order-by time, Arabic owner line, collect return date); regressions t-hp, t-bk pass; axe 0.
+- Running total: about 3788
