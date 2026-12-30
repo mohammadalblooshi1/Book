@@ -1190,3 +1190,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
   - Today's brief adds "No reply yet, worth a call: …" for today's and tomorrow's bookings with no clear reply, and the line goes into the brief the owner sends to their own WhatsApp.
 - Tested EN/AR at 390 and 1280 (11 sample replies read correctly, pills, brief line, reminder wording), axe 0, no sideways scroll.
 - Running total: about 3722
+
+## 30 Dec round 177 (12:50 Dubai, sections round: restaurants and cafés)
+- Gap: no way to say "we are celebrating" (groups, onit and spaces cover other things). New section "Celebrating something?" / «عندكم مناسبة؟» (id celebrate): up to 5 occasions in the owner's words (occasion – what they can do, price only if they charge). People pick one; then "Who is it for? (first name only, optional)" and "Keep it a surprise: do not mention it when you call" appear. The request gets "Celebrating: Birthday (for Sara) · a surprise: please do not mention it when you call" / «المناسبة: … · مفاجأة: لا تذكرونها لين تتصلون». Only a first name is kept (numbers dropped).
+- Suggested for restaurants and cafés (position 8) and hotels/stays (after stay). Library: 97 sections. Tested EN/AR at 390 and 1280; regressions t-hp, t-bk pass; axe 0.
+- Running total: about 3722

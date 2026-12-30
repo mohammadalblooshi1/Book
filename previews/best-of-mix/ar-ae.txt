@@ -1614,3 +1614,8 @@ How long you keep a date for someone before they confirm, and what confirms it, 
 Hold for – 48 hours || نحجز لك – 48 ساعة
 To confirm – a deposit, in your own words || للتأكيد – عربون، بكلامك
 If it is not confirmed – it goes to the next in line || لو ما تأكد – يروح للي بعده
+Celebrating something? || عندكم مناسبة؟
+Up to 5 occasions, occasion – what you can do for it, in your words, with a price only if you charge. People pick one, say who it is for, and can ask you to keep it a surprise. || لين ٥ مناسبات، المناسبة – شو تقدر تسوي لها، بكلامك، والسعر بس لو تاخذ فلوس. الناس يختارون وحدة، ويقولون لمنو، ويقدرون يطلبون تخليها مفاجأة.
+Birthday – a candle on your dessert || عيد ميلاد – شمعة على الحلا
+Anniversary – a quiet table, in your words || ذكرى زواج – طاولة هادية، بكلامك
+Graduation or new job – tell us, we will make it special || تخرج أو شغل يديد – قول لنا، بنخليها مميزة
