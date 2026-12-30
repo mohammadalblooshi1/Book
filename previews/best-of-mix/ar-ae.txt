@@ -1658,3 +1658,7 @@ We only go out when wind and sea are safe. We decide by 7pm the day before and m
 Move me to the next good day || حطني في أول يوم زين بعده
 Let me pick a new date || خلني أختار تاريخ يديد
 Give my money back || رجعوا لي فلوسي
+Trial before the big day || تجربة قبل اليوم الكبير
+For bridal hair and make-up, henna, tailoring, cakes and anything with a trial. Line 1: when the trial should be, with numbers of days or weeks before (for example 1 to 6 weeks). Line 2 (optional): what to bring, in your words. The date people pick is the trial; they add their big day, and the page checks the gap. || حق مكياج وشعر العروس والحنا والخياطة والكيك وأي شي فيه تجربة. السطر الأول: متى تكون التجربة، بعدد الأيام أو الأسابيع قبل (مثلاً 1 لين 6 أسابيع). السطر الثاني (اختياري): شو ييبون، بكلامك. التاريخ اللي يختارونه هو التجربة؛ يضيفون يومهم الكبير، والصفحة تشيك على المدة بينهم.
+Book your trial 1 to 6 weeks before the big day || احجزي تجربتج قبل اليوم الكبير بـ 1 لين 6 أسابيع
+Bring a photo of your dress and the look you like || ييبي صورة الفستان واللوك اللي يعجبج
