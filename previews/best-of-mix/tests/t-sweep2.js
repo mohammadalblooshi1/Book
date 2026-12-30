@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');const fs=require('fs');const S=process.argv[2];const AX=fs.readFileSync(S+'/axe/node_modules/axe-core/axe.min.js','utf8');
 const pages=['home.html','assistant.html','builder.html','poll.html','approve.html','pass.html','room.html?demo=1','social.html','forms.html','form.html','followup.html','inbox.html','game.html','privacy.html','workforce.html','index.html','offer.html','handover.html','onway.html','best.html'];
 (async()=>{const b=await chromium.launch();
-for(const [w,l] of [[390,'ar'],[390,'en'],[1280,'en'],[1280,'ar']]){const ctx=await b.newContext({viewport:{width:w,height:860}});await ctx.addInitScript(l=>{localStorage.setItem('phx_lang',l);localStorage.setItem('phx_lang_v','2')},l);
+for(const [w,l] of [[390,'ar'],[390,'en'],[1280,'en'],[1280,'ar']]){const ctx=await b.newContext({viewport:{width:w,height:860}});await ctx.addInitScript(l=>{try{localStorage.setItem('phx_lang',l);localStorage.setItem('phx_lang_v','2')}catch(e){}},l);
  for(const pg of pages){const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,80)));try{await p.goto('http://localhost:3330/'+pg,{waitUntil:'load',timeout:20000})}catch(e){console.log(w,l,pg,'LOAD FAIL');await p.close();continue}await p.waitForTimeout(1200);
   await p.addScriptTag({content:AX});const v=await p.evaluate(async()=>(await axe.run(document,{runOnly:['wcag2a','wcag2aa']})).violations.map(x=>x.id+'×'+x.nodes.length+' '+x.nodes.slice(0,2).map(n=>n.target.join(' ')).join(' ; ')));
   const sx=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);

@@ -1177,3 +1177,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - From the queue (sweep-EV: timed hold + next-in-line date queue), PHONIEX version, one section: "Hold a date for me" / «امسك لي تاريخ» (id holddate). The owner writes how long they hold a date and what confirms it, in their words ("Hold for – 48 hours", «نحجز لك – يومين»). People tap "Hold this date for me" and/or "If it is taken, put me next in line"; they see "We will ask them to hold Thu 14 Jan until Fri 1 Jan, 6:00 am. It is a request; the place confirms it." and the request gets "Date hold: Thu 14 Jan, held until … · If taken: next in line" / «طلب مسك التاريخ: …». Asks for the date first if none is picked.
 - Suggested for venues, weddings and events (position 3). Library: 96 sections. Tested EN/AR at 390 and 1280; regressions t-hp, t-bk pass; axe 0.
 - Running total: about 3722
+
+## 30 Dec round 175 (10:50 Dubai, polish round)
+- Checked the four sections added since round 170 together on one page (stay, bands, askus, holddate), EN/AR at 390 and 1280: no overflow, no targets under 24px, smallest text 14px, no English left in the Arabic page's own labels, axe 0. "Pay what fits you" looked at on a phone: matches the other choice sections, no change.
+- Sitewide sweep of 20 pages × EN/AR × 390/1280: axe 0, no sideways scroll, no page errors. The builder had shown a storage error that came from the test itself (it wrote the language setting into the sandboxed preview frame); the test is fixed, the site needed no change.
+- No site files changed this round. Running total: about 3722
