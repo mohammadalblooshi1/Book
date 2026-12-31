@@ -1346,3 +1346,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - From the queue (sweep-FK "finish together"), PHONIEX version: new section "Coming as a group? Finish together" / «يايين جماعة؟ تخلصون سوا» (id finish). Not a duplicate of "In the same visit" (one person, several services) or "Bringing a guest?" (fee for extra people). People add up to 6 people (first name only; digits, + and @ removed) and each one's treatment from the owner's own services; starts are staggered from the chosen time so everyone ends together, longest first: "Sara · Massage (60 min) · 18:00–19:00 / Mona · Manicure (30 min) · 18:30–19:00". Request: "Finish together (19:00): Sara – Massage 18:00; Mona – Manicure 18:30".
 - Suggested for beauty (position 3). Library: 112 sections. Tested EN/AR at 390 and 1280 (gen-spa, t-finish); every control 44px+; t-hp, t-bk pass; axe 0.
 - Running total: about 4050
+
+## 31 Dec round 206 (17:50 Dubai, polish round: section search order)
+- "Find a section" now lists sections whose title matches first (CSS order in the flex lists), using whole words or word starts (and the Arabic «ال» prefix), so «قصيرة» puts Mini-session days first, "weeks" puts Same time, every few weeks first, «جماعة» finds Finish together, and "car" no longer ranks "card" first (t-sfind3).
+- t-hp, t-bk, t-ai pass.
+- Running total: about 4050
