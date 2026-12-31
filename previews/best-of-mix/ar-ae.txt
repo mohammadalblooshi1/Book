@@ -1698,3 +1698,6 @@ Each meeting 10 min, 5 min to walk between || كل مقابلة 10 دقايق، 
 Ms Sara – Maths || أستاذة سارة – رياضيات
 Mr Omar – Science || أستاذ عمر – علوم
 Ms Huda – English || أستاذة هدى – إنجليزي
+Is it due yet? || حان موعدها؟
+For garages, AC and water-filter servicing, check-ups or anything you redo on a schedule. Line 1: your own rule, in km and/or months, in your words. People enter their last service (month, and km if you use km) and see if it is due now, soon or not yet; it goes with their request. || حق الكراجات، صيانة المكيفات وفلاتر الماي، الفحوصات أو أي شي يتعاد بموعد. السطر الأول: قاعدتك، بالكيلومتر أو بالشهور أو الاثنين، بكلامك. الناس يكتبون آخر خدمة (الشهر، والعداد إذا تستخدم الكيلومتر) ويشوفون إذا مستحقة الحين أو قريب أو بعدها؛ وتوصلك ويا الطلب.
+Service every 10,000 km or 6 months, whichever comes first || صيانة كل 10,000 كم أو 6 شهور، أيهم يوصل أول

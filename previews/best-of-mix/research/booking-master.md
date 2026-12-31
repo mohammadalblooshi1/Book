@@ -1375,3 +1375,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - best.html had no cards for the work of rounds 184–209. Added a group "Booking sections, new in the last two weeks" with 19 short cards (everyone's choice, journey, same visit, free to change, weather, trial, guests, call back, mini-session days, pickup, regular slot, finish together, meet several, sessions done, walk-in live, pass my place, next three free times, remind me later, lighter and safer pages), all marked Built, wording from what was actually built.
 - Checked at 390 and 1280: no sideways scroll, axe 0.
 - Running total: about 4050
+
+## 31 Dec round 211 (22:50 Dubai, sections round: car services and scheduled upkeep)
+- New section "Is it due yet?" / «حان موعدها؟» (id due). Not a duplicate of "Due again" (a calendar reminder after a booking) or "Session plans" (a course): it checks the owner's own rule ("Service every 10,000 km or 6 months, whichever comes first"; km and/or months, Arabic too) against the customer's last service month and km. It shows "Not due yet / Due soon / Due now" with "By time: 2 months left (Feb 2027) · By km: 800 km left", warns if the km numbers are reversed, and the request gets "Service check: Due soon (last service Aug 2026; at 25,000 km, now 34,200 km)". No plate or VIN asked.
+- Suggested for car services (position 4). Library: 114 sections. Tested EN/AR at 390 and 1280 with a fixed clock; months-only Arabic rule read; t-hp, t-bk pass; axe 0.
+- Running total: about 4050
