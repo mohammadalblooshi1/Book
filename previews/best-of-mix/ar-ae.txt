@@ -1664,3 +1664,7 @@ Book your trial 1 to 6 weeks before the big day || احجزي تجربتج قب�
 Bring a photo of your dress and the look you like || ييبي صورة الفستان واللوك اللي يعجبج
 Link to a look you like (optional) || رابط للوك اللي يعجبك (اختياري)
 Please paste a link that starts with https:// || حط رابط يبدا بـ https://
+Bringing a guest? || بتيب ضيف؟
+For clubs, courts, gyms, pools and members-only places. Line 1: your guest fee with its number, and “per hour” if it is by the hour, in your words. Line 2 (optional): how many guests are allowed (for example up to 3). People add guests by first name only; the page adds up the fee and you confirm the total. || حق الأندية والملاعب والجيم والمسابح والأماكن اللي للأعضاء. السطر الأول: رسوم الضيف بالرقم، واكتب “بالساعة” لو هي بالساعة، بكلامك. السطر الثاني (اختياري): كم ضيف مسموح (مثلاً لين 3). الناس يضيفون الضيوف بالاسم الأول بس؛ الصفحة تجمع الرسوم وأنت تأكد المجموع.
+Guest fee – AED 50 per guest per hour || رسوم الضيف – 50 درهم للضيف بالساعة
+Up to 3 guests per booking || لين 3 ضيوف في الحجز
