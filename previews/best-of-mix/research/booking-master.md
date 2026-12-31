@@ -1397,3 +1397,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - New section "Need it by a date?" / «تحتاجها قبل تاريخ معيّن؟» (id readyby), from round 213's research ("when do you fly?"). Not a duplicate of "Trial before the big day" (a trial window): the owner writes their lead time ("at least 2 weeks", "٢١ يوم"); the customer enters the date they need it by and sees "Book on or before Sat 16 Jan". If the picked day is too late, it says so kindly; if time is already short, it says to book the earliest time and tell them. The request gets "Needed by: Sat 30 Jan (last day to book Sat 16 Jan)".
 - Suggested for clinics (position 4). Library: 115 sections. Tested EN/AR at 390 and 1280 with a fixed clock; t-hp, t-bk pass; axe 0.
 - Running total: about 4115
+
+## 1 Jan 2027 round 215 (02:50 Dubai, polish round: Sunday showcase)
+- best.html: added three cards to "Booking sections, new in the last two weeks": Is it due yet?, Need it by a date?, Link for a partner. Checked at 390 and 1280: no sideways scroll, axe 0.
+- Running total: about 4115
