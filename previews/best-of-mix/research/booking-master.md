@@ -1401,3 +1401,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 1 Jan 2027 round 215 (02:50 Dubai, polish round: Sunday showcase)
 - best.html: added three cards to "Booking sections, new in the last two weeks": Is it due yet?, Need it by a date?, Link for a partner. Checked at 390 and 1280: no sideways scroll, axe 0.
 - Running total: about 4115
+
+## 1 Jan 2027 round 216 (03:50 Dubai, sections round: beauty and same-day needs)
+- New section "Kept free for today" / «محجوزة حق اليوم» (id sameday), from round 213's research. Not a duplicate of "Urgent help" (a text list) or "Walk-in live": the owner writes when their held-back same-day times open (and close), in English or Arabic ("8:00 … until 6pm", "٩ الصبح"). Before that time the button waits ("Today's kept times open at 08:00"); during it, "Ask for one of today's kept times" sets today's date and adds "Same-day kept time: today (asked at 10:00)"; after it, "Try tomorrow from 08:00".
+- Fixed while testing: «م» at the start of an Arabic word (مواعيد) had been read as "pm".
+- Suggested for beauty (position 3). Library: 116 sections. Tested EN/AR at 390 and 1280 at 07:30, 10:00 and 19:00; button 44px; t-hp, t-bk, t-finish pass; axe 0.
+- Running total: about 4115
