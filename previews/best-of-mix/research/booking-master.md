@@ -1341,3 +1341,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - t-hp, t-bk, t-ai, 20-page sweep pass.
 - Next polish idea: show title matches before body matches in the search results.
 - Running total: about 4050
+
+## 31 Dec round 205 (16:50 Dubai, sections round: spas, salons, bridal parties)
+- From the queue (sweep-FK "finish together"), PHONIEX version: new section "Coming as a group? Finish together" / «يايين جماعة؟ تخلصون سوا» (id finish). Not a duplicate of "In the same visit" (one person, several services) or "Bringing a guest?" (fee for extra people). People add up to 6 people (first name only; digits, + and @ removed) and each one's treatment from the owner's own services; starts are staggered from the chosen time so everyone ends together, longest first: "Sara · Massage (60 min) · 18:00–19:00 / Mona · Manicure (30 min) · 18:30–19:00". Request: "Finish together (19:00): Sara – Massage 18:00; Mona – Manicure 18:30".
+- Suggested for beauty (position 3). Library: 112 sections. Tested EN/AR at 390 and 1280 (gen-spa, t-finish); every control 44px+; t-hp, t-bk pass; axe 0.
+- Running total: about 4050
