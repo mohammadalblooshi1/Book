@@ -1380,3 +1380,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - New section "Is it due yet?" / «حان موعدها؟» (id due). Not a duplicate of "Due again" (a calendar reminder after a booking) or "Session plans" (a course): it checks the owner's own rule ("Service every 10,000 km or 6 months, whichever comes first"; km and/or months, Arabic too) against the customer's last service month and km. It shows "Not due yet / Due soon / Due now" with "By time: 2 months left (Feb 2027) · By km: 800 km left", warns if the km numbers are reversed, and the request gets "Service check: Due soon (last service Aug 2026; at 25,000 km, now 34,200 km)". No plate or VIN asked.
 - Suggested for car services (position 4). Library: 114 sections. Tested EN/AR at 390 and 1280 with a fixed clock; months-only Arabic rule read; t-hp, t-bk pass; axe 0.
 - Running total: about 4050
+
+## 31 Dec round 212 (23:50 Dubai, polish round: all new sections on one page)
+- Put 16 recent sections on one booking page (t-all): every request line sits together in both languages, no errors, no sideways scroll, axe 0 on the whole page.
+- Fixed a clash found there: if another choice changed the day or time, "Order ahead, pick it up" and "Mini-session days" kept their old line. They now clear their own pick when the day or time moves away from it (with a guard so their own tap still works).
+- t-hp, t-bk, t-ai, t-pickup, t-minis, 20-page sweep pass.
+- Running total: about 4050

@@ -2803,9 +2803,10 @@
   box.addEventListener('click', function (e) {
     var b = e.target.closest('[data-mk]'); if (!b || b.disabled) return; var k = b.getAttribute('data-mk');
     cur = cur === k ? '' : k;
-    if (cur) { var p = k.split('|'), dt = document.getElementById('dt'), t = document.getElementById('tm'); if (dt) { dt.value = p[0]; dt.dispatchEvent(new Event('change', { bubbles: true })); } if (t) { t.value = p[1]; t.dispatchEvent(new Event('change', { bubbles: true })); } }
+    if (cur) { box.dataset.busy = '1'; var p = k.split('|'), dt = document.getElementById('dt'), t = document.getElementById('tm'); if (dt) { dt.value = p[0]; dt.dispatchEvent(new Event('change', { bubbles: true })); } if (t) { t.value = p[1]; t.dispatchEvent(new Event('change', { bubbles: true })); } delete box.dataset.busy; }
     draw(); var f = box.querySelector('[data-mk="' + k + '"]'); if (f) f.focus(); paint();
   });
+  ['dt', 'tm'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('change', function () { if (!cur || box.dataset.busy) return; var k = cur.split('|'), d0 = document.getElementById('dt'), t0 = document.getElementById('tm'); if ((d0 && d0.value !== k[0]) || (t0 && t0.value !== k[1])) { cur = ''; draw(); paint(); } }); });
   draw(); paint(); new MutationObserver(function () { draw(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 /*@/sec*/
@@ -2853,6 +2854,7 @@
   });
   if (car) car.addEventListener('input', paint);
   if (dt) dt.addEventListener('change', function () { draw(); paint(); });
+  if (tm) tm.addEventListener('change', function () { if (cur != null && tm.value !== hm(cur)) { cur = null; draw(); paint(); } });
   function tr() { box.querySelectorAll('[data-ar]').forEach(function (x) { if (!x.dataset.en) x.dataset.en = x.textContent; x.textContent = AR() ? x.dataset.ar : x.dataset.en; }); }
   tr(); draw(); paint(); new MutationObserver(function () { tr(); draw(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   setInterval(function () { draw(); }, 60000);
