@@ -1674,3 +1674,7 @@ We call you back within one working day || نتصل فيك خلال يوم دو�
 A first chat || أول مكالمة تعارف
 A question about prices || سؤال عن الأسعار
 A second opinion || رأي ثاني
+Mini-session days || أيام الجلسات القصيرة
+For special days of short slots (Eid or graduation photos, pop-ups, open days, vaccination days). Up to 3 lines: date (2027-03-20) – name – from and to – minutes per slot, in your words. People tap a free slot and it sets the day and time of their request. Past days hide by themselves. || حق الأيام الخاصة اللي فيها مواعيد قصيرة (تصوير العيد أو التخرج، البوب أب، الأيام المفتوحة، أيام التطعيم). لين 3 سطور: التاريخ (2027-03-20) – الاسم – من ولين – كم دقيقة للموعد، بكلامك. الناس يضغطون على موعد فاضي ويتحدد يوم ووقت طلبهم. الأيام اللي راحت تختفي بروحها.
+2027-03-20 – Eid family portraits – 10:00 to 13:00 – 20 min || 2027-03-20 – تصوير العيد للعائلة – 10:00 لين 13:00 – 20 دقيقة
+2027-04-10 – Pop-up nail art – 16:00 to 20:00 – 30 min || 2027-04-10 – بوب أب رسم أظافر – 16:00 لين 20:00 – 30 دقيقة

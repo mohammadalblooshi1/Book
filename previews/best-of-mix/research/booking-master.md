@@ -1308,3 +1308,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Wording: one guest with a flat fee now reads "fee: AED 50" instead of "1 × AED 50 = AED 50".
 - 20-page sweep clean; regressions t-hp, t-bk, t-guests pass.
 - Running total: about 3985
+
+## 31 Dec round 199 (10:50 Dubai, sections round: events, photographers, pop-ups)
+- From the queue (sweep-FG Fotostudio "mini-session day"), PHONIEX version: new section "Mini-session days" / «أيام الجلسات القصيرة» (id minis). Not a duplicate of "Upcoming events" (dated list) or "Class timetable" (weekly rows): up to 3 owner lines "2027-03-20 – Eid family portraits – 10:00 to 13:00 – 20 min" (Arabic times and «دقيقة» read too). Each day shows its name, date and "20-minute sessions, 10:00 to 13:00" with one-tap slot buttons; past slots are off, past days hide, and the section hides itself if none are left. A tap sets the request's day and time; the request gets "Mini-session: Eid family portraits, 2027-03-20 10:20 (20 min)".
+- Suggested for events and venues (position 3). Library: 109 sections. Tested EN/AR at 390 and 1280; regressions t-hp, t-bk pass; axe 0.
+- Running total: about 3985
