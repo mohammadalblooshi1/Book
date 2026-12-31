@@ -2629,3 +2629,38 @@
   document.addEventListener('click', function (e) { if (e.target.closest('[data-d]')) setTimeout(paint, 0); });
   tr(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+
+/* Walk in or book?: live "walk-in open now" from the owner's own walk-in times (UAE time) */
+(function () {
+  var ul = document.querySelector('.pwalk'); if (!ul) return;
+  var AR = function () { return document.documentElement.lang === 'ar'; };
+  var DN = [['sun', 'الأحد', 'الاحد'], ['mon', 'الاثنين', 'الإثنين'], ['tue', 'الثلاثاء'], ['wed', 'الأربعاء', 'الاربعاء'], ['thu', 'الخميس'], ['fri', 'الجمعة'], ['sat', 'السبت']];
+  var WALK = /walk|drop|no appointment|just come|without (an )?appointment|بدون موعد|بدون حجز|بلا موعد|تعال|حضور مباشر|ادخل/i;
+  function dayIdx(w) { w = w.toLowerCase(); for (var i = 0; i < 7; i++) for (var j = 0; j < DN[i].length; j++) if (w.indexOf(DN[i][j]) === 0 || (j === 0 && w.slice(0, 3) === DN[i][0])) return i; return -1; }
+  function days(t) {
+    var s = t.toLowerCase();
+    if (/daily|every day|يومي|كل يوم/.test(s)) return [0, 1, 2, 3, 4, 5, 6];
+    if (/weekdays?|أيام الدوام|ايام الدوام|أيام الأسبوع|ايام الاسبوع/.test(s)) return [1, 2, 3, 4, 5];
+    if (/weekends?|ويكند|الويكند|نهاية الأسبوع/.test(s)) return [6, 0];
+    var r = /([a-z\u0600-\u06ff]{3,9})\s*(?:–|-|to|الى|إلى|لين|ل)\s*([a-z\u0600-\u06ff]{3,9})/i.exec(s);
+    if (r) { var a = dayIdx(r[1]), b = dayIdx(r[2]); if (a >= 0 && b >= 0) { var o = []; for (var k = a; ; k = (k + 1) % 7) { o.push(k); if (k === b || o.length > 7) break; } return o; } }
+    var f = []; s.split(/[\s,،/&]+|and|و/).forEach(function (w) { var i = dayIdx(w); if (i >= 0 && f.indexOf(i) < 0) f.push(i); });
+    return f.length ? f : [0, 1, 2, 3, 4, 5, 6];
+  }
+  function span(t) { var m = /(\d{1,2})(?::(\d{2}))?\s*(am|pm|ص|م)?\s*(?:–|-|to|الى|إلى|لين|until)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm|ص|م)?/i.exec(t); if (!m) return null; var c = function (h, mi, ap) { h = +h; if (/pm|م/i.test(ap || '') && h < 12) h += 12; if (/am|ص/i.test(ap || '') && h === 12) h = 0; return h * 60 + (+mi || 0); }; return [c(m[1], m[2], m[3] || m[6]), c(m[4], m[5], m[6])]; }
+  var hm = function (v) { return ('0' + Math.floor(v / 60)).slice(-2) + ':' + ('0' + v % 60).slice(-2); };
+  var items = [].map.call(ul.children, function (li) { var w = (li.querySelector('b') || {}).textContent || '', h = (li.querySelector('span') || {}).textContent || ''; var sp = span(w + ' - ' + h); return (sp && WALK.test(w + ' ' + h)) ? { li: li, d: days(w + ' ' + h), s: sp } : null; }).filter(Boolean);
+  if (!items.length) return;
+  function paint() {
+    var u = new Date(Date.now() + 4 * 3600e3), wd = u.getUTCDay(), now = u.getUTCHours() * 60 + u.getUTCMinutes();
+    items.forEach(function (it) {
+      var p = it.li.querySelector('.pwlive'); if (!p) { p = document.createElement('small'); p.className = 'pwlive'; p.setAttribute('aria-live', 'polite'); it.li.appendChild(p); }
+      var open = it.d.indexOf(wd) >= 0 && now >= it.s[0] && now < it.s[1], txt;
+      if (open) txt = (AR() ? 'مفتوح الحين للحضور بدون موعد، لين ' : 'Walk-in open now, until ') + hm(it.s[1]);
+      else { var k = 0, nd; for (; k < 8; k++) { nd = (wd + k) % 7; if (it.d.indexOf(nd) >= 0 && (k > 0 || now < it.s[0])) break; } var nm = new Date(Date.UTC(2023, 0, 1 + nd)).toLocaleDateString(AR() ? 'ar-AE' : 'en-GB', { weekday: 'long', timeZone: 'UTC' }); txt = (AR() ? 'الحضور بدون موعد يفتح ' : 'Walk-in opens ') + (k === 0 ? (AR() ? 'اليوم' : 'today') : k === 1 ? (AR() ? 'باكر' : 'tomorrow') : nm) + (AR() ? ' الساعة ' : ' at ') + hm(it.s[0]); }
+      p.textContent = txt; p.classList.toggle('on', open);
+    });
+  }
+  var st = document.createElement('style'); st.textContent = '.pwlive{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;font-size:14px;font-weight:600;background:#F3ECE2;color:#5A4A3A}.pwlive.on{background:#E3F1E7;color:#1F6B3A}'; document.head.appendChild(st);
+  paint(); setInterval(paint, 60e3); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();

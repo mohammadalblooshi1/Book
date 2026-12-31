@@ -1287,3 +1287,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - From the queue (sweep-FE "remind me later"), PHONIEX version: when someone tells the chat they are not ready ("not now, maybe later", "remind me later", «مب الحين، ذكرني», «بحجز بعدين، فكرني»), it answers "No rush. When should I remind you? It goes in your own calendar, nothing is booked." with Tonight 8pm / Tomorrow 10am / At the weekend. One tap saves a calendar file (remind-me.ics) with an alert at that time, titled "Book at <business>" and linking back to the page; nothing is sent anywhere or kept by PHONIEX. A "Book now instead" chip stays.
 - Tested EN/AR at 390 and 1280 (t-remind); regressions t-hp, t-bk, t-move3, t-cxr, t-ai pass; axe 0.
 - Running total: about 3924
+
+## 31 Dec round 195 (06:50 Dubai, sections round: clinics, government, education, barbers)
+- Queue item "door open" office hours (sweep-EZ Cranium Cafe) overlaps the existing "Walk in or book?", so that section was improved instead of adding a new one: any line whose words mean walk-in ("walk in", "drop in", «تعال بدون موعد», «بدون حجز») and that has a time range now shows a live pill in UAE time, worked out only from the owner's own words: "Walk-in open now, until 14:00" / «مفتوح الحين للحضور بدون موعد، لين 14:00» (green), or "Walk-in opens tomorrow / Sunday at 10:00" / «الحضور بدون موعد يفتح باكر الساعة 10:00». Reads Daily / Weekdays / Weekends / "Sun to Thu" / Arabic day names and am/pm or ص/م; updates every minute.
+- Tested with fixed clocks EN/AR at 390 and 1280, English and Arabic owner text (t-walklive); regressions t-hp, t-bk pass; axe 0.
+- Running total: about 3924
