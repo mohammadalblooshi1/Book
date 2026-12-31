@@ -1277,3 +1277,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - The big-day date picker now blocks past dates (min = today).
 - 20-page sweep clean; regressions t-hp, t-bk, t-trial pass.
 - Running total: about 3924
+
+## 31 Dec round 193 (04:50 Dubai, sections round: beauty, tattoo, nails, henna)
+- Queue item "Show us what you want" (sweep-FC Nail Diva) overlaps the existing "Your idea, in one card", so that section was improved instead of adding a new one: an optional "Link to a look you like" / «رابط للوك اللي يعجبك» field (Instagram, Pinterest, TikTok post). Only https links are kept; tracking codes, anything after "?" or "#", and phone-like numbers are removed. A link that does not start with https:// shows a calm note in EN/AR. The request gets "Idea: small rose · Area: wrist · Look: https://www.pinterest.com/pin/12345/".
+- Tested EN/AR at 390 and 1280 (t-idealink); regressions t-hp, t-bk pass; axe 0.
+- Running total: about 3924
