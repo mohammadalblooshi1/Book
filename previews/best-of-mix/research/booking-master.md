@@ -1357,3 +1357,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fix: an Arabic comma straight after «دقيقة» stopped minutes being read (the guard counted Arabic punctuation as a letter). Now only Arabic letters count, in route, mini-session days and pickup.
 - Suggested for schools and universities (position 2). Library: 113 sections. Tested EN/AR at 390 and 1280; t-hp, t-bk, t-minis pass; axe 0.
 - Running total: about 4050
+
+## 31 Dec round 208 (19:50 Dubai, polish round: Arabic text safety)
+- Privacy: the Emirates ID removal (unId, maskIds, maskId) only caught Western digits. Now it also catches Arabic-Indic (٧٨٤-١٩٩٠-…) and Persian digits, with or without dashes, in all 9 places (builder, assistant chat, booking pages, approve, pass, onway, offer, handover, room); the chat's passport/ID-number removal reads Arabic digits too. Phone numbers and longer numbers are left alone.
+- Parsing audit for Arabic words followed by \b (which never matches after Arabic letters): fixed «فل» (full) in open games; the others already had a fallback.
+- t-hp, t-bk, t-ai, t-cxr, 20-page sweep pass; all six owner pages load without errors.
+- Running total: about 4050

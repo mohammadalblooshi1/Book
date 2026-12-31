@@ -199,7 +199,7 @@ $('mkMin').onclick=async()=>{const tr=$('trans').value.trim();if(tr.length<20)re
  try{const d=await makeMinutes(tr,$('cname').textContent||'');minutes=d;$('mMsg').textContent=d.local?(RA()?'سويت محضر بسيط على هالجهاز. الذكاء الكامل مب متصل الحين.':'Simple minutes made on this device. The full AI is not connected right now.'):'';showMinutes();saveMin(d,tr)}catch(_){$('mMsg').textContent='Could not make the minutes. Your transcript is still here.'}finally{canMake()}};
 
 /* Minutes: server, then Claude (artifact), then a simple on-device version. ID and passport numbers are never kept. */
-const maskId=t=>String(t||'').replace(/\b784[-\s]?\d{4}[-\s]?\d{7}[-\s]?\d\b/g,'[ID hidden]').replace(/\b[A-Z]{1,2}\d{6,8}\b/g,'[number hidden]');
+const maskId=t=>String(t||'').replace(/(?<![0-9٠-٩۰-۹])(?:784|٧٨٤|۷۸۴)[-\s]?[0-9٠-٩۰-۹]{4}[-\s]?[0-9٠-٩۰-۹]{7}[-\s]?[0-9٠-٩۰-۹](?![0-9٠-٩۰-۹])/g,'[ID hidden]').replace(/\b[A-Z]{1,2}\d{6,8}\b/g,'[number hidden]');
 const MIN_SYS='You write meeting minutes for PHONIEX. Use only what is in the transcript, never invent names, numbers or dates. Reply in the language of the transcript (Emirati Arabic if it is Arabic). Reply with JSON only: {"type":"minutes","reply":"","language":"en|ar","title":"short title","summary":"2-3 sentences","points":["..."],"decisions":["..."],"actions":[{"task":"...","owner":"name or empty","due":"as said or empty"}],"reminders":[]}. Today is {TODAY}.';
 function localMin(tr,title){const ar=/[\u0600-\u06FF]/.test(tr);const ss=tr.split(/(?<=[.!?؟])\s+|\n+/).map(x=>x.trim()).filter(x=>x.length>3);
  const dec=ss.filter(x=>/\b(agreed|decided|we will go with|approved|final)\b|اتفقنا|قررنا|خلاص|وافقنا/i.test(x));

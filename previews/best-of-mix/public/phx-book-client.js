@@ -48,7 +48,7 @@
   // numbers that never scramble: in Arabic text, times, dates, phones, prices and references are isolated left-to-right
   var encW = window.PHX_encW = function (t) { t = String(t || ''); return encodeURIComponent(/[\u0600-\u06FF]/.test(t) ? t.replace(/[\u2066\u2069]/g, '').replace(/([A-Z]{2,4}-[A-Z0-9]{3,}|\+?\d[\d:\/\-.,]*(?: \d[\d:\/\-.,]*)*\+?)/g, '\u2066$1\u2069') : t); };
   // privacy: ID and passport numbers are never kept or sent; dates are enough
-  var maskIds = function (t) { return String(t || '').replace(/(?<!\d)784[-\s]?\d{4}[-\s]?\d{7}[-\s]?\d(?!\d)/g, '[ID number removed]').replace(/((?:passport|جواز(?:ي| السفر)?|emirates id|هويتي|الهوية|هوية)\s*(?:no\.?|number|num|رقم|#)?\s*[:：]?\s*)([A-Z]{0,2}\d{6,15})/gi, '$1[number removed]'); };
+  var maskIds = function (t) { return String(t || '').replace(/(?<![0-9٠-٩۰-۹])(?:784|٧٨٤|۷۸۴)[-\s]?[0-9٠-٩۰-۹]{4}[-\s]?[0-9٠-٩۰-۹]{7}[-\s]?[0-9٠-٩۰-۹](?![0-9٠-٩۰-۹])/g, '[ID number removed]').replace(/((?:passport|جواز(?:ي| السفر)?|emirates id|هويتي|الهوية|هوية)\s*(?:no\.?|number|num|رقم|#)?\s*[:：]?\s*)([A-Z]{0,2}[0-9٠-٩۰-۹]{6,15})/gi, '$1[number removed]'); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   /* ---------- styles ---------- */
@@ -2290,7 +2290,7 @@
 (function () {
   if (!document.querySelector('.paskl')) return;
   var AR = function () { return document.documentElement.lang === 'ar'; };
-  var clean = function (x) { return String(x || '').replace(/\b784[-\s]?\d{4}[-\s]?\d{7}[-\s]?\d\b/g, '').replace(/\b[A-Z]{1,2}\d{6,8}\b/g, '').replace(/\d[\d\s-]{11,}\d/g, '').trim(); };
+  var clean = function (x) { return String(x || '').replace(/(?<![0-9٠-٩۰-۹])(?:784|٧٨٤|۷۸۴)[-\s]?[0-9٠-٩۰-۹]{4}[-\s]?[0-9٠-٩۰-۹]{7}[-\s]?[0-9٠-٩۰-۹](?![0-9٠-٩۰-۹])/g, '').replace(/\b[A-Z]{1,2}\d{6,8}\b/g, '').replace(/\d[\d\s-]{11,}\d/g, '').trim(); };
   function tr() { document.querySelectorAll('.xs-askus .plvh[data-ar]').forEach(function (x) { if (!x.dataset.en) x.dataset.en = x.textContent; x.textContent = AR() ? x.dataset.ar : x.dataset.en; }); }
   function paint() {
     var qa = [].slice.call(document.querySelectorAll('[data-askq]')).map(function (li) {
