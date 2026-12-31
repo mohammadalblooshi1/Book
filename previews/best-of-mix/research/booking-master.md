@@ -1392,3 +1392,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built "Link for a partner" / «رابط حق شريك» in the share box. The owner types a partner's name (a hotel desk, travel agent, school or company) and gets the same booking link with ~via=name. The partner's guests see "You came through: …" and the request carries "Sent by partner: …". Digits and symbols are removed from the name. Tested EN/AR at 390 and 1280; t-hp, t-bk, t-ai, t-cxr pass; axe 0.
 - Queue from this research: "someone is off today" (offer that person's clients another team member, the next 3 free times, or cancel); "ask me first" rules; "fair turns" for no-preference bookings; "kept free for today" slots that open the same morning; "when do you fly?" last safe booking day; a printable day sheet for guides.
 - Running total: about 4115
+
+## 1 Jan 2027 round 214 (01:50 Dubai, sections round: clinics and anything with a deadline)
+- New section "Need it by a date?" / «تحتاجها قبل تاريخ معيّن؟» (id readyby), from round 213's research ("when do you fly?"). Not a duplicate of "Trial before the big day" (a trial window): the owner writes their lead time ("at least 2 weeks", "٢١ يوم"); the customer enters the date they need it by and sees "Book on or before Sat 16 Jan". If the picked day is too late, it says so kindly; if time is already short, it says to book the earliest time and tell them. The request gets "Needed by: Sat 30 Jan (last day to book Sat 16 Jan)".
+- Suggested for clinics (position 4). Library: 115 sections. Tested EN/AR at 390 and 1280 with a fixed clock; t-hp, t-bk pass; axe 0.
+- Running total: about 4115

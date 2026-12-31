@@ -1705,3 +1705,6 @@ Link for a partner || رابط حق شريك
 For a hotel desk, travel agent, school or company that sends you clients. Their requests will say who sent them. || حق مكتب فندق، وكيل سفر، مدرسة أو شركة ترسل لك زباين. طلباتهم بتقول منو أرسلهم.
 Partner name, e.g. Palm Hotel concierge || اسم الشريك، مثلاً كونسيرج فندق النخلة
 Make link || سو الرابط
+Need it by a date? || تحتاجها قبل تاريخ معيّن؟
+For travel vaccines, tailoring, printing, visa medicals, repairs or anything with a deadline. Line 1: how long before, with a number of days or weeks, in your words. People enter the date they need it by and see the last day to book; a later pick gets a gentle warning, and it goes with their request. || حق تطعيمات السفر، الخياطة، الطباعة، فحص الإقامة، التصليح أو أي شي له موعد نهائي. السطر الأول: كم قبل، بعدد الأيام أو الأسابيع، بكلامك. الناس يكتبون التاريخ اللي يحتاجونها قبله ويشوفون آخر يوم للحجز؛ إذا اختاروا يوم بعده يطلع لهم تنبيه لطيف، وتوصلك ويا الطلب.
+Please book at least 14 days before you need it || لو سمحت احجز قبل 14 يوم على الأقل من اليوم اللي تحتاجها فيه
