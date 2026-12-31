@@ -1318,3 +1318,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Booking pages now carry only the code of the sections they show. The 18 section scripts in phx-book-client.js are marked (/*@sec selector*/ … /*@/sec*/) and the builder's trimClient() drops the ones whose element is not on the page, every time sections change (the full code stays in the builder, so adding a section later still works). A page with no extra sections is about 57 KB lighter.
 - Tested: pages with minis + callback, picks + together, walk-in, weather; t-sweep2 (20 pages), t-hp, t-bk, t-move3, t-cxr, t-remind, t-walklive, t-minis, t-callback all pass.
 - Running total: about 3985
+
+## 31 Dec round 201 (12:50 Dubai, sections round: clinics and beauty courses)
+- Queue item "sessions-left balance", built as an improvement of the existing "Session plans" section instead of a new one: each plan card now has "Sessions done so far" / «كم جلسة خلصت؟» (0 to N−1). Only the remaining dates are shown (the numbered list starts at the next session), and the request reads "Plan: Laser course (sessions 3 to 6) – Sun 10 Jan, …" / «الخطة: … (من الجلسة 3 لين 6) – …؛ …». Changing the number after adding updates the request.
+- Tested EN/AR at 390 and 1280 (t-plandone); t-hp, t-bk, 20-page sweep pass; axe 0.
+- Running total: about 3985
