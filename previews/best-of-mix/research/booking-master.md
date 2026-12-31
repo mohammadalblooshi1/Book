@@ -1302,3 +1302,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - From the queue (sweep-FF PDSA "ask, we call you"), PHONIEX version: new section "Rather we call you?" / «تبانا نتصل فيك؟» (id callback). Line 1 is the owner's own call-back promise ("We call you back within one working day"); lines 2–4 optional topics ("A first chat", "A question about prices"). People pick up to 3 call times over the next 6 days (Today / Tomorrow / dates × Morning, Afternoon, Evening); parts of today that have passed are off, and the rest lock at 3. Shows "Your call times: Tomorrow afternoon; Sun 3 Jan morning" / «أوقات المكالمة: …». The request gets "Please call me: … · about: A first chat" / «اتصلوا فيني: … · عن: …».
 - Suggested for clinics (position 3). Library: 108 sections. Tested EN/AR at 390 and 1280 and with a fixed 6pm clock; regressions t-hp, t-bk pass; axe 0.
 - Running total: about 3985
+
+## 31 Dec round 198 (09:50 Dubai, polish round)
+- Combined check of the newest sections (Bringing a guest?, Rather we call you?, Walk in or book? with the live pill) on one page with a fixed clock: note lines sit together, titles translate, text 14px or larger, every control 44px or taller, no sideways scroll, axe 0 on the whole page (t-pol198).
+- Wording: one guest with a flat fee now reads "fee: AED 50" instead of "1 × AED 50 = AED 50".
+- 20-page sweep clean; regressions t-hp, t-bk, t-guests pass.
+- Running total: about 3985

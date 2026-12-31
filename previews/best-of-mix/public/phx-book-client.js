@@ -2680,7 +2680,7 @@
     if (n) {
       var names = G.map(function (g, i) { return g || (AR() ? 'ضيف ' : 'Guest ') + (i + 1); }).join(AR() ? '، ' : ', ');
       var h = ph ? hrs() : 1, tot = fee * n * h, ht = Math.round(h * 100) / 100;
-      var calc = fee ? (n + ' × ' + money(fee) + (ph ? ' × ' + ht + (AR() ? ' ساعة' : ' h') : '') + ' = ' + money(tot)) : '';
+      var calc = fee ? ((n === 1 && (!ph || ht === 1)) ? money(tot) : (n + ' × ' + money(fee) + (ph ? ' × ' + ht + (AR() ? ' ساعة' : ' h') : '') + ' = ' + money(tot))) : '';
       msg = (AR() ? (n === 1 ? 'ضيف واحد' : n === 2 ? 'ضيفين' : n + ' ضيوف') : n + (n === 1 ? ' guest' : ' guests')) + (calc ? (AR() ? '، رسوم الضيوف: ' : ', guest fee: ') + calc : '') + (AR() ? '. المكان يأكد المجموع.' : '. The place confirms the total.') + (n >= mx ? (AR() ? ' (وصلت الحد)' : ' (that is the most allowed)') : '');
       line = (AR() ? 'الضيوف: ' : 'Guests: ') + names + (calc ? ' (' + (AR() ? 'رسوم: ' : 'fee: ') + calc + ')' : '');
     }
