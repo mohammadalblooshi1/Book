@@ -1574,7 +1574,9 @@
       else if (a === 'chg:n') { Q.n = ''; }
       else if (a === 'chg:p') { Q.p = ''; }
       else if (a === 'send') { return fillAndSend(); }
-      else if (a === 'cx') { return say(XC('Of course. Can I add why, in one tap? It helps them, and you can skip it.', 'أكيد. أضيف السبب بضغطة؟ يساعدهم، وتقدر تتخطاه.'), [['cxr:ill', XC('Not feeling well', 'تعبان')], ['cxr:up', XC('Something came up', 'طرا لي شي')], ['cxr:far', XC('Travelling or too far', 'مسافر أو المكان بعيد')], ['cxr:cost', XC('It is over my budget', 'فوق ميزانيتي')], ['cxr:', XC('Skip', 'تخطّى')]]); }
+      else if (a === 'cx') { return say(XC('Of course. Can I add why, in one tap? It helps them, and you can skip it.', 'أكيد. أضيف السبب بضغطة؟ يساعدهم، وتقدر تتخطاه.'), [['cxr:ill', XC('Not feeling well', 'تعبان')], ['cxr:up', XC('Something came up', 'طرا لي شي')], ['cxr:far', XC('Travelling or too far', 'مسافر أو المكان بعيد')], ['cxr:cost', XC('It is over my budget', 'فوق ميزانيتي')]].concat(lastBk() && lastBk().d ? [['cxp', XC('Pass my place to a friend', 'أعطي موعدي حق ربيعي')]] : []).concat([['cxr:', XC('Skip', 'تخطّى')]])); }
+      else if (a === 'cxp') { var lp = lastBk(); if (!lp || !lp.d) return say(XC('I could not find your booking on this phone.', 'ما لقيت موعدك على هالتلفون.')); var tk = location.href.split('#')[0] + '#take=' + encodeURIComponent([lp.d, lp.t || '', lp.s || ''].join('|')); window.open('https://wa.me/?text=' + encW(XC('I booked ' + (lp.s || 'a visit') + ' at ' + (C.name || '') + ' on ' + lp.d + (lp.t ? ' at ' + lp.t : '') + ' but I cannot go. Would you like my place? Open this and send your request:', 'حجزت ' + (lp.s || 'موعد') + ' عند ' + (C.name || '') + ' يوم ' + lp.d + (lp.t ? ' الساعة ' + lp.t : '') + ' بس ما بقدر أروح. تبا مكاني؟ افتح الرابط وأرسل طلبك:')) + encodeURIComponent(' ' + tk), '_blank'); return say(XC('WhatsApp opens so you can pick a friend. Their request will say they are taking your place, and ' + esc(C.name || 'the place') + ' still has to confirm. Shall I tell them too?', 'الواتساب بيفتح عشان تختار ربيعك. طلبه بيقول إنه ماخذ مكانك، و' + esc(C.name || 'المكان') + ' لازم يأكدون. أخبرهم بعد؟'), [['cxpb', XC('Tell ' + esc(C.name || 'them'), 'خبّر ' + esc(C.name || 'هم'))], ['cxr:', XC('Just cancel', 'ألغي وبس')]]); }
+      else if (a === 'cxpb') { var lq = lastBk() || {}; window.open('https://wa.me/' + C.phone + '?text=' + encW(XC('Hello ' + (C.name || '') + ', I cannot come to my booking' + (lq.d ? ': ' + (lq.s || '') + ' on ' + lq.d + (lq.t ? ' at ' + lq.t : '') + (lq.ref ? ' (' + lq.ref + ')' : '') : '') + '. A friend may send a request for the same time to take my place. Thank you.', 'هلا ' + (C.name || '') + '، ما بقدر أيي موعدي' + (lq.d ? ': ' + (lq.s || '') + ' يوم ' + lq.d + (lq.t ? ' الساعة ' + lq.t : '') + (lq.ref ? ' (' + lq.ref + ')' : '') : '') + '. ممكن ربيعي يرسل طلب لنفس الوقت ياخذ مكاني. مشكورين.')), '_blank'); return say(XC('WhatsApp opens with the message. You send it yourself.', 'الواتساب بيفتح والرسالة جاهزة، وأنت ترسلها.')); }
       else if (a.indexOf('cxr:') === 0) { var RS = { ill: ['I am not feeling well', 'تعبان شوي'], up: ['something came up', 'طرا لي شي'], far: ['I am travelling or it is too far for me', 'مسافر أو المكان بعيد علي'], cost: ['it is over my budget for now', 'فوق ميزانيتي الحين'] }, rk = RS[a.slice(4)], lb = lastBk(); window.PHX_cxReason = a.slice(4); window.open('https://wa.me/' + C.phone + '?text=' + encW(XC('Hello ' + (C.name || '') + ', I need to cancel my booking' + (lb ? ': ' + lb.s + ' on ' + lb.d + ' at ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + (rk ? ', because ' + rk[0] : '') + '. Sorry, and thank you.', 'هلا ' + (C.name || '') + '، أبا ألغي موعدي' + (lb ? ': ' + lb.s + ' يوم ' + lb.d + ' الساعة ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + (rk ? '، السبب: ' + rk[1] : '') + '. آسف، ومشكورين.')), '_blank'); return say(XC('WhatsApp opens with the message. You send it yourself.', 'الواتساب بيفتح والرسالة جاهزة، وأنت ترسلها.')); }
       else if (a === 'mv') { var lm = lastBk(); if (lm && lm.s) { Q.s = lm.s; Q.d = null; Q.t = ''; Q.note = XC('Please move my booking', 'أبا أغير موعدي') + (lm.ref ? ' ' + lm.ref : '') + ' (' + lm.d + ' ' + lm.t + ')'; if (offer3(lm)) return; say(XC('Good choice. Let’s find a new time for your ', 'زين. خلنا نلقى وقت يديد لـ ') + '<b>' + esc(lm.s) + '</b>.'); return next(); } }
       else if (a.indexOf('rl:') === 0) {
@@ -2956,3 +2958,20 @@
   tr(); paint(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 /*@/sec*/
+
+
+/* Taking a friend's place: a #take= link fills the day, time and service, and says so in the request */
+(function () {
+  var m = /#take=([^&]+)/.exec(location.hash); if (!m) return;
+  var p; try { p = decodeURIComponent(m[1]).split('|'); } catch (e) { return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p[0] || '')) return;
+  var AR = document.documentElement.lang === 'ar', dt = document.getElementById('dt'), tm = document.getElementById('tm'), sv = document.getElementById('sv'), nt = document.getElementById('nt');
+  setTimeout(function () {
+    if (sv && p[2]) { [].some.call(sv.options, function (o) { if ((o.value || o.text) === p[2]) { sv.value = o.value; return true; } }); sv.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (dt) { dt.value = p[0]; dt.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (tm && /^\d{1,2}:\d{2}$/.test(p[1] || '')) { tm.value = p[1]; tm.dispatchEvent(new Event('change', { bubbles: true })); }
+    var line = (AR ? 'آخذ مكان ربيعي: ' : 'Taking a friend’s place: ') + [p[2], p[0], p[1]].filter(Boolean).join(' ').replace(/[<>]/g, '');
+    if (nt) { var ls = nt.value.split('\n').filter(function (x) { return x && x.indexOf('Taking a friend’s place: ') !== 0 && x.indexOf('آخذ مكان ربيعي: ') !== 0; }); ls.push(line); nt.value = ls.join('\n'); }
+    var bk = document.getElementById('book'); if (bk) bk.scrollIntoView({ block: 'start' });
+  }, 400);
+})();

@@ -1363,3 +1363,10 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Parsing audit for Arabic words followed by \b (which never matches after Arabic letters): fixed «فل» (full) in open games; the others already had a fallback.
 - t-hp, t-bk, t-ai, t-cxr, 20-page sweep pass; all six owner pages load without errors.
 - Running total: about 4050
+
+## 31 Dec round 209 (20:50 Dubai, sections/chat round: pass my place on)
+- Checked first: no existing section or chat path for giving a booking to someone else (the remaining queue items "okay before we add", "door and handover", "special hours" were already covered by extra, access/collect and holiday hours).
+- Built in the chat's cancel step: "Pass my place to a friend" / «أعطي موعدي حق ربيعي» (shown only when this phone has a booking). It opens WhatsApp with no number so the person picks a friend; the message carries a #take= link back to the page. Then one tap tells the business ("A friend may send a request for the same time to take my place"). Opening the link fills the day, time and service and adds "Taking a friend’s place: Haircut 2027-01-10 10:00" to the request; the business still confirms. Nothing is held or promised.
+- Fix found while testing: in Arabic messages the digit isolation marks broke the link, so the link is now added outside that step.
+- Tested EN/AR (t-pass); t-hp, t-bk, t-cxr, t-move3, t-remind pass.
+- Running total: about 4050
