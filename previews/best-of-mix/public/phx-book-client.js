@@ -3018,3 +3018,22 @@
   tr(); paint(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 /*@/sec*/
+
+/* Partner link: a request that came through a partner's link says who sent it */
+(function () {
+  var m = /[#~]via=([^~&]+)/.exec(location.hash || ''); if (!m) return;
+  var who = ''; try { who = decodeURIComponent(m[1]); } catch (e) { return; }
+  who = who.replace(/[0-9٠-٩@+#~&<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40); if (!who) return;
+  var AR = function () { return document.documentElement.lang === 'ar'; };
+  var n = document.getElementById('nt'), f = n && n.closest('form');
+  var tag = document.createElement('p'); tag.className = 'pvia'; tag.setAttribute('dir', 'auto');
+  tag.style.cssText = 'margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#FFF4E5;color:#7A3E00;font-size:15px';
+  if (f) f.insertBefore(tag, f.firstChild);
+  function paint() {
+    tag.textContent = (AR() ? 'وصلت عن طريق: ' : 'You came through: ') + who;
+    if (!n) return; var P = ['Sent by partner: ', 'من طرف الشريك: '];
+    var ls = n.value.split('\n').filter(function (x) { return x && x.indexOf(P[0]) !== 0 && x.indexOf(P[1]) !== 0; });
+    ls.push((AR() ? P[1] : P[0]) + who); n.value = ls.join('\n');
+  }
+  paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();

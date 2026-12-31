@@ -1386,3 +1386,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fixed a clash found there: if another choice changed the day or time, "Order ahead, pick it up" and "Mini-session days" kept their old line. They now clear their own pick when the day or time moves away from it (with a guard so their own tap still works).
 - t-hp, t-bk, t-ai, t-pickup, t-minis, 20-page sweep pass.
 - Running total: about 4050
+
+## 1 Jan 2027 round 213 (00:50 Dubai, research round)
+- Research: sweep-FL (hotels, tours, attractions: 24), FM (clinics and health: 21), FN (AI booking agents: 20) = 65 new products, all marked unverified (pages could not be opened; features come from search results).
+- Built "Link for a partner" / «رابط حق شريك» in the share box. The owner types a partner's name (a hotel desk, travel agent, school or company) and gets the same booking link with ~via=name. The partner's guests see "You came through: …" and the request carries "Sent by partner: …". Digits and symbols are removed from the name. Tested EN/AR at 390 and 1280; t-hp, t-bk, t-ai, t-cxr pass; axe 0.
+- Queue from this research: "someone is off today" (offer that person's clients another team member, the next 3 free times, or cancel); "ask me first" rules; "fair turns" for no-preference bookings; "kept free for today" slots that open the same morning; "when do you fly?" last safe booking day; a printable day sheet for guides.
+- Running total: about 4115
