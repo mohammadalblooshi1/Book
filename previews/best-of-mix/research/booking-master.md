@@ -1370,3 +1370,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fix found while testing: in Arabic messages the digit isolation marks broke the link, so the link is now added outside that step.
 - Tested EN/AR (t-pass); t-hp, t-bk, t-cxr, t-move3, t-remind pass.
 - Running total: about 4050
+
+## 31 Dec round 210 (21:50 Dubai, polish round: showcase for Sunday)
+- best.html had no cards for the work of rounds 184–209. Added a group "Booking sections, new in the last two weeks" with 19 short cards (everyone's choice, journey, same visit, free to change, weather, trial, guests, call back, mini-session days, pickup, regular slot, finish together, meet several, sessions done, walk-in live, pass my place, next three free times, remind me later, lighter and safer pages), all marked Built, wording from what was actually built.
+- Checked at 390 and 1280: no sideways scroll, axe 0.
+- Running total: about 4050
