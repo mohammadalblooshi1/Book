@@ -1351,3 +1351,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - "Find a section" now lists sections whose title matches first (CSS order in the flex lists), using whole words or word starts (and the Arabic «ال» prefix), so «قصيرة» puts Mini-session days first, "weeks" puts Same time, every few weeks first, «جماعة» finds Finish together, and "car" no longer ranks "card" first (t-sfind3).
 - t-hp, t-bk, t-ai pass.
 - Running total: about 4050
+
+## 31 Dec round 207 (18:50 Dubai, sections round: schools, universities, multi-specialist clinics)
+- From the queue ("parents' evening route"), PHONIEX version: new section "Meet several in a row" / «تقابل أكثر من واحد ورا بعض» (id route). Line 1: meeting length and any gap in the owner's words ("Each meeting 10 min, 5 min to walk between", Arabic too); lines 2–9: who – what about. People tick who they want to see, in the order they tick; meetings line up back to back from the chosen time with the gap: "17:00–17:10 · Ms Huda (English) / 17:15–17:25 · Ms Sara (Maths)", "You finish at 17:25 (25 min in all)". Request: "Meetings: 17:00 Ms Huda; 17:15 Ms Sara".
+- Fix: an Arabic comma straight after «دقيقة» stopped minutes being read (the guard counted Arabic punctuation as a letter). Now only Arabic letters count, in route, mini-session days and pickup.
+- Suggested for schools and universities (position 2). Library: 113 sections. Tested EN/AR at 390 and 1280; t-hp, t-bk, t-minis pass; axe 0.
+- Running total: about 4050
