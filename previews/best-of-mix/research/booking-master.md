@@ -1335,3 +1335,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - From the queue (sweep-FK "same chair every N weeks"), PHONIEX version: new section "Same time, every few weeks" / «نفس الوقت، كل كم أسبوع» (id regular). Not a duplicate of "Session plans" (a fixed course of N sessions) or "Due again" (a reminder after the visit): an open-ended regular slot. Line 1 is the owner's promise; line 2 the gaps offered as numbers of weeks (default 2, 4, 6). People pick how often and see their next 3 dates from the day and time chosen; the request gets "Regular slot: Every 3 weeks, same day and time (next: Sun 31 Jan; Sun 21 Feb; Sun 14 Mar)".
 - Suggested for beauty and home services (position 3). Library: 111 sections. Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
 - Running total: about 4050
+
+## 31 Dec round 204 (15:50 Dubai, polish round: builder section search)
+- Checked "Find a section" with 111 sections in English and Arabic. Found that Arabic words found nothing while the builder was in English. Fixed: i18n.js exposes PHX_ar() and the search always matches the Arabic of each title, note and example lines too, whatever the builder language. Now «استلام» finds pickup, «مكالمة» finds callback, «كل كم أسبوع» finds regular, in both languages (t-sfind2).
+- t-hp, t-bk, t-ai, 20-page sweep pass.
+- Next polish idea: show title matches before body matches in the search results.
+- Running total: about 4050

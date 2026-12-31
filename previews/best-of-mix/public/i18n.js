@@ -9,6 +9,7 @@
   window.PHX_LANG = lang;
   var norm = function (s) { return String(s).replace(/\s+/g, " ").trim(); };
   window.PHX_t = function (s) { return on ? AR[norm(s)] || s : s; };
+  window.PHX_ar = function (s) { return AR[norm(s)] || ""; };
   if (on) { html.lang = "ar"; html.dir = "rtl"; html.classList.add("phx-wait"); }
 
   var ATTRS = ["placeholder", "aria-label", "title", "data-ask", "data-s"];
