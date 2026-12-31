@@ -1330,3 +1330,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built: new section "Order ahead, pick it up" / «اطلب قبل واستلم» (id pickup). Line 1 is the owner's window ("Every 15 min, 7:00 to 11:00", am/pm and Arabic read too); lines 2–4 how to collect. Pickup times for the chosen day, past ones off, "No pickup times left" when the day is over; a tap sets the request time; "From your car" opens a car colour and make field with every digit removed (no plate or phone). Request: "Pickup: 08:00–08:15 · From your car (White Patrol)". Suggested for restaurants and cafés (position 3). Library: 110 sections.
 - Tested EN/AR at 390 and 1280 with a fixed clock; t-hp, t-bk pass; axe 0.
 - Running total: about 4050
+
+## 31 Dec round 203 (14:50 Dubai, sections round: regulars)
+- From the queue (sweep-FK "same chair every N weeks"), PHONIEX version: new section "Same time, every few weeks" / «نفس الوقت، كل كم أسبوع» (id regular). Not a duplicate of "Session plans" (a fixed course of N sessions) or "Due again" (a reminder after the visit): an open-ended regular slot. Line 1 is the owner's promise; line 2 the gaps offered as numbers of weeks (default 2, 4, 6). People pick how often and see their next 3 dates from the day and time chosen; the request gets "Regular slot: Every 3 weeks, same day and time (next: Sun 31 Jan; Sun 21 Feb; Sun 14 Mar)".
+- Suggested for beauty and home services (position 3). Library: 111 sections. Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
+- Running total: about 4050
