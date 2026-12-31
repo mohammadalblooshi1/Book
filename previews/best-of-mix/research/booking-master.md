@@ -1313,3 +1313,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - From the queue (sweep-FG Fotostudio "mini-session day"), PHONIEX version: new section "Mini-session days" / «أيام الجلسات القصيرة» (id minis). Not a duplicate of "Upcoming events" (dated list) or "Class timetable" (weekly rows): up to 3 owner lines "2027-03-20 – Eid family portraits – 10:00 to 13:00 – 20 min" (Arabic times and «دقيقة» read too). Each day shows its name, date and "20-minute sessions, 10:00 to 13:00" with one-tap slot buttons; past slots are off, past days hide, and the section hides itself if none are left. A tap sets the request's day and time; the request gets "Mini-session: Eid family portraits, 2027-03-20 10:20 (20 min)".
 - Suggested for events and venues (position 3). Library: 109 sections. Tested EN/AR at 390 and 1280; regressions t-hp, t-bk pass; axe 0.
 - Running total: about 3985
+
+## 31 Dec round 200 (11:50 Dubai, polish round: speed)
+- Booking pages now carry only the code of the sections they show. The 18 section scripts in phx-book-client.js are marked (/*@sec selector*/ … /*@/sec*/) and the builder's trimClient() drops the ones whose element is not on the page, every time sections change (the full code stays in the builder, so adding a section later still works). A page with no extra sections is about 57 KB lighter.
+- Tested: pages with minis + callback, picks + together, walk-in, weather; t-sweep2 (20 pages), t-hp, t-bk, t-move3, t-cxr, t-remind, t-walklive, t-minis, t-callback all pass.
+- Running total: about 3985

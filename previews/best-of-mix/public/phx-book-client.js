@@ -2019,6 +2019,7 @@
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 
+/*@sec #paq*/
 /* Areas by day: "JLT – Mondays and Thursdays" marks those days on the calendar once the customer types their area */
 (function () {
   var q = document.getElementById('paq'); if (!q) return;
@@ -2057,6 +2058,7 @@
   var busy = false;
   new MutationObserver(function () { if (busy) return; busy = true; mark(); busy = false; }).observe(document.body, { childList: true, subtree: true });
 })();
+/*@/sec*/
 
 /* Open games: Join picks the next matching day and time and adds the game to the request */
 (function () {
@@ -2095,6 +2097,7 @@
   tr(); new MutationObserver(tr).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 
+/*@sec [data-cola]*/
 /* We collect and bring it back: one collection window + one return window, return day from "ready in about N days" */
 (function () {
   var box = document.querySelector('[data-cola]'); if (!box) return;
@@ -2140,6 +2143,7 @@
   if (dt) { dt.addEventListener('change', paint); dt.addEventListener('input', paint); }
   tr(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
 /* Missed a class? Make it up: own level first, a tapped time fills the day and time */
 (function () {
@@ -2246,6 +2250,7 @@
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 
+/*@sec .pstay*/
 /* Your stay: nights stepper, check-out day, weekend minimum, late arrival */
 (function () {
   var box = document.querySelector('.pstay'); if (!box) return;
@@ -2279,6 +2284,7 @@
   if (dt) { dt.addEventListener('change', paint); dt.addEventListener('input', paint); }
   tr(); paint(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
 /* A few questions from us: up to 3 owner questions, answers go with the request as one short card */
 (function () {
@@ -2305,6 +2311,7 @@
   tr(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 
+/*@sec .pholdb*/
 /* Hold a date for me: a timed hold request, or next in line if the date is taken */
 (function () {
   var box = document.querySelector('.pholdb'); if (!box) return;
@@ -2335,7 +2342,9 @@
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-d]')) setTimeout(paint, 0); });
   tr(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .pcele*/
 /* Celebrating something? occasion + for whom + keep it a surprise */
 (function () {
   var g = document.querySelector('.pcele'); if (!g) return;
@@ -2356,7 +2365,9 @@
   if (nm) nm.addEventListener('input', paint); if (sp) sp.addEventListener('change', paint);
   tr(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .parrw*/
 /* When we arrive: an arrival window from the picked time */
 (function () {
   var w = document.querySelector('.parrw'); if (!w) return;
@@ -2378,7 +2389,9 @@
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-t],[data-d],.tsl button,.slots button')) setTimeout(paint, 0); });
   paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .pturn*/
 /* Between guests: clean after check-out, check it fits before the next check-in */
 (function () {
   var box = document.querySelector('.pturn'); if (!box) return;
@@ -2409,7 +2422,9 @@
   document.addEventListener('change', function (e) { if (e.target && e.target.id === 'sv') paint(false); });
   tr(); new MutationObserver(function () { tr(); paint(false); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .pspeed*/
 /* How soon do you need it back? speed choices with a return day and an order-by time */
 (function () {
   var g = document.querySelector('.pspeed'); if (!g) return;
@@ -2440,7 +2455,9 @@
   document.addEventListener('change', function (e) { if (e.target && (e.target.id === 'dt' || e.target.id === 'tm')) paint(); });
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .ppick*/
 /* Everyone's choice: the organiser lists each guest's pick; the kitchen gets one list with totals */
 (function () {
   var box = document.querySelector('.ppick'); if (!box) return;
@@ -2478,7 +2495,9 @@
   ul.addEventListener('click', function (e) { var x = e.target.closest('.ppx'); if (!x) return; x.closest('li').remove(); paint(); });
   add(); tr(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .pjour*/
 /* Where are you up to? tap the last finished step, see (and pick) the next one */
 (function () {
   var ol = document.querySelector('.pjour'); if (!ol) return;
@@ -2505,7 +2524,9 @@
   sec.addEventListener('click', function (e) { var b = e.target.closest('[data-jstep]'); if (!b) return; var i = +b.getAttribute('data-jstep'); cur = cur === i ? null : i; paint(); });
   tr(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .ptog*/
 /* In the same visit: add more services to one booking; total length and end time */
 (function () {
   var box = document.querySelector('.ptog'); if (!box) return;
@@ -2545,7 +2566,9 @@
   document.addEventListener('click', function (e) { if (e.target.closest('[data-t]')) setTimeout(paint, 0); });
   tr(); paint(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .pchg*/
 /* Free to change until…: the exact deadline from the owner's own rule, shown on the page and in the confirmation */
 (function () {
   var box = document.querySelector('.pchg'); if (!box) return;
@@ -2573,7 +2596,9 @@
   var okb = document.getElementById('ok'); if (okb) new MutationObserver(function () { setTimeout(paint, 0); }).observe(okb, { attributes: true, childList: true, subtree: true, characterData: false });
   paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .pwx*/
 /* If the weather says no: the customer's choice in case the owner calls it off */
 (function () {
   var g = document.querySelector('.pwx'); if (!g) return;
@@ -2587,7 +2612,9 @@
   g.addEventListener('click', function (e) { var b = e.target.closest('[data-wx]'); if (!b) return; var was = b.getAttribute('aria-pressed') === 'true'; g.querySelectorAll('[data-wx]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); if (!was) b.setAttribute('aria-pressed', 'true'); paint(); });
   tr(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .ptri*/
 /* Trial before the big day: the picked date is the trial; check the gap to the big day against the owner's window */
 (function () {
   var box = document.querySelector('.ptri'); if (!box) return;
@@ -2629,7 +2656,9 @@
   document.addEventListener('click', function (e) { if (e.target.closest('[data-d]')) setTimeout(paint, 0); });
   tr(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .pwalk*/
 /* Walk in or book?: live "walk-in open now" from the owner's own walk-in times (UAE time) */
 (function () {
   var ul = document.querySelector('.pwalk'); if (!ul) return;
@@ -2664,7 +2693,9 @@
   var st = document.createElement('style'); st.textContent = '.pwlive{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;font-size:14px;font-weight:600;background:#F3ECE2;color:#5A4A3A}.pwlive.on{background:#E3F1E7;color:#1F6B3A}'; document.head.appendChild(st);
   paint(); setInterval(paint, 60e3); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .pgst2*/
 /* Bringing a guest?: first names only; the owner's own guest fee is added up, the owner confirms the total */
 (function () {
   var box = document.querySelector('.pgst2'); if (!box) return;
@@ -2699,7 +2730,9 @@
   function tr() { box.querySelectorAll('[data-ar]').forEach(function (x) { if (!x.dataset.en) x.dataset.en = x.textContent; x.textContent = AR() ? x.dataset.ar : x.dataset.en; }); ul.querySelectorAll('input').forEach(function (i) { i.placeholder = AR() ? 'الاسم الأول' : 'First name'; }); }
   tr(); paint(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .pcb*/
 /* Rather we call you?: up to 3 times that suit the customer for a call back */
 (function () {
   var box = document.querySelector('.pcb'); if (!box) return;
@@ -2730,7 +2763,9 @@
   function tr() { box.querySelectorAll('.plvh[data-ar]').forEach(function (x) { if (!x.dataset.en) x.dataset.en = x.textContent; x.textContent = AR() ? x.dataset.ar : x.dataset.en; }); }
   tr(); draw(); paint(); new MutationObserver(function () { tr(); draw(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
+/*@sec .pmini*/
 /* Mini-session days: a special day of short slots; one tap sets the request's day and time */
 (function () {
   var box = document.querySelector('.pmini'); if (!box) return;
@@ -2771,3 +2806,4 @@
   });
   draw(); paint(); new MutationObserver(function () { draw(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
