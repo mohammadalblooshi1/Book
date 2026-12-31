@@ -1679,3 +1679,9 @@ For special days of short slots (Eid or graduation photos, pop-ups, open days, v
 2027-03-20 – Eid family portraits – 10:00 to 13:00 – 20 min || 2027-03-20 – تصوير العيد للعائلة – 10:00 لين 13:00 – 20 دقيقة
 2027-04-10 – Pop-up nail art – 16:00 to 20:00 – 30 min || 2027-04-10 – بوب أب رسم أظافر – 16:00 لين 20:00 – 30 دقيقة
 Sessions done so far || كم جلسة خلصت؟
+Order ahead, pick it up || اطلب قبل واستلم
+For cafés, bakeries and kitchens. Line 1: how often and between which times people can pick up, in your words (Every 15 min, 7:00 to 11:00). Lines 2 to 4 (optional): how they collect. People tap a pickup time (it sets the time of their request) and how they collect. For “car”, they can add the car colour and make (no plate or phone numbers). || حق الكوفيهات والمخابز والمطابخ. السطر الأول: كل كم دقيقة ومن أي ساعة لين أي ساعة يقدرون يستلمون، بكلامك (كل 15 دقيقة، من 7:00 لين 11:00). السطور من 2 لين 4 (اختياري): شلون يستلمون. الناس يختارون وقت الاستلام (يتحدد وقت طلبهم) وشلون بيستلمون. حق "السيارة" يقدرون يكتبون لون السيارة ونوعها (بدون رقم لوحة أو تلفون).
+Every 15 min, 7:00 to 11:00 || كل 15 دقيقة، من 7:00 لين 11:00
+At the counter || من الكاونتر
+From your car || في السيارة
+At your table || على الطاولة

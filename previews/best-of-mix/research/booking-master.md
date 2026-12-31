@@ -1323,3 +1323,10 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Queue item "sessions-left balance", built as an improvement of the existing "Session plans" section instead of a new one: each plan card now has "Sessions done so far" / «كم جلسة خلصت؟» (0 to N−1). Only the remaining dates are shown (the numbered list starts at the next session), and the request reads "Plan: Laser course (sessions 3 to 6) – Sun 10 Jan, …" / «الخطة: … (من الجلسة 3 لين 6) – …؛ …». Changing the number after adding updates the request.
 - Tested EN/AR at 390 and 1280 (t-plandone); t-hp, t-bk, 20-page sweep pass; axe 0.
 - Running total: about 3985
+
+## 31 Dec round 202 (13:50 Dubai, research round + section)
+- Research: sweep-FI (restaurants and cafés, 20), sweep-FJ (home services, 25), sweep-FK (beauty, salons, spa, 20) = 65 new products. All marked unverified: vendor pages could not be opened from here, so items come from search results only.
+- Queue added: "What's wrong?" problem + units picker (home services); "okay before we add" extras approval in chat; door and handover (who lets staff in, laundry return); "same chair every N weeks" repeat with keep/move/skip; finish-together group spa timeline; "one visit or two?" colour rules; "I've arrived, table N" check-in; rate only the dishes you ordered.
+- Built: new section "Order ahead, pick it up" / «اطلب قبل واستلم» (id pickup). Line 1 is the owner's window ("Every 15 min, 7:00 to 11:00", am/pm and Arabic read too); lines 2–4 how to collect. Pickup times for the chosen day, past ones off, "No pickup times left" when the day is over; a tap sets the request time; "From your car" opens a car colour and make field with every digit removed (no plate or phone). Request: "Pickup: 08:00–08:15 · From your car (White Patrol)". Suggested for restaurants and cafés (position 3). Library: 110 sections.
+- Tested EN/AR at 390 and 1280 with a fixed clock; t-hp, t-bk pass; axe 0.
+- Running total: about 4050
