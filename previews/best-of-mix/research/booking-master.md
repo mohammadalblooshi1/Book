@@ -1282,3 +1282,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Queue item "Show us what you want" (sweep-FC Nail Diva) overlaps the existing "Your idea, in one card", so that section was improved instead of adding a new one: an optional "Link to a look you like" / «رابط للوك اللي يعجبك» field (Instagram, Pinterest, TikTok post). Only https links are kept; tracking codes, anything after "?" or "#", and phone-like numbers are removed. A link that does not start with https:// shows a calm note in EN/AR. The request gets "Idea: small rose · Area: wrist · Look: https://www.pinterest.com/pin/12345/".
 - Tested EN/AR at 390 and 1280 (t-idealink); regressions t-hp, t-bk pass; axe 0.
 - Running total: about 3924
+
+## 31 Dec round 194 (05:50 Dubai, polish round: the booking chat, all businesses)
+- From the queue (sweep-FE "remind me later"), PHONIEX version: when someone tells the chat they are not ready ("not now, maybe later", "remind me later", «مب الحين، ذكرني», «بحجز بعدين، فكرني»), it answers "No rush. When should I remind you? It goes in your own calendar, nothing is booked." with Tonight 8pm / Tomorrow 10am / At the weekend. One tap saves a calendar file (remind-me.ics) with an alert at that time, titled "Book at <business>" and linking back to the page; nothing is sent anywhere or kept by PHONIEX. A "Book now instead" chip stays.
+- Tested EN/AR at 390 and 1280 (t-remind); regressions t-hp, t-bk, t-move3, t-cxr, t-ai pass; axe 0.
+- Running total: about 3924

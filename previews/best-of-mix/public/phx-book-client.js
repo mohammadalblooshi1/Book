@@ -980,6 +980,7 @@
     else if (!r.ask && /what (times|slots)|available|free times|what do you have|شو الاوقات|الاوقات الفاضية|متى فاضين|عندكم وقت|في وقت/.test(t) && !r.tt) r.ask = 'free';
     else if (!r.ask && /what (services|do you offer)|services|menu|list|how long|duration|شو عندكم|الخدمات|شو تقدمون|كم ياخذ|كم تاخذ|كم مدة|كم المدة|كم وقت ياخذ/.test(t) && !r.o) r.ask = 'services';
     if (/\bcancel|الغي|الغاء|كنسل|بلغي|بالغي|ببطل الموعد|مابا الموعد|ما ابا الموعد/.test(t) && r.ask !== 'policy') r.intent = 'cancel';
+    else if (/\b(not now|not ready|maybe later|remind me( later)?|i'?ll book later|book (it )?later)\b|مب الحين|مو الحين|موب الحين|ذكرني|فكرني|بعدين احجز|احجز بعدين/.test(t)) r.intent = 'later';
     else if (/reschedule|change my (booking|appointment)|move my|اغير موعدي|اأجل|تأجيل|تاجيل|(^|\s)ا?ا?[أا]جل(\s|$)|اغير الموعد|ابدل الموعد|ابدل موعدي/.test(t)) r.intent = 'move';
     else if (/(talk|speak) to (a |someone|somebody|person|human|staff)|real person|call me|موظف|اكلم احد|اتصلوا/.test(t)) r.intent = 'human';
     else if (/^\s*(hi|hello|hey|hiya|good (morning|afternoon|evening)|salam|salaam|السلام|سلام|مرحبا|مرحبتين|هلا|هلا والله|اهلين|اهلا|صباح الخير|مساء الخير|شحالك|شحالكم)( عليكم| عليكم ورحمة الله| there| all| team| everyone)?[\s!.,؟?]*$/.test(t)) r.intent = 'hi';
@@ -1576,6 +1577,17 @@
       else if (a === 'cx') { return say(XC('Of course. Can I add why, in one tap? It helps them, and you can skip it.', 'أكيد. أضيف السبب بضغطة؟ يساعدهم، وتقدر تتخطاه.'), [['cxr:ill', XC('Not feeling well', 'تعبان')], ['cxr:up', XC('Something came up', 'طرا لي شي')], ['cxr:far', XC('Travelling or too far', 'مسافر أو المكان بعيد')], ['cxr:cost', XC('It is over my budget', 'فوق ميزانيتي')], ['cxr:', XC('Skip', 'تخطّى')]]); }
       else if (a.indexOf('cxr:') === 0) { var RS = { ill: ['I am not feeling well', 'تعبان شوي'], up: ['something came up', 'طرا لي شي'], far: ['I am travelling or it is too far for me', 'مسافر أو المكان بعيد علي'], cost: ['it is over my budget for now', 'فوق ميزانيتي الحين'] }, rk = RS[a.slice(4)], lb = lastBk(); window.PHX_cxReason = a.slice(4); window.open('https://wa.me/' + C.phone + '?text=' + encW(XC('Hello ' + (C.name || '') + ', I need to cancel my booking' + (lb ? ': ' + lb.s + ' on ' + lb.d + ' at ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + (rk ? ', because ' + rk[0] : '') + '. Sorry, and thank you.', 'هلا ' + (C.name || '') + '، أبا ألغي موعدي' + (lb ? ': ' + lb.s + ' يوم ' + lb.d + ' الساعة ' + lb.t + (lb.ref ? ' (' + lb.ref + ')' : '') : '') + (rk ? '، السبب: ' + rk[1] : '') + '. آسف، ومشكورين.')), '_blank'); return say(XC('WhatsApp opens with the message. You send it yourself.', 'الواتساب بيفتح والرسالة جاهزة، وأنت ترسلها.')); }
       else if (a === 'mv') { var lm = lastBk(); if (lm && lm.s) { Q.s = lm.s; Q.d = null; Q.t = ''; Q.note = XC('Please move my booking', 'أبا أغير موعدي') + (lm.ref ? ' ' + lm.ref : '') + ' (' + lm.d + ' ' + lm.t + ')'; if (offer3(lm)) return; say(XC('Good choice. Let’s find a new time for your ', 'زين. خلنا نلقى وقت يديد لـ ') + '<b>' + esc(lm.s) + '</b>.'); return next(); } }
+      else if (a.indexOf('rl:') === 0) {
+        var rw = new Date(), rk2 = a.slice(3); rw.setSeconds(0, 0);
+        if (rk2 === 't') { rw.setHours(20, 0); if (rw <= new Date()) rw.setDate(rw.getDate() + 1); }
+        else if (rk2 === 'm') { rw.setDate(rw.getDate() + 1); rw.setHours(10, 0); }
+        else { var dd = (6 - rw.getDay() + 7) % 7 || 7; rw.setDate(rw.getDate() + dd); rw.setHours(10, 0); }
+        var f2 = function (d) { return d.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; }, re = new Date(rw.getTime() + 15 * 60e3), nm = (C.name || 'PHONIEX').replace(/[\r\n,;]/g, ' ');
+        var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PHONIEX//Remind me//EN', 'BEGIN:VEVENT', 'UID:rl' + Date.now() + '@phoniex', 'DTSTAMP:' + f2(new Date()), 'DTSTART:' + f2(rw), 'DTEND:' + f2(re), 'SUMMARY:' + XC('Book at ', 'احجز عند ') + nm, 'DESCRIPTION:' + location.href.split('#')[0].split('?')[0], 'URL:' + location.href.split('#')[0].split('?')[0], 'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:' + XC('Book at ', 'احجز عند ') + nm, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        try { var bl = new Blob([ics], { type: 'text/calendar' }), ua = document.createElement('a'); ua.href = URL.createObjectURL(bl); ua.download = 'remind-me.ics'; ua.hidden = true; ua.textContent = 'remind-me.ics'; document.body.appendChild(ua); ua.click(); setTimeout(function () { URL.revokeObjectURL(ua.href); ua.remove(); }, 1000); } catch (e) {}
+        window.PHX_remind = rw.toISOString();
+        return say(XC('Done. Open the file to add the reminder for ', 'تمام. افتح الملف عشان تضيف التذكير يوم ') + '<b>' + esc(dayNameC(rw)) + ' · ' + ('0' + rw.getHours()).slice(-2) + ':00</b>' + XC('. It brings you back to this page.', '. بيرجعك لهالصفحة.'), [['go', XC('Book now instead', 'احجز الحين أحسن')]]);
+      }
       else if (a.indexOf('gd:') === 0) { return guideAsk(+a.slice(3) || 0); }
       else if (a.indexOf('ga:') === 0) {
         var gp = a.slice(3).split(':'), gq = GUIDE[+gp[0]], go = gq && gq.ans[+gp[1]];
@@ -1691,6 +1703,7 @@
       }
       var r = parseSay(text), used = false, said = false;
       var myB = log.lastElementChild, bef = { s: Q.s, d: Q.d, t: Q.t, n: Q.n, p: Q.p };
+      if (r.intent === 'later') return say(XC('No rush. When should I remind you? It goes in your own calendar, nothing is booked.', 'على راحتك. متى أذكرك؟ بيكون في تقويمك أنت، وما بنحجز شي.'), [['rl:t', XC('Tonight, 8pm', 'الليلة، الساعة 8')], ['rl:m', XC('Tomorrow, 10am', 'باكر، الساعة 10 الصبح')], ['rl:w', XC('At the weekend', 'في الويكند')]]);
       // cancel / move / a person
       if (r.intent === 'cancel' || r.intent === 'move') {
         var lb = lastBk();
