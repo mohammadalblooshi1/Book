@@ -1668,3 +1668,9 @@ Bringing a guest? || بتيب ضيف؟
 For clubs, courts, gyms, pools and members-only places. Line 1: your guest fee with its number, and “per hour” if it is by the hour, in your words. Line 2 (optional): how many guests are allowed (for example up to 3). People add guests by first name only; the page adds up the fee and you confirm the total. || حق الأندية والملاعب والجيم والمسابح والأماكن اللي للأعضاء. السطر الأول: رسوم الضيف بالرقم، واكتب “بالساعة” لو هي بالساعة، بكلامك. السطر الثاني (اختياري): كم ضيف مسموح (مثلاً لين 3). الناس يضيفون الضيوف بالاسم الأول بس؛ الصفحة تجمع الرسوم وأنت تأكد المجموع.
 Guest fee – AED 50 per guest per hour || رسوم الضيف – 50 درهم للضيف بالساعة
 Up to 3 guests per booking || لين 3 ضيوف في الحجز
+Rather we call you? || تبانا نتصل فيك؟
+For busy, by-referral or first-visit businesses (clinics, lawyers, schools, real estate, planners). Line 1: when you promise to call back, in your words. Lines 2 to 4 (optional): what the call can be about. People pick up to 3 times that suit them in the next days (morning, afternoon or evening) and it goes with their request. || حق الأماكن المشغولة أو اللي بالتحويل أو أول زيارة (العيادات، المحامين، المدارس، العقارات، منظمين المناسبات). السطر الأول: متى توعد إنك ترد بمكالمة، بكلامك. السطور من 2 لين 4 (اختياري): عن شو تكون المكالمة. الناس يختارون لين 3 أوقات تناسبهم في الأيام الياية (الصبح أو العصر أو المسا) وتوصلك ويا الطلب.
+We call you back within one working day || نتصل فيك خلال يوم دوام واحد
+A first chat || أول مكالمة تعارف
+A question about prices || سؤال عن الأسعار
+A second opinion || رأي ثاني
