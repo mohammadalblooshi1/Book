@@ -1423,3 +1423,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - New section "Any of these days work for me" / «هالأيام بعد تناسبني» (id flex). Not a duplicate of "Rather we call you?" (times for a phone call) or "Hold a date" (one date): the customer ticks up to 5 other days in the next 2 weeks, plus any time / morning / afternoon / evening. Their main day can't be ticked, and it drops out of the list if they later choose it as the main day. The request gets "Also fine for me: Sat 2 Jan; Wed 6 Jan … (evenings)", which helps owners who plan routes or fill gaps.
 - Suggested for home services (position 2). Library: 117 sections. Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
 - Running total: about 4115
+
+## 1 Jan 2027 round 220 (07:50 Dubai, polish round: newest sections together)
+- The five newest additions (Is it due yet?, Need it by a date?, Kept free for today, Any of these days work, Partner link) on one page with callback, pickup, minis and regular. All nine request lines sit together in both languages. No errors, no sideways scroll, axe 0 on the whole page at 390 (EN) and 1280 (AR). An Arabic phone screenshot of the four new sections looked clean: 44px targets, a two- or three-column day grid, the chosen state easy to see.
+- Nothing needed fixing, so this round changed no files.
+- Running total: about 4115
