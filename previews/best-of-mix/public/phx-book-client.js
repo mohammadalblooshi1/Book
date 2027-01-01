@@ -3258,13 +3258,15 @@
     var n = document.getElementById('nt'), line = '';
     if (cur) {
       var need = cur.textContent, who = cur.getAttribute('data-who');
-      r.textContent = (AR() ? 'الأنسب لك: ' : 'Best for you: ') + who + (AR() ? '. المكان يأكد منو يكون موجود.' : '. The place confirms who is free.');
+      var offs = [].map.call(document.querySelectorAll('.pteam .poff b'), function (b) { return b.textContent.trim(); }).filter(function (nm) { return nm && who.indexOf(nm) >= 0; });
+      var dn = offs.length ? new Date(document.getElementById('dt').value + 'T12:00:00').toLocaleDateString(AR() ? 'ar-AE' : 'en-GB', { weekday: 'long' }) : '';
+      r.textContent = (AR() ? 'الأنسب لك: ' : 'Best for you: ') + who + (AR() ? '. المكان يأكد منو يكون موجود.' : '. The place confirms who is free.') + (offs.length ? (AR() ? ' ' + offs.join('، ') + ' مب موجود يوم ' + dn + '.' : ' ' + offs.join(', ') + (offs.length > 1 ? ' are' : ' is') + ' off on ' + dn + '.') : '');
       line = (AR() ? 'أحتاج: ' : 'I need: ') + need + (AR() ? ' (الأنسب: ' : ' (best matched: ') + who + ')';
     } else r.textContent = '';
     if (n) { var P = ['I need: ', 'أحتاج: ']; var ls = n.value.split('\n').filter(function (x) { return x && x.indexOf(P[0]) !== 0 && x.indexOf(P[1]) !== 0; }); if (line) ls.push(line); n.value = ls.join('\n'); }
   }
   box.addEventListener('click', function (e) { var b = e.target.closest('[data-mt]'); if (!b) return; cur = cur === b ? null : b; box.querySelectorAll('[data-mt]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === cur)); }); paint(); });
-  var g = box.querySelector('.pflxp');
+  var g = box.querySelector('.pflxp'), dtm = document.getElementById('dt'); if (dtm) dtm.addEventListener('change', function () { setTimeout(paint, 0); });
   function tr() { if (g) g.setAttribute('aria-label', AR() ? 'شو تحتاج' : 'What you need'); }
   tr(); paint(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
