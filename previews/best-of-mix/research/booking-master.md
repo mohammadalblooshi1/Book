@@ -1433,3 +1433,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - New section "Coming in early to decorate?" / «بتيي قبل عشان تزيّن؟» (id decor). Not a duplicate of "Where should we set it up?" (places for a team to set up) or "Between guests" (cleaning turnover). The owner writes how early people may come in (hours or minutes, Arabic too, e.g. «ساعتين») and, optionally, how long they have to clear out. The customer picks No need / 30 min / 1 hour / 90 min / 2 hours (never more than the owner allows) and sees "You can come in from 16:30, your booking starts at 18:00 and ends at 18:45, clear out by 19:45". The request gets "Early set-up: 90 min before (from 16:30)".
 - Suggested for events (position 3). Library: 118 sections. Tested EN/AR at 390 and 1280; buttons 44px; t-hp, t-bk pass; axe 0.
 - Running total: about 4115
+
+## 1 Jan 2027 round 222 (09:50 Dubai, polish round: Sunday showcase)
+- best.html: three more cards under "Booking sections, new in the last two weeks": Kept free for today, Any of these days work for me, Coming in early to decorate? Checked at 390 and 1280: no sideways scroll, axe 0.
+- Running total: about 4115
