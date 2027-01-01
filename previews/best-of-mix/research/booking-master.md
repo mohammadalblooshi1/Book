@@ -1413,3 +1413,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Pickup, minis, walk-in live, t-hp, t-bk, t-ai, t-cxr and the 20-page sweep pass, same as before.
 - Queue: walk-in live does not yet show a single Arabic day line such as «السبت 4 م إلى 8 م» as open (same before this change).
 - Running total: about 4115
+
+## 1 Jan 2027 round 218 (05:50 Dubai, polish round: walk-in check)
+- Checked last round's queue item. Walk-in live does work for a single Arabic day («السبت 4 م إلى 8 م – بدون موعد» shows "open now, until 20:00" on Saturday at 17:00, and "opens Saturday at 16:00" on Sunday). The earlier test line just had no walk-in word, so it was treated as an ordinary line. Item closed.
+- So owners know this, the builder note for "Walk in or book?" now says that a line with times and words like "walk in" / «بدون موعد» shows visitors a live "open now for walk-ins" (EN + Emirati). t-hp, t-bk pass.
+- Running total: about 4115
