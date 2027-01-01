@@ -3269,3 +3269,28 @@
   tr(); paint(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 /*@/sec*/
+
+/*@sec .pdiet*/
+/* Ask the kitchen first: the guest's needs and their own allergy question go to the place on WhatsApp before they book */
+(function () {
+  var box = document.querySelector('.pdiet'), C = window.PHXB || {}; if (!box || !C.phone) return;
+  var AR = function () { return document.documentElement.lang === 'ar'; }, X = function (e, a) { return AR() ? a : e; };
+  var w = document.createElement('details'); w.className = 'pdask';
+  w.innerHTML = '<summary></summary><label><span></span><textarea id="pdaskq" rows="2" maxlength="300"></textarea></label><button type="button" class="poc" id="pdaskb"></button><p class="pcbr" id="pdaskr" aria-live="polite"></p>';
+  var own = box.parentNode.querySelector('.pownh'); (own || box).insertAdjacentElement('afterend', w);
+  var st = document.createElement('style'); st.textContent = '.pdask{margin:10px 0 0}.pdask summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}.pdask label{display:grid;gap:6px;margin:6px 0 8px;font-size:15px}.pdask textarea{border:1px solid var(--line,#E6D9C6);border-radius:10px;padding:8px 10px;font:inherit;min-height:60px;resize:vertical}.pdask #pdaskb{min-height:44px}'; document.head.appendChild(st);
+  var q = w.querySelector('#pdaskq'), b = w.querySelector('#pdaskb'), r = w.querySelector('#pdaskr');
+  function tr() { w.querySelector('summary').textContent = X('Ask the kitchen first', 'اسأل المطبخ قبل'); w.querySelector('label span').textContent = X('Your allergy or question', 'الحساسية أو سؤالك'); b.textContent = X('Send my question on WhatsApp', 'أرسل سؤالي على واتساب'); }
+  b.addEventListener('click', function () {
+    var need = [].map.call(document.querySelectorAll('[data-diet]'), function (i) { var v = parseInt(i.value, 10) || 0; return v ? v + ' ' + i.getAttribute('data-diet') : ''; }).filter(Boolean);
+    var t = q.value.trim().replace(/[٠-٩۰-۹]/g, function (c) { var k = '٠١٢٣٤٥٦٧٨٩'.indexOf(c); return k >= 0 ? k : '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); }).replace(/(?:\d[\s\-.]?){6,}/g, '…');
+    if (!need.length && !t) { r.className = 'pcbr w'; r.textContent = X('Pick a need above or write your question first.', 'اختار حاجة فوق أو اكتب سؤالك أول.'); q.focus(); return; }
+    var dt = document.getElementById('dt'), d = dt && dt.value ? new Date(dt.value + 'T12:00:00').toLocaleDateString(AR() ? 'ar-AE' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', numberingSystem: 'latn' }) : '';
+    var m = X('Hello ' + (C.name || '') + ', before I book' + (d ? ' for ' + d : '') + ', a question for the kitchen.' + (need.length ? ' We are: ' + need.join(', ') + '.' : '') + (t ? ' ' + t : '') + ' Can you look after this? Thank you.',
+      'هلا ' + (C.name || '') + '، قبل لا أحجز' + (d ? ' يوم ' + d : '') + '، عندي سؤال حق المطبخ.' + (need.length ? ' عندنا: ' + need.join('، ') + '.' : '') + (t ? ' ' + t : '') + ' تقدرون تتكفلون فيها؟ مشكورين.');
+    window.open('https://wa.me/' + C.phone + '?text=' + (window.PHX_encW || encodeURIComponent)(m), '_blank');
+    r.className = 'pcbr'; r.textContent = X('WhatsApp opened with your question. Their answer comes from them, not from this page.', 'انفتح واتساب ويا سؤالك. الرد منهم هم، مب من هالصفحة.');
+  });
+  tr(); new MutationObserver(tr).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+/*@/sec*/

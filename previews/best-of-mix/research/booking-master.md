@@ -1485,3 +1485,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built from round 227's "missed your turn? rejoin", as an improvement to the existing same-day check-in card (I'm here / in my car / on my way / running late). Once the booked time is more than 10 minutes gone, "I'm sorry, I missed my time" / «السموحة، فاتني موعدي» appears. It prepares one WhatsApp message asking for a later time today or another day, with the reference. It is not shown before then (checked at 10:05 for a 10:00 booking).
 - Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
 - Running total: about 4175
+
+## 1 Jan 2027 round 232 (19:50 Dubai, sections round: restaurants)
+- From round 227's "ask the kitchen", built as an improvement to the existing "Who is eating what?" section, not a new one. It adds an "Ask the kitchen first" / «اسأل المطبخ قبل» fold: the guest writes their allergy or question, and one WhatsApp message goes to the place before booking, with the needs they set (for example "2 Vegetarian") and the date. It states plainly that the answer comes from the place, not from the page. Long numbers (IDs, phones, Arabic-Indic digits too) become "…". Shown only if the page has a WhatsApp number. It warns if there is nothing to ask.
+- Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
+- Running total: about 4175
