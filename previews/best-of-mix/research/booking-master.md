@@ -1453,3 +1453,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fixed while testing: the small line's contrast on the chosen card (axe).
 - Suggested for beauty (position 3). Library: 120 sections. Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
 - Running total: about 4115
+
+## 1 Jan 2027 round 226 (13:50 Dubai, polish round: showcase and combined check)
+- best.html: added cards for "Splitting it with friends?" and "Your hair length". Checked at 390 and 1280: no sideways scroll, axe 0.
+- Combined page with decor, split, hairlen and flex: all four request lines sit together in EN and AR. No errors, no sideways scroll, axe 0 on the whole page.
+- Running total: about 4115
