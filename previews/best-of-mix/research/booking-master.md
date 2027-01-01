@@ -1447,3 +1447,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Section search finds every new section in both languages: due, decorate, split, flexible, today; «تزيّن» and «تزين», «تقاسم», «موعدها», «تاريخ» (t-sfind4).
 - Partner link: the "Link for a partner" toggle is now 44px tall. There is a status line ("Type the partner's name first" / "Link made. Requests from this partner will say who sent them") and a "Send it to the partner on WhatsApp" button with a ready message, in EN and Emirati. Tested at 390 (AR) and 1280 (EN); axe 0; t-hp, t-bk pass.
 - Running total: about 4115
+
+## 1 Jan 2027 round 225 (12:50 Dubai, sections round: beauty)
+- New section "Your hair length" / «طول شعرك» (id hairlen). Not a duplicate of "How you like it" (a feel scale with no time) or "How many?" (counted units): the owner writes up to 5 lengths with the time each adds (and their own price if they like). The customer picks one and sees "Your visit takes about 1 h 30 min (with 30 min extra)" for the chosen service. The request gets "Hair length: Long (add 30 min, AED 50 more) — about 1 h 30 min in total".
+- Fixed while testing: the small line's contrast on the chosen card (axe).
+- Suggested for beauty (position 3). Library: 120 sections. Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
+- Running total: about 4115
