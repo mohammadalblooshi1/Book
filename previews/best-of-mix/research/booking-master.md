@@ -1511,3 +1511,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fixed during the build: a quote in the new CSS broke the builder script; caught by the page-error check before testing.
 - Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
 - Running total: about 4175
+
+## 2 Jan 2027 round 237 (00:50 Dubai, polish round: showcase and full regression)
+- best.html: added cards for "Off that day" and "Ask for a place, or wait for one". Checked at 390 and 1280: no sideways scroll, axe 0.
+- Full regression: t-ai, t-cxr, t-move3, t-remind, t-pickup, t-minis, t-finish (on its spa page) and the 20-page sweep all pass with no errors. t-pickup, t-minis and t-finish need their own section pages generated first; that is a test setup step, not a site problem.
+- Running total: about 4175
