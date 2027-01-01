@@ -1474,3 +1474,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - best.html: added cards for "Who suits you best?" and "Promises with real dates". Checked at 390 and 1280: no sideways scroll, axe 0.
 - Full regression after the day's additions: t-ai, t-cxr, t-move3, t-remind and the 20-page sweep all pass with no errors.
 - Running total: about 4175
+
+## 1 Jan 2027 round 230 (17:50 Dubai, sections round: improve "Same time, every few weeks")
+- From round 227's "standing order you can pause", built as an improvement to the existing regular-slot section, not a new one. Once the customer picks how often, "Away for a while?" / «بكون مسافر أو مب موجود؟» opens From/Until dates. Repeat dates that fall inside are skipped and the next three dates are shown outside the break. The result adds "Nothing is booked while you are away." The request gets "[away Wed 20 Jan–Wed 10 Feb, skipping 2]". Dates entered in reverse order are swapped.
+- Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
+- Running total: about 4175

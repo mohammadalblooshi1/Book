@@ -2867,7 +2867,7 @@
   var box = document.querySelector('.preg'); if (!box) return;
   var AR = function () { return document.documentElement.lang === 'ar'; };
   var W = (box.getAttribute('data-wk') || '2,4,6').split(',').map(Number).filter(Boolean);
-  var bb = document.getElementById('pregb'), ol = document.getElementById('pregd'), r = document.getElementById('pregr'), dt = document.getElementById('dt'), tm = document.getElementById('tm'), cur = 0;
+  var aw = document.getElementById('pregaw'), ia = document.getElementById('prega'), iz = document.getElementById('pregz'), bb = document.getElementById('pregb'), ol = document.getElementById('pregd'), r = document.getElementById('pregr'), dt = document.getElementById('dt'), tm = document.getElementById('tm'), cur = 0;
   var lab = function (n) { return AR() ? (n === 1 ? 'كل أسبوع' : n === 2 ? 'كل أسبوعين' : 'كل ' + n + ' أسابيع') : (n === 1 ? 'Every week' : 'Every ' + n + ' weeks'); };
   var fmt = function (d) { return d.toLocaleDateString(AR() ? 'ar-AE' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', numberingSystem: 'latn' }); };
   function draw() { bb.innerHTML = W.map(function (n) { return '<button type="button" class="pgj" data-rgw="' + n + '" aria-pressed="' + (cur === n) + '">' + lab(n) + '</button>'; }).join(''); }
@@ -2875,16 +2875,19 @@
     var n = document.getElementById('nt'), line = '', ds = [];
     if (cur) {
       var base = dt && dt.value ? new Date(dt.value + 'T12:00:00') : null, t = tm && tm.value ? tm.value : '';
-      if (base) for (var i = 1; i <= 3; i++) { var d = new Date(base); d.setDate(d.getDate() + i * 7 * cur); ds.push(fmt(d)); }
+      var A = ia && ia.value ? new Date(ia.value + 'T00:00:00') : null, Z = iz && iz.value ? new Date(iz.value + 'T23:59:59') : null, sk = 0; if (A && Z && Z < A) { var q = A; A = new Date(Z.getTime() - 86399000); Z = new Date(q.getTime() + 86399000); }
+      if (base) for (var i = 1; ds.length < 3 && i <= 40; i++) { var d = new Date(base); d.setDate(d.getDate() + i * 7 * cur); if (A && Z && d >= A && d <= Z) { sk++; continue; } ds.push(fmt(d)); }
+      if (aw) aw.hidden = false; var away = A && Z ? (AR() ? 'مب موجود ' : 'away ') + fmt(A) + '–' + fmt(Z) + (sk ? (AR() ? '، نتخطى ' + sk : ', skipping ' + sk) : '') : '';
       ol.innerHTML = ds.map(function (x) { return '<li>' + x + (t ? ' · ' + t : '') + '</li>'; }).join(''); ol.hidden = !ds.length;
       r.textContent = base ? (AR() ? 'نفس اليوم والوقت، ' + lab(cur) + '. المكان يأكد كل موعد.' : 'Same day and time, ' + lab(cur).toLowerCase() + '. The place confirms each one.') : (AR() ? 'اختار اليوم والوقت تحت عشان نطلع لك المواعيد الياية.' : 'Choose a day and time below to see your next dates.');
-      line = (AR() ? 'موعد ثابت: ' : 'Regular slot: ') + lab(cur) + (AR() ? '، نفس اليوم والوقت' : ', same day and time') + (ds.length ? (AR() ? ' (الياية: ' : ' (next: ') + ds.join(AR() ? '؛ ' : '; ') + ')' : '');
-    } else { ol.hidden = true; r.textContent = ''; }
+      line = (AR() ? 'موعد ثابت: ' : 'Regular slot: ') + lab(cur) + (AR() ? '، نفس اليوم والوقت' : ', same day and time') + (ds.length ? (AR() ? ' (الياية: ' : ' (next: ') + ds.join(AR() ? '؛ ' : '; ') + ')' : '') + (away ? ' [' + away + ']' : '');
+      if (away) r.textContent += ' ' + (AR() ? 'وقت غيابك ما نحجز لك.' : 'Nothing is booked while you are away.');
+    } else { ol.hidden = true; r.textContent = ''; if (aw) aw.hidden = true; }
     if (n) { var P = ['Regular slot: ', 'موعد ثابت: ']; var ls = n.value.split('\n').filter(function (x) { return x && x.indexOf(P[0]) !== 0 && x.indexOf(P[1]) !== 0; }); if (line) ls.push(line); n.value = ls.join('\n'); }
     window.PHX_regular = line;
   }
   bb.addEventListener('click', function (e) { var b = e.target.closest('[data-rgw]'); if (!b) return; var k = +b.getAttribute('data-rgw'); cur = cur === k ? 0 : k; draw(); var f = bb.querySelector('[data-rgw="' + k + '"]'); if (f) f.focus(); paint(); });
-  [dt, tm].forEach(function (x) { if (x) x.addEventListener('change', paint); });
+  [dt, tm, ia, iz].forEach(function (x) { if (x) x.addEventListener('change', paint); });
   function tr() { box.querySelectorAll('[data-ar]').forEach(function (x) { if (!x.dataset.en) x.dataset.en = x.textContent; x.textContent = AR() ? x.dataset.ar : x.dataset.en; }); }
   tr(); draw(); paint(); new MutationObserver(function () { tr(); draw(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
