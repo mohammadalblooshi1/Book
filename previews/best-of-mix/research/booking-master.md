@@ -1418,3 +1418,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Checked last round's queue item. Walk-in live does work for a single Arabic day («السبت 4 م إلى 8 م – بدون موعد» shows "open now, until 20:00" on Saturday at 17:00, and "opens Saturday at 16:00" on Sunday). The earlier test line just had no walk-in word, so it was treated as an ordinary line. Item closed.
 - So owners know this, the builder note for "Walk in or book?" now says that a line with times and words like "walk in" / «بدون موعد» shows visitors a live "open now for walk-ins" (EN + Emirati). t-hp, t-bk pass.
 - Running total: about 4115
+
+## 1 Jan 2027 round 219 (06:50 Dubai, sections round: home services)
+- New section "Any of these days work for me" / «هالأيام بعد تناسبني» (id flex). Not a duplicate of "Rather we call you?" (times for a phone call) or "Hold a date" (one date): the customer ticks up to 5 other days in the next 2 weeks, plus any time / morning / afternoon / evening. Their main day can't be ticked, and it drops out of the list if they later choose it as the main day. The request gets "Also fine for me: Sat 2 Jan; Wed 6 Jan … (evenings)", which helps owners who plan routes or fill gaps.
+- Suggested for home services (position 2). Library: 117 sections. Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
+- Running total: about 4115
