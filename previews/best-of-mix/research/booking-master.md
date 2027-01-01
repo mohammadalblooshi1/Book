@@ -1437,3 +1437,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 1 Jan 2027 round 222 (09:50 Dubai, polish round: Sunday showcase)
 - best.html: three more cards under "Booking sections, new in the last two weeks": Kept free for today, Any of these days work for me, Coming in early to decorate? Checked at 390 and 1280: no sideways scroll, axe 0.
 - Running total: about 4115
+
+## 1 Jan 2027 round 223 (10:50 Dubai, sections round: fitness and sports courts)
+- New section "Splitting it with friends?" / «بتتقاسمونها ويا ربعك؟» (id split). Not a duplicate of "Pay what fits you" (price bands) or "Bringing a guest?" (guest fee): it uses only the owner's own price and currency from their line (AED, SAR, $, €, درهم …; «لين 20 شخص» / "up to 4 players" sets the most people). The customer picks how many are sharing and sees "About AED 66.67 each, of AED 200". Arabic currency names go after the number. The request gets "Splitting: 3 people, about AED 66.67 each". Nothing is paid on the page. With no price in the line, the section doesn't show.
+- Suggested for sports (position 2). Library: 119 sections. Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
+- Running total: about 4115
