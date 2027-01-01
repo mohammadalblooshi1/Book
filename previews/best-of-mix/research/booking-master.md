@@ -1428,3 +1428,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - The five newest additions (Is it due yet?, Need it by a date?, Kept free for today, Any of these days work, Partner link) on one page with callback, pickup, minis and regular. All nine request lines sit together in both languages. No errors, no sideways scroll, axe 0 on the whole page at 390 (EN) and 1280 (AR). An Arabic phone screenshot of the four new sections looked clean: 44px targets, a two- or three-column day grid, the chosen state easy to see.
 - Nothing needed fixing, so this round changed no files.
 - Running total: about 4115
+
+## 1 Jan 2027 round 221 (08:50 Dubai, sections round: events and venues)
+- New section "Coming in early to decorate?" / «بتيي قبل عشان تزيّن؟» (id decor). Not a duplicate of "Where should we set it up?" (places for a team to set up) or "Between guests" (cleaning turnover). The owner writes how early people may come in (hours or minutes, Arabic too, e.g. «ساعتين») and, optionally, how long they have to clear out. The customer picks No need / 30 min / 1 hour / 90 min / 2 hours (never more than the owner allows) and sees "You can come in from 16:30, your booking starts at 18:00 and ends at 18:45, clear out by 19:45". The request gets "Early set-up: 90 min before (from 16:30)".
+- Suggested for events (position 3). Library: 118 sections. Tested EN/AR at 390 and 1280; buttons 44px; t-hp, t-bk pass; axe 0.
+- Running total: about 4115
