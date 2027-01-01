@@ -1530,3 +1530,11 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
   EN and AR versions were added to i18n (1734 phrases).
 - Now: waiting list → courses; day off / «إجازة» → team; allergy / «حساسية» → diet; travelling / «مسافر» → regular; hair type / «منو يناسبك» → match; touch-up / «تعديل» → promise. t-sfind4, t-sfind5, t-hp, t-bk pass.
 - Running total: about 4175
+
+## 2 Jan 2027 round 240 (03:50 Dubai, research round)
+- Research: sweep-FR (clinics and health: 20), FS (home services: 22), FT (fitness, courts, venues: 21) = 63 new products, all marked unverified (pages could not be opened; features come from search results).
+- Checked first: a "your home" details section would duplicate "A few questions from us" and "How we get in", so it was not built.
+- Built from FT's "the bench", as an improvement to the existing "Open games: join a spot" section. A game the owner marks full now offers "Full – join the reserves" / «مكتمل – انضم للاحتياط» in place of the dead Full button, on its own line. The request gets "Reserve for: Beginners swim group (Mon 6:30pm) – full, I take a spot if one frees up", next to any normal "Joining:" line. First version wrapped into a cramped circle at 390; fixed the layout and shortened the pressed label ("✓ On the reserves list" / «✓ أنت في الاحتياط»). Buttons 44px.
+- Tested EN/AR at 390 and 1280 (with screenshots); t-hp, t-bk pass; axe 0.
+- Queue: rough price range before contact; "your last visit" link (book extra / something's wrong); one-off vs regular price side by side; show-us-first photo (must stay on WhatsApp, not stored); refill without a visit; fair-rotation social nights; "we need opponents".
+- Running total: about 4238

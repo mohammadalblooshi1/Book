@@ -3364,3 +3364,21 @@
   paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 /*@/sec*/
+
+/*@sec .pgbench*/
+/* The reserves: a full game can still be joined as a reserve, first in line if a spot frees up */
+(function () {
+  if (!document.querySelector('.pgbench')) return;
+  var AR = function () { return document.documentElement.lang === 'ar'; }, P = ['Reserve for: ', 'احتياط حق: '];
+  function paint() {
+    var on = [].filter.call(document.querySelectorAll('.pgbench'), function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+    document.querySelectorAll('.pgbench').forEach(function (b) { var p = b.getAttribute('aria-pressed') === 'true'; b.textContent = p ? (AR() ? '✓ أنت في الاحتياط' : '✓ On the reserves list') : (AR() ? 'مكتمل – انضم للاحتياط' : 'Full – join the reserves'); });
+    var n = document.getElementById('nt'); if (!n) return;
+    var ls = n.value.split('\n').filter(function (x) { return x && x.indexOf(P[0]) !== 0 && x.indexOf(P[1]) !== 0; });
+    if (on.length) ls.push((AR() ? P[1] : P[0]) + on.map(function (b) { return b.getAttribute('data-bench') + ' (' + b.getAttribute('data-when') + ')'; }).join(AR() ? '؛ ' : '; ') + (AR() ? ' – مكتمل، آخذ المكان لو فضى' : ' – full, I take a spot if one frees up'));
+    n.value = ls.join('\n');
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.pgbench'); if (!b) return; b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); paint(); });
+  paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+/*@/sec*/
