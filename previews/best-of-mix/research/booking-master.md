@@ -1407,3 +1407,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fixed while testing: «م» at the start of an Arabic word (مواعيد) had been read as "pm".
 - Suggested for beauty (position 3). Library: 116 sections. Tested EN/AR at 390 and 1280 at 07:30, 10:00 and 19:00; button 44px; t-hp, t-bk, t-finish pass; axe 0.
 - Running total: about 4115
+
+## 1 Jan 2027 round 217 (04:50 Dubai, polish round: Arabic times)
+- Every time reader in the builder (3) and booking pages (6) now reads «ص»/«م» only as a whole word, so words starting with those letters (مواعيد، مرات، صالة) can no longer turn a time into morning or evening by mistake. Checked: "9 م", "9 مساء", "9 صباحا", "10:30 ص،", "9pm." still read right; "9 مواعيد" no longer does.
+- Pickup, minis, walk-in live, t-hp, t-bk, t-ai, t-cxr and the 20-page sweep pass, same as before.
+- Queue: walk-in live does not yet show a single Arabic day line such as «السبت 4 م إلى 8 م» as open (same before this change).
+- Running total: about 4115

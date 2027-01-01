@@ -2072,7 +2072,7 @@
     w = String(w || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); });
     var day = -1; DAYS.forEach(function (r, i) { if (day < 0 && r.test(w)) day = i; });
     if (/daily|every ?day|كل يوم/i.test(w)) day = 7;
-    var m = /(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|ص|م|الصبح|المسا|العصر|الليل)?/i.exec(w.replace(/^[^\d]*/, function (x) { return x; })), tm = '';
+    var m = /(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|ص|م|الصبح|المسا|العصر|الليل)?(?![A-Za-z\u0621-\u064a])/i.exec(w.replace(/^[^\d]*/, function (x) { return x; })), tm = '';
     if (m) { var h = +m[1], mi = m[2] || '00', ap = (m[3] || '').toLowerCase(); if (/pm|م|المسا|العصر|الليل/.test(ap) && h < 12) h += 12; if (/am|ص|الصبح/.test(ap) && h === 12) h = 0; if (h < 24) tm = (h < 10 ? '0' : '') + h + ':' + mi; }
     return { day: day, tm: tm };
   }
@@ -2157,7 +2157,7 @@
   function parse(w) {
     w = String(w || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); });
     var day = -1; DAYS.forEach(function (r, i) { if (day < 0 && r.test(w)) day = i; });
-    var m = /(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|ص|م|الصبح|المسا|العصر|الليل)?/i.exec(w), tm = '';
+    var m = /(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|ص|م|الصبح|المسا|العصر|الليل)?(?![A-Za-z\u0621-\u064a])/i.exec(w), tm = '';
     if (m) { var h = +m[1], ap = (m[3] || '').toLowerCase(); if (/pm|م|المسا|العصر|الليل/.test(ap) && h < 12) h += 12; if (/am|ص|الصبح/.test(ap) && h === 12) h = 0; if (h < 24) tm = (h < 10 ? '0' : '') + h + ':' + (m[2] || '00'); }
     return { day: day, tm: tm };
   }
@@ -2678,7 +2678,7 @@
     var f = []; s.split(/[\s,،/&]+|and|و/).forEach(function (w) { var i = dayIdx(w); if (i >= 0 && f.indexOf(i) < 0) f.push(i); });
     return f.length ? f : [0, 1, 2, 3, 4, 5, 6];
   }
-  function span(t) { var m = /(\d{1,2})(?::(\d{2}))?\s*(am|pm|ص|م)?\s*(?:–|-|to|الى|إلى|لين|until)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm|ص|م)?/i.exec(t); if (!m) return null; var c = function (h, mi, ap) { h = +h; if (/pm|م/i.test(ap || '') && h < 12) h += 12; if (/am|ص/i.test(ap || '') && h === 12) h = 0; return h * 60 + (+mi || 0); }; return [c(m[1], m[2], m[3] || m[6]), c(m[4], m[5], m[6])]; }
+  function span(t) { var m = /(\d{1,2})(?::(\d{2}))?\s*(am|pm|ص|م)?(?![A-Za-z\u0621-\u064a])\s*(?:–|-|to|الى|إلى|لين|until)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm|ص|م)?(?![A-Za-z\u0621-\u064a])/i.exec(t); if (!m) return null; var c = function (h, mi, ap) { h = +h; if (/pm|م/i.test(ap || '') && h < 12) h += 12; if (/am|ص/i.test(ap || '') && h === 12) h = 0; return h * 60 + (+mi || 0); }; return [c(m[1], m[2], m[3] || m[6]), c(m[4], m[5], m[6])]; }
   var hm = function (v) { return ('0' + Math.floor(v / 60)).slice(-2) + ':' + ('0' + v % 60).slice(-2); };
   var items = [].map.call(ul.children, function (li) { var w = (li.querySelector('b') || {}).textContent || '', h = (li.querySelector('span') || {}).textContent || ''; var sp = span(w + ' - ' + h); return (sp && WALK.test(w + ' ' + h)) ? { li: li, d: days(w + ' ' + h), s: sp } : null; }).filter(Boolean);
   if (!items.length) return;
@@ -2819,7 +2819,7 @@
   var L = (box.getAttribute('data-l') || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); });
   var g = document.getElementById('ppkt'), r = document.getElementById('ppkr'), dt = document.getElementById('dt'), tm = document.getElementById('tm'), car = document.getElementById('ppkcar'), cw = box.querySelector('.ppkc');
   var step = +((/(\d{1,3})\s*(?:mins?|minutes|دقيقة|دقايق|د)(?![A-Za-z\u0621-\u064a])/i.exec(L) || [])[1] || 15);
-  var sp = /(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|ص|م)?\s*(?:to|–|-|الى|إلى|لين|حتى)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|ص|م)?/i.exec(L);
+  var sp = /(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|ص|م)?(?![A-Za-z\u0621-\u064a])\s*(?:to|–|-|الى|إلى|لين|حتى)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|ص|م)?(?![A-Za-z\u0621-\u064a])/i.exec(L);
   var mn = function (h, m, ap) { h = +h; if (ap && /pm|م/i.test(ap) && h < 12) h += 12; if (ap && /am|ص/i.test(ap) && h === 12) h = 0; return h * 60 + +(m || 0); };
   if (!sp || step < 5 || step > 120) { var s0 = box.closest('section'); if (s0) s0.hidden = true; return; }
   var A = mn(sp[1], sp[2], sp[3]), B = mn(sp[4], sp[5], sp[6]); if (B <= A) B += 720 * (B + 720 > A ? 1 : 0);
