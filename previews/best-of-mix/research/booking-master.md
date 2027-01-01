@@ -1464,3 +1464,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built from FO's "fix-it window", as an improvement to the existing "Our promise" section rather than a duplicate: a promise with a time ("free touch-up within 7 days", «خلال ٥ أيام», «خلال يومين», "within 2 weeks") now shows a real date under it once the customer picks their day ("For your booking: until Sun 17 Jan"). "Our promise" is now also suggested for beauty. Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
 - Queue from this research: hair texture, with matching stylists shown first; send your inspo, get a price; standing order you can pause; "ask the kitchen" allergy questions; "what do you want to practise?" instructor match; numbered waiting line for full classes; "missed your turn? rejoin".
 - Running total: about 4175
+
+## 1 Jan 2027 round 228 (15:50 Dubai, sections round: beauty and education)
+- New section "Who suits you best?" / «منو يناسبك أكثر؟» (id match), from round 227's research ("hair like mine", "what do you want to practise?"). Not a duplicate of "Who you would like to see" (a preference such as a female doctor): the owner writes up to 6 lines of need – the team members best for it (first names only; long numbers are removed). The customer taps what they need and sees "Best for you: Sara, Mona. The place confirms who is free." Tapping again clears it. The request gets "I need: Curly or coily hair (best matched: Sara, Mona)". Works for salons, clinics, tutors and driving schools.
+- Suggested for beauty (position 1) and education. Library: 121 sections. Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
+- Running total: about 4175
