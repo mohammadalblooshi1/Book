@@ -1521,3 +1521,12 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - "Courses and term dates" reads the owner's own start date ("starts 10 Jan", «تبدأ ٣ يناير», "from 2027-01-01"). It shows "Starts in 8 days" / «يبدأ بعد 8 أيام» («يومين» for 2 days), "Starts tomorrow", "Starts today", or "Already started – ask if you can still join". Lines without a start date show nothing.
 - Tested EN/AR at 390 and 1280 with a fixed clock; t-courses, t-hp, t-bk pass; axe 0.
 - Running total: about 4175
+
+## 2 Jan 2027 round 239 (02:50 Dubai, polish round: builder section search)
+- Checked that owners can find the new options by plain words. "allergy", "travelling" / «مسافر» and "hair type" found nothing useful, so three section notes now say it in the owner's language:
+  - regular: "They can skip dates while they are away or travelling."
+  - diet: "…ask the kitchen first on WhatsApp, about an allergy or anything else."
+  - match: "(hair type, skill, age group, language)"
+  EN and AR versions were added to i18n (1734 phrases).
+- Now: waiting list → courses; day off / «إجازة» → team; allergy / «حساسية» → diet; travelling / «مسافر» → regular; hair type / «منو يناسبك» → match; touch-up / «تعديل» → promise. t-sfind4, t-sfind5, t-hp, t-bk pass.
+- Running total: about 4175
