@@ -1729,3 +1729,4 @@ Short – no extra time || قصير – بدون وقت زيادة
 Shoulder length – add 15 min || لين الكتف – زيد 15 دقيقة
 Long – add 30 min || طويل – زيد 30 دقيقة
 Very long or thick – add 45 min || طويل وايد أو كثيف – زيد 45 دقيقة
+Up to 3 promises, if this happens – what you do, in your words. Only write what you really do. A time such as “within 7 days” becomes a real date once people pick their day (free touch-ups, re-cleans, warranty visits). || لين 3 وعود، لو صار هالشي – شو بتسوي، بكلامك. اكتب بس اللي فعلاً تسويه. الوقت مثل «خلال 7 أيام» يصير تاريخ حقيقي أول ما الناس يختارون يومهم (تعديل مجاني، تنظيف مرة ثانية، زيارات الضمان).

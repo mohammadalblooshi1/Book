@@ -3209,3 +3209,29 @@
   tr(); paint(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 /*@/sec*/
+
+/*@sec .pprom*/
+/* Our promise: "within 7 days" becomes a real date from the customer's chosen day */
+(function () {
+  var ul = document.querySelector('.pprom'); if (!ul) return;
+  var AR = function () { return document.documentElement.lang === 'ar'; };
+  var RX = /(?:within|up to|for|خلال|لين|لمدة)\s*(\d{1,3}|يومين|أسبوعين|اسبوعين)\s*(days?|weeks?|أيام|ايام|يوم|أسابيع|اسابيع|أسبوع|اسبوع)?/i;
+  var items = [].map.call(ul.children, function (li) {
+    var t = li.textContent.replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }), m = RX.exec(t); if (!m) return null;
+    var n = /يومين/.test(m[1]) ? 2 : /سبوعين/.test(m[1]) ? 14 : +m[1]; if (!n) return null;
+    if (m[2] && /week|سبوع|سابيع/i.test(m[2])) n *= 7; else if (!m[2] && !/يومين|سبوعين/.test(m[1])) return null;
+    return { li: li, days: n, name: (li.querySelector('b') || li).textContent };
+  }).filter(Boolean);
+  if (!items.length) return;
+  var fmt = function (d) { return d.toLocaleDateString(AR() ? 'ar-AE' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', numberingSystem: 'latn' }); };
+  function paint() {
+    var dt = document.getElementById('dt'), v = dt && /^\d{4}-\d{2}-\d{2}$/.test(dt.value) ? new Date(dt.value + 'T00:00:00') : null;
+    items.forEach(function (it) {
+      var s = it.li.querySelector('.pprd'); if (!s) { s = document.createElement('small'); s.className = 'pprd'; s.style.cssText = 'display:block;margin-top:4px;font-weight:600'; it.li.appendChild(s); }
+      if (v) { var e = new Date(v); e.setDate(e.getDate() + it.days); s.textContent = (AR() ? 'حق موعدك: لين ' : 'For your booking: until ') + fmt(e); } else s.textContent = '';
+    });
+  }
+  var dt = document.getElementById('dt'); if (dt) dt.addEventListener('change', paint);
+  paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+/*@/sec*/

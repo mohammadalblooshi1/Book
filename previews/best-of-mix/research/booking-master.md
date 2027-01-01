@@ -1458,3 +1458,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - best.html: added cards for "Splitting it with friends?" and "Your hair length". Checked at 390 and 1280: no sideways scroll, axe 0.
 - Combined page with decor, split, hairlen and flex: all four request lines sit together in EN and AR. No errors, no sideways scroll, axe 0 on the whole page.
 - Running total: about 4115
+
+## 1 Jan 2027 round 227 (14:50 Dubai, research round)
+- Research: sweep-FO (beauty: 20), FP (restaurants and cafés: 20), FQ (education and government services: 20) = 60 new products, all marked unverified (pages could not be opened; features come from search results).
+- Built from FO's "fix-it window", as an improvement to the existing "Our promise" section rather than a duplicate: a promise with a time ("free touch-up within 7 days", «خلال ٥ أيام», «خلال يومين», "within 2 weeks") now shows a real date under it once the customer picks their day ("For your booking: until Sun 17 Jan"). "Our promise" is now also suggested for beauty. Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
+- Queue from this research: hair texture, with matching stylists shown first; send your inspo, get a price; standing order you can pause; "ask the kitchen" allergy questions; "what do you want to practise?" instructor match; numbered waiting line for full classes; "missed your turn? rejoin".
+- Running total: about 4175
