@@ -1495,3 +1495,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - best.html: added cards for "Away for a while?", "I missed my time" and "Ask the kitchen first". Checked at 390 and 1280: no sideways scroll, axe 0.
 - Combined page with diet, match, regular slot and promise: all four tests pass together. The request notes keep each line side by side (I need / Regular slot / Diet) in EN and AR. Whole-page axe 0, no errors.
 - Running total: about 4175
+
+## 1 Jan 2027 round 234 (21:50 Dubai, sections round: "someone is off today")
+- Improved the existing "Our team" section, not a new one. An owner line with "off Fridays" / «إجازة يوم الجمعة والسبت» (also "not in", "away", «مب موجود», «ما يداوم») marks that person when the customer's chosen day matches. The card gets a dashed border and "Off on Friday" / «مب موجود يوم الجمعة». If that person was picked, the customer sees "Sara is off on Friday. Pick another day or someone else." It clears on another day. The builder placeholder and note show how.
+- Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
+- Running total: about 4175

@@ -3294,3 +3294,34 @@
   tr(); new MutationObserver(tr).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 /*@/sec*/
+
+/*@sec .pteam*/
+/* Someone is off that day: "off Fridays" in the owner's own team line marks that person on the chosen day */
+(function () {
+  var g = document.querySelector('.pteam'); if (!g) return;
+  var AR = function () { return document.documentElement.lang === 'ar'; };
+  var DAYS = [['sun', 'الأحد|الاحد'], ['mon', 'الاثنين|الإثنين|الأثنين'], ['tue', 'الثلاثاء'], ['wed', 'الأربعاء|الاربعاء'], ['thu', 'الخميس'], ['fri', 'الجمعة|الجمعه'], ['sat', 'السبت']];
+  var people = [].filter.call(g.querySelectorAll('[data-team]'), function (b) { return !b.classList.contains('ptany'); }).map(function (b) {
+    var t = (b.querySelector('span') || {}).textContent || '', m = /(?:\boff\b|\bnot in\b|\baway\b|إجازة|اجازة|مب موجود|ما يداوم|ما تداوم)([^.;،؛]*)/i.exec(t), off = [];
+    if (m) DAYS.forEach(function (d, i) { if (new RegExp('\\b' + d[0] + '[a-z]*', 'i').test(m[1]) || new RegExp(d[1]).test(m[1])) off.push(i); });
+    return { b: b, off: off, name: (b.querySelector('b') || b).textContent };
+  }).filter(function (p) { return p.off.length; });
+  if (!people.length) return;
+  var r = document.createElement('p'); r.className = 'pcbr w'; r.setAttribute('aria-live', 'polite'); g.insertAdjacentElement('afterend', r);
+  var st = document.createElement('style'); st.textContent = '.pteam .pwh.poff{border-style:dashed}.pteam .pwh .poffb{font-weight:600;font-size:13px;color:#8a4a12}'; document.head.appendChild(st);
+  function paint() {
+    var dt = document.getElementById('dt'), d = dt && /^\d{4}-\d{2}-\d{2}$/.test(dt.value) ? new Date(dt.value + 'T12:00:00') : null, wd = d ? d.getDay() : -1, warn = [];
+    var dn = d ? d.toLocaleDateString(AR() ? 'ar-AE' : 'en-GB', { weekday: 'long' }) : '';
+    people.forEach(function (p) {
+      var on = wd >= 0 && p.off.indexOf(wd) >= 0, s = p.b.querySelector('.poffb');
+      p.b.classList.toggle('poff', on);
+      if (on) { if (!s) { s = document.createElement('small'); s.className = 'poffb'; p.b.insertBefore(s, p.b.querySelector('i')); } s.textContent = AR() ? 'مب موجود يوم ' + dn : 'Off on ' + dn; if (p.b.getAttribute('aria-pressed') === 'true') warn.push(p.name); }
+      else if (s) s.remove();
+    });
+    r.textContent = warn.length ? (AR() ? warn.join('، ') + ' مب موجود يوم ' + dn + '. اختار يوم ثاني أو حد ثاني.' : warn.join(', ') + ' is off on ' + dn + '. Pick another day or someone else.') : '';
+  }
+  var dt = document.getElementById('dt'); if (dt) dt.addEventListener('change', paint);
+  g.addEventListener('click', function () { setTimeout(paint, 0); });
+  paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+/*@/sec*/
