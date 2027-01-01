@@ -1505,3 +1505,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - "Who suits you best?" now knows the day-off marks from "Our team". If a matched person is off on the chosen day, the result adds "Sara is off on Friday." / «Sara مب موجود يوم الجمعة.». It updates when the day changes.
 - Tested EN/AR at 390 and 1280 (team + match page, whole-page axe 0); t-match, t-teamoff, t-hp, t-bk pass.
 - Running total: about 4175
+
+## 1 Jan 2027 round 236 (23:50 Dubai, sections round: education)
+- From round 227's "next in line gets the seat", built as an improvement to the existing "Courses and term dates" section (it was static cards; now its own kind, 'courses'). Each course card has "Ask for a place" / «اطلب مكان». If the owner writes "full" / «مليان» / «اكتمل» in a line, the card offers "Full – join the waiting list" instead. The request gets "Course: …" and/or "Waiting list for: … (full)", and the customer sees "If a place frees up, they tell you. The place confirms seats and dates." Toggle to undo. Buttons 44px.
+- Fixed during the build: a quote in the new CSS broke the builder script; caught by the page-error check before testing.
+- Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
+- Running total: about 4175
