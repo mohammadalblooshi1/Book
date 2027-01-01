@@ -1516,3 +1516,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - best.html: added cards for "Off that day" and "Ask for a place, or wait for one". Checked at 390 and 1280: no sideways scroll, axe 0.
 - Full regression: t-ai, t-cxr, t-move3, t-remind, t-pickup, t-minis, t-finish (on its spa page) and the 20-page sweep all pass with no errors. t-pickup, t-minis and t-finish need their own section pages generated first; that is a test setup step, not a site problem.
 - Running total: about 4175
+
+## 2 Jan 2027 round 238 (01:50 Dubai, sections round: courses)
+- "Courses and term dates" reads the owner's own start date ("starts 10 Jan", «تبدأ ٣ يناير», "from 2027-01-01"). It shows "Starts in 8 days" / «يبدأ بعد 8 أيام» («يومين» for 2 days), "Starts tomorrow", "Starts today", or "Already started – ask if you can still join". Lines without a start date show nothing.
+- Tested EN/AR at 390 and 1280 with a fixed clock; t-courses, t-hp, t-bk pass; axe 0.
+- Running total: about 4175

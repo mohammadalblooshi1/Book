@@ -3346,6 +3346,20 @@
     if (wl.length) ls.push((AR() ? P[3] : P[2]) + wl.join(AR() ? '، ' : ', ') + (AR() ? ' (مليانة)' : ' (full)'));
     n.value = ls.join('\n');
   }
+  /* "starts 10 Jan" in the owner's line: how many days until it starts, or that it has started */
+  var MO = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11, 'يناير': 0, 'فبراير': 1, 'مارس': 2, 'أبريل': 3, 'ابريل': 3, 'مايو': 4, 'يونيو': 5, 'يوليو': 6, 'أغسطس': 7, 'اغسطس': 7, 'سبتمبر': 8, 'أكتوبر': 9, 'اكتوبر': 9, 'نوفمبر': 10, 'ديسمبر': 11 };
+  function startOf(t) {
+    t = t.replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); });
+    var m = /(?:starts?|from|begins?|يبدأ|تبدأ|يبدا|تبدا|من)\s*(?:on\s*)?(\d{1,2})\s*([A-Za-z]{3,}|[\u0621-\u064a]{3,})/i.exec(t), k, d;
+    if (m) { k = MO[m[2].slice(0, 3).toLowerCase()]; if (k == null) k = MO[m[2]]; if (k == null) return null; d = new Date(new Date().getFullYear(), k, +m[1]); }
+    else { m = /(?:starts?|from|begins?|يبدأ|تبدأ|يبدا|تبدا|من)\s*(\d{4})-(\d{2})-(\d{2})/i.exec(t); if (!m) return null; d = new Date(+m[1], +m[2] - 1, +m[3]); }
+    var now = new Date(); now.setHours(0, 0, 0, 0); if (!m[1] || isNaN(d)) return null;
+    if (m.length === 3 && d < now && now - d > 180 * 864e5) d.setFullYear(d.getFullYear() + 1);
+    return Math.round((d - now) / 864e5);
+  }
+  bs.forEach(function (b) { var c = b.closest('.card'), n = startOf(c ? c.textContent : ''); if (n == null) return; var s = document.createElement('small'); s.className = 'pcrsd'; s.style.cssText = 'display:block;margin-top:6px;font-weight:600'; s.setAttribute('data-n', n); b.parentNode.insertBefore(s, b); });
+  function days() { box.querySelectorAll('.pcrsd').forEach(function (s) { var n = +s.getAttribute('data-n'); s.textContent = n > 1 ? (AR() ? 'يبدأ بعد ' + (n === 2 ? 'يومين' : n + (n <= 10 ? ' أيام' : ' يوم')) : 'Starts in ' + n + ' days') : n === 1 ? (AR() ? 'يبدأ باكر' : 'Starts tomorrow') : n === 0 ? (AR() ? 'يبدأ اليوم' : 'Starts today') : (AR() ? 'بدأ – اسأل لو تقدر تلحق' : 'Already started – ask if you can still join'); }); }
+  days(); new MutationObserver(days).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   box.addEventListener('click', function (e) { var b = e.target.closest('[data-crs]'); if (!b) return; b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); paint(); });
   paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
