@@ -1479,3 +1479,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - From round 227's "standing order you can pause", built as an improvement to the existing regular-slot section, not a new one. Once the customer picks how often, "Away for a while?" / «بكون مسافر أو مب موجود؟» opens From/Until dates. Repeat dates that fall inside are skipped and the next three dates are shown outside the break. The result adds "Nothing is booked while you are away." The request gets "[away Wed 20 Jan–Wed 10 Feb, skipping 2]". Dates entered in reverse order are swapped.
 - Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
 - Running total: about 4175
+
+## 1 Jan 2027 round 231 (18:50 Dubai, polish round: day-of check-in)
+- Tried a "waiting list for a fully booked day" button and removed it: booking pages only send requests and do not know which times are taken, so a day never shows as fully booked and the button would never appear (the "flex" section already covers other days).
+- Built from round 227's "missed your turn? rejoin", as an improvement to the existing same-day check-in card (I'm here / in my car / on my way / running late). Once the booked time is more than 10 minutes gone, "I'm sorry, I missed my time" / «السموحة، فاتني موعدي» appears. It prepares one WhatsApp message asking for a later time today or another day, with the reference. It is not shown before then (checked at 10:05 for a 10:00 booking).
+- Tested EN/AR at 390 and 1280; t-hp, t-bk pass; axe 0.
+- Running total: about 4175

@@ -1178,9 +1178,11 @@
   (function () {
     var b; try { b = JSON.parse(localStorage.getItem(BK) || 'null'); } catch (e) {}
     if (!b || !C.phone || b.d !== iso(new Date())) return;
+    // "missed my time": only once the time is more than 10 minutes gone, one message to ask for a later time
+    var bm = toMin(b.t), nw = new Date(), MISS = bm != null && nw.getHours() * 60 + nw.getMinutes() > bm + 10;
     var hb = document.createElement('div'); hb.className = 'ccu ihr'; hb.setAttribute('role', 'region'); hb.setAttribute('aria-label', X('Check in', 'سجّل وصولك'));
     hb.innerHTML = '<div>' + X('Your booking today: ', 'موعدك اليوم: ') + '<b>' + esc(b.s) + ' · ' + esc(b.t) + '</b><small>' + X('Tell them you have arrived.', 'خبرهم إنك وصلت.') + '</small></div>' +
-      '<div class="r"><button type="button" data-here="in">' + X('I’m here', 'وصلت') + '</button><button type="button" data-here="car">' + X('I’m waiting in my car', 'أنا أنتظر في السيارة') + '</button><button type="button" data-way>' + X('On my way, have it ready', 'في الطريق، جهزوه لي') + '</button><button type="button" data-late>' + X('I’m running late', 'بتأخر شوي') + '</button></div>' +
+      '<div class="r"><button type="button" data-here="in">' + X('I’m here', 'وصلت') + '</button><button type="button" data-here="car">' + X('I’m waiting in my car', 'أنا أنتظر في السيارة') + '</button><button type="button" data-way>' + X('On my way, have it ready', 'في الطريق، جهزوه لي') + '</button><button type="button" data-late>' + X('I’m running late', 'بتأخر شوي') + '</button>' + (MISS ? '<button type="button" data-miss>' + X('I’m sorry, I missed my time', 'السموحة، فاتني موعدي') + '</button>' : '') + '</div>' +
       '<div class="r wy" hidden><small>' + X('How far are you?', 'كم باقي توصل؟') + '</small><button type="button" data-wm="5">' + X('5 min', '٥ دقايق') + '</button><button type="button" data-wm="10">' + X('10 min', '١٠ دقايق') + '</button><button type="button" data-wm="15">' + X('15 min', 'رُبع ساعة') + '</button></div>' +
       '<div class="r lt" hidden><small>' + X('About how late?', 'كم بتتأخر تقريباً؟') + '</small><button type="button" data-lm="10">' + X('10 min', '١٠ دقايق') + '</button><button type="button" data-lm="20">' + X('20 min', '٢٠ دقيقة') + '</button><button type="button" data-lm="30">' + X('30 min or more', 'نص ساعة أو أكثر') + '</button></div>';
     form.insertBefore(hb, form.firstChild);
@@ -1195,6 +1197,13 @@
           'هلا ' + (C.name || '') + '، أنا في الطريق لموعدي الساعة ' + b.t + ' ' + b.s + (b.ref ? ' (' + b.ref + ')' : '') + '. بوصل بعد حوالي ' + w + ' دقايق. لو في شي لازم يتجهز لي، جهزوه الله يعافيكم. مشكورين.');
         window.open('https://wa.me/' + C.phone + '?text=' + encW(wmsg), '_blank');
         wm.textContent = X('Sent ✓', 'انرسل ✓'); return;
+      }
+      var ms = e.target.closest('[data-miss]');
+      if (ms) {
+        var mmsg = X('Hello ' + (C.name || '') + ', I missed my ' + b.t + ' ' + b.s + (b.ref ? ' (' + b.ref + ')' : '') + ' today, sorry. Is there a later time today I could take, or should I choose another day?',
+          'هلا ' + (C.name || '') + '، فاتني موعدي اليوم الساعة ' + b.t + ' ' + b.s + (b.ref ? ' (' + b.ref + ')' : '') + '، السموحة. في وقت ثاني اليوم أقدر آخذه، ولا أختار يوم ثاني؟');
+        window.open('https://wa.me/' + C.phone + '?text=' + encW(mmsg), '_blank');
+        ms.textContent = X('Sent ✓', 'انرسل ✓'); return;
       }
       var lm = e.target.closest('[data-lm]');
       if (lm) {
