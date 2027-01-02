@@ -3445,3 +3445,51 @@
   tr(); paint(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 /*@/sec*/
+
+/*@sec .pfly*/
+/* Travelling after your visit? The owner's after-care steps are checked against the travel date */
+(function () {
+  var box = document.querySelector('.pfly'); if (!box) return;
+  var fd = document.getElementById('pflyd'), r = document.getElementById('pflyr'), dt = document.getElementById('dt');
+  var AR = function () { return document.documentElement.lang === 'ar'; }, P = ['Travelling on: ', 'مسافر يوم: '];
+  var W = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, ten: 10 };
+  function num(n) { return /^\d/.test(n) ? +n : W[String(n).toLowerCase()] || 0; }
+  function unit(u, n) { return /^w|سب|سابيع/i.test(u) ? n * 7 : /^m|شه/i.test(u) ? n * 30 : n; }
+  /* returns {at: day a step happens} or {upto: last day a care rule lasts} */
+  function span(t) {
+    t = String(t).replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); });
+    var m = t.match(/\b(?:after|in)\s+(\d{1,3}|a|an|one|two|three|four|five|six|seven|ten)\s*(days?|weeks?|months?)\b/i); if (m) return { at: unit(m[2], num(m[1])) };
+    if (/بعد\s*(أسبوعين|اسبوعين)/.test(t)) return { at: 14 }; if (/بعد\s*(أسبوع|اسبوع)(?!\S)/.test(t)) return { at: 7 }; if (/بعد\s*شهر(?!\S)/.test(t)) return { at: 30 };
+    var a = t.match(/بعد\s*(\d{1,3})\s*(أيام|ايام|يوم|أسابيع|اسابيع|أسبوع|اسبوع|شهور|أشهر|شهر)/); if (a) return { at: unit(a[2], +a[1]) };
+    if ((m = t.match(/\b(?:first|for)\s+(\d{1,3}|two|three|four|five|six|seven|ten)?\s*(days?|weeks?|months?)\b/i))) return { upto: unit(m[2], m[1] ? num(m[1]) : 1) };
+    if (/أول\s*(أسبوع|اسبوع)/.test(t)) return { upto: 7 }; if (/أول\s*يوم/.test(t)) return { upto: 1 }; if (/أول\s*شهر/.test(t)) return { upto: 30 };
+    if ((a = t.match(/(?:أول|لمدة)\s*(\d{1,3})\s*(أيام|ايام|يوم|أسابيع|اسابيع|شهور|أشهر)/))) return { upto: unit(a[2], +a[1]) };
+    return null;
+  }
+  function day(d) { return d.toLocaleDateString(AR() ? 'ar-AE' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
+  function paint() {
+    var n = document.getElementById('nt'), ls = n ? n.value.split('\n').filter(function (x) { return x && x.indexOf(P[0]) !== 0 && x.indexOf(P[1]) !== 0; }) : [];
+    r.textContent = ''; r.classList.remove('w');
+    if (!fd.value) { if (n) n.value = ls.join('\n'); return; }
+    var fly = new Date(fd.value + 'T00:00'), vis = dt && dt.value ? new Date(dt.value + 'T00:00') : null, after = [], during = [];
+    if (vis) {
+      var gap = Math.round((fly - vis) / 864e5);
+      document.querySelectorAll('.xs-after .psteps li').forEach(function (li) {
+        var t = li.textContent.trim(), s = span(t); if (!s) return;
+        if (s.at && s.at > gap) { var d = new Date(vis); d.setDate(d.getDate() + s.at); after.push(t.split(/\s+[–—-]\s+/)[0] + ' (' + day(d) + ')'); }
+        else if (s.upto && gap >= 0 && gap < s.upto) during.push(t);
+      });
+      if (gap < 0) r.textContent = AR() ? 'تاريخ السفر قبل موعدك. تأكد من التاريخين.' : 'Your travel date is before your visit. Please check both dates.';
+      else if (after.length || during.length) {
+        r.classList.add('w');
+        r.textContent = (after.length ? (AR() ? 'بعد سفرك: ' : 'After you travel: ') + after.join(AR() ? '، ' : ', ') + '. ' : '') + (during.length ? (AR() ? 'وقت سفرك لا تنسى: ' : 'While you travel, remember: ') + during.join(' · ') + '. ' : '') + (AR() ? 'بنسأل المكان عنها ويا طلبك.' : 'We will ask the place about this with your request.');
+      } else r.textContent = AR() ? 'كل خطوات ما بعد الموعد قبل سفرك.' : 'All the after-visit steps come before you travel.';
+    } else r.textContent = AR() ? 'اختار يوم موعدك وبنشيّك الخطوات على تاريخ سفرك.' : 'Pick your visit day and we check the steps against your travel date.';
+    ls.push((AR() ? P[1] : P[0]) + day(fly) + (after.length ? (AR() ? ' – شو أسوي في: ' : ' – what should I do about: ') + after.join(AR() ? '، ' : ', ') : ''));
+    if (n) n.value = ls.join('\n');
+  }
+  fd.addEventListener('change', paint); if (dt) dt.addEventListener('change', paint);
+  function tr() { var l = box.querySelector('label[data-ar]'); if (l) { if (!l.dataset.en) l.dataset.en = l.textContent; l.textContent = AR() ? l.dataset.ar : l.dataset.en; } }
+  tr(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+/*@/sec*/

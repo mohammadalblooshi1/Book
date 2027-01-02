@@ -1596,3 +1596,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fixed: the builder now translates the example line by line when there is no whole-text match (TP helper). 225 new Emirati lines were added (i18n 1971 phrases). Remaining lines are links, brand names or already Arabic.
 - New test t-phar: the Arabic builder at 390 shows Arabic examples for team, prices, meet and wait; English is unchanged at 1280. t-hp, t-bk, t-sfind6 pass; no errors.
 - Running total: about 4298
+
+## 2 Jan 2027 round 251 (14:50 Dubai, sections round: travelling after your visit)
+- Checked first and skipped: "add-on that needs its main service first" (add-ons already follow the chosen service: "Haircut: Beard trim") and Gulf-Arabic times in the chat (already parses «باجر»/«المغرب»).
+- Built from the "when do you fly?" queue item, as an improvement to "After your visit" (not a new section). An optional date "Travelling after your visit? Your travel date" / «مسافر بعد موعدك؟ تاريخ سفرك» checks the owner's own steps against the booked day. Steps with "after N days/weeks" / «بعد أسبوعين» that fall after the trip are listed with their real date. "First week…" / «أول 3 أيام…» care rules that cover the travel day are shown as reminders. The request gets "Travelling on: Thu 14 Jan – what should I do about: Come back for a check (Sun 24 Jan)". A travel date before the visit is flagged. Only a date is asked, never a flight or passport number.
+- New test t-fly (fixed clock, Dubai time): EN/AR at 390 (screenshot) and 1280, axe 0. t-hp, t-bk, t-ai pass.
+- Running total: about 4298
