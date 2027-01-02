@@ -1614,3 +1614,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Passed: the 20-page sweep (t-sweep2), t-hp, t-bk, t-ai, t-cxr, t-remind, t-move3, t-phar, t-sfind6; no errors.
 - Small fix: "Wi-Fi" example now reads «واي فاي» in the Arabic builder (1973 phrases).
 - Running total: about 4298
+
+## 2 Jan 2027 round 254 (17:50 Dubai, polish round: Arabic homepage and assistant on phone)
+- Visual check at 390 in Arabic: homepage and assistant are clean, with no sideways scroll and no errors.
+- Wording: the rotating line «مصمم لـ صالونك» now reads «مصمم حق صالونك / عيادتك / مطعمك», which is more natural in Emirati. English "Built for your …" is unchanged. t-hp passes.
+- Running total: about 4298
