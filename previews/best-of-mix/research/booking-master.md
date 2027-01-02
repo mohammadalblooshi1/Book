@@ -1544,3 +1544,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - From FT's "we need opponents", built as an improvement to "Open games". An owner line with "– looking for opponents" (also "another team", «ندور فريق منافس», «خصم») shows "Our team will play you" / «فريقنا بيلعب ضدكم». The request gets "Opponents for: Five-a-side football (Thu 8pm) – we have a full team to play you". It sits next to the reserves and Joining lines. The builder note explains how (EN/AR).
 - Tested EN/AR at 390 (screenshot) and 1280; t-bench, t-hp, t-bk pass; axe 0.
 - Running total: about 4238
+
+## 2 Jan 2027 round 242 (05:50 Dubai, polish round: showcase and combined check)
+- best.html: added cards for "Join the reserves", "Looking for opponents" and "Starts in 8 days". Checked at 390 and 1280: no sideways scroll, axe 0.
+- Combined page with open games, courses, team, match and diet: picking opponents, reserves, a course, a match and a team member gives 5 request lines side by side. Whole-page axe 0 in EN/AR at 390 and 1280, no errors.
+- Running total: about 4238
