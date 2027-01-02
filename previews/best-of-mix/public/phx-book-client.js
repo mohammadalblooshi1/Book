@@ -2072,6 +2072,7 @@
 /*@/sec*/
 
 /* Open games: Join picks the next matching day and time and adds the game to the request */
+/*@sec .pgames*/
 (function () {
   if (!document.querySelector('.pgames')) return;
   var AR = function () { return document.documentElement.lang === 'ar'; };
@@ -2107,6 +2108,7 @@
   });
   tr(); new MutationObserver(tr).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
 /*@sec [data-cola]*/
 /* We collect and bring it back: one collection window + one return window, return day from "ready in about N days" */
@@ -2157,6 +2159,7 @@
 /*@/sec*/
 
 /* Missed a class? Make it up: own level first, a tapped time fills the day and time */
+/*@sec .pmku*/
 (function () {
   if (!document.querySelector('.pmku')) return;
   var AR = function () { return document.documentElement.lang === 'ar'; };
@@ -2198,6 +2201,7 @@
   });
   tr(); mine(); new MutationObserver(tr).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
 /* Patch test first: a chosen service that needs a skin test shows the earliest day and lets them ask for the test */
 (function () {
@@ -2298,6 +2302,7 @@
 /*@/sec*/
 
 /* A few questions from us: up to 3 owner questions, answers go with the request as one short card */
+/*@sec .paskl*/
 (function () {
   if (!document.querySelector('.paskl')) return;
   var AR = function () { return document.documentElement.lang === 'ar'; };
@@ -2321,6 +2326,7 @@
   document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('[data-askt]')) paint(); });
   tr(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
+/*@/sec*/
 
 /*@sec .pholdb*/
 /* Hold a date for me: a timed hold request, or next in line if the date is taken */

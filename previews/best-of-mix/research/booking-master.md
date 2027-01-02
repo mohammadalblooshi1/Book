@@ -1560,3 +1560,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Arabic builder at 390 with the business type «صيدلية»: "Same again" is suggested with its Arabic title «نفس المرة اللي طافت، بدون زيارة».
 - The 20-page sweep passes with no errors.
 - Running total: about 4238
+
+## 2 Jan 2027 round 245 (08:50 Dubai, polish round: speed)
+- Three client blocks (open games, make-up classes, "a few questions from us") loaded on every booking page even when the section was not used. They are now trimmed per page like the other 36 sections. A basic page drops from 291,985 to 282,057 bytes (86,671 to 84,856 gzipped).
+- Re-tested the sections that use them: t-games, t-bench, t-askus, and t-makeup (which needs the Levels section on the same page). Also t-hp, t-bk and t-ai; all pass, no errors.
+- Running total: about 4238
