@@ -1590,3 +1590,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - New builder search test t-sfind6: upgrade/ترقيات finds standby, repeat prescription/الوصفة finds refill, opponents/فريق منافس finds opengames.
 - Fixed: the Arabic help for "Open games" did not show, because the English text no longer matched after round 241. The i18n line is rewritten to match, in the same order. 1746 phrases. t-hp passes.
 - Running total: about 4298
+
+## 2 Jan 2027 round 250 (13:50 Dubai, polish round: Arabic builder examples)
+- Audit: every section title and help note had Arabic, but the example text (placeholder) in the Arabic builder showed English for 116 sections. Lookup was whole-text only, and only 108 of 341 example lines had Arabic.
+- Fixed: the builder now translates the example line by line when there is no whole-text match (TP helper). 225 new Emirati lines were added (i18n 1971 phrases). Remaining lines are links, brand names or already Arabic.
+- New test t-phar: the Arabic builder at 390 shows Arabic examples for team, prices, meet and wait; English is unchanged at 1280. t-hp, t-bk, t-sfind6 pass; no errors.
+- Running total: about 4298

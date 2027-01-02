@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');const fs=require('fs');const S=process.argv[2];const AX=fs.readFileSync(S+'/axe/node_modules/axe-core/axe.min.js','utf8');(async()=>{const b=await chromium.launch();const errs=[];
+for(const [w,lang] of [[390,'ar'],[1280,'en']]){const p=await b.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:3330/builder.html');await p.evaluate(l=>{localStorage.clear();localStorage.setItem('phx_lang_v','2');localStorage.setItem('phx_lang',l)},lang);await p.reload();await p.waitForTimeout(900);
+await p.fill('#bName','Glow');await p.fill('#bType','Salon');await p.fill('#bServices','Haircut - 45 min');await p.fill('#bPhone','+971500000000');await p.click('#buildBtn');await p.waitForTimeout(1500);
+await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+const out=[];for(const id of ['team','prices','meet','wait']){await p.$eval('[data-sadd="'+id+'"]',e=>e.click());await p.waitForTimeout(200);out.push(id+': '+(await p.getAttribute('#sBody','placeholder')).split('\n')[0]);if(id==='team'&&w===390)await p.screenshot({path:S+'/phar.png'});await p.$eval('#sBody',e=>{e.value='x';e.dispatchEvent(new Event('input',{bubbles:true}))});await p.$eval('#sOk',e=>e.click());await p.waitForTimeout(200)}
+console.log(w,lang,out);await p.close()}console.log('errors',errs);await b.close()})();
