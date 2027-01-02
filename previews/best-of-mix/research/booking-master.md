@@ -1576,3 +1576,11 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Regression passes: t-cxr, t-move3, t-remind, t-sfind5.
 - Sunday 3 Jan 09:00 showing is still scheduled and enabled.
 - Running total: about 4238
+
+## 2 Jan 2027 round 248 (11:50 Dubai, research round)
+- Sweeps: FU car services (20), FV hotels, attractions and tours (20), FW AI booking agents and UX (20) = 60 new products, all "(unverified)". Pages could not be opened from this session; sources come from search results. Files are in research/sweep-FU/FV/FW.md.
+- Checked against what is already built and skipped: vehicle size picker ("Which vehicle is it?"), "Can I do this?" pre-check ("Does this fit you?"), pickup zones ("Where we meet you"), ASAP vs pick a time ("Urgent help" and "next free").
+- Built: new section "If something better frees up" / «لو فضى شي أحسن» (id standby), PHONIEX's own take on a standby upgrade. The owner lists up to 4 upgrades in their own words. The customer taps the ones they would take. The request gets "If it frees up, I would take: … (only if free, otherwise my booking stays as it is)". Nothing is charged, and long numbers are removed. Suggested for beauty and hotels/tours. Library: 123 sections.
+- Fixed: the first class name clashed with an existing round button (.pstb), so it was renamed .pupg. Tested EN/AR at 390 (screenshot) and 1280; t-hp, t-bk, t-ai pass; axe 0.
+- Queue added: "None of these work? Tell me when" with Gulf-Arabic time phrases in the assistant; handoff summary card; add-on that needs its main service first.
+- Running total: about 4298
