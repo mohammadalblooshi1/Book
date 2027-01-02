@@ -1608,3 +1608,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - best.html: added the "Travelling after your visit?" card. Checked at 390 and 1280: no sideways scroll, axe 0.
 - t-fly, t-teamoff, t-hp, t-bk pass; axe 0 (checked in EN/AR).
 - Running total: about 4298
+
+## 2 Jan 2027 round 253 (16:50 Dubai, regression before the Sunday showing)
+- Checked the queue: no section idea left that is both new and clearly worth building today, so this round is a full regression ahead of the 3 Jan showing.
+- Passed: the 20-page sweep (t-sweep2), t-hp, t-bk, t-ai, t-cxr, t-remind, t-move3, t-phar, t-sfind6; no errors.
+- Small fix: "Wi-Fi" example now reads «واي فاي» in the Arabic builder (1973 phrases).
+- Running total: about 4298
