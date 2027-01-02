@@ -3371,10 +3371,12 @@
   if (!document.querySelector('.pgbench')) return;
   var AR = function () { return document.documentElement.lang === 'ar'; }, P = ['Reserve for: ', 'احتياط حق: '];
   function paint() {
-    var on = [].filter.call(document.querySelectorAll('.pgbench'), function (b) { return b.getAttribute('aria-pressed') === 'true'; });
-    document.querySelectorAll('.pgbench').forEach(function (b) { var p = b.getAttribute('aria-pressed') === 'true'; b.textContent = p ? (AR() ? '✓ أنت في الاحتياط' : '✓ On the reserves list') : (AR() ? 'مكتمل – انضم للاحتياط' : 'Full – join the reserves'); });
+    var all = [].filter.call(document.querySelectorAll('.pgbench'), function (b) { return b.getAttribute('aria-pressed') === 'true'; }), on = all.filter(function (b) { return !b.hasAttribute('data-vs'); }), vs = all.filter(function (b) { return b.hasAttribute('data-vs'); });
+    document.querySelectorAll('.pgbench').forEach(function (b) { var p = b.getAttribute('aria-pressed') === 'true'; if (b.hasAttribute('data-vs')) { b.textContent = p ? (AR() ? '✓ فريقنا بيلعب ضدكم' : '✓ Our team will play you') : (AR() ? 'فريقنا بيلعب ضدكم' : 'Our team will play you'); return; } b.textContent = p ? (AR() ? '✓ أنت في الاحتياط' : '✓ On the reserves list') : (AR() ? 'مكتمل – انضم للاحتياط' : 'Full – join the reserves'); });
     var n = document.getElementById('nt'); if (!n) return;
-    var ls = n.value.split('\n').filter(function (x) { return x && x.indexOf(P[0]) !== 0 && x.indexOf(P[1]) !== 0; });
+    var V = ['Opponents for: ', 'فريق منافس حق: '];
+    var ls = n.value.split('\n').filter(function (x) { return x && [P[0], P[1], V[0], V[1]].every(function (q) { return x.indexOf(q) !== 0; }); });
+    if (vs.length) ls.push((AR() ? V[1] : V[0]) + vs.map(function (b) { return b.getAttribute('data-bench') + ' (' + b.getAttribute('data-when') + ')'; }).join(AR() ? '؛ ' : '; ') + (AR() ? ' – عندنا فريق كامل بيلعب ضدكم' : ' – we have a full team to play you'));
     if (on.length) ls.push((AR() ? P[1] : P[0]) + on.map(function (b) { return b.getAttribute('data-bench') + ' (' + b.getAttribute('data-when') + ')'; }).join(AR() ? '؛ ' : '; ') + (AR() ? ' – مكتمل، آخذ المكان لو فضى' : ' – full, I take a spot if one frees up'));
     n.value = ls.join('\n');
   }

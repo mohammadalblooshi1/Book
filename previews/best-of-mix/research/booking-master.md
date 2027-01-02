@@ -1538,3 +1538,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Tested EN/AR at 390 and 1280 (with screenshots); t-hp, t-bk pass; axe 0.
 - Queue: rough price range before contact; "your last visit" link (book extra / something's wrong); one-off vs regular price side by side; show-us-first photo (must stay on WhatsApp, not stored); refill without a visit; fair-rotation social nights; "we need opponents".
 - Running total: about 4238
+
+## 2 Jan 2027 round 241 (04:50 Dubai, sections round: sports)
+- Checked first: "your last visit" is already covered by "my usual", the covered card and the due-again reminder, so it was not built.
+- From FT's "we need opponents", built as an improvement to "Open games". An owner line with "– looking for opponents" (also "another team", «ندور فريق منافس», «خصم») shows "Our team will play you" / «فريقنا بيلعب ضدكم». The request gets "Opponents for: Five-a-side football (Thu 8pm) – we have a full team to play you". It sits next to the reserves and Joining lines. The builder note explains how (EN/AR).
+- Tested EN/AR at 390 (screenshot) and 1280; t-bench, t-hp, t-bk pass; axe 0.
+- Running total: about 4238
