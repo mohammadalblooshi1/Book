@@ -1602,3 +1602,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Built from the "when do you fly?" queue item, as an improvement to "After your visit" (not a new section). An optional date "Travelling after your visit? Your travel date" / «مسافر بعد موعدك؟ تاريخ سفرك» checks the owner's own steps against the booked day. Steps with "after N days/weeks" / «بعد أسبوعين» that fall after the trip are listed with their real date. "First week…" / «أول 3 أيام…» care rules that cover the travel day are shown as reminders. The request gets "Travelling on: Thu 14 Jan – what should I do about: Come back for a check (Sun 24 Jan)". A travel date before the visit is flagged. Only a date is asked, never a flight or passport number.
 - New test t-fly (fixed clock, Dubai time): EN/AR at 390 (screenshot) and 1280, axe 0. t-hp, t-bk, t-ai pass.
 - Running total: about 4298
+
+## 2 Jan 2027 round 252 (15:50 Dubai, polish round: warning style)
+- Booking-page warnings (.pcbr.w: travel-date check, team member off that day, due reminders) now share one clear style: warm tint, dark orange text and a side bar. Before, most showed as plain bold text. The travel-date label is now full ink colour.
+- best.html: added the "Travelling after your visit?" card. Checked at 390 and 1280: no sideways scroll, axe 0.
+- t-fly, t-teamoff, t-hp, t-bk pass; axe 0 (checked in EN/AR).
+- Running total: about 4298
