@@ -1619,3 +1619,7 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Visual check at 390 in Arabic: homepage and assistant are clean, with no sideways scroll and no errors.
 - Wording: the rotating line «مصمم لـ صالونك» now reads «مصمم حق صالونك / عيادتك / مطعمك», which is more natural in Emirati. English "Built for your …" is unchanged. t-hp passes.
 - Running total: about 4298
+
+## 2 Jan 2027 round 255 (18:50 Dubai, polish round: full Arabic homepage at 390)
+- Went through the whole Arabic homepage on a phone screen (about 12,800 px: hero, chat preview, "for whom", the film, "what it does", live cards). No layout breaks, clipped text or English left in the Arabic flow. No code change was needed this round, so the artifact, zip and files are unchanged.
+- Running total: about 4298
