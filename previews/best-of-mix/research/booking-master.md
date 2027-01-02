@@ -1565,3 +1565,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Three client blocks (open games, make-up classes, "a few questions from us") loaded on every booking page even when the section was not used. They are now trimmed per page like the other 36 sections. A basic page drops from 291,985 to 282,057 bytes (86,671 to 84,856 gzipped).
 - Re-tested the sections that use them: t-games, t-bench, t-askus, and t-makeup (which needs the Levels section on the same page). Also t-hp, t-bk and t-ai; all pass, no errors.
 - Running total: about 4238
+
+## 2 Jan 2027 round 246 (09:50 Dubai, sections round: "Same again" remembers)
+- "Same again, no visit" now remembers, on the customer's own phone only (localStorage, per page), which items and way they picked. On the next visit those items show "You asked last time" / «طلبته المرة اللي طافت», and one "Same as my last request" / «نفس طلبي اللي طاف» button refills the whole request. Nothing appears on a first visit. No numbers are stored.
+- Tested EN/AR at 390 (screenshot) and 1280; t-refill, t-hp, t-bk pass; axe 0; builder has no errors.
+- Running total: about 4238

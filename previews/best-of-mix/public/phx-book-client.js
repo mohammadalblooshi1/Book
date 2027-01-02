@@ -3404,13 +3404,25 @@
     var ls = n.value.split('\n').filter(function (x) { return x && x.indexOf(P[0]) !== 0 && x.indexOf(P[1]) !== 0; });
     if (it.length) ls.push((AR() ? P[1] : P[0]) + it.join(AR() ? '، ' : ', ') + (wy ? ' – ' + wy : ''));
     n.value = ls.join('\n');
+    try { if (it.length) localStorage.setItem(KEY, JSON.stringify({ it: it, w: wy })); } catch (_) {}
+  }
+  var KEY = 'phxb_rf:' + location.pathname, last = null;
+  try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (_) {}
+  if (last && last.it && last.it.length) {
+    var hit = [].filter.call(box.querySelectorAll('[data-rf]'), function (b) { return last.it.indexOf(b.getAttribute('data-rf')) >= 0; });
+    if (hit.length) {
+      hit.forEach(function (b) { var t = document.createElement('small'); t.className = 'prflt'; t.setAttribute('data-ar', 'طلبته المرة اللي طافت'); t.textContent = 'You asked last time'; b.appendChild(t); });
+      var g = document.createElement('button'); g.type = 'button'; g.className = 'prflg'; g.setAttribute('data-ar', 'نفس طلبي اللي طاف'); g.textContent = 'Same as my last request';
+      g.addEventListener('click', function () { box.querySelectorAll('[data-rf]').forEach(function (b) { b.setAttribute('aria-pressed', String(hit.indexOf(b) >= 0)); }); box.querySelectorAll('[data-rfw]').forEach(function (x) { x.setAttribute('aria-pressed', String(!!last.w && x.getAttribute('data-rfw') === last.w)); }); paint(); });
+      box.insertBefore(g, box.firstChild);
+    }
   }
   box.addEventListener('click', function (e) {
     var b = e.target.closest('[data-rf]'); if (b) { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); paint(); return; }
     var w = e.target.closest('[data-rfw]'); if (!w) return; var on = w.getAttribute('aria-pressed') === 'true';
     box.querySelectorAll('[data-rfw]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); w.setAttribute('aria-pressed', String(!on)); paint();
   });
-  function tr() { box.querySelectorAll('.pownh[data-ar]').forEach(function (x) { if (!x.dataset.en) x.dataset.en = x.textContent; x.textContent = AR() ? x.dataset.ar : x.dataset.en; }); var g = box.querySelectorAll('[role=group]'); if (g[0]) g[0].setAttribute('aria-label', AR() ? 'شو تبا مرة ثانية' : 'What you need again'); if (g[1]) g[1].setAttribute('aria-label', AR() ? 'كيف توصلك' : 'How you get it'); }
+  function tr() { box.querySelectorAll('.prflt[data-ar],.prflg[data-ar]').forEach(function (x) { if (!x.dataset.en) x.dataset.en = x.textContent; x.textContent = AR() ? x.dataset.ar : x.dataset.en; }); box.querySelectorAll('.pownh[data-ar]').forEach(function (x) { if (!x.dataset.en) x.dataset.en = x.textContent; x.textContent = AR() ? x.dataset.ar : x.dataset.en; }); var g = box.querySelectorAll('[role=group]'); if (g[0]) g[0].setAttribute('aria-label', AR() ? 'شو تبا مرة ثانية' : 'What you need again'); if (g[1]) g[1].setAttribute('aria-label', AR() ? 'كيف توصلك' : 'How you get it'); }
   tr(); paint(); new MutationObserver(function () { tr(); paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 /*@/sec*/
