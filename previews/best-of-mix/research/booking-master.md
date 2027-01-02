@@ -1584,3 +1584,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - Fixed: the first class name clashed with an existing round button (.pstb), so it was renamed .pupg. Tested EN/AR at 390 (screenshot) and 1280; t-hp, t-bk, t-ai pass; axe 0.
 - Queue added: "None of these work? Tell me when" with Gulf-Arabic time phrases in the assistant; handoff summary card; add-on that needs its main service first.
 - Running total: about 4298
+
+## 2 Jan 2027 round 249 (12:50 Dubai, polish round: showcase, builder search, Arabic help)
+- best.html: added the "If something better frees up" card. Checked at 390 and 1280: no sideways scroll, axe 0.
+- New builder search test t-sfind6: upgrade/ترقيات finds standby, repeat prescription/الوصفة finds refill, opponents/فريق منافس finds opengames.
+- Fixed: the Arabic help for "Open games" did not show, because the English text no longer matched after round 241. The i18n line is rewritten to match, in the same order. 1746 phrases. t-hp passes.
+- Running total: about 4298
