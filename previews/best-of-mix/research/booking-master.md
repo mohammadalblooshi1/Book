@@ -1570,3 +1570,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - "Same again, no visit" now remembers, on the customer's own phone only (localStorage, per page), which items and way they picked. On the next visit those items show "You asked last time" / «طلبته المرة اللي طافت», and one "Same as my last request" / «نفس طلبي اللي طاف» button refills the whole request. Nothing appears on a first visit. No numbers are stored.
 - Tested EN/AR at 390 (screenshot) and 1280; t-refill, t-hp, t-bk pass; axe 0; builder has no errors.
 - Running total: about 4238
+
+## 2 Jan 2027 round 247 (10:50 Dubai, polish round: showcase wording and regression)
+- best.html: the "Same again" card now says a returning customer can repeat their last request in one tap. Checked at 390 and 1280: no sideways scroll, axe 0.
+- Regression passes: t-cxr, t-move3, t-remind, t-sfind5.
+- Sunday 3 Jan 09:00 showing is still scheduled and enabled.
+- Running total: about 4238
