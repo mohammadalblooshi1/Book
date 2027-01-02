@@ -1549,3 +1549,8 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 - best.html: added cards for "Join the reserves", "Looking for opponents" and "Starts in 8 days". Checked at 390 and 1280: no sideways scroll, axe 0.
 - Combined page with open games, courses, team, match and diet: picking opponents, reserves, a course, a match and a team member gives 5 request lines side by side. Whole-page axe 0 in EN/AR at 390 and 1280, no errors.
 - Running total: about 4238
+
+## 2 Jan 2027 round 243 (06:50 Dubai, sections round: clinics, pharmacies, shops)
+- New section "Same again, no visit" / «نفس المرة اللي طافت، بدون زيارة» (id refill), from round 240's "refill without a visit". It is not a duplicate of "Order ahead, pick it up" (café time slots) or "We collect and bring it back". The owner lists up to 5 repeat items (item – note) and an optional last line of ways ("Collect – Deliver"). The customer taps items and a way. The request gets "Same again (no visit): Repeat prescription, Contact lenses – Deliver". The page reminds people not to type prescription or ID numbers, and long numbers in owner lines are removed (unId, as the 390 screenshot shows).
+- Suggested for clinics (position 4). Library: 122 sections. Tested EN/AR at 390 (screenshot) and 1280; t-hp, t-bk pass; axe 0.
+- Running total: about 4238
