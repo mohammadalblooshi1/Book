@@ -187,8 +187,8 @@ function services(txt){return (txt||'').split('\n').map(l=>l.trim()).filter(Bool
 /* free-time views, breaks, holiday hours, voice booking and share: settings + script for each booking page */
 function bookExtras(d,EV,phone,fri,closed){
  const hTxt=String(d.hours||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
- const m=hTxt.match(/(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\s*(?:-|–|—|to|إلى|الى)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/i);
- const hm=(h,mi,ap)=>{h=+h;if(ap&&/pm/i.test(ap)&&h<12)h+=12;if(ap&&/am/i.test(ap)&&h===12)h=0;return String(h%24).padStart(2,'0')+':'+(mi||'00')};
+ const AP='(am|pm|صباحاً|صباحا|الصبح|الظهر|مساءً|مساء|المسا|بالليل|الليل|ص|م)?';const m=hTxt.match(new RegExp('(\\d{1,2})(?:[:.](\\d{2}))?\\s*'+AP+'\\s*(?:-|–|—|to|إلى|الى|لين|لي|حتى)\\s*(\\d{1,2})(?:[:.](\\d{2}))?\\s*'+AP+'(?![\\u0621-\\u064A])','i'));
+ const hm=(h,mi,ap)=>{h=+h;const PM=/pm|م|مساء|المسا|الليل|الظهر/i,AM=/am|ص|صباح|الصبح/i;if(ap&&PM.test(ap)&&!/صباح|الصبح|^ص$/.test(ap)&&h<12)h+=12;if(ap&&AM.test(ap)&&!PM.test(ap.replace(/صباح.*/,''))&&h===12)h=0;return String(h%24).padStart(2,'0')+':'+(mi||'00')};
  let hours=m?[hm(m[1],m[2],m[3]),hm(m[4],m[5],m[6])]:['09:00','21:00'];
  // "9-6" means 9 am to 6 pm, not 6 the next morning
  if(m&&!m[6]&&+m[4]<12&&+hours[0].slice(0,2)<12&&hours[1]<=hours[0])hours[1]=hm(+m[4]+12,m[5],'');

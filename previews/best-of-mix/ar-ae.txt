@@ -1216,7 +1216,7 @@ Renewals || تجديداتك
 Activity log || سجل العنقاء
 What I know || شو أعرف عنك
 Settings || الإعدادات
-Sat–Thu 10:00–22:00 || السبت–الخميس 10:00–22:00
+Sat–Thu 10:00–22:00 || يومياً ١٠ص–١٠م
 Event planner || منظم حفلات ومناسبات
 Wedding planner || منظم أعراس
 All tools || كل الأدوات

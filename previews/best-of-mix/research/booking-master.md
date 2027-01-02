@@ -1623,3 +1623,9 @@ New running total: **about 705** (656 + 49), plus 96 in the market list.
 ## 2 Jan 2027 round 255 (18:50 Dubai, polish round: full Arabic homepage at 390)
 - Went through the whole Arabic homepage on a phone screen (about 12,800 px: hero, chat preview, "for whom", the film, "what it does", live cards). No layout breaks, clipped text or English left in the Arabic flow. No code change was needed this round, so the artifact, zip and files are unchanged.
 - Running total: about 4298
+
+## 2 Jan 2027 round 256 (19:50 Dubai, polish round: Arabic opening hours)
+- Seen in the Arabic builder at 1280: the hours example «السبت–الخميس 10:00–22:00» was too wide for its field and clipped. It is now «يومياً ١٠ص–١٠م».
+- Bug found and fixed: the builder did not understand Arabic am/pm words. «١٠ص–١٠م» quietly became 09:00–21:00. It now reads ص/م, الصبح/المسا/بالليل/الظهر and صباحاً/مساءً, and لين/حتى as "to". Checked: «١٠ص–١٠م» gives 10:00–22:00, «من 9 الصبح لين 10 بالليل» gives 09:00–22:00, «٤م - ١٢ص» gives 16:00–00:00, and «السبت–الخميس ١٠ص–١٠م» gives 10:00–22:00 with Friday closed. English forms are unchanged (9-6, 10am-10pm, 6pm-12am, Sun-Thu 8:30-17:30).
+- t-hp, t-bk, t-ai, t-phar and the 20-page sweep pass; no errors.
+- Running total: about 4298
